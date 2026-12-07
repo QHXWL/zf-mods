@@ -1,0 +1,22 @@
+# QHXWL/zf-mods v0.1.0 release hashes (SHA-256)
+# Target: Nikon Zf firmware C 3.01 + WonderLantern/Fenestra v0.1.0-2-g67ca45f
+# Verify after download:
+#   shasum -a 256 -c RELEASE-HASHES.txt
+#
+# Combined archive (FENESTRA/<all 11 .wlm files>, zero macOS AppleDouble ._*)
+90978c272e8dbb573ac338fedcf51d74c4c04755077031859fe51e7638a45700  zf-mods-v0.1.0-FENESTRA.zip
+#
+# Video, Log & Anamorphic Suite (5 modules)
+8f991d65c80e08e663376d01cb59bf8f381b14f8437111d68e5954398ffd9f51  zf-nraw.wlm
+36443e071eb60118d7fa7d9929fa74c861c4cd1657d2eaa2fdc3682436e5ff35  zf-prores-raw.wlm
+e3056983093d74b7cf6685c56ec524e98272de7521811f7887515266ce0b7e46  zf-prores.wlm
+4150df5f46b79c6540e164296cdeada7d405b2114b73919c3d631c19d82a6e82  zf-log.wlm
+295a83a1c59e45ce0daf49aa09d7bb332892ee9949c03b8fc94459ad61a01f6c  zf-anamorphic.wlm
+#
+# Stills & Body Modules (6 modules)
+6135b2ab263c6ff43be1a0a964656b91a356aa8b6d2b74fd173f8201da581e85  zf-topscreen.wlm
+f0ce9d184199822fdbdd4e12464ab5f179773fb7be3d99e6113afa7aeb7a4d45  zf-burst.wlm
+b9196db5ab7b6b0fe1ada78c78c3cb0aaff66c45fd73495458660bbd8eba26b5  zf-crop.wlm
+e53b0413558e0003850a63a5b2afb0565918277fcb7cee32d801b540d9386d67  zf-battery.wlm
+b996eea03d35a42157cb374e8131af988ca77e76e5d5f3b14c4b63d424d214a0  zf-overheat.wlm
+4a3a655fbaf10e2f72777d74a4f212917fa101cfaf23f02e33376005e3823089  zf-focus-spoof.wlm

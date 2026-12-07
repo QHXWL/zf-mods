@@ -1,0 +1,511 @@
+{
+  "cave_va": "0x4129f000",
+  "cave_bytes": 73472,
+  "cave_max": 126976,
+  "cave_pages": 18,
+  "headroom_bytes": 53504,
+  "code_bytes": 3104,
+  "text_patch_count": 65,
+  "scalar_ops": 215,
+  "block_ops": 7,
+  "png_count": 72,
+  "png_pool_bytes": 46368,
+  "text_pool_bytes": 800,
+  "symbols": {
+    "EXT_FIND_ROW": "0x403b8358",
+    "EXT_HIDE_LIST": "0x403baff0",
+    "EXT_ICON_IDX_STOCK_CONT": "0x40338a20",
+    "EXT_ICON_VAL_STOCK_CONT": "0x40338af0",
+    "EXT_LV_OSD_CONT": "0x40425e40",
+    "EXT_PROP_GET": "0x403f6118",
+    "EXT_PROP_SET": "0x403f611c",
+    "EXT_REINIT_APPLY": "0x40fdd268",
+    "EXT_SET_ROW_HIDDEN": "0x403bae00",
+    "EXT_SNOR_SAVE": "0x40fd920c",
+    "EXT_STOCK_BUDGET": "0x40e4dbd8",
+    "EXT_STOCK_COPY": "0x40d21834",
+    "EXT_TEXT_STOCK_CONT": "0x40338eec",
+    "EXT_TILE_LOOKUP": "0x404e6c20",
+    "GLOBAL_RATE_ROW": "0xa03309b28",
+    "ICON_BASE": "0x7150",
+    "ICON_COUNT": "0x48",
+    "MOVIE_WORK": "0xa03308bf0",
+    "OFF_CAVE_RW_PA": "0x8",
+    "OFF_CHAIN_ICON_IDX_NEXT": "0x20",
+    "OFF_CHAIN_ICON_VAL_NEXT": "0x28",
+    "OFF_CHAIN_TEXT_NEXT": "0x18",
+    "OFF_ENABLED": "0x4",
+    "OFF_HUB_RW_PA": "0x10",
+    "OFF_MAGIC": "0x0",
+    "OFF_STOCK_SAVED": "0x30",
+    "P1F1E": "0xa03e5c224",
+    "SNOR_CARRIER": "0xa03e4e134",
+    "STATE_BLK": "0xa033099b0",
+    "TID_BASE": "0x6000",
+    "TID_COUNT": "0x19",
+    "ZF_NRAW_MAGIC": "0x4e524157",
+    "ZF_NRAW_VA": "0x4129f000",
+    "ZF_VH_OFF_NRAW_TIER": "0x24",
+    "ZF_VH_OFF_OG_KIND": "0x20",
+    "ZF_VH_OFF_RW_PA": "0x8",
+    "ZF_VIDHUB_VA": "0x4128c000",
+    "__bss_end__": "0x412c0f00",
+    "__bss_start": "0x412c0f00",
+    "__bss_start__": "0x412c0f00",
+    "__end__": "0x412c0f00",
+    "_bss_end__": "0x412c0f00",
+    "_edata": "0x412c0f00",
+    "_end": "0x412c0f00",
+    "blk_banner_off": "0x412a3050",
+    "blk_banner_on": "0x412a2e88",
+    "blk_disp_off": "0x412a39d0",
+    "blk_disp_on": "0x412a3938",
+    "blk_evf_grp_off": "0x412a2e48",
+    "blk_evf_grp_on": "0x412a2e08",
+    "blk_mon_grp_off": "0x412a2dc8",
+    "blk_mon_grp_on": "0x412a2d88",
+    "blk_popup_h_off": "0x412a33e0",
+    "blk_popup_h_on": "0x412a3218",
+    "blk_popup_n_off": "0x412a3770",
+    "blk_popup_n_on": "0x412a35a8",
+    "blk_ptp_off": "0x412a3b00",
+    "blk_ptp_on": "0x412a3a68",
+    "cave_nraw_imenu_tile": "0x4129fbe0",
+    "cave_nraw_lv_osd": "0x4129fb60",
+    "cave_quality_events": "0x4129fd10",
+    "cave_quality_rows": "0x4129fc60",
+    "cave_quality_vis": "0x4129f7a0",
+    "cave_tier_commit": "0x4129f830",
+    "cave_tier_cursor": "0x4129f7f0",
+    "cave_tier_text": "0x4129f880",
+    "nraw_4k_fb_bps": "0x4129ffc0",
+    "nraw_4k_og_rows": "0x4129fd50",
+    "nraw_6k_169_fb_bps": "0x4129ff90",
+    "nraw_6k_og_rows": "0x4129fe70",
+    "nraw_apply_tables": "0x4129f290",
+    "nraw_base_rate_tbl": "0x412a0960",
+    "nraw_block_ops": "0x412a2cc8",
+    "nraw_budget": "0x4129f6a0",
+    "nraw_dcache_clean": "0x4129f270",
+    "nraw_icon_descs": "0x412a5560",
+    "nraw_icon_idx": "0x4129f420",
+    "nraw_icon_val": "0x4129f480",
+    "nraw_imenu_badge_h": "0x412a1020",
+    "nraw_imenu_badge_n": "0x412a1098",
+    "nraw_imenu_grey": "0x412a1110",
+    "nraw_imenu_mode_h": "0x412a0d50",
+    "nraw_imenu_mode_n": "0x412a0eb8",
+    "nraw_imenu_tile_slots": "0x4129fd30",
+    "nraw_lv_osd_pairs": "0x412a114c",
+    "nraw_png_pool": "0x412a59e0",
+    "nraw_rate_copy": "0x4129f4e0",
+    "nraw_scalar_ops": "0x412a11c8",
+    "nraw_sub4d_hdr": "0x412a0850",
+    "nraw_text_entry": "0x4129f3a0",
+    "nraw_text_idx": "0x412a3b98",
+    "nraw_text_pool": "0x412a5240",
+    "nraw_vidmenu_rows": "0x412a00c0",
+    "og_persist_commit": "0x4129f900",
+    "og_persist_hydrate": "0x4129fa00",
+    "og_persist_reinit": "0x4129fa60",
+    "og_persist_store": "0x4129f990",
+    "og_rec_hi_tbl": "0x4129fb48",
+    "og_tier_realign": "0x4129fa80",
+    "zf_nraw_el1_init": "0x4129f040",
+    "zf_nraw_el1_restore": "0x4129f1c0",
+    "zf_nraw_el1_set_tier": "0x4129f240",
+    "zf_nraw_hdr": "0x4129f000"
+  },
+  "text_patches": [
+    {
+      "va": "0x40576a58",
+      "stock": "0x320003e2",
+      "val": "0x2a1f03e2",
+      "desc": "unhide ft=6 row 0x2FFF"
+    },
+    {
+      "va": "0x405763d4",
+      "stock": "0x97f9128b",
+      "val": "0xd503201f",
+      "desc": "unhide 0x300B 6K OG 30p"
+    },
+    {
+      "va": "0x405763f0",
+      "stock": "0x97f91284",
+      "val": "0xd503201f",
+      "desc": "unhide 0x300C 6K OG 25p"
+    },
+    {
+      "va": "0x4057640c",
+      "stock": "0x97f9127d",
+      "val": "0xd503201f",
+      "desc": "unhide 0x300D 6K OG 24p"
+    },
+    {
+      "va": "0x40576428",
+      "stock": "0x97f91276",
+      "val": "0xd503201f",
+      "desc": "unhide 0x300E 6K 16:9 30p"
+    },
+    {
+      "va": "0x40576444",
+      "stock": "0x97f9126f",
+      "val": "0xd503201f",
+      "desc": "unhide 0x300F 6K 16:9 25p"
+    },
+    {
+      "va": "0x40576460",
+      "stock": "0x97f91268",
+      "val": "0xd503201f",
+      "desc": "unhide 0x3010 6K 16:9 24p"
+    },
+    {
+      "va": "0x4057647c",
+      "stock": "0x97f91261",
+      "val": "0xd503201f",
+      "desc": "unhide 0x3011 4K OG 30p"
+    },
+    {
+      "va": "0x40576498",
+      "stock": "0x97f9125a",
+      "val": "0xd503201f",
+      "desc": "unhide 0x3012 4K OG 25p"
+    },
+    {
+      "va": "0x405764b4",
+      "stock": "0x97f91253",
+      "val": "0xd503201f",
+      "desc": "unhide 0x3013 4K OG 24p"
+    },
+    {
+      "va": "0x405764d0",
+      "stock": "0x97f9124c",
+      "val": "0xd503201f",
+      "desc": "unhide 0x3014 4.0K FX 30p"
+    },
+    {
+      "va": "0x405764ec",
+      "stock": "0x97f91245",
+      "val": "0xd503201f",
+      "desc": "unhide 0x3015 4.0K FX 25p"
+    },
+    {
+      "va": "0x40576508",
+      "stock": "0x97f9123e",
+      "val": "0xd503201f",
+      "desc": "unhide 0x3016 4.0K FX 24p"
+    },
+    {
+      "va": "0x4057655c",
+      "stock": "0x97f91229",
+      "val": "0xd503201f",
+      "desc": "unhide 0x3019 4.0K DX 30p"
+    },
+    {
+      "va": "0x40576578",
+      "stock": "0x97f91222",
+      "val": "0xd503201f",
+      "desc": "unhide 0x301A 4.0K DX 25p"
+    },
+    {
+      "va": "0x40576594",
+      "stock": "0x97f9121b",
+      "val": "0xd503201f",
+      "desc": "unhide 0x301B 4.0K DX 24p"
+    },
+    {
+      "va": "0x404e4f84",
+      "stock": "0xd2900688",
+      "val": "0xd2821308",
+      "desc": "i-menu badgeN lo"
+    },
+    {
+      "va": "0x404e4f88",
+      "stock": "0xd28ff389",
+      "val": "0xd2820409",
+      "desc": "i-menu badgeH lo"
+    },
+    {
+      "va": "0x404e4f8c",
+      "stock": "0xf2a85408",
+      "val": "0xf2a82548",
+      "desc": "i-menu badgeN hi"
+    },
+    {
+      "va": "0x404e4f90",
+      "stock": "0xf2a85409",
+      "val": "0xf2a82549",
+      "desc": "i-menu badgeH hi"
+    },
+    {
+      "va": "0x404e4fac",
+      "stock": "0x52800261",
+      "val": "0x528001e1",
+      "desc": "i-menu badge count 19->15"
+    },
+    {
+      "va": "0x404e7804",
+      "stock": "0xd28f8188",
+      "val": "0xd281d708",
+      "desc": "i-menu #1 modeN lo"
+    },
+    {
+      "va": "0x404e7808",
+      "stock": "0xd28f4889",
+      "val": "0xd281aa09",
+      "desc": "i-menu #1 modeH lo"
+    },
+    {
+      "va": "0x404e780c",
+      "stock": "0xf2a85408",
+      "val": "0xf2a82548",
+      "desc": "i-menu #1 modeN hi"
+    },
+    {
+      "va": "0x404e7810",
+      "stock": "0xf2a85409",
+      "val": "0xf2a82549",
+      "desc": "i-menu #1 modeH hi"
+    },
+    {
+      "va": "0x404e782c",
+      "stock": "0x52800268",
+      "val": "0x528001e8",
+      "desc": "i-menu #1 count 19->15"
+    },
+    {
+      "va": "0x404eb8a4",
+      "stock": "0xd28f8188",
+      "val": "0xd281d708",
+      "desc": "i-menu #2 modeN lo"
+    },
+    {
+      "va": "0x404eb8a8",
+      "stock": "0xd28f4889",
+      "val": "0xd281aa09",
+      "desc": "i-menu #2 modeH lo"
+    },
+    {
+      "va": "0x404eb8ac",
+      "stock": "0xf2a85408",
+      "val": "0xf2a82548",
+      "desc": "i-menu #2 modeN hi"
+    },
+    {
+      "va": "0x404eb8b0",
+      "stock": "0xf2a85409",
+      "val": "0xf2a82549",
+      "desc": "i-menu #2 modeH hi"
+    },
+    {
+      "va": "0x404eb8cc",
+      "stock": "0x52800268",
+      "val": "0x528001e8",
+      "desc": "i-menu #2 count 19->15"
+    },
+    {
+      "va": "0x404eefec",
+      "stock": "0xd28f8188",
+      "val": "0xd281d708",
+      "desc": "i-menu cyc modeN lo"
+    },
+    {
+      "va": "0x404eeff0",
+      "stock": "0xd28f4889",
+      "val": "0xd281aa09",
+      "desc": "i-menu cyc modeH lo"
+    },
+    {
+      "va": "0x404eeff4",
+      "stock": "0xf2a85408",
+      "val": "0xf2a82548",
+      "desc": "i-menu cyc modeN hi"
+    },
+    {
+      "va": "0x404eeff8",
+      "stock": "0xf2a85409",
+      "val": "0xf2a82549",
+      "desc": "i-menu cyc modeH hi"
+    },
+    {
+      "va": "0x404eeffc",
+      "stock": "0xd29af482",
+      "val": "0xd2822202",
+      "desc": "i-menu cyc grey lo"
+    },
+    {
+      "va": "0x404ef008",
+      "stock": "0xf2a86fe2",
+      "val": "0xf2a82542",
+      "desc": "i-menu cyc grey hi"
+    },
+    {
+      "va": "0x404ef024",
+      "stock": "0x52800261",
+      "val": "0x528001e1",
+      "desc": "i-menu cyc count 19->15"
+    },
+    {
+      "va": "0x404ef244",
+      "stock": "0xd28f8188",
+      "val": "0xd281d708",
+      "desc": "i-menu sync modeN lo"
+    },
+    {
+      "va": "0x404ef248",
+      "stock": "0xd28f4889",
+      "val": "0xd281aa09",
+      "desc": "i-menu sync modeH lo"
+    },
+    {
+      "va": "0x404ef24c",
+      "stock": "0xf2a85408",
+      "val": "0xf2a82548",
+      "desc": "i-menu sync modeN hi"
+    },
+    {
+      "va": "0x404ef250",
+      "stock": "0xf2a85409",
+      "val": "0xf2a82549",
+      "desc": "i-menu sync modeH hi"
+    },
+    {
+      "va": "0x404ef26c",
+      "stock": "0x52800268",
+      "val": "0x528001e8",
+      "desc": "i-menu sync count 19->15"
+    },
+    {
+      "va": "0x404659c8",
+      "stock": "0x52800269",
+      "val": "0x528001e9",
+      "desc": "DISP strip count 19->15"
+    },
+    {
+      "va": "0x40425e2c",
+      "stock": "0xd28e5488",
+      "val": "0x1439e74d",
+      "desc": "LV OSD ft=6 icon hook"
+    },
+    {
+      "va": "0x404e770c",
+      "stock": "0x52800262",
+      "val": "0x1436e135",
+      "desc": "i-Menu tile ft=6 icon hook"
+    },
+    {
+      "va": "0x40d2184c",
+      "stock": "0xd2888a0a",
+      "val": "0xd2812c0a",
+      "desc": "rate_tbl #1 lo"
+    },
+    {
+      "va": "0x40d21850",
+      "stock": "0xf2a8536a",
+      "val": "0xf2a8254a",
+      "desc": "rate_tbl #1 hi"
+    },
+    {
+      "va": "0x40d21960",
+      "stock": "0xd2888a0a",
+      "val": "0xd2812c0a",
+      "desc": "rate_tbl #2 lo"
+    },
+    {
+      "va": "0x40d21964",
+      "stock": "0xf2a8536a",
+      "val": "0xf2a8254a",
+      "desc": "rate_tbl #2 hi"
+    },
+    {
+      "va": "0x40d20418",
+      "stock": "0x94000507",
+      "val": "0x9415fc32",
+      "desc": "nraw_rate_copy #1"
+    },
+    {
+      "va": "0x40d21798",
+      "stock": "0x94000027",
+      "val": "0x9415f752",
+      "desc": "nraw_rate_copy #2"
+    },
+    {
+      "va": "0x40d24674",
+      "stock": "0x97fff470",
+      "val": "0x9415eb9b",
+      "desc": "nraw_rate_copy #3"
+    },
+    {
+      "va": "0x40e4d770",
+      "stock": "0x9400011a",
+      "val": "0x941147cc",
+      "desc": "nraw_budget #1"
+    },
+    {
+      "va": "0x40e4d8e4",
+      "stock": "0x940000bd",
+      "val": "0x9411476f",
+      "desc": "nraw_budget #2"
+    },
+    {
+      "va": "0x4057c9bc",
+      "stock": "0x17f8f98d",
+      "val": "0x14348b79",
+      "desc": "Subpage 0x4D vis guard"
+    },
+    {
+      "va": "0x40576834",
+      "stock": "0x52860628",
+      "val": "0x9434a3ef",
+      "desc": "Subpage 0x4D cursor"
+    },
+    {
+      "va": "0x40576838",
+      "stock": "0x7100001f",
+      "val": "0xd503201f",
+      "desc": "Subpage 0x4D cursor nop1"
+    },
+    {
+      "va": "0x4057683c",
+      "stock": "0x1a881509",
+      "val": "0xd503201f",
+      "desc": "Subpage 0x4D cursor nop2"
+    },
+    {
+      "va": "0x40576840",
+      "stock": "0x7100041f",
+      "val": "0xd503201f",
+      "desc": "Subpage 0x4D cursor nop3"
+    },
+    {
+      "va": "0x40576844",
+      "stock": "0x1a890114",
+      "val": "0xd503201f",
+      "desc": "Subpage 0x4D cursor nop4"
+    },
+    {
+      "va": "0x405768b0",
+      "stock": "0x52860649",
+      "val": "0x1434a3e0",
+      "desc": "Subpage 0x4D commit"
+    },
+    {
+      "va": "0x4057cd50",
+      "stock": "0x390033ff",
+      "val": "0x94348acc",
+      "desc": "Subpage 0x4D tier text"
+    },
+    {
+      "va": "0x40fd8ea4",
+      "stock": "0x940010f1",
+      "val": "0x940b1aef",
+      "desc": "SNOR reinit hydrate"
+    },
+    {
+      "va": "0x40852320",
+      "stock": "0x52800260",
+      "val": "0x528001e0",
+      "desc": "PTP N-RAW MovScreenSize count 19->15"
+    }
+  ]
+}
