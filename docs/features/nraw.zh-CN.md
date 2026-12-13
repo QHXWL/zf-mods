@@ -4,8 +4,8 @@
 
 - **库功能：** `11-nraw` "N-RAW 6K and 4K"、`12-open-gate`
   "Open gate rows, preview, playback and badges"
-- **固件：** 03.01.01 / 03.01.00 交替版（B-HWFIX3-r1），
-  参考 EG SHA-256 `5a138b27…376`
+- **固件：** 03.01.01 / 03.01.00 交替版（`B-HWFIX4-r1`），
+  参考 EG SHA-256 `90377ec0…206`
 - **状态：** 已在固件中实现（lane 1–2）。静态验证通过；
   真机录制仍待验证。完整 Open Gate/DX 行表见
   [opengate-dx.md](opengate-dx.md)。

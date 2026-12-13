@@ -4,8 +4,8 @@
 
 - **库功能：** `16-image-area` — "Image areas, crops and DX"
   （`tools/firmware/library/`）
-- **固件：** 03.01.01 / 03.01.00 交替版（B-HWFIX3-r1），
-  参考 EG SHA-256 `5a138b27…376`
+- **固件：** 03.01.01 / 03.01.00 交替版（`B-HWFIX4-r1`），
+  参考 EG SHA-256 `90377ec0…206`
 - **状态：** 菜单、实时取景与完整 `4:3`（`slot 5`）照片门控静态
   拍摄几何均已实现（lane 2）。静态与 witness 验证通过；
   真机实拍验证仍待首次物理测试。
@@ -26,7 +26,7 @@
 - 将原厂 Zf `1:1`（`class 4`）与 `16:9`（`class 1`）管线按最小改动扩展至 Z8 `z8area` 的 7 类模型（`0=3:2, 1=16:9, 2=5:4, 3=4:3, 4=1:1, 5=2.39:1, 6=65:24`）：
   - `window_leaf`（`0x41147968`）补齐 `class 3`（LCD `910×682`、EVF `1136×852`）并新增 `class 5`（LCD `1024×428`、EVF `1280×536`）与 `class 6`（LCD `1024×378`、EVF `1280×472`），支持运行时即时切换 `DISP1` 并修复 `2.39:1` / `65:24` EVF 实时取景黑屏。
   - 五张预览比例分类表、三张预览 JPEG 容量表、比例分类器 `0x41024598` 与 `(class - 1) < 6` 范围门限同步扩展；`AREA_CLASS` 与 `BLACKOUT` 按照片模式门控映射 `slot 5 → class 3`、`slot 2 → class 5`、`slot 6 → class 6`；`BADA00` 条目直接克隆原厂 `16:9`（`(2,2,0,0)`）与 `1:1`（`(1,1,0,0)`）。
-  - `LV_MODE_MAP` / AF 表 / 位掩码在六处加宽（`0x75→0x7F`、`0xEA→0xFE`），`BADCF0` 元组、ISP `K0`/`K78` 对齐与 `EVF_LV_SIZE` hook 均已在 QEMU 中通过 LCD + EVF 验证（`0` 异常）。
+  - `LV_MODE_MAP` / AF 表 / 位掩码在六处加宽（`0x75→0x7F`、`0xEA→0xFE`），修复 `2.39:1` 与 `65:24` 的 `BADCF0` 边界内 `y_top`（`1522` / `1692`）与高度（`2964` / `2624`）、`ISP_K0[80]`/`ISP_K1[80]` Record-3（`+0x28..+0x33`）限幅、4 处 Bayer 统计 DMA hook（`0x41027CD0`、`0x4102821C`、`0x41028BA4`、`0x41028BFC`）、`SAPP_MODE_JT` aux 缓冲环对齐（`slots 2 & 6 -> case 1`）、`wbits=11` 自定义 PNG 图标与 `EVF_LV_SIZE` hook 均已在 QEMU 中通过 LCD + EVF 验证（`0` 异常）。
 
 ## Auto DX 裁剪 — 严格语义
 

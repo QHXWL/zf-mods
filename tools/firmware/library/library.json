@@ -1,7 +1,7 @@
 {
  "schema": "zf-mod-library/v1",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
- "reference_sha256": "5a138b27c84c5baa741e0b2738d2fdcbadcfb191ca594e83212851d6f831f376",
+ "reference_sha256": "90377ec001f126674f568772ea582b1a7848bffbae3edcaf3d11cfb8b2119206",
  "reference_version": "03.01.01",
  "features": [
   {
@@ -35,9 +35,9 @@
   {
    "id": "12-open-gate",
    "title": "Open gate rows, preview, playback and badges",
-   "records": 259,
-   "bytes": 12400,
-   "sha256": "582718418e99e3e248283c15ecff044071b0ebc8c11895c8cbdca1459ec67ced"
+   "records": 260,
+   "bytes": 11031,
+   "sha256": "eb76d1d1adc8101d9658ff14387d09e9efbe3b5b667d18c9e26b0c97dedad5ff"
   },
   {
    "id": "13-prores",
@@ -49,93 +49,86 @@
   {
    "id": "14-video-quality",
    "title": "Video quality and H.265 bitrate",
-   "records": 312,
-   "bytes": 2854,
-   "sha256": "fec9657273f462902315ba6ab29c5ab1531517b432b52aa62ece88b9e770c473"
+   "records": 425,
+   "bytes": 6293,
+   "sha256": "19ab7ec733b9b89a27d3ca0ceddf2d8731c44d8307ebd490ab1ed32dc2284df3"
   },
   {
    "id": "15-log",
    "title": "Log3G10 and S-Log3",
-   "records": 155,
-   "bytes": 5512,
-   "sha256": "547e05af724d3976efbef6ad0c36a76386c8c1492a482f92b6a0e7d6d2a97995"
+   "records": 156,
+   "bytes": 6738,
+   "sha256": "5f721a9003a4a72a92d4d9fba0c710f94662433aca4c719526cdf4c937a96918"
   },
   {
    "id": "16-image-area",
    "title": "Image areas, crops and DX",
-   "records": 921,
-   "bytes": 22656,
-   "sha256": "f9692fbf8ebb3813517d8eb8dbbde82219d3cccbb181de6c1596ab076fde1523"
+   "records": 927,
+   "bytes": 22845,
+   "sha256": "f929e507f20041225901bd44c980d1a110cbb7365b985cc41c3fb1c1441fe9f2"
   },
   {
    "id": "17-burst",
    "title": "Burst speeds and release modes",
-   "records": 860,
-   "bytes": 49897,
-   "sha256": "223fe04e324f8b708c3d8565a1770cdcdeb895477efc7711e16508fd2a847348"
+   "records": 857,
+   "bytes": 49326,
+   "sha256": "b0ffdac7482c6deda96179c1dd6765c4456345b5d6984ea181d4491ea2cb847b"
   },
   {
    "id": "18-hplus-fps",
    "title": "H+ fps and RAW depth",
-   "records": 62,
-   "bytes": 3044,
-   "sha256": "2997b1a1ad3d894670f6335645b80c7625904e11dcc854698c4184ae09a09ab6"
+   "records": 65,
+   "bytes": 2014,
+   "sha256": "3f410d13b23db433ecab73ac95c116b8f800559c4a2a5b4a05427d301a266c1e"
   },
   {
    "id": "19-pixel-shift",
    "title": "Pixel shift merge",
-   "records": 195,
-   "bytes": 47492,
-   "sha256": "082e4fa29d3c1e8b1ac1b842e17ad9ba08186ab6fc5ce709efd3f29e8c0816f2"
+   "records": 197,
+   "bytes": 49861,
+   "sha256": "fd2db3a0fb86e5fb9d91bcbc684864bc459f2d7595a0322a9c4ff7b496a7a108"
   },
   {
    "id": "21-desqueeze",
    "title": "Anamorphic desqueeze",
-   "records": 146,
-   "bytes": 6161,
-   "sha256": "fa63fa172b27adea62df12394c5f5a4d0f25d7264a80148456baf6d5c2dcd4c1"
+   "records": 147,
+   "bytes": 6165,
+   "sha256": "f9041e5eaa10c2bc92c689dce2e20e39b0d0861650bacf4200d15d95a210f779"
   },
   {
    "id": "22-battery",
    "title": "Battery display",
-   "records": 44,
-   "bytes": 10829,
-   "sha256": "1f862e27dd32118a41e705d9884e8e8f7487957a780228e383e88ec57770f3e7"
+   "records": 195,
+   "bytes": 11825,
+   "sha256": "dd4f192705da1444f24a24b4ef02409fdbaa718fe526bf1292298333c5ac754c"
   },
   {
    "id": "30-menus",
    "title": "Menus, My Menu, text and icons",
-   "records": 752,
-   "bytes": 61703,
-   "sha256": "a304a9e15f8e34835d6586e2152eae92760385ecf764190d08d8134e41e2e7a6"
+   "records": 812,
+   "bytes": 68033,
+   "sha256": "b3ce63046594baa9acd71b2813f7cc169580d3269751d11a9d7328b6d5ea9da7"
   },
   {
    "id": "31-settings",
    "title": "Settings storage and reset",
    "records": 21,
-   "bytes": 283,
-   "sha256": "9e90eac2e84662398140c9e45a242ebcc43da0e2fe12ccdee3375c06c12b9366"
+   "bytes": 277,
+   "sha256": "11acf944dcd21d69a552c006d03f9e7b5013dd51ec4e9cc38ad2a3a7f6e1b9ac"
   },
   {
    "id": "23-log-nr",
    "title": "High ISO NR in Log",
    "records": 1786,
    "bytes": 38404,
-   "sha256": "13311a7d71ab6d5b15b34f430c62fd8937c2c18a073ffa99e3306f1837ce19c0"
-  },
-  {
-   "id": "25-video-orientation",
-   "title": "Record camera orientation (video)",
-   "records": 5,
-   "bytes": 1336,
-   "sha256": "388473dc63f93c1130568e1d738de0487805cb15a66686193a11316a48dc236f"
+   "sha256": "d01e6b25ffb84fed7f22e7af63e177d663164a48fcdf15bebafc550d93d44ec5"
   },
   {
    "id": "26-shutter-sound",
    "title": "Shutter sound from card",
-   "records": 104,
-   "bytes": 2573,
-   "sha256": "e7555ca489e7ed6fa695a3a07fc1a7273db6b4b8906d1fdb254d68aad87c7975"
+   "records": 121,
+   "bytes": 2812,
+   "sha256": "6916fb1d7aa3cddaa61912c6df8381a353192935244acf27c6c795c6f21ae72b"
   },
   {
    "id": "27-sub1s-interval",
@@ -148,22 +141,22 @@
    "id": "28-localization",
    "title": "Trilingual + 29-language mod texts",
    "records": 5,
-   "bytes": 25988,
-   "sha256": "37a9f63c2d665084836cc7fe59fed8bd0076863c80f6b0e1c08db2258a2a4c53"
+   "bytes": 25787,
+   "sha256": "86f3d7f9dcb55f3be5320304eb90747eff6dd7d1f14109d5ec082f40d3f8393d"
   },
   {
    "id": "29-focal-length",
    "title": "Focal length display",
-   "records": 24,
-   "bytes": 3825,
-   "sha256": "f47395009d0970601f5bd285c4028991b6348befef080113e8590a900999f6b2"
+   "records": 3,
+   "bytes": 81,
+   "sha256": "10bcb5d383d1da59daa22584f8a58faf4cd6d4674c630916061662b5a78cbeaf"
   },
   {
    "id": "32-runtime",
    "title": "Shared runtime fixes",
-   "records": 495,
-   "bytes": 7524,
-   "sha256": "34e7b6eef913416f57f9f22d9fec235d29d6f363281884017ce75bc428337e25"
+   "records": 503,
+   "bytes": 7455,
+   "sha256": "340ee4b7a2486e8996a0ed9eddeeddc1fbe87fa70a732091c50ccf9ff9f56ef2"
   }
  ]
 }

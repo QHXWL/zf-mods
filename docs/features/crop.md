@@ -4,8 +4,8 @@
 
 - **Library feature:** `16-image-area` — "Image areas, crops and DX"
   (`tools/firmware/library/`)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
-  reference EG SHA-256 `5a138b27…376`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
+  reference EG SHA-256 `90377ec0…206`
 - **Status:** Menu, Live View, and full `4:3` (`slot 5`) photo-gated
   still capture geometry implemented (lane 2). Static- and
   witness-verified; physical camera capture validation is pending.
@@ -26,7 +26,7 @@ Photo menu page 43 and the native 8-box `i`-Menu / Fn / Quick Action picker (`0x
 - Stock Zf `1:1` (`class 4`) and `16:9` (`class 1`) architecture extended to Z8 `z8area`'s 7-class model (`0=3:2, 1=16:9, 2=5:4, 3=4:3, 4=1:1, 5=2.39:1, 6=65:24`):
   - `window_leaf` (`0x41147968`) populates `class 3` (`910×682` LCD, `1136×852` EVF) and adds `class 5` (`1024×428` LCD, `1280×536` EVF) and `class 6` (`1024×378` LCD, `1280×472` EVF), enabling instant runtime `DISP1` transitions and non-black EVF Live View on `2.39:1` and `65:24`.
   - Five preview class tables, three preview JPEG capacity tables, ratio classifier `0x41024598`, and `(class - 1) < 6` clamps widened cleanly; `AREA_CLASS` and `BLACKOUT` photo-gated for `slot 5 → class 3`, `slot 2 → class 5`, `slot 6 → class 6`; `BADA00` entries clone stock `16:9` (`(2,2,0,0)`) and `1:1` (`(1,1,0,0)`).
-  - `LV_MODE_MAP` / AF tables / bitmasks widened at six sites (`0x75→0x7F`, `0xEA→0xFE`), `BADCF0` tuples, ISP `K0`/`K78` alignment, and `EVF_LV_SIZE` hooks verified across LCD + EVF in QEMU (`0` exceptions).
+  - `LV_MODE_MAP` / AF tables / bitmasks widened at six sites (`0x75→0x7F`, `0xEA→0xFE`), `BADCF0` in-bounds `y_top` (`1522` / `1692`) & heights (`2964` / `2624`), `ISP_K0[80]`/`ISP_K1[80]` Record-3 (`+0x28..+0x33`) limits, 4 Bayer stats DMA hooks (`0x41027CD0`, `0x4102821C`, `0x41028BA4`, `0x41028BFC`), `SAPP_MODE_JT` aux-ring parity (`slots 2 & 6 -> case 1`), `wbits=11` custom PNGs, and `EVF_LV_SIZE` hooks verified across LCD + EVF in QEMU (`0` exceptions).
 
 ## Auto DX crop — strict semantics
 

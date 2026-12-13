@@ -68,6 +68,7 @@ class Library(unittest.TestCase):
         ids = {f["id"] for f in index["features"]}
         self.assertNotIn("20-dual-slot", ids)
         self.assertNotIn("24-black-level", ids)
+        self.assertNotIn("25-video-orientation", ids)
 
     @unittest.skipUnless("ZF_V2_EG" in os.environ, "ZF_V2_EG not set")
     def test_packaging_reproduces_the_camera_accepted_file(self):

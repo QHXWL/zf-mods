@@ -5,8 +5,8 @@
 - **Library features:** `13-prores` "ProRes grades and RAW stop",
   `10-video-core` "Open gate and ProRes video core",
   `14-video-quality` "Video quality and H.265 bitrate"
-- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
-  reference EG SHA-256 `5a138b27…376`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
+  reference EG SHA-256 `90377ec0…206`
 - **Status:** Implemented in firmware (lanes 1–2). Static-verified;
   recording on a real camera is still owed. For Open Gate/DX rows see
   [opengate-dx.md](opengate-dx.md).

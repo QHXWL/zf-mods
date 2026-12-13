@@ -1,16 +1,17 @@
-# Nikon Zf C 3.01 mods — firmware 03.01.01 / 03.01.00 (B-HWFIX3-r1)
+# Nikon Zf C 3.01 mods — firmware 03.01.01 / 03.01.00 (B-HWFIX4-r1)
 
 Experimental offline builder for the **Nikon Zf C 3.01** firmware. Current
-release: **`03.01.01` / `03.01.00` alternating** (build `B-HWFIX3-r1`), built
+release: **`03.01.01` / `03.01.00` alternating** (build `B-HWFIX4-r1`), built
 by the zf-mods library (`tools/firmware/library/build.py`) straight from your
-own stock `Z_f_0301.bin`. One build, every feature (`23` features in
+own stock `Z_f_0301.bin`. One build, every feature (`22` features in
 `library.json`), no chain of earlier images. See [Building](docs/building.md),
 [How it works](docs/how-it-works.md) and [Known limits](docs/known-limits.md).
 
 > **Status: statically and QEMU-verified research build, not camera-certified.**
-> `03.01.01` (`B-HWFIX3-r1`) passes static audits, `verify.py`, unit tests,
-> and multi-state QEMU gates, and is **not** yet camera-tested on physical
-> hardware. No package in this repository is certified for flashing. Read
+> `03.01.01` (`B-HWFIX4-r1`) passes static audits, `verify.py`, the 38-check
+> `validation/` suite, unit tests, and multi-state QEMU gates, and is **not**
+> yet camera-tested on physical hardware. No package in this repository is
+> certified for flashing. Read
 > [Building & returning to stock](docs/building.md#3-version-rules-and-the-way-back)
 > and [Known limits](docs/known-limits.md) before
 > doing anything with a camera.
@@ -20,15 +21,16 @@ risk. Each feature below is evidence-labelled separately (source / static /
 QEMU / hardware / admission / installation); results on one artifact do not
 transfer to another.
 
-## Current release (`03.01.01` / `03.01.00`, `B-HWFIX3-r1`)
+## Current release (`03.01.01` / `03.01.00`, `B-HWFIX4-r1`)
 
 | Artifact | SHA-256 |
 | --- | --- |
 | Stock package `Z_f_0301.bin` (`107,820,261 B`) | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
 | Stock EG `eg2110_030100.bi` (`79,144,343 B`) | `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8` |
-| Reference Mod EG (`03.01.01`, `B-HWFIX3-r1`, `922` patches) | `5a138b27c84c5baa741e0b2738d2fdcbadcfb191ca594e83212851d6f831f376` |
-| Mod Update Package `Z_f_0301.bin` (`03.01.01`) | `7ed522b26085e8f43f055d2858438055aa1ba36b6ca8dbb054deea9a94b4889b` |
-| Alternating Mod EG (`03.01.00`) | `1eac05e2b7a1cb08f2804f32ec3ed7f51c77c6304fb77e5f5fcd8cdfb83f1ca3` |
+| Reference Mod EG (`03.01.01`, `B-HWFIX4-r1`, `1,051` patches) | `90377ec001f126674f568772ea582b1a7848bffbae3edcaf3d11cfb8b2119206` |
+| Mod Update Package `Z_f_0301.bin` (`03.01.01`) | `370ade55d1c2062e58e3a73415317a5b336d5c133b2201a9a450f9a47625c906` |
+| Alternating Mod EG (`03.01.00`) | `236d50df78c07e994c1061676222533fe4d8bc27c8d65bcb508a67a130539d58` |
+| Alternating Mod Update Package `Z_f_0301.bin` (`03.01.00`) | `3c5e18bf4ff0b187e36418704f9cdd81df410a6721814443b7452dcf96e4031f` |
 
 - Built from the user's stock package with the private XOR stream and 8-byte
   digest suffix passed as CLI paths only (`--stream` / `--k8`). Key material,
@@ -47,25 +49,33 @@ transfer to another.
   without needing a bumped stock-restore version. When on modded `03.01.00`,
   build `build.py --restore-stock --version 03.01.01` (or flash a `03.01.01`
   build first, then official `03.01.00`). See [Building](docs/building.md).
-- Library: `tools/firmware/library/` — `23` features (`library.json`), `756`
-  patches in `B-HWFIX3-r1`, `0` discarded strings in the binary,
+- Library: `tools/firmware/library/` — `22` features (`library.json`), `1,051`
+  patches in `B-HWFIX4-r1`, `0` discarded strings in the binary,
   CRC-16/XMODEM residue `0`, version strings `Ver.03.01.01` / `Ver.03.01.00`,
-  `verify.py` PASS on the reference image, unit tests OK.
+  `verify.py` and `validation/run_all_validations.py` (`38/38`) PASS on both
+  `03.01.01` and `03.01.00`, unit tests OK.
 
 ## Verification status (honest)
 
-- **Static & library:** `922` patches (`0` discarded strings, all orphaned base
-  caves cleaned up), `verify.py` PASS on `5a138b27…` and package `7ed522b2…`,
-  unit tests OK. Root-cause fixes from the `03.01.06` blackscreen investigation
-  are in place (`22-battery` `lane4_tick.S` 64-bit pointer truncation &
-  caller-saved register clobbers; `12-open-gate` `0x06000E65` SNOR video
-  deadlock, N-RAW 6K OG `jt5` `10/12`, ProRes RAW ring `0x24F8AC00`, AF family
-  `w0` save; invalid Z6III `0x2830` SPI writes removed).
-- **QEMU:** multi-state QEMU gates pass on `03.01.01` (`B-HWFIX3-r1`).
-- **Hardware / admission / installation:** `03.01.01` (`B-HWFIX3-r1`) is not
-  yet camera-tested on physical hardware. Earlier hardware issues (`03.01.03`
-  and `03.01.06`) drove the `B-HWFIX3-r1` fixes above. QEMU does not qualify
-  recording, sensor timing, card bandwidth, camera update admission or flashing.
+- **Static & library:** `1,051` patches (`0` cross-lane overlaps, `0` intra-lane
+  duplicate writes, `0` discarded strings), `verify.py` and
+  `validation/run_all_validations.py` (`38/38`) PASS on `90377ec0…` (`03.01.01`)
+  and `236d50df…` (`03.01.00`), unit tests OK. Fixes all 8 physical-camera
+  defects observed on `B-HWFIX3-r1` (`03.01.01`): wide crops `2.39:1` & `65:24`
+  ISP/DMA/SAPP parity, `Video file type` prologue & dynamic Log badges, 100%
+  stock `Custom Setting Menu`, regular text-only Photo-style `C15/C30 speeds`,
+  5-option `H+ fps` (`[frames]11` `Standard (14-bit)` + `14..17 fps`) with
+  `H+`-only 12/14-bit `RawAdBits` and Zf 6-mode `RSF` (`fn61`/`fn88`),
+  `Pixel shift merge` `0x6C6` physical `OK` + 5 engine fixes, minimal 81-byte
+  always-on `Focal length display`, default-ON `Battery percentage` HUD across
+  Photo/Movie LV & `ON->OFF->ON`, custom `OG`/`O★` + `[DX]` badges on `DX 3:2`,
+  and removal of redundant `25-video-orientation`.
+- **QEMU:** multi-state QEMU gates pass on `B-HWFIX4-r1`.
+- **Hardware / admission / installation:** `03.01.01` / `03.01.00` (`B-HWFIX4-r1`)
+  is not yet camera-tested on physical hardware. Earlier hardware runs
+  (`03.01.03`, `03.01.05`, `03.01.06`, and `B-HWFIX3-r1` `03.01.01`) drove the
+  `B-HWFIX4-r1` fixes above. QEMU does not qualify recording, sensor timing,
+  card bandwidth, camera update admission or flashing.
 
 ## Build (quick start)
 
@@ -78,6 +88,8 @@ python3 verify.py --stock-eg eg2110_030100.bi \
   --image out/zf-c301-mod-03.01.01.eg.bin \
   --package out/Z_f_0301.bin \
   --stream zf-body-stream.bin --k8 zf-digest-suffix.bin
+python3 validation/run_all_validations.py \
+  --stock-eg eg2110_030100.bi --candidate-eg out/zf-c301-mod-03.01.01.eg.bin
 python3 tests/test_library.py   # env vars in building.md
 ```
 
@@ -85,34 +97,36 @@ python3 tests/test_library.py   # env vars in building.md
 builds the EG image alone. Full commands, version alternation and card-staging
 safety: [Building](docs/building.md).
 
-## Features (23, all required)
+## Features (22, all required)
 
 One file per feature in `tools/firmware/library/features/`; each changed byte
 is written by exactly one feature, and copies read stock only, so features
-cannot be picked individually. `20-dual-slot` (`Secondary slot video`) and
-`24-black-level` (`Stills black level`) were removed completely. Groups
-(dependency order for readers):
+cannot be picked individually. `20-dual-slot` (`Secondary slot video`),
+`24-black-level` (`Stills black level`), and redundant `25-video-orientation`
+(stock Zf already provides `Playback menu -> Record camera orientation -> Video`)
+were removed completely. Groups (dependency order for readers):
 
 - Platform/language (`00`–`01`): `00-platform` Fenestra v2 core + `.01`/`.00`
   version alternation, `01-language` 29 menu languages.
 - Video (`10`–`15`): `10-video-core` Open Gate / ProRes core, `11-nraw` N-RAW
-  6K/4K, `12-open-gate` Open Gate rows/preview/playback/badges, `13-prores`
-  ProRes grades & RAW stop, `14-video-quality` video quality/H.265 bitrate,
-  `15-log` Log3G10/S-Log3.
-- Stills (`16`–`19`): `16-image-area` 8 crops incl. APS-H & full `4:3`
-  `5376×4032` photo-gated capture + Auto DX, `17-burst` C15/C20/C25/C30 + RSF,
-  `18-hplus-fps` 14/15/16/17 fps + 12-bit H+/C15+, `19-pixel-shift` in-camera
-  Pixel Shift merge.
+  6K/4K, `12-open-gate` Open Gate & DX 3:2 rows/preview/playback/`OG` & `O★`
+  badges, `13-prores` ProRes grades & RAW stop, `14-video-quality` video
+  quality/H.265 bitrate, `15-log` Log3G10/S-Log3.
+- Stills (`16`–`19`): `16-image-area` 8 crops incl. APS-H, full `4:3`
+  `5376×4032` photo-gated capture, `2.39:1` & `65:24` + strict Auto DX,
+  `17-burst` regular Photo-style `C15/C30 speeds` + stock Zf 6-mode RSF
+  (`fn61`/`fn88`), `18-hplus-fps` 5-option `H+ fps` (`[frames]11` `Standard
+  (14-bit)` + `14/15/16/17 fps`) with `H+`-only 12/14-bit switching,
+  `19-pixel-shift` in-camera Pixel Shift merge.
 - Recording/display/sound (`21`–`29`): `21-desqueeze` anamorphic desqueeze,
-  `22-battery` native battery % HUD, `23-log-nr` High ISO NR in Log,
-  `25-video-orientation` video orientation tag, `26-shutter-sound` shutter
-  sound from card, `27-sub1s-interval` sub-1s interval timer, `28-localization`
-  trilingual + 29-language mod texts (incl. polymorphic `Video quality` & live
-  `Pixel shift merge` status), `29-focal-length`
-  [Focal length display](docs/features/focal-length.md) Setup menu toggle +
-  live Photo LV focal readout on LCD & EVF.
-- Shared (`30`–`32`): `30-menus` menus/My Menu/icons, `31-settings` settings
-  storage & reset, `32-runtime` shared runtime fixes.
+  `22-battery` default-ON native battery % HUD, `23-log-nr` High ISO NR in Log,
+  `26-shutter-sound` shutter sound from card, `27-sub1s-interval` sub-1s
+  interval timer, `28-localization` trilingual + 29-language mod texts,
+  `29-focal-length` [Focal length display](docs/features/focal-length.md)
+  minimal always-on live Photo LV focal readout on LCD & EVF for all reporting
+  lenses.
+- Shared (`30`–`32`): `30-menus` menus/My Menu/icons (100% stock CSM),
+  `31-settings` settings storage & reset, `32-runtime` shared runtime fixes.
 
 Titles and hashes: [library.json](tools/firmware/library/library.json),
 [library README](tools/firmware/library/README.md).

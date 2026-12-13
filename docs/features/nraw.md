@@ -4,8 +4,8 @@
 
 - **Library features:** `11-nraw` "N-RAW 6K and 4K", `12-open-gate`
   "Open gate rows, preview, playback and badges"
-- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
-  reference EG SHA-256 `5a138b27…376`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
+  reference EG SHA-256 `90377ec0…206`
 - **Status:** Implemented in firmware (lanes 1–2). Static-verified;
   recording on a real camera is still owed. See
   [opengate-dx.md](opengate-dx.md) for the full Open Gate/DX row map.

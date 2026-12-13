@@ -2,6 +2,67 @@
 
 ## Unreleased — C3.01 research integration
 
+### B-HWFIX4 library regeneration, 03.01.01 / 03.01.00 alternating (2026-12-13)
+
+- Regenerated `tools/firmware/library` from the `B-HWFIX4-r1` (`r3`) reference
+  build (`90377ec0…`, `1,051` patches, `0` cross-lane overlaps, `0` intra-lane
+  duplicate writes, `22` features in `library.json`, `0` discarded strings in
+  the binary) and added the standalone 38-check `tools/firmware/library/validation/`
+  verification suite:
+  - Reference Mod EG (`03.01.01`):
+    `90377ec001f126674f568772ea582b1a7848bffbae3edcaf3d11cfb8b2119206`.
+  - Mod Update Package `Z_f_0301.bin` (`03.01.01`):
+    `370ade55d1c2062e58e3a73415317a5b336d5c133b2201a9a450f9a47625c906`.
+  - Alternating Mod EG (`03.01.00`):
+    `236d50df78c07e994c1061676222533fe4d8bc27c8d65bcb508a67a130539d58`.
+  - Alternating Mod Update Package `Z_f_0301.bin` (`03.01.00`):
+    `3c5e18bf4ff0b187e36418704f9cdd81df410a6721814443b7452dcf96e4031f`.
+- Root-cause fixes for all 8 hardware defects reported on `B-HWFIX3-r1` (`03.01.01`)
+  plus UI/feature refinements:
+  - `16-image-area`: fixed `2.39:1` (`slot 2`) and `65:24` (`slot 6`) Live View /
+    capture lockups (`BADCF0` in-bounds `y_top`, `ISP_K0[80]`/`ISP_K1[80]` Record-3
+    limits, 4 Bayer stats DMA hooks, and `SAPP_MODE_JT` aux-ring parity) and
+    re-encoded all 12 custom crop PNGs (`0x7110..0x711B`) to `wbits=11`.
+  - `12-open-gate`, `14-video-quality`, `15-log`: fixed `Video file type`
+    (`PID 0x10C`) crash (`CLEAR = 0x404002D4` true function prologue), wired
+    dynamic `Log type` badge dispatch (`Log3G10`, `S-Log3`, `N-Log`), split
+    `Video quality` (`PT[0x10F]`, 4 rows) vs `Video bitrate (H.265)` (`PT[0x62B]`,
+    5 rows), equipped all `DX 3:2` Open Gate modes (`ProRes RAW`, `N-RAW`,
+    `H.265`, `ProRes 422`) with custom `OG` / `O★` and `[DX]` badges across
+    `PT[0x10E]`, `PT[0x100]`, `i`-Menu, and Movie Live View HUD, and removed
+    redundant `25-video-orientation` (stock Zf already provides
+    `Playback menu -> Record camera orientation -> Video`).
+  - `17-burst` & `30-menus`: restored `Custom Setting Menu` (`PT[0x183]`,
+    `PT[0x183].vec`, `PT[0x3E9]`, `My Menu cat[3]`) 100% byte-for-byte to stock
+    (`f2` / `g2` aligned); converted `C15/C30 speeds` (`Photo[13]`, `PT[0x68D]`)
+    into a regular Photo Shooting Menu subpage (no `d1` logo, no icons, full
+    90-record `0x3DC`-terminated `EVG_33B1`); reused stock Zf's compiled-in
+    `Recall shooting functions` (`fn61` & `fn88`) state machine with `p598` &
+    `p790` listing all 6 Zf non-timer release modes (`Single`, `CL -> 7..1 fps`,
+    `CH`, `H+`, `C15`, `C30`).
+  - `18-hplus-fps`: expanded `H+ fps` (`Photo[12]`, `PT[0x61B]`) to 5 options
+    with Option `0` `Standard (14-bit)` using stock Nikon `[frames]11` (`0x0DB5`
+    re-encoded at `0x734F` with `wbits=11` and pure `0x00` background) plus
+    `14 / 15 / 16 / 17 fps` (`0x10BF`, `0x1493`, `0x735B`, `0x735C`); Live View
+    `[frames]H+` (`0x17D8`) untouched; enforced `H+`-only 12/14-bit `RawAdBits`
+    switching (`Single`/`Self-timer`/`CL`/`CH` stay 14-bit; `C15`/`C30` force
+    12-bit) across both live and RSF transitions.
+  - `19-pixel-shift`: fixed `PT[0x61F]` EVG `arg = 0 -> 0x6C6` (physical `OK`
+    `0x2D7`, Touch Tap, and `RIGHT` all active), removed `>` arrows, and
+    recompiled `zf_engine.bin` (`56,519 B`) with `ZF_H1_VERIFIED=1` and 5 UI/engine
+    fixes.
+  - `29-focal-length`: replaced the Setup/My Menu toggle with a minimal 81-byte
+    always-on patch (`0x41042A24` + `0x4044342C`) enabling live Photo LV focal
+    length display on LCD & EVF for all reporting CPU and registered Non-CPU lenses.
+  - `22-battery` & `26-shutter-sound`: set `Battery percentage` default ON
+    (`0 = ON`), removed `[OK] Done` footer on `PT[0x2E1]`, hooked all 4 `APPLV`
+    redraw epilogues, preserved `STATE+60/64/112` across `Photo -> Movie` and
+    `ON -> OFF -> ON`, and switched `PT[0x2D1]` (`Setup -> Camera sounds`) rows
+    5 & 6 to stock `0x00101041` localized text summary rows.
+- Verification: `03.01.01` and `03.01.00` (`B-HWFIX4-r1`) pass `verify.py`,
+  `validation/run_all_validations.py` (`38/38`), unit tests, and multi-state
+  QEMU gates; not yet camera-tested on physical hardware.
+
 ### B-HWFIX3 library regeneration, 03.01.01 / 03.01.00 alternating (2026-12-13)
 
 - Regenerated `tools/firmware/library` from the `B-HWFIX3-r1` reference build

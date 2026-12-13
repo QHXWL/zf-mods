@@ -4,8 +4,8 @@
 
 - **Library feature:** `21-desqueeze` — "Anamorphic desqueeze"
   (`tools/firmware/library/`)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
-  reference EG SHA-256 `5a138b27…376`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
+  reference EG SHA-256 `90377ec0…206`
 - **Status:** Desqueeze fixes implemented in firmware (lane 6 F2:
   21-A/21-B/21-C). Static-verified; EVF/LCD/HDMI on a real camera
   are still owed.

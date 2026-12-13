@@ -4,40 +4,53 @@
 
 - **Library feature:** `18-hplus-fps` — "H+ fps and RAW depth"
   (`tools/firmware/library/`; renamed from 18-raw-depth, history kept)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
-  reference EG SHA-256 `5a138b27…376`
-- **Status:** Implemented in firmware (lane 3). Static-verified;
-  QEMU boot/shutter gates pass. RSF menu path was covered by the
-  post-verification D02 tail fix (below), not by a QEMU menu tour.
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
+  reference EG SHA-256 `90377ec0…206`
+- **Status:** Implemented in firmware (`lane 3`). Static- and QEMU-verified
+  (`PT[0x61B]` 5-row UI/icons and `CSM f2 -> fn61/fn88` 6-mode `p598`/`p790`).
 
-## "H+ fps" — 14–17
+## 5-Option "H+ fps" (`Standard (14-bit)` `[frames]11` + `14–17 fps`)
 
-- Page at Photo menu `photo[12]` (`PT[0x61B]`, count 2→4), title tid
-  `0x6030` "H+ fps" (served by the localization dispatcher).
-- DSID `0x06001E36` (item−`0x46A1` ∈ 0..3, items `0x46A1..0x46A4`).
-- Icons 14/15/16/17 fps: `10BF / 1493 / 735B / 735C`
-  (tids `0x6031/0x6032/0x6033/0x6035`; `0x6034` is the help tid).
-- `[H+]` icon `0x17D8` is **untouched**.
-- **Pacing:** `{71, 66, 62, 58}` ms iff H+ with 12-bit
-  (`w0==1 && w1==2 && w3==0`, clamp index 0..3); otherwise the
-  stock table load. Single/CL/H pacing is byte-identical stock.
+- Page at Photo Shooting Menu `photo[12]` (`PT[0x61B]`, 5 rows), title tid
+  `0x6030` (`H+ fps` / `H+连拍速度` / `H+連拍速度`).
+- DSID `0x06001E36` (`item − 0x46A1 ∈ 0..4`, items `0x46A1..0x46A5`, factory
+  default `0`):
+  - **Option `0` (`0x6036` / `0x46A1`):** `Standard (14-bit)` (`标准 (14位)` /
+    `標準 (14位元)`), menu icon `0x734F` = stock Nikon **`[frames]11`** (`0x0DB5`
+    re-encoded at `wbits=11` with pure `0x00` transparent background), keeping
+    stock 14-bit RAW at stock ~11 fps pacing.
+  - **Options `1..4` (`0x6031/0x6032/0x6033/0x6035`, `0x46A2..0x46A5`):**
+    `14 / 15 / 16 / 17 fps` with pure `0x00` transparent-background `72×36`
+    `wbits=11` menu icons `0x10BF / 0x1493 / 0x735B / 0x735C`, selecting 12-bit
+    RAW in `H+` with `{71, 66, 62, 58}` ms frame pacing.
+- Live View `[frames]H+` badge (`0x17D8`) is **100% untouched**.
+- **`H+`-only 12/14-bit `RawAdBits` (`0x0600040A`):** only **`H+`**
+  (`rel_a == 1 && rel_b == 2`) switches between 14-bit (`1`, Option `0`) and
+  12-bit (`0`, Options `1..4`). `Single`, `Self-timer`, `Continuous L`, and
+  `Continuous H` always stay 14-bit (`1`); `C15` and `C30` (`rel_b >= 3`)
+  always force 12-bit (`0`). Post-update hook `0x40FA071C -> V_D07`
+  (`0x409D8380`) calls `0x4019C264` after every release-mode writer (`rel_a` /
+  `rel_b`), keeping live and RSF (`fn61`/`fn88`) transitions in lockstep while
+  `0x40E977BC` stays 100% stock.
+- **Caller-1-safe pacing (`0x408D7D00`):** validates `x8 − x9 == 8` (immune to
+  Caller 1 `w0 = 0x200` clobber) and applies `{71, 66, 62, 58}` ms only for
+  `H+` Options `1..4` in 12-bit RAW; `Single`/`CL`/`CH` and Option `0` are
+  byte-identical stock.
 
-## Recall Shooting Functions D01–D11 (summary)
+## Recall Shooting Functions (`fn61` & `fn88`) — Stock Zf Engine + All 6 Zf Release Modes
 
-- **D01 ISO ladder:** 34-entry in-place rewrite (capacity exact,
-  no growth; synthetic 64/80 rows eliminated). ISO **64000 =
-  APEX 344** on the stock grid @`0x44C20AFC` (384 is Hi1.7).
-  Finder simulation resolves the 64000 badge in p588/p780.
-- **D02/p597 clean:** the veneer tail at `0x409D825C` originally
-  branched to its own hook (infinite loop on p597/p789). Fixed
-  post-verification to replay `sub sp,#0x80` and branch to
-  `0x4051FAB8`; carried forward in `B-HWFIX3-r1` (`5a138b27…376`).
-- **Bird/Airplane icons:** p788 already had 7 rows incl. Bird and
-  Airplane subjects in base — no patch needed.
-- **ExpComp dial override (D09):** veneer at `0x40E9AC58` forces
-  the dial value when `w5!=0 && (w6&8)!=0`, preserving NZCV flags
-  for the live `ccmp`; WR-clone tids untouched.
-- **D04 limitation:** `[ptrB+0x178]` @`0x4051E2B4` **skipped** —
-  on the fallback path `x8` is unset, so the load would dereference
-  an undefined register. The hard-coded `0x32E4` cursor fallback
-  is left as-is.
+- Reuses Nikon Zf's compiled-in stock RSF state machine and subpages (`p553`,
+  `p582..p600`, `p774..p792`) with minimal modification.
+- **All 6 Zf non-timer release modes (`p598` & `p790`):** lists Nikon Zf's
+  6 release modes instead of Z8 release modes:
+  1. `Single frame` (`0x34A0`)
+  2. `Continuous L` (`0x34A1` -> drills into `p600` `7..1 fps`)
+  3. `Continuous H` (`0x34A2`, direct commit, `0x00101001`)
+  4. `Continuous H (extended)` (`H+`, `0x3AF7`, `[frames]H+` `0x17D8`)
+  5. `C15` (`0x34A3`, `[frames]15` `0x1493`)
+  6. `C30` (`0x34A4`, `[frames]30` `0x1280`)
+- **D01–D09 Zf adaptations:** 34-entry Zf ISO ladder (`ISO 64000 = APEX 344`),
+  `D02` `p597`/`p789` subject-motion widget hide (`0x4051FAB4 -> 0x409D8200`),
+  `D03` Bird/Airplane subject icons (`0x4051D768 -> 0x409D8300`), `D04` 73-row
+  shutter ladder, and `D09` exposure-compensation dial veneer (`0x40E9AC58 ->
+  0x409D83C0`).

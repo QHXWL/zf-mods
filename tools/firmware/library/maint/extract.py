@@ -51,18 +51,16 @@ FEATURES = [
       r"hw3-30-menus"]),
     ("31-settings", "Settings storage and reset", "Saving, reset-all and latching of added settings.",
      [r"PERSIST", r"SAVE", r"COLDRESEED", r"FLUSH", r"hw3-31-settings"]),
-    # B-HWFIX3 features (20-dual-slot and 24-black-level removed completely):
+    # B-HWFIX3/4 features (20-dual-slot, 24-black-level, and 25-video-orientation removed completely):
     ("23-log-nr", "High ISO NR in Log", "Off/Low/Normal/High NR in N-Log, S-Log3, Log3G10 (G12 tables+hooks).",
      [r"hw3-23-log-nr"]),
-    ("25-video-orientation", "Record camera orientation (video)", "Native tkhd/NCDT orientation tag default ON + menu row.",
-     [r"hw3-25-video-orientation"]),
     ("26-shutter-sound", "Shutter sound from card", "WAV from SD via AudioApplicationService + Camera sounds menu.",
      [r"hw3-26-shutter-sound"]),
     ("27-sub1s-interval", "Interval timer below 1s", "0.1-0.9s interval UI + ms scheduler hooks.",
      [r"hw3-27-sub1s-interval"]),
     ("28-localization", "Trilingual + 29-language mod texts", "EN/zh-CN/zh-TW dispatcher at 0x40338EE8 + Z8 RSF donor strings.",
      [r"hw3-28-localization"]),
-    ("29-focal-length", "Focal length display", "Live focal length in Photo Live View + Setup menu toggle.",
+    ("29-focal-length", "Focal length display", "Always-on live focal length in Live View for all reporting lenses.",
      [r"hw3-29-focal-length"]),
     ("32-runtime", "Shared runtime fixes", "Deadlines, fault guards, read-only fixes, debug transport.",
      [r".*"]),
@@ -72,13 +70,15 @@ FEATURE_INDEX = {f[0]: k for k, f in enumerate(FEATURES)}
 
 
 def map_patch_to_feature(patch):
-    """B-HWFIX3-r1 patch -> feature id (None for version, '__unmapped__' for an unknown/discarded group)."""
+    """B-HWFIX3/4 patch -> feature id (None for version, '__unmapped__' for an unknown/discarded group)."""
     group = patch.get("group", "")
     why = patch.get("why", "") or ""
     w = why.lower()
     va_s = str(patch.get("va", "")).lower()
     if group == "version":
         return None
+    if group in FEATURE_INDEX:
+        return group
     if group == "00-platform":
         return "00-platform"
     if group == "31-settings":
@@ -88,10 +88,15 @@ def map_patch_to_feature(patch):
     if group == "lane4":
         return "22-battery"
     if group == "lane7":
+        if any(t in w for t in ("62b", "10f", "bitrate", "video quality")) or "91e478" in va_s or "8c38" in va_s:
+            return "14-video-quality"
         return "28-localization"
     if group == "lane8":
         if any(t in w for t in ("version", "admission", "strcmp")) or "40fe9224" in va_s or "40fe9324" in va_s:
             return "00-platform"
+        if any(t in w for t in ("focal", "0x41042a24", "0x408f5000", "0x4044342c")) \
+                or any(v in va_s for v in ("41042a24", "408f5000", "4044342c")):
+            return "29-focal-length"
         return "29-focal-length"
     if group == "lane1":
         if any(t in why for t in ("ICON", "DISP", "popup", "ft7 clamp")) or "icon" in w or "imenu" in w or "i-menu" in w:
@@ -126,14 +131,18 @@ def map_patch_to_feature(patch):
             return "23-log-nr"
         if any(t in w for t in ("black level", "pkt", "spi", "pt633", "0x633", "32c2", "blinit", "blset")) or " bl " in w:
             return "__unmapped__"
-        if "orientation" in w or "pid100 rows reloc" in w or "pid100 events reloc" in w or "pid100 desc" in w:
-            return "25-video-orientation"
-        if any(t in w for t in ("shutter", "snd", "wav", "pid2d1", "pt0x629", "pt0x62a", "0x629", "0x62a")):
+        if ("orientation" in w or "pid100 rows reloc" in w or "pid100 events reloc" in w
+                or "pid100 desc" in w or "3738" in w):
+            return "__unmapped__"
+        if any(t in w for t in ("shutter", "snd", "wav", "pid2d1", "pt0x629", "pt0x62a", "0x629", "0x62a", "2d1")):
             return "26-shutter-sound"
         if any(t in w for t in ("interval", "iv_late", "iv_ready", "iv_next")):
             return "27-sub1s-interval"
         if any(t in w for t in ("sar", "desqueeze", "desq", "21-a", "21-b", "21-c", "21-f")) or " dq" in w or "dq_" in w:
             return "21-desqueeze"
+        if any(t in w for t in ("62b", "10f", "bitrate", "video quality", "h.265", "h265")) \
+                or "91e478" in va_s or "8c38" in va_s:
+            return "14-video-quality"
         if any(t in w for t in ("log3g10", "s-log3", "n-log", "7358", "7359", "735a", "tone", "subbadge", "log",
                                   "hud", "g9label", "g9 pb", "icon_a", "icon_b", "helper icon", "ft45", "udta accept",
                                   "icon bound", "icon_new", "40655594")):
@@ -263,11 +272,18 @@ def main():
         o = zflib.off(int(p["va"], 16))
         owner[o:o + p["len"]] = gid(group)
 
-    # 6. B-HWFIX3-r1 (03.01.01 / 03.01.00): range-based ownership from its patch log, in log order
+    # 6. B-HWFIX3-r1 / B-HWFIX4-r1 (03.01.01 / 03.01.00): range-based ownership from patch logs, in log order
     #    (last-writer-wins matches the candidate build composition; pre/post hex in the log is
     #    truncated for large patches, so ranges only).  Synthetic hw3-<feature> group names must
     #    classify to exactly that feature via feature_of() - verified before use.
-    hw3_patches = json.loads((lanes / "B-HWFIX3-r1/patches.json").read_text())["patches"]
+    # 6. B-HWFIX3-r1 / B-HWFIX4-r1 (each builds directly on B-HWFIX1-r1): range-based ownership
+    #    from the reference build's own patches.json in log order (never mix superseded B-HWFIX3-r1
+    #    patches into B-HWFIX4-r1, which would pollute reverted descriptors like DESC_100).
+    ref_pj = a.reference.resolve().parent / "patches.json"
+    hw_patch_files = [ref_pj] if ref_pj.is_file() else [lanes / "B-HWFIX3-r1/patches.json"]
+    hw3_patches = []
+    for pj_path in hw_patch_files:
+        hw3_patches.extend(json.loads(pj_path.read_text())["patches"])
     hw3_counts, hw3_unmapped = {}, []
     for p in hw3_patches:
         fid = map_patch_to_feature(p)

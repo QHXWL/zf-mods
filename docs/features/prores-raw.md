@@ -4,8 +4,8 @@
 
 - **Library features:** `10-video-core` "Open gate and ProRes video
   core", `12-open-gate` "Open gate rows, preview, playback and badges"
-- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
-  reference EG SHA-256 `5a138b27…376`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
+  reference EG SHA-256 `90377ec0…206`
 - **Status:** Implemented in firmware (lane 1). Static-verified;
   recording on a real camera is still owed. Canonical Open Gate/DX
   row map: [opengate-dx.md](opengate-dx.md).

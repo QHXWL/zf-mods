@@ -3,42 +3,31 @@
 # Battery percentage HUD (native firmware)
 
 - **Library feature:** `22-battery` — "Battery display" (`tools/firmware/library/`)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
-  reference EG SHA-256 `5a138b27…376`
-- **Status:** Implemented in firmware. Static-verified; QEMU boot,
-  shutter, and simulated active EN-EL15c battery bars + neighbor
-  widgets pass after `B-HWFIX3-r1` fixes. HUD pixels on a real camera
-  are still owed.
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
+  reference EG SHA-256 `90377ec0…206`
+- **Status:** Implemented in firmware (`lane 4`). Static- and QEMU-verified
+  across cold-boot Photo LV (LCD & EVF), `Setup -> Battery info` (`PT[0x2E1]`)
+  `ON -> OFF -> ON` toggle cycles, and `Photo -> Movie` Live View transitions;
+  physical camera verification is pending.
 
 ## What changed
 
-- The battery percentage is now a **native firmware HUD**, not a card module.
-- Toggle: Setup → Battery info (`PT[0x2E1]` page, hybrid row).
-  Label tid `0x60C0`, item `0x5B00`, DSID `0x06000E1C`.
-- The `zf-battery.wlm` APPLV tick and synchronous pre-render stub were
-  ported into firmware cave `0x40916000`, gated on `*(u32*)0x0A03E4E110`.
-- Telemetry chain: `0x15E..0x166 → 0x405A8F70`; `0x0A028F0878 → 0x405A3D74`.
-- Stock save path `0x40331AA8` is kept stock. Orphan ranges were zeroed
-  (`0x408E9A00..DF`, `0x408EB024..43F` only); live `0x408EA100..FFF` is
-  untouched except for precise lane-4 inserts.
-- **`B-HWFIX3-r1` fixes:** fixed the `03.01.06` `APPLV` tick 64-bit
-  pointer truncation (`ldr w14`) and caller-saved register clobbers
-  across `bl` calls.
+- The battery percentage is a **native firmware HUD** (`0x40916000`), not a card
+  module.
+- **Default ON (`0 = ON`, `1 = OFF`):** inverted `DSID 0x06000E1C`
+  (`*(u32*)0x0A03E4E110`) polarity so factory default `0` enables the numeric
+  battery percentage immediately on cold boot and after `Reset all settings`.
+- **Clean `Setup -> Battery info` (`PT[0x2E1]`) toggle:** item `0x5B00` (label
+  tid `0x60C0`) toggles `ON`/`OFF` directly with no `[OK] Done` footer (eliminating
+  the `B-HWFIX3-r1` double-toggle flip-back).
+- **4 `APPLV` redraw epilogue hooks & `FxGuiPool` rebuild resilience:** hooks
+  all 4 `APPLV` redraw epilogues (`0x403FD314`, `0x403FD3F8`, `0x403FD910`,
+  `0x403FDB8C`) with function prologues restored to stock, and preserves
+  `STATE+60/64/112` across `RESET_OWNED` (`Photo -> Movie` `FxGuiPool` rebuild)
+  and `hide_owned` (`ON -> OFF -> ON`) so `slot 1199` re-allocates cleanly
+  against persistent BSS text slot 280 (`0x0A0340BCE8`).
 
 ## Module status
 
-- `zf-battery.wlm` is **RETIRED / not needed** with 03.01.01 /
-  03.01.00 (`B-HWFIX3-r1`).
-- Do not load it alongside the firmware HUD (double-draw risk).
-- On the development card it was moved to `fw-backup/`. The historical
-  module source remains under `modules/zf-battery/` for reference only;
-  it is not part of the `03.01.01 / 03.01.00` firmware package.
-
-## Limits / evidence separation
-
-- Firmware commit/terminator and toggle: static evidence (lane 4).
-- QEMU: verified in QEMU with simulated active EN-EL15c battery bars +
-  neighbor widgets (0 exceptions after the `B-HWFIX3-r1` pointer-width
-  and `bl`-clobber fixes and earlier STATE-constant fix).
-- Not verified: on-camera HUD pixels, reopen/OFF behaviour, LCD/EVF/HDMI
-  appearance. Full menu tour was not completed (static trace only).
+- `zf-battery.wlm` is **RETIRED / not needed** — do not load it alongside the
+  firmware HUD.

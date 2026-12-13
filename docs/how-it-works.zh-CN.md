@@ -2,9 +2,9 @@
 
 # `zf-mods` 工作原理
 
-当前发布（`03.01.01` / `03.01.00` 交替版本，`B-HWFIX3-r1`）是一个直接应用到你 stock 固件上的
+当前发布（`03.01.01` / `03.01.00` 交替版本，`B-HWFIX4-r1`）是一个直接应用到你 stock 固件上的
 feature library：`tools/firmware/library/build.py` 从你的
-`eg2110_030100.bi` 写出一个 modded EG，然后打包。`23` 个 feature 文件（已移除 `20-dual-slot` 与 `24-black-level`；新增 `29-focal-length`）、
+`eg2110_030100.bi` 写出一个 modded EG，然后打包。`22` 个 feature 文件（已移除 `20-dual-slot`、`24-black-level` 与冗余的 `25-video-orientation`；新增 `29-focal-length`）、
 一次构建、全部 feature——features 共享菜单/表格，不能单独挑选。
 
 ## 1. Feature records 与 ops 模型（`zflib`）
@@ -36,13 +36,13 @@ Records 以虚拟地址寻址 EG（`zflib.off`/`va`）：
 - Code/XIP：VA < `0xA0000000` 时 `offset = VA - 0x40160000`。
 - Data/DRAM：`offset = VA - 0x9FE091000`（例如 VA `0x0A02808000` ↔ offset `0x4777000`）。
 
-新增代码位于 `0x40A00000` 以下的 Window-2 caves。`B-HWFIX3-r1`（`922` 处 patch）静态审计检查的不变式：cave 代码对只读范围（XIP code range 与 RO-guard window `0x0A02BC6000..0x0A02BC9000`）0 次 store；`.wlm` range 0 字节变化；code patches 中 0 个 unsane `adrp` words；二进制中 `0` 个废弃字符串，且全部孤立 base caves 已清理。`22-battery` 与 `29-focal-length` 均为原生固件代码，不再是卡模块。
+新增代码位于 `0x40A00000` 以下的 Window-2 caves。`B-HWFIX4-r1`（`1,051` 处 patch）静态审计与 `tools/firmware/library/validation/` 检查的不变式：0 跨 lane 重叠；0 同 lane 重复写入；cave 代码对只读范围（XIP code range 与 RO-guard window `0x0A02BC6000..0x0A02BC9000`）0 次 store；`.wlm` range 0 字节变化；code patches 中 0 个 unsane `adrp` words；二进制中 `0` 个废弃字符串，且全部孤立 base caves 已清理。`22-battery` 与 `29-focal-length` 均为原生固件代码，不再是卡模块。
 
 `00-platform` 还将两处 EG 更新版本检查门（`0x40FE9224` 与 `0x40FE9324`）从 `strcmp(file, installed) > 0` 修补为 `strcmp(file, installed) != 0`，从而支持 `03.01.01` <-> `03.01.00` 交替刷写以及从 `03.01.01` 直接刷回官方 `03.01.00`。
 
 ## 3. 构建、版本与 CRC sealing
 
-`build_eg` 校验 stock EG SHA-256（`0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8`）、按 `library.json` 校验全部 `23` 个 feature 文件的 hash、应用全部 features，然后 sealing：
+`build_eg` 校验 stock EG SHA-256（`0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8`）、按 `library.json` 校验全部 `22` 个 feature 文件的 hash、应用全部 features，然后 sealing：
 
 - Version：`build.py` 默认使用 `--version auto`，通过 git 忽略的 `local/.last_version` 在 `03.01.01` 与 `03.01.00` 之间交替（首次为 `03.01.01`；`--no-record-version` 跳过更新）。`Ver.03.01.01`（或 `Ver.03.01.00`）写入三个 file offsets（`0x14EAA8C`、`0x4A9A5B2`、`0x4B7A588`）；任何 feature 不得写入它们。
 - CRC：CRC-16/XMODEM 写入 image 最后 2 字节；残差必须为 0。
@@ -68,7 +68,7 @@ Update file 从用户 package 重新构建，从不使用存储的字节：
    `c` copies，相同 runs 存 `k`，zero runs 存 `z`，其余存 `l`。
 4. 重新生成 `features/*.json` + `library.json`；然后跑 `verify.py` + tests。
 
-已知偏差：`988` 个 `.text` records 仍为 split-word（padding 被邻近
+已知偏差：`997` 个 `.text` records 仍为 split-word（padding 被邻近
 feature 字节阻挡）。构建输出逐字节一致，不受影响；留作将来 minimality
 pass 处理。
 

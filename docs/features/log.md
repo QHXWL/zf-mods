@@ -4,8 +4,8 @@
 
 - **Library features:** `15-log` "Log3G10 and S-Log3", `23-log-nr`
   "High ISO NR in Log"
-- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
-  reference EG SHA-256 `5a138b27…376`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
+  reference EG SHA-256 `90377ec0…206`
 - **Status:** Implemented in firmware (lane 6). Static-verified.
   Colour rendering is hardware-owed.
 

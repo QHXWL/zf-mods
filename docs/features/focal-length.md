@@ -1,36 +1,29 @@
 <p align="right"><b>English</b> | <a href="focal-length.zh-CN.md">简体中文</a></p>
 
-# Focal length display (`P-FOCAL`)
+# Focal length display (`29-focal-length`)
 
 - **Library feature:** `29-focal-length` — "Focal length display"
-  (`tools/firmware/library/`)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
-  reference EG SHA-256 `5a138b27…376`
-- **Status:** Implemented in firmware. Static-verified; on-camera
-  Live View rendering across lenses is still hardware-owed.
+  (`tools/firmware/library/`, `81 B` across 3 records)
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
+  reference EG SHA-256 `90377ec0…206`
+- **Status:** Implemented in firmware (`lane 8`). Static- and QEMU-verified
+  across LCD & EVF (`50mm -> 24mm -> 85mm`, Clean DISP hide, MENU round-trip);
+  physical lens sweep on camera hardware is still owed.
 
-## Menu & persistence
+## Minimal always-on design (no Setup menu row)
 
-- Setup menu root toggle row **"Focal length display"** (item
-  `0x5B02`, tid `0x60C1`, help `0x60C2`) inserted directly above
-  `"Battery info"`.
-- Enrollable in My Menu (`cat 4`, item `0x5B03`).
-- Persisted in Store-B `DSID 0x06000E20` (default `OFF`, included in
-  `Reset all settings`). Uses plain `prop_set` with no blocking
-  UI-thread SNOR flush.
-
-## Live View rendering
-
-- Hooks Photo Live View detailed shooting info widget `0x3B`
-  builder/painter vtables (`0x429E9B28`, `0x429E7A30`) for both LCD
-  (style `0x3A`) and EVF (style `0x1B`).
-- Reads live CPU lens focal length (`mm × 10`, Z & FTZ AF lenses
-  `lens_type ∈ {3,4,5,6,8}`) from `DS 0x00002B01`
-  (`0x0A03E5CF58` / `0x0A0297BA84`).
-- Reads registered Non-CPU manual lens focal length
-  (`lens_type ∈ {1,9,10,11}`) from `GUI 0x2348` (`C9B0+0x58`).
-- Hides automatically when focal length is `0`, no lens is mounted,
-  an unregistered manual lens is mounted (`0mm` is never drawn), or
-  outside Photo LV detailed info pages.
-- Suppresses per-frame dirtying when the value is unchanged (`G-CAD`),
-  and bypasses 100% to stock when `OFF` or on Power Zoom (`14`) lenses.
+- There is **no** Setup menu toggle row (`0x5B02`), My Menu item (`0x5B03`),
+  or Store-B carrier (`0x06000E20`). Setup root `PT[0x2A0]` (`0x0A028CD3B0`)
+  remains at its stock 47 rows.
+- Hooks stock focal-packet sender `0x41042A24 -> 0x40974000`: stock firmware
+  already computes `pkt+4` (`mm × 10` for all reporting CPU lenses and
+  registered Non-CPU manual lenses) and sets `pkt+1 = 1` only for Power Zoom
+  lenses (`lens_type == 14`). The 97-byte cave sets `pkt+1 = 1` whenever
+  `pkt+4 != 0` (`mm × 10 > 0`), leaving `pkt+1 = 0` when `mm × 10 == 0`
+  (no lens or unregistered manual lens, so `0mm` is never rendered).
+- Single-instruction relaxation at `0x4044342C` (`tbz w23,#0` instead of
+  `cbz w23`) enables registered Non-CPU manual lenses on Standard DISP pages as
+  well as Detailed DISP pages.
+- Stock formatter `0x40428A64` (LCD `0x3B`, style `0x3A`) and EVF widget `0x3C`
+  (style `0x1B`), `DISP` Clean hiding, and `0x404AD7B0` Live View exit hiding
+  all run 100% stock.

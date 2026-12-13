@@ -2,7 +2,7 @@
 
 # 构建与主机测试
 
-当前版本：固件 **`03.01.01` / `03.01.00` 交替版本**（`B-HWFIX3-r1`），由 `zf-mods` library（`tools/firmware/library/build.py`）从你自己的 stock 文件构建。Library 构建是当前唯一构建路线。构建/验证/测试仅需 Python 3 标准库。
+当前版本：固件 **`03.01.01` / `03.01.00` 交替版本**（`B-HWFIX4-r1`），由 `zf-mods` library（`tools/firmware/library/build.py`）从你自己的 stock 文件构建。Library 构建是当前唯一构建路线。构建/验证/校验套件/测试仅需 Python 3 标准库。
 
 ## 1. 输入（自备；仓库不含任何密钥材料）
 
@@ -24,8 +24,8 @@ python3 build.py --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 z
 
 `build.py` 默认使用 `--version auto`，首次运行输出 `03.01.01`，此后通过 git 忽略的 `local/.last_version` 在 `03.01.01` 与 `03.01.00` 之间自动交替（传入 `--no-record-version` 可跳过更新 `local/.last_version`）。`--out` 目录必须不存在。
 
-- **首次构建（`03.01.01`）：** 输出 `out/Z_f_0301.bin`、`out/zf-c301-mod-03.01.01.eg.bin`、`out/receipt.json`（`camera_tested: false`）。参考 `B-HWFIX3-r1`（`922` 处 patch，`23` 项功能）：EG `5a138b27c84c5baa741e0b2738d2fdcbadcfb191ca594e83212851d6f831f376`，package `7ed522b26085e8f43f055d2858438055aa1ba36b6ca8dbb054deea9a94b4889b`。
-- **交替构建（`03.01.00`）：** 下一次 `auto` 运行（或 `--version 03.01.00`）输出 `out/zf-c301-mod-03.01.00.eg.bin`。参考 `03.01.00` EG：`1eac05e2b7a1cb08f2804f32ec3ed7f51c77c6304fb77e5f5fcd8cdfb83f1ca3`。
+- **首次构建（`03.01.01`）：** 输出 `out/Z_f_0301.bin`、`out/zf-c301-mod-03.01.01.eg.bin`、`out/receipt.json`（`camera_tested: false`）。参考 `B-HWFIX4-r1`（`1,051` 处 patch，`22` 项功能）：EG `90377ec001f126674f568772ea582b1a7848bffbae3edcaf3d11cfb8b2119206`，package `370ade55d1c2062e58e3a73415317a5b336d5c133b2201a9a450f9a47625c906`。
+- **交替构建（`03.01.00`）：** 下一次 `auto` 运行（或 `--version 03.01.00`）输出 `out/zf-c301-mod-03.01.00.eg.bin` 与 `out/Z_f_0301.bin`。参考 `03.01.00` EG：`236d50df78c07e994c1061676222533fe4d8bc27c8d65bcb508a67a130539d58`，package `3c5e18bf4ff0b187e36418704f9cdd81df410a6721814443b7452dcf96e4031f`。
 - **仅构建 EG：** `python3 build.py --stock-eg eg2110_030100.bi --out out-eg`。
 
 ## 3. 版本规则与回退路径
@@ -46,6 +46,7 @@ python3 build.py --restore-stock --version 03.01.01 --no-record-version --stock-
 
 ```sh
 python3 verify.py --stock-eg eg2110_030100.bi --image out/zf-c301-mod-03.01.01.eg.bin --package out/Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin
+python3 validation/run_all_validations.py --stock-eg eg2110_030100.bi --candidate-eg out/zf-c301-mod-03.01.01.eg.bin
 ZF_STOCK_EG=eg2110_030100.bi ZF_STOCK_PACKAGE=Z_f_0301.bin ZF_STREAM=zf-body-stream.bin ZF_K8=zf-digest-suffix.bin python3 tests/test_library.py
 ```
 
@@ -61,4 +62,4 @@ Staging 独立于安装，且 staging **不是**安装证据：(1) 私下备份�
 
 ## 7. 历史 toolkit 路线（已取代）
 
-`toolkit/patch.py` presets（例如 `fenestra-v2-compose-final`，EG `03.01.02`）仍保留在仓库中作为历史研究路线。它们不是当前默认路线，也不能构建 `03.01.01` / `03.01.00`（`B-HWFIX3-r1`）。
+`toolkit/patch.py` presets（例如 `fenestra-v2-compose-final`，EG `03.01.02`）仍保留在仓库中作为历史研究路线。它们不是当前默认路线，也不能构建 `03.01.01` / `03.01.00`（`B-HWFIX4-r1`）。

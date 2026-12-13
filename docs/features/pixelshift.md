@@ -4,43 +4,33 @@
 
 - **Library feature:** `19-pixel-shift` — "Pixel shift merge"
   (`tools/firmware/library/`)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
-  reference EG SHA-256 `5a138b27…376`
-- **Status:** Implemented in firmware (lane 3). **Static-verified
-  only — not hardware-tested.** No claim of a completed on-camera
-  merge is made on this page.
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
+  reference EG SHA-256 `90377ec0…206`
+- **Status:** Implemented in firmware (`lane 3`). Static- and QEMU-UI-verified
+  (`PT[0x61F]` opens cleanly, no `>` arrows, physical `OK` `0x2D7` triggers
+  `Scan cards` -> `No PS files`); physical NEF sequence merge on camera
+  hardware is still owed.
 
 ## What changed
 
 - Merge engine recompiled with `ZF_H1_VERIFIED=1`
   (`-DZF_H1_VERIFIED=1 -DZF_AF=0 -DZF_SHIFT_SIGN=1
-  -DZF_SHIFT_BASE0=0 -DZF_SHIFT_BASE1=0`), 53,831 B at
-  `0x40900000`. The full lattice builder replaces the 156 B stub.
-- Page lifecycle bind via `PT[0x61F]`: vec[1] → engine exit
-  `0x40900038`; vec[0] → cave veneer `0x409D8440` (calls
-  `e6_enter`, then the engine entry vector with the saved arg).
-- `PT[0x3FF]` vector block restored to stock
-  (`0x405DCB94` / `0x405DCBE4`); `psmz_page_entry/exit` no longer
-  chain through stock `FW_P3FF_ENTRY/EXIT`.
-- Boot sentinel: runtime cell `0x0A028161F0` (epoch cell, no file
-  bytes written) clears stale state R on first boot.
+  -DZF_SHIFT_BASE0=0 -DZF_SHIFT_BASE1=0`), `56,519 B` at `0x40900000`,
+  incorporating 5 UI/engine fixes (`psmz_commit_refresh` `+0x3C`, widget
+  `0x4917` live repaint, multi-card scan, `00000.NRW` guard, and status
+  diagnostics).
+- **`B-HWFIX4-r1` lockup & UI fixes:**
+  - `PT[0x61F]` EVGs (`0x40915000`, `0x40915200`, `0x40915400`, `0x40915600`)
+    records `5, 6, 11` (`0x2AF` RIGHT, `0x2B4` Touch Tap, `0x2D7` physical `OK`)
+    patched from `arg = 0` (`PT[0]` crash!) to `arg = 0x6C6`, keeping all 3
+    commit triggers active without pushing a subpage.
+  - All 4 rows at `0x40914000` updated from `0x00101040` to `0x00101000`
+    (no misleading `>` drill-down arrows).
+- Page lifecycle bind via `PT[0x61F]`: `vec[1]` → engine exit `0x40900038`;
+  `vec[0]` → cave veneer `0x409D8440`; `PT[0x3FF]` vector block stays 100% stock.
 
 ## "Need Lossless RAW"
 
-- When a scan finds only `PSM_UNSUPPORTED_NEF (9)` groups (HE /
-  HE★ files) and nothing mergeable, the status row shows
-  **"Need Lossless RAW"** (EN in-engine; zh-CN/zh-TW forms are
-  served by the lane-7 dispatcher, `需无损压缩RAW` /
-  `需無損壓縮 RAW`).
-- Lossless RAW input is therefore required for a merge; HE/HE★
-  sequences are rejected by design, not silently merged.
-
-## Limits / evidence separation
-
-- External-reference census in lane 3: only header-vector slots
-  point into the engine from outside; layout shift from enabling
-  H1 was checked safe against stock coincidences.
-- Vector slots `+0x1C/+0x24` restored to engine branches are inert
-  (no base code branches to them); available to the dispatcher.
-- Still owed: any hardware merge, AF/shift-sign behaviour on a
-  real sensor, and file-output verification.
+- When a scan finds only `PSM_UNSUPPORTED_NEF (9)` groups (HE / HE★ files) and
+  nothing mergeable, the status row shows **"Need Lossless RAW"** (`需无损压缩RAW` /
+  `需無損壓縮 RAW`). Lossless RAW input is required by design.

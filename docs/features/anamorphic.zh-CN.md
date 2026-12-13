@@ -4,8 +4,8 @@
 
 - **库功能：** `21-desqueeze` — "Anamorphic desqueeze"
   （`tools/firmware/library/`）
-- **固件：** 03.01.01 / 03.01.00 交替版（B-HWFIX3-r1），
-  参考 EG SHA-256 `5a138b27…376`
+- **固件：** 03.01.01 / 03.01.00 交替版（`B-HWFIX4-r1`），
+  参考 EG SHA-256 `90377ec0…206`
 - **状态：** desqueeze 修复已在固件中实现（lane 6 F2：
   21-A/21-B/21-C）。静态验证通过；真机 EVF/LCD/HDMI
   仍待验证。
