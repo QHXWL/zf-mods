@@ -1,21 +1,39 @@
 <p align="right"><b>English</b> | <a href="burst.zh-CN.md">简体中文</a></p>
 
-# `zf-burst` — 14–16 fps H+ RAW & C15/C20/C25/C30 RAW + Pre-Capture
+# Burst speeds and release modes
 
-- **Module file:** `FENESTRA/zf-burst.wlm` (`id = zf-burst`)
-- **DRAM caves:** `0x41267000..0x4126BFFF` (`20 KiB`) + `0x41274000..0x41276FFF` (`12 KiB`)
-- **Persistence:** `/FENESTRA/zfbs.sel`
-- **Status:** 🟢 **Real-hardware verified** on Nikon Zf C 3.01.
+- **Library feature:** `17-burst` — "Burst speeds and release modes"
+  (`tools/firmware/library/`)
+- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Status:** Implemented in firmware (lane 3). Static-verified; QEMU
+  boot/shutter gates pass. Cadence/render on a real camera are still owed.
 
----
+## C15/C30 speeds — moved
 
-## Features
+- "C15/C30 speeds" moved from Custom Settings `d[29]` to the **Photo menu
+  `photo[13]`** slot (insert at index 13, count 51→52).
+- Item `0x33B1`, page `PT[0x68D]` (cloned photo[12] event group, arg
+  `0x61B→0x68D`).
+- My Menu cat1 and the CSM catalogue gained matching tombstone/add-items
+  entries so the row appears in the same places as other Photo items.
+- There are no separate C20/C25 release modes: `C15`/`C30` remain the
+  release modes, and the entry shows the selected speed in place.
+- Carrier semantics are unchanged: byte 0 selects C15
+  (0/1/2 = 15/20/25 fps), byte 1 selects C30 (0/1/2 = 30/25/20 fps);
+  0/0 is stock.
 
-| Release Mode | Stock Nikon Zf | With `zf-burst` |
-|---|---|---|
-| **C15 / C30** (*C15 + C30 mod* on) | 15 / 30 fps, **JPEG / HEIF only**, `d3` `0.3 / 0.5 / 1.0 s` | **15 / 20 / 25 / 30 fps** (`C20`/`C25` custom icons), **`.NEF` RAW / RAW + Fine★ JPEG / JPEG**, **0.1–1.0 s** pre-capture (or **Off**), FX + DX, all 4 two-card roles, up to **225-frame** RAW buffer |
-| **H+** (mechanical / EFCS) | 11 fps, 14-bit NEF | **14 fps** (or **15 / 16 fps** via *H+ speed*), 12-bit NEF |
-| **S, CL, CH, Self-timer** | Stock, 14-bit NEF | **Unchanged**, 14-bit NEF |
+## Fixes in 03.01.06
 
-- **Custom speeds & icons:** Remap C15 to `15 / 20 / 25 fps` and C30 to `30 / 25 / 20 fps` with native-styled `C20`/`C25` badges in Live View, EVF, `i`-Menu, and dial.
-- **Fine-grained Pre-Release Capture:** `Off (0 s)` for instant full-press RAW bursts, or `0.1–1.0 s` in `0.1 s` steps, plus scaled post-release limits (`Camera d3`, `Max`, `1 s`, `2 s`, `3 s`).
+- **C15 25 fps halving fixed:** the `(byte0-1)<=1` path at `0x408D95A0`
+  now resolves correctly instead of falling back to half speed.
+- **HLG SDR gate restored:** tone/quality/release gates at
+  `0x408D97E4/E8`, `0x408D98AC` and the cap-gate veneer at `0x408D9808`
+  load the real DS cells again (helper `0x408D8EA0`), replacing the
+  earlier forced-1 words. Tone ≠ 0 forces the cap off, as stock.
+- `D6FC` bounds masks widened (`#0xff0→#0xfff`, counts `#0x31→#0x33`).
+
+## Related
+
+- H+ fps (14–17) and Recall Shooting Functions D01–D11 are documented on
+  [hplus-fps.md](hplus-fps.md). Pre-release capture (`d3`) remains stock:
+  Off / 0.3 / 0.5 / 1.0 s in this firmware.

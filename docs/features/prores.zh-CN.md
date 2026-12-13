@@ -1,34 +1,39 @@
 <p align="right"><a href="prores.md">English</a> | <b>简体中文</b></p>
 
-# `zf-prores` — Apple ProRes 422（四档压缩 + 9 种原生模式）
+# ProRes 档位与 RAW 停止
 
-- **模块文件：** `FENESTRA/zf-prores.wlm`（`id = zf-prores`）
-- **DRAM 空洞：** `0x41294000..0x41296FFF`（`12 KiB`，另共用 `ZfVidHub` `0x4128C000`）
-- **持久化：** `/FENESTRA/zfpr.sel`
-- **测试状态：** 🟡 模拟器已验证（`zf-qemu`，5/5 项单元测试通过；真机 ProRes 录制尚待实测）。
+- **库功能：** `13-prores` "ProRes grades and RAW stop"、
+  `10-video-core` "Open gate and ProRes video core"、
+  `14-video-quality` "Video quality and H.265 bitrate"
+- **固件：** 03.01.06（B-HWFIX2-r1），候选 SHA-256 `69aa2e71…c16`
+- **状态：** 已在固件中实现（lane 1–2）。静态验证通过；
+  真机录制仍待验证。Open Gate/DX 行见
+  [opengate-dx.md](opengate-dx.md)。
 
----
+## 03.01.06 内容
 
-## 1. 原生视频格式与 9 种机身内置模式
+- ProRes 422（10-bit MOV）解锁，原生 Video file type 行
+  （`ft=4`，行 `0x3034`）、画幅/速率、`i`-Menu `0xAC`、
+  DISP 与 PTP `0xD0A0` 呈现。
+- UHD `3840x2160`：60p/50p（DX）、30p/25p/24p（FX/DX）。
+  FHD `1920x1080`：120p/100p（FX）、60p/50p（FX/DX）。
+- 色调模式：SDR（`0x2F76`）与 Log（`0x2F77`，由固件 Log
+  lane 升级为 Log3G10/S-Log3/N-Log 命名 — 见
+  [log.md](log.md)）。
+- 档位 HQ / 422 / LT / Proxy 经**原生 Video quality 行**
+  选择。模块时代 Fenestra 插件菜单档位选择器与
+  anchor-hold 锁存描述为历史 `.wlm` 文档，非 03.01.06
+  固件路径。
+- Open Gate 行（3840×2560、`[3:2]` 标签 tid `0x6140/0x6148`）
+  规范见 [opengate-dx.md](opengate-dx.md)；本页不重复行表。
 
-在尼康原生 **视频文件类型**、**画面尺寸/帧频**、**`i` 菜单（`0xAC`，9 格）**、**DISP** 与 **PTP `0xD0A0`** 中解锁 **ProRes 422 10-bit (MOV)**（`ft=4`，行 `0x3034`）：
-- **UHD `3840x2160`：** `60p`（DX）、`50p`（DX）、`30p`（FX/DX）、`25p`（FX/DX）、`24p`（FX/DX）
-- **FHD `1920x1080`：** `120p`（FX）、`100p`（FX）、`60p`（FX/DX）、`50p`（FX/DX）
-- **色调模式：** SDR（`0x2F76`）与 N-Log（`0x2F77`，加载 `zf-log` 后自动升级为 S-Log3 / Log3G10）。
-- **图标：** 直接复用机身内置 ProRes 422 图标（`0x0A62`/`0x0A63`），无需额外 PNG。
-- **IMBS Mode-2 UHD 环形缓冲调整：** 将 UHD 环形缓冲从 `180` 帧调整为 `140` 帧，适配 Zf 内存方案。
+## 注意事项
 
----
-
-## 2. 四档压缩切换（位于 Fenestra 插件菜单）
-
-压缩档位在 Fenestra 的 **ProRes 422** 菜单中切换（原生子页 `0x4D` 留给 `zf-nraw` 独占）：
-
-| 档位 | 规格 | MOV FourCC | 4K 30p 目标码率 | 说明 |
-|---:|---|---|---|---|
-| `0` | **HQ** *（默认）* | `apch` | `~1,028 Mbps`（`~128 MB/s`） | 最高画质 |
-| `1` | **422** | `apcn` | `~687 Mbps`（`~86 MB/s`） | 标准制作 |
-| `2` | **LT** | `apcs` | `~476 Mbps`（`~60 MB/s`） | 适合 V90 UHS-II SD 卡 |
-| `3` | **Proxy** | `apco` | `~210 Mbps`（`~26 MB/s`） | 长时间录制 |
-
-录制开始时通过**锁档（anchor-hold）**锁定当前档位（`0x40D21F24`，配合 `dc cvau; dsb ish` 保证缓存一致），确保即使录制途中更改菜单，`.MOV` `stsd` 头部与回放标签始终与硬件编码器一致。
+- 4K Open Gate 录制依赖 lane 1 的 H.265/ProRes 后端 hook
+  （frame_size、hv_reg/hv_bld、pool `0x4F`、PAIR kind 8、
+  Type `0x11`、ISP `0x40E41EA4`）。完整 plan.aux/plan.meta/
+  ISP-pipe kind-8 克隆已跳过，故录制启动部分仍依赖原厂
+  plan 几何 — **硬件风险**。
+- **FHD Open Gate 行已在 03.01.06 中移除**（见 opengate-dx.md）。
+- 本页不对 `modules/` 下独立 `zf-prores.wlm` 模块作固件
+  菜单主张：那是独立的卡模块谱系。

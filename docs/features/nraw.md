@@ -1,37 +1,46 @@
 <p align="right"><b>English</b> | <a href="nraw.zh-CN.md">简体中文</a></p>
 
-# `zf-nraw` — 12-bit N-RAW (`.NEV`), 4K/6K Open Gate & 4-Tier Quality
+# N-RAW 6K and 4K
 
-- **Module file:** `FENESTRA/zf-nraw.wlm` (`id = zf-nraw`)
-- **DRAM cave:** `0x4129F000..0x412BDFFF` (`124 KiB`, plus shared `ZfVidHub` `0x4128C000` & `zf_raw_og_common` `0x41290000`)
-- **Persistence:** Native SNOR carrier `0x02000E25` + `/FENESTRA/zfnr.sel`
-- **Status:** 🟡 Emulator-verified (`zf-qemu`, 10/10 unit tests). *Underlying 4.0K FX/DX and 4K 3:2 Open Gate pipelines are derived from prior hardware-tested Zf C 3.01 pipelines; 6K 3:2 Open Gate, 6K 16:9, and standalone `.wlm` runtime packaging await real-camera verification.*
+- **Library features:** `11-nraw` "N-RAW 6K and 4K", `12-open-gate`
+  "Open gate rows, preview, playback and badges"
+- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Status:** Implemented in firmware (lanes 1–2). Static-verified;
+  recording on a real camera is still owed. See
+  [opengate-dx.md](opengate-dx.md) for the full Open Gate/DX row map.
 
----
+<p align="center"><img src="../images/nraw-opengate-frame-size.png" width="460" alt="N-RAW Open Gate frame size menu"></p>
 
-## 1. Simultaneous 15-Mode Matrix (Zero Sub-Mode Toggle)
+## Modes in 03.01.06
 
-All 5 N-RAW resolution/aspect families appear simultaneously in Nikon's native **Video file type**, **Frame size/frame rate**, **15-tile `i`-Menu (`0xAD`)**, **DISP strip**, and **PTP `0xD0A0`**:
+- **6K Open Gate (3:2):** jt5 modes 11/13, OGKIND preservation,
+  TENC Slot-6 heights `0xFC8`. Active `6048x4032`, coded `6060x4040`.
+- **6K 16:9:** active `6048x3402`, coded `6060x3410`.
+- **4K Open Gate (3:2):** active `4032x2688`, coded `4040x2692`.
+- **4.0K FX 16:9:** active `4032x2268`, coded `4040x2276`.
+- **4.0K DX 16:9:** active `3984x2240`, coded `3996x2248`
+  (stock margins `{6,4,6,4}` — verified, not `{8,8,8,8}`).
+- Rates are 30p/25p/24p for the 6K and 4K rows above. The DX
+  3984x2240 60/50p labels (tids `0x6153/0x6154`) exist as descs
+  3017/3018; see opengate-dx.md.
 
-| Rows | `E53` | Resolution (Active / Coded) | Rates | Quality Tiers (`bpp`) | Verification |
-|---|---|---|---|---|---|
-| `0x300B..0x300D` | `2` | **6K 3:2 Open Gate** (`6048x4032` / `6060x4040`) | 30p, 25p, 24p | High **`2.5` (clamped)** / Fine `2.0` / Normal `1.5` / Basic `1.0` | Emulator-verified |
-| `0x300E..0x3010` | `6` | **6K 16:9** (`6048x3402` / `6060x3410`) | 30p, 25p, 24p | High **`3.0` (unclamped)** / Fine `2.0` / Normal `1.5` / Basic `1.0` | Emulator-verified |
-| `0x3011..0x3013` | `3` | **4K 3:2 Open Gate** (`4032x2688` / `4040x2692`) | 30p, 25p, 24p | High `3.0` / Fine `2.0` / Normal `1.5` / Basic `1.0` | Pipeline HW-derived; `.wlm` emulator-verified |
-| `0x3014..0x3016` | `4` | **4.0K FX 16:9** (`4032x2268` / `4040x2276`) | 30p, 25p, 24p | High `3.0` / Fine `2.0` / Normal `1.5` / Basic `1.0` | Pipeline HW-derived; `.wlm` emulator-verified |
-| `0x3019..0x301B` | `5` | **4.0K DX 16:9** (`3984x2240` / `3996x2248`) | 30p, 25p, 24p | High `3.0` / Fine `2.0` / Normal `1.5` / Basic `1.0` | Pipeline HW-derived; `.wlm` emulator-verified |
+## DX Open Gate (DX32) — new rows
 
----
+- DX32 mode rows in the 86-row `MODE_TAB` at `0x40954000`
+  (N-RAW tids `0x615A..0x615C`, label `[DX 3:2] 3984x2656`).
+- DX32 backends: size `0xA0F000` × 59 ring, TENC Slot-7 height
+  2664, TDEC accepts `(3996,2664)`, scaler 2656, PBKIND/PBCLASS.
+- Image-area unlock and kind-9 carrier latch via jt5 at
+  `0x40928024` (no stock carrier writer exists — proven by scan).
 
-## 2. Native 4-Tier Video Quality Menu (Subpage `0x4D`)
+## Recording caveats
 
-- Appears natively inside Nikon's Video Shooting Menu (`Video quality (N-RAW)`, row `0x3030`) **strictly when `Video file type == N-RAW (6)`** (hidden under H.265, H.264, ProRes 422, and ProRes RAW).
-- Offers **High**, **Fine**, **Normal**, and **Basic** with `HIGH` / `FINE` / `NORM` / `BASC` summary badges, synced live with the Fenestra menu and `/FENESTRA/zfnr.sel`.
-- On **6K 3:2 Open Gate (`E53=2`)**, High is capped at `2.5 bpp` (`7,651,840 B`) to stay safely inside the `7,762,432 B` IMBS `0x4F` frame slot; on **6K 16:9 (`E53=6`)**, High stays unclamped at `3.0 bpp` (`7,750,656 B`).
-
----
-
-## 3. Icons, Tone Mode & Composition
-
-- **Icons:** Reuses stock in-body N-RAW file-type icons (`0x15D1`/`0x15D2`) and adds 72 custom virtual PNG icons (`0x7150..0x7197`: `72x36` menu, `64x32` LV OSD, `68x36` `i`-Menu) via `B`-chained `0x40338A1C`/`0x40338AEC`.
-- **Coexistence:** Shares `zf_raw_og_common` idempotently with `zf-prores-raw`, works with `zf-log` (Tone Mode row `0x3002`, 12-bit `.NEV` preserves `NCTG 0x26=2` while the 8-bit `.MP4` proxy gets Log3G10/S-Log3), and publishes `og_kind` (`3` / `6`) to `ZfVidHub` so `zf-anamorphic` automatically applies 3:2 Open Gate desqueeze in Live View and Playback.
+- **DX32 hw196 window is UNVERIFIED** (table-driven consumer
+  unlocated). DX Open Gate recording geometry is the main hardware
+  risk on this page; do not treat the menu rows as proof of capture.
+- FHD Open Gate rows were **removed** (no bounded Type-14 backend).
+- Quality tiers (High/Fine/Normal/Basic) are via the native Video
+  quality row; the module-era 2.5/3.0 bpp clamp notes are historical
+  module documentation, not re-asserted here.
+- Cross-link: [opengate-dx.md](opengate-dx.md) is the canonical row
+  map; this page does not duplicate it.

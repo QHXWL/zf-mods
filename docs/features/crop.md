@@ -1,22 +1,47 @@
 <p align="right"><b>English</b> | <a href="crop.zh-CN.md">简体中文</a></p>
 
-# `zf-crop` — APS-H (`HX`), M43 (`MX`), and 1-inch (`CX`) Still Crop Modes
+# Image areas, crops and DX
 
-- **Module file:** `FENESTRA/zf-crop.wlm` (`id = zf-crop`)
-- **DRAM cave:** `0x41280000..0x4128BFFF` (`48 KiB`)
-- **Persistence:** `/FENESTRA/zfcr.sel`
-- **Status:** 🟡 Emulator-verified (`zf-qemu`, 117 hook checks + 9 PNG tests; real-camera testing pending).
+- **Library feature:** `16-image-area` — "Image areas, crops and DX"
+  (`tools/firmware/library/`)
+- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Status:** Menu/Live View implemented (lane 2). Static-verified.
+  Still capture geometry for the new 4:3 row is **not** implemented
+  (see Limitation).
 
----
+## Eight still modes
 
-## 7-Row Native Image Area Matrix
+Photo menu page 43 now lists eight rows, in this order:
 
-Expands Nikon Zf's still Image Area menu with three end-to-end sensor-windowed crop formats (true `.NEF` RAW, JPEG, 10-bit HLG HEIF, proportional AF grids, 5-axis IBIS, EXIF 35 mm equiv, `4:3` pillarboxing, and DX crop alert):
+`[0,3,1,5,8,4,2,6]` = FX, APS-H, DX, 4:3, 1:1, 16:9, 2.39:1, 65:24.
 
-| Image Area | Badge | Crop | Aspect | RAW (`.NEF`) | JPEG / HEIF **L** | AF Grid (Single / Wide) |
-|---|---|---:|---:|---|---|---|
-| **APS-H (28x19)** | **`HX`** | **`1.30x`** | `3:2` | `4672x3120` | `4656x3104` (14.5M) | `29x17` / `17x11` |
-| **M43 (17x13)** | **`MX`** | **`2.00x`** | `4:3` | `2928x2200` | `2912x2184` (6.4M) | `21x15` / `11x9` |
-| **CX (13x9)** | **`CX`** | **`2.68x`** | `3:2` | `2272x1520` | `2256x1504` (3.4M) | `15x9` / `9x5` |
+- APS-H row: tid `0x9100`, icon `0x7110`, item `0x2B17`.
+- 4:3 row: tid `0x9103` (`4:3 (32×24)`), icon `0x7116`, item `0x2B1D`.
+- APS-H screen `0x0626` and 4:3 screen `0x066C` are restored
+  (stock descs verified `count=8`, eight widgets each).
+- M43/`MX` and CX/`CX` module-era areas are **not** in this firmware;
+  do not load the standalone `zf-crop.wlm` alongside it.
 
-<p align="center"><img src="../images/hx-mx-cx-badges.png" width="460" alt="Clean-room HX, MX, and CX icon badges rendered by zf-crop"></p>
+## Live View lockup fixes (summary)
+
+- `LV_MODE_MAP` / AF tables / bitmasks widened at six sites
+  (`0x75→0x7F`, `0xEA→0xFE`; the prompt's `0xFF/0x1FF` was rejected
+  on bit evidence).
+- BADA validator zeroing, BADCF0 tuples, ISP K0/K78 alignment,
+  `EVF_LV_SIZE` hooks, and slot-5 photo gates (`0x00001F8C`).
+
+## Auto DX crop — strict semantics
+
+- Fix is upstream only: gates `0x40F03240` / `0x40E96800` plus five
+  direct `0x04002B13` callers; downstream code was reverted to stock
+  and the downstream cave zeroed (toggle refresh veneer, no
+  `snor_save`).
+- `Auto DX = Off` suppresses **only** DX-lens forcing. It does not
+  create a general crop override for other lens/area paths.
+
+## Limitation
+
+> **4:3 capture geometry stays Movie-DX.** The 4:3 row is menu/LV/AF
+> only; slot-5 capture sizing/ISP still emit Movie-DX geometry
+> (3984×2240). Do not QA this row by output file dimensions yet.
+> This is the top hardware-QA risk for this page.

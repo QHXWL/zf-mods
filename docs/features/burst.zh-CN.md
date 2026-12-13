@@ -1,21 +1,38 @@
 <p align="right"><a href="burst.md">English</a> | <b>简体中文</b></p>
 
-# `zf-burst` — 14–16 fps H+ RAW 与 C15/C20/C25/C30 RAW 预拍摄
+# 连拍速度与释放模式
 
-- **模块文件：** `FENESTRA/zf-burst.wlm`（`id = zf-burst`）
-- **DRAM 空洞：** `0x41267000..0x4126BFFF`（`20 KiB`）+ `0x41274000..0x41276FFF`（`12 KiB`）
-- **持久化：** `/FENESTRA/zfbs.sel`
-- **测试状态：** 🟢 **已在 Nikon Zf C 3.01 真机验证**。
+- **库功能：** `17-burst` — "Burst speeds and release modes"
+  （`tools/firmware/library/`）
+- **固件：** 03.01.06（B-HWFIX2-r1），候选 SHA-256 `69aa2e71…c16`
+- **状态：** 已在固件中实现（lane 3）。静态验证通过；QEMU
+  启动/快门门限通过。真机节奏/渲染仍待验证。
 
----
+## C15/C30 速度 — 已移动
 
-## 功能概览
+- "C15/C30 speeds" 从自定义设置 `d[29]` 移至**照片菜单
+  `photo[13]`** 槽位（插入 index 13，count 51→52）。
+- Item `0x33B1`，页 `PT[0x68D]`（克隆 photo[12] 事件组，
+  arg `0x61B→0x68D`）。
+- My Menu cat1 与 CSM 目录同步加入 tombstone/add-items 项，
+  使该行与其他照片项一致地出现。
+- 无独立 C20/C25 释放模式：`C15`/`C30` 仍为释放模式，
+  条目就地显示所选速度。
+- 载体语义不变：byte 0 选 C15（0/1/2 = 15/20/25 fps），
+  byte 1 选 C30（0/1/2 = 30/25/20 fps）；0/0 为原厂。
 
-| 释放模式 | 原厂 Nikon Zf | 启用 `zf-burst` 后 |
-|---|---|---|
-| **C15 / C30**（开启 *C15 + C30 mod*） | 15 / 30 fps，**仅限 JPEG / HEIF**，`d3` 仅 `0.3 / 0.5 / 1.0 s` | **15 / 20 / 25 / 30 fps**（自定义 `C20`/`C25` 图标）、**`.NEF` RAW / RAW + Fine★ JPEG / JPEG**、**0.1–1.0 s** 预拍摄（或关闭）、FX + DX、全部 4 种双卡模式、最高 **225 张** RAW 缓存 |
-| **H+**（机械 / 电子前帘） | 11 fps，14-bit NEF | **14 fps**（或通过 *H+ speed* 选 **15 / 16 fps**），12-bit NEF |
-| **S、CL、CH、自拍** | 原厂，14-bit NEF | **保持原厂不变**，14-bit NEF |
+## 03.01.06 修复
 
-- **自定义帧率与图标：** 可将 C15 映射为 `15 / 20 / 25 fps`，C30 映射为 `30 / 25 / 20 fps`，在实时取景、EVF、`i` 菜单和拨盘中显示 `C20`/`C25` 图标。
-- **精细预拍摄控制：** 支持关闭预拍摄（`Off 0 s`）直接全按高速 RAW 连拍，或按 `0.1 s` 步进设置 `0.1–1.0 s`，并自动按帧率缩放释放后张数上限。
+- **C15 25 fps 减半已修复：** `0x408D95A0` 的
+  `(byte0-1)<=1` 路径现正确解析，不再回落到半速。
+- **HLG SDR 门限已恢复：** `0x408D97E4/E8`、`0x408D98AC`
+  与 cap 门限 veneer `0x408D9808` 重新加载真实 DS 单元
+  （helper `0x408D8EA0`），替代此前强制 1 的字。
+  tone ≠ 0 时 cap 关闭，与原厂一致。
+- `D6FC` 边界掩码加宽（`#0xff0→#0xfff`，count `#0x31→#0x33`）。
+
+## 相关
+
+- H+ fps（14–17）与 Recall Shooting Functions D01–D11 见
+  [hplus-fps.md](hplus-fps.md)。预释放捕获（`d3`）在本固件
+  中保持原厂：Off / 0.3 / 0.5 / 1.0 s。

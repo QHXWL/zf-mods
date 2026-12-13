@@ -1,37 +1,44 @@
 <p align="right"><a href="log.md">English</a> | <b>简体中文</b></p>
 
-# `zf-log` — RED Log3G10 / Sony S-Log3 与统一视图辅助
+# Log 曲线、高 ISO NR 与黑电平
 
-- **模块文件：** `FENESTRA/zf-log.wlm`（`id = zf-log`）
-- **DRAM 空洞：** `0x412BE000..0x412C7FFF`（`40 KiB`，载荷 `21,008 B`，另共用 `ZfVidHub` `0x4128C000`）
-- **持久化：** `/FENESTRA/zflg.sel`
-- **测试状态：** 🟡 模拟器已验证（`zf-qemu`，7/7 项单元测试通过；色彩表源自 Zf C 3.01 标定；独立 `.wlm` 真机实测尚待完成）。
+- **库功能：** `15-log` "Log3G10 and S-Log3"、`23-log-nr`
+  "High ISO NR in Log"、`24-black-level`
+  "Stills black level flicker fix"
+- **固件：** 03.01.06（B-HWFIX2-r1），候选 SHA-256 `69aa2e71…c16`
+- **状态：** 已在固件中实现（lane 6）。静态验证通过。
+  色彩渲染与黑电平寄存器仍待硬件验证。
 
----
+<p align="center"><img src="../images/log3g10-tone-mode.png" width="460" alt="Log3G10 色调模式行"></p>
 
-## 1. 标定 ISP 色彩管线与统一视图辅助
+## Log 图标与标签
 
-在运行时将相机的 N-Log 槽位替换为 **RED Log3G10 / REDWideGamutRGB** 或 **Sony S-Log3 / S-Gamut3.Cine**（可随时切回原厂 **N-Log / BT.2020**），并内置匹配的视图辅助与逐片回放：
+- ZR Log3G10 PNG 原样复制到 icon `0x7358`（108×36）。
+- 生成 S-Log3 `0x7359` 与 N-Log `0x735A` 字标
+  （108×36、ct0，3× 渲染加 box-blur AA）。
+- 上限提升 `cmp #0x57→#0x66`（`0x40980008/88`）；HUD 交换
+  hook 于 `0x40752F6C`；builder subbadge mode=1（四处）；
+  `NCTG` 拼写修复。
+- 文件类型命名跟随每段片段曲线（Log3G10 / S-Log3 / N-Log）；
+  播放标签 hook 于 `0x4065AB58`（PB_INFO 门控标签移植）。
 
-- **标定 ISP 管线：**
-  - `RGB_LUT1`（`0x0A029BFCC4`）：Log3G10（`CRC 0xC9009D75`，对齐 Zf 的 0.00045/knot 曝光锚点）与 S-Log3（`CRC 0x78D9D6D8`）。
-  - `NLG_GAMMA`（`0x0A029C1100`）：配对的 12-bit 伴随曲线（`0x17DB5F31` / `0x9938C5AE`）。
-  - `M1[2]`（`0x0A029BF722`）：IMX410 标定矩阵 — Log3G10 `(811, 399, -186, -7, 1168, -137, 48, 165, 811)`（精确行和 `1024`），S-Log3 `(1000, 202, -179, 3, 1159, -138, 29, -110, 1106)`。
-  - `M2[1]`（`0x0A029C436E`）Q9 全范围 BT.709 与 `CPXS`（`0x0A029C7BE0`，`CRC 0xA649B8AC`）。
-- **统一视图辅助与逐片回放：**
-  - Log3G10 在 LCD 与 EVF 槽位均采用 Nikon ZR 模式 3 视图辅助矩阵 `(1637, -486, -127, -109, 1455, -322, -73, -404, 1501)` + Curve-B（`0xDD782D9D`）；S-Log3 采用 Zf OLED 标定矩阵与曲线。
-  - 逐片回放解析器（`0x0A02979328` `4->2` + `0x406CF074` `1/4->2`）根据 `PictureControlData` 名称（`"S-LOG3"`、`"LOG3G10"`、`"RWGLOG3G10"` 或 `"N-LOG"`）自动识别素材，同卡混拍也能逐片匹配对应 LUT。
+## Log 高 ISO NR（G12）— 已实现，静态验证
 
----
+- 菜单行提供 **Off / Low / Normal / High**（hook
+  `0x40EED7D0` `cmp #2→#3`，加 NR/TDNR/header-copy hook）。
+- lane 6 于构建时派生表：83 张去重表，131,632 B，
+  cave 总计 138,168 B 于 `0x4296C000`
+  （TDNR `f0306384…`、FIXED `228471ef…`、EXT `9778b6d6…`）。
+- 派生以 ZR Log ≠ ZR SDR 处替换 Zf 原厂列，
+  精确复现 G12 dossier 布局。未经硬件测试。
 
-## 2. 跨编码兼容性与安全保护
+## 黑电平（G13）
 
-| 编码格式 | 色调模式行 | 录制像素 | `NCTG`（`0x26 / 0x27 / 0x31`） | QuickTime `udta/meta` |
-|---|---|---|---|---|
-| **H.265 10-bit**（内置） | `0x2F7A` | 10-bit Log3G10 / S-Log3 | Log3G10：`4 / 3 / 3`；S-Log3：`1 / 1 / 1` | `0x40D0C0AC`（S-Log3 写入 `com.sony.s-log3-cine`） |
-| **ProRes 422**（`zf-prores`） | `0x2F77` | 10-bit Log3G10 / S-Log3 | 同上（`0x25 == 10`） | `0x40D1C8F4`（S-Log3 写入 `com.sony.s-log3-cine`） |
-| **ProRes RAW**（`zf-prores-raw`） | `0x3004` | 12-bit RAW + 8-bit Log MP4 代理 | 12-bit RAW（`[b+0xAC]==12`）：**`0x26=2`**；代理：`4` / `1` | RAW 与色调无关 |
-| **N-RAW**（`zf-nraw`） | `0x3002` | 12-bit RAW + 8-bit Log MP4 代理 | 12-bit RAW（`[b+0xAC]==12`）：**`0x26=2`**；代理：`4` / `1` | 无 |
-
-- **UI 与图标：** 在屏幕 `0x10D` 上同步重命名全部 4 个色调模式行（`0x2F77`、`0x2F7A`、`0x3004`、`0x3002`），并通过 `B` 链化的 `0x40338A1C`/`0x40338AEC` 显示 `[S-Log3]`/`[Log3G10]` HUD 图标（`0x7015..0x7018`）。
-- **内置 Log 固件保护：** 启动时校验 `*(u32*)0x43E9E2CC == 2`，若检测到闪存已内置 Log3G10 替换，则自动禁用（`Blocked (baked Log EG)`）。
+- SPI 包：PKT 头于 `0x409C1000`（`0x08302881` FAST /
+  `0x01302881` SLOW），七个 hook（含 DISPATCH(4)-last 序）。
+- 菜单：PT[0x633] "Stills black level"（tid `0x61A3/0x61A4`，
+  item `0x5B33/34`，DSID `0x06001E39`），加 CSM-d 行
+  `0x32C2` 就地修补。
+- **未验证注记：** IMX410 寄存器 `0x2830` 位于 12 位 SPI
+  地址空间（`&0xFFF = 0x0830` 别名待查）。头字独立放置，
+  若硬件显示不同可一字替换。

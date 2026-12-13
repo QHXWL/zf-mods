@@ -1,34 +1,40 @@
 <p align="right"><b>English</b> | <a href="prores.zh-CN.md">简体中文</a></p>
 
-# `zf-prores` — Apple ProRes 422 (4-Tier + 9 Native Modes)
+# ProRes grades and RAW stop
 
-- **Module file:** `FENESTRA/zf-prores.wlm` (`id = zf-prores`)
-- **DRAM cave:** `0x41294000..0x41296FFF` (`12 KiB`, plus shared `ZfVidHub` `0x4128C000`)
-- **Persistence:** `/FENESTRA/zfpr.sel`
-- **Status:** 🟡 Emulator-verified (`zf-qemu`, 5/5 unit tests; real-camera ProRes recording verification pending).
+- **Library features:** `13-prores` "ProRes grades and RAW stop",
+  `10-video-core` "Open gate and ProRes video core",
+  `14-video-quality` "Video quality and H.265 bitrate"
+- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Status:** Implemented in firmware (lanes 1–2). Static-verified;
+  recording on a real camera is still owed. For Open Gate/DX rows see
+  [opengate-dx.md](opengate-dx.md).
 
----
+## What is in 03.01.06
 
-## 1. Native Video Format & 9 Built-In Modes
+- ProRes 422 (10-bit MOV) unlock with native Video file type row
+  (`ft=4`, row `0x3034`), frame-size/rate, `i`-Menu `0xAC`,
+  DISP and PTP `0xD0A0` presentation.
+- UHD `3840x2160`: 60p/50p (DX), 30p/25p/24p (FX/DX).
+  FHD `1920x1080`: 120p/100p (FX), 60p/50p (FX/DX).
+- Tone modes: SDR (`0x2F76`) and Log (`0x2F77`, upgraded to
+  Log3G10/S-Log3/N-Log naming by the firmware Log lane — see
+  [log.md](log.md)).
+- Grades HQ / 422 / LT / Proxy are selected from the **native Video
+  quality row**. The module-era Fenestra plugin-menu tier selector
+  and its anchor-hold latch description are historical `.wlm`
+  documentation, not the 03.01.06 firmware path.
+- Open Gate rows (3840×2560, `[3:2]` labels tids `0x6140/0x6148`)
+  are covered canonically in [opengate-dx.md](opengate-dx.md);
+  this page does not duplicate that row map.
 
-Unlocks **ProRes 422 10-bit (MOV)** (`ft=4`, row `0x3034`) across Nikon's native **Video file type**, **Frame size/frame rate**, **`i`-Menu (`0xAC`, 9 tiles)**, **DISP**, and **PTP `0xD0A0`**:
-- **UHD `3840x2160`:** `60p` (DX), `50p` (DX), `30p` (FX/DX), `25p` (FX/DX), `24p` (FX/DX)
-- **FHD `1920x1080`:** `120p` (FX), `100p` (FX), `60p` (FX/DX), `50p` (FX/DX)
-- **Tone modes:** SDR (`0x2F76`) and N-Log (`0x2F77`, automatically upgraded to S-Log3 / Log3G10 when `zf-log` is loaded).
-- **Icons:** Reuses stock in-body ProRes 422 icons (`0x0A62`/`0x0A63`) — zero custom PNGs needed.
-- **IMBS Mode-2 UHD ring resize:** Resizes UHD ProRes ring (`180 -> 140` frames) so UHD fits Zf DRAM plans cleanly.
+## Caveats
 
----
-
-## 2. 4-Tier Compression Switch (Fenestra Plugin Menu Only)
-
-Compression tier is selected in Fenestra's **ProRes 422** menu (native Subpage `0x4D` is intentionally left untouched for `zf-nraw`):
-
-| Tier | Profile | MOV FourCC | 4K 30p Target Bitrate | Notes |
-|---:|---|---|---|---|
-| `0` | **HQ** *(default)* | `apch` | `~1,028 Mbps` (`~128 MB/s`) | Highest quality |
-| `1` | **422** | `apcn` | `~687 Mbps` (`~86 MB/s`) | Standard production |
-| `2` | **LT** | `apcs` | `~476 Mbps` (`~60 MB/s`) | V90 UHS-II SD card friendly |
-| `3` | **Proxy** | `apco` | `~210 Mbps` (`~26 MB/s`) | Extended recording time |
-
-An **anchor-hold grade latch** locks the active tier at recording start (`0x40D21F24`) with D-cache coherency (`dc cvau; dsb ish`), guaranteeing `.MOV` `stsd` headers and playback labels always match the hardware encoder even if the menu changes mid-recording.
+- 4K Open Gate recording depends on the H.265/ProRes backend hooks
+  in lane 1 (frame_size, hv_reg/hv_bld, pool `0x4F`, PAIR kind 8,
+  Type `0x11`, ISP `0x40E41EA4`). Full plan.aux/plan.meta/ISP-pipe
+  kind-8 clones were skipped, so record-start still depends on
+  stock plan geometry in places — **hardware risk**.
+- **FHD Open Gate rows are removed** in 03.01.06 (see opengate-dx.md).
+- No firmware-menu claim is made for the standalone `zf-prores.wlm`
+  module under `modules/`: that is a separate card module lineage.

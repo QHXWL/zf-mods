@@ -1,166 +1,141 @@
-<p align="right"><b>English</b> | <a href="README.zh-CN.md">简体中文</a></p>
+# Nikon Zf C 3.01 mods — firmware 03.01.06 (B-HWFIX2-r1)
 
-<div align="center">
+Experimental offline builder for the **Nikon Zf C 3.01** firmware. Current
+release: **03.01.06** (build `B-HWFIX2-r1`), built by the zf-mods library
+(`tools/firmware/library/build.py`) straight from your own stock
+`Z_f_0301.bin`. One build, every feature (24 features), no chain of earlier
+images. See [Building](docs/building.md), [How it works](docs/how-it-works.md)
+and [Known limits](docs/known-limits.md).
 
-# zf-mods
+> **Status: statically verified research build, not camera-certified.**
+> 03.01.06 has **not** been flashed or tested on hardware by the team; the
+> package is staged on the developer card only. No package in this repository
+> is certified for flashing. Read [Recovery](docs/RECOVERY.md) and
+> [Known limits](docs/known-limits.md) before doing anything with a camera.
 
-**Modular pro video, colour science, RAW burst, and body enhancements for the Nikon Zf — loaded purely from SD card via Fenestra.**
+This project is not affiliated with or endorsed by Nikon. Use is at your own
+risk. Each feature below is evidence-labelled separately (source / static /
+QEMU / hardware / admission / installation); results on one artifact do not
+transfer to another.
 
-12-bit N-RAW & 4K/6K Open Gate · ProRes RAW (`aprn`/`aprh`) · ProRes 422 4-tier · RED Log3G10 & Sony S-Log3 · Anamorphic Desqueeze · 14–30 fps RAW Burst & Pre-Capture · APS-H / M43 / CX Crop · Top Display & Battery HUD · 80 °C Thermal Limit · 60 Hz Photo LV
+## Current release (03.01.06)
 
-![Firmware Zf C 3.01](https://img.shields.io/badge/firmware-Zf%20C%203.01-informational)
-![Fenestra v0.1.0-2-g67ca45f](https://img.shields.io/badge/Fenestra-v0.1.0--2--g67ca45f-blueviolet)
-![License CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-blue)
+| Artifact | SHA-256 |
+| --- | --- |
+| Stock input `Z_f_0301.bin` (yours, 107,820,261 B) | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
+| Mod EG image (03.01.06) | `69aa2e7132954d1f1fe57ba67238026a49c545f9a38e4be916ddb82af4556c16` |
+| Mod package `Z_f_0301.bin` (03.01.06) | `94e8e2fb660d840c988bdc2eb64903cde59e6a8248e86c64cc0e272929cf4851` |
+| Stock-restore package (03.01.07, escape hatch) | `b2dae73f03fe4a98f7abc15afdd5fe6138ef90f73b34c4734554c159a4492bf4` |
 
-[Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Install](#install) · [Known limits](#known-limits) · [Build & Host Tests](#build--host-tests) · [Credits](#credits) · [Disclaimer](#disclaimer) · [License](#license)
+- Base stock EG `eg2110_030100.bi` SHA-256
+  `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8`.
+- Built from the user's stock package with the private XOR stream and 8-byte
+  digest suffix passed as CLI paths only (`--stream` / `--k8`). Key material,
+  stock firmware and secrets are never in this repository — supply your own
+  stock file.
+- Library: `tools/firmware/library/` — 24 features (`library.json`),
+  `verify.py` PASS on the reference image, unit tests OK.
+- 789 logged patches in the B-HWFIX2-r1 build (7 lanes + settings + version),
+  CRC-16/XMODEM residue 0, version strings `Ver.03.01.06`.
 
-<img src="docs/images/nraw-opengate-frame-size.png" width="640" alt="Nikon Zf native Frame size/frame rate menu showing 6K 3:2 Open Gate, 6K 16:9, and 4K 3:2 Open Gate N-RAW in the emulator">
+Finish the escape hatch **before** flashing any mod build: the camera only
+installs a higher version, so build the stock-restore 03.01.07 package first
+(`build.py --restore-stock --version 03.01.07`). See [Building](docs/building.md).
 
-<sub>The Nikon Zf's own native Frame size/frame rate menu in the emulator (`zf-qemu`), with <b>[FX 3:2] 6048x4032</b> (6K Open Gate), <b>[FX] 6048x3402</b> (6K 16:9), and <b>[FX 3:2] 4032x2688</b> (4K Open Gate) loaded at runtime from `FENESTRA/zf-nraw.wlm`.</sub>
+## Verification status (honest)
 
-</div>
+- **Static:** independent static trace on the pre-fix image:
+  53 PASS / 1 blocking FAIL / 4 SKIP-CONFIRMED. The one defect (lane-3 D02
+  veneer tail looping to its own hook, RSF-menu path only) was fixed with a
+  2-word patch, the candidate rebuilt to `69aa2e71…`, and `audit_static.py`
+  plus the x30 return-address audit re-run PASS on the final EG.
+- **QEMU:** boot + shutter gates PASS (0 exceptions, stock control compared)
+  on the pre-D02-fix image `a0608605…`; the D02 delta is RSF-menu only and was
+  closed by static trace. Partial menu tour only: Live View clean (H+ badge
+  renders), Setup menu in zh-TW with no missing-glyph boxes; the File Type
+  submenu and full menu tour were not reached.
+- **Hardware / admission / installation:** none for 03.01.06. The first camera
+  test (03.01.03) froze in video and the battery overlay path was broken;
+  those failures drove the B-HWFIX2 fixes (x30-preservation audit, native
+  battery HUD). QEMU does not qualify recording, sensor timing, card
+  bandwidth, camera update admission or flashing.
 
----
+## Build (quick start)
 
-> [!WARNING]
-> Firmware modules run with full privileges inside the camera firmware. A fault can freeze or
-> crash the camera, corrupt a memory card, or require removing the battery. You use these modules
-> at your own risk; see [Disclaimer](#disclaimer).
-
-> [!CAUTION]
-> **SD card speed limit for ProRes RAW HQ (`aprh`):** The Nikon Zf uses a UHS-II SD card slot (not CFexpress Type B), and **the SD card is too slow for continuous ProRes RAW HQ (`aprh`) recording** (~576–888 Mb/s hits buffer-full after ~8–15 s). `zf-prores-raw.wlm` therefore defaults to **Standard ProRes RAW Non-HQ (`aprn`)** (~348–351 Mb/s at 4K 30p, V90 SD-capable), with `aprh` available as an optional switch for short clips only.
-
----
-
-## Features
-
-All 11 modules are independent `.wlm` files that live in `/FENESTRA/` on your memory card. Mix and match any subset — or load all 11 together in any order — with zero firmware `.bin` modification.
-
-| Status | Module | What you get | `.sel` File | Verification |
-| :---: | --- | --- | --- | --- |
-| 🟡 | **[`zf-nraw`](docs/features/nraw.md)** | **12-bit N-RAW (`.NEV`)** with all **15 native modes** simultaneously (6K 3:2 Open Gate, 6K 16:9, 4K 3:2 Open Gate, 4.0K FX/DX at 30/25/24p) + native 4-tier **Video quality** menu (High/Fine/Normal/Basic) | `zfnr.sel` | Emulator-verified (`zf-qemu`, 10/10 tests); 4K/4K-OG pipelines HW-derived; 6K modes & `.wlm` HW-pending |
-| 🟡 | **[`zf-prores-raw`](docs/features/prores-raw.md)** | **12-bit ProRes RAW (`.MOV`)** with **9 native modes** (4.0K FX/DX + **4K 3:2 Open Gate**), Non-HQ (`aprn`) default + HQ (`aprh`) switch, black-level & stop parity | `zfrw.sel` | Emulator-verified (`zf-qemu`, 8/8 tests); 4K `aprn`/`aprh` HW-derived; 4K OG & `.wlm` HW-pending |
-| 🟡 | **[`zf-prores`](docs/features/prores.md)** | **10-bit ProRes 422 (`.MOV`)** with **9 built-in modes** (UHD 60p–24p, FHD 120p–50p) + **4-tier** compression (`HQ`/`422`/`LT`/`Proxy`) + anchor-hold latch | `zfpr.sel` | Emulator-verified (`zf-qemu`, 5/5 tests); real-camera recording pending |
-| 🟡 | **[`zf-log`](docs/features/log.md)** | **RED Log3G10 / RWG** & **Sony S-Log3 / S-Gamut3.Cine** + **Unified View Assist** & per-clip Playback across H.265, ProRes 422, ProRes RAW & N-RAW | `zflg.sel` | Emulator-verified (`zf-qemu`, 7/7 tests); calibrated tables; `.wlm` HW-pending |
-| 🟡 | **[`zf-anamorphic`](docs/features/anamorphic.md)** | **Real-time Anamorphic Desqueeze** (`1.25x`–`2.00x`) across all codecs + automatic **3:2 Open Gate x Anamorphic** Live View & Playback + optional `pasp`/SAR tagging | `zfdq.sel` | Emulator-verified (`zf-qemu`, 2/2 ASan tests); real-camera pending |
-| 🟢 | **[`zf-topscreen`](docs/features/topscreen.md)** | Top segment display: **Battery %** (`84`, `FL`), **Burst speed** (`7.8`, `14`, `30`), **Shots left (K)** + buffer, or stock Aperture | `zftb.sel` | **Real Nikon Zf C 3.01 hardware verified** |
-| 🟢 | **[`zf-burst`](docs/features/burst.md)** | **14–16 fps H+ 12-bit RAW** and **C15/C20/C25/C30 `.NEF` RAW / RAW+Fine★ JPEG + 0.1–1.0 s Pre-Capture** (all 4 two-card roles, up to 225-frame buffer) | `zfbs.sel` | **Real Nikon Zf C 3.01 hardware verified** |
-| 🟡 | **[`zf-crop`](docs/features/crop.md)** | End-to-end **APS-H (`HX` 1.3x)**, **M43 (`MX` 2.0x 4:3)**, and **1-inch (`CX` 2.7x)** still RAW/JPEG/HEIF crop modes with proportional AF grids & badges | `zfcr.sel` | Emulator-verified (`zf-qemu`, 117 hook + 9 PNG tests); real-camera pending |
-| 🟡 | **[`zf-battery`](docs/features/battery.md)** | Crisp, flicker-free **Battery % HUD** (`0`–`100`) on Rear LCD, EVF, and HDMI with obstacle & low-battery handling | `zfbt.sel` | Emulator-verified & host-tested; real-camera pending |
-| 🟡 | **[`zf-overheat`](docs/features/overheat.md)** | Uniform **80 °C thermal limit** across sensor/main PCB/Wi-Fi while keeping Nikon warnings, 30 s countdown, and **70 °C battery guard** 100% active | `zfoh.sel` | Emulator-verified & host-tested; real-camera pending |
-| 🟡 | **[`zf-focus-spoof`](docs/features/focus-spoof.md)** | **60 Hz Photo LV idle lock** (`gear 4` instead of 30 Hz `gear 2`) eliminating half-press ramp lag + live lens & AF telemetry | `zffs.sel` | Emulator-verified & host-tested; real-camera pending |
-
-🟢 Real Nikon Zf C 3.01 hardware verified · 🟡 Verified in `zf-qemu` emulator & host unit tests (real-camera testing pending)
-
----
-
-## Screenshots
-
-All UI screenshots below come from `zf-qemu` running unmodified Nikon Zf C 3.01 firmware with all 5 video/log/anamorphic `.wlm` modules loaded simultaneously; the top-display photo is from real Nikon Zf hardware.
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/video-file-type-menu.png" alt="Native Video File Type menu with N-RAW, ProRes RAW, and ProRes 422"><br><sub><b>Native Video File Type menu:</b> N-RAW 12-bit (NEV), ProRes RAW 12-bit (MOV), and ProRes 422 HQ 10-bit (MOV)</sub></td>
-    <td width="50%"><img src="docs/images/nraw-quality-menu.png" alt="Native Video Recording Menu showing N-RAW Video quality HIGH alongside 6.0K 30p"><br><sub><b>Native N-RAW Video quality:</b> 4-tier High / Fine / Normal / Basic directly in Nikon's Video menu</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/log3g10-tone-mode.png" alt="Native Tone Mode menu showing Log3G10 on N-RAW"><br><sub><b>Native Tone Mode (`zf-log`):</b> Log3G10 / S-Log3 relabeled across H.265, ProRes 422, ProRes RAW, and N-RAW</sub></td>
-    <td><img src="docs/images/prores-raw-plugin-menu.png" alt="Fenestra ProRes RAW menu showing Non-HQ aprn default and SD speed warning"><br><sub><b>ProRes RAW plugin menu:</b> Non-HQ (`aprn`) default + optional HQ (`aprh`) switch</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/prores-plugin-menu.png" alt="Fenestra ProRes 422 menu with HQ, 422, LT, Proxy tiers"><br><sub><b>ProRes 422 plugin menu:</b> 4-tier compression (`HQ` / `422` / `LT` / `Proxy`)</sub></td>
-    <td><img src="docs/images/nraw-plugin-menu.png" alt="Fenestra N-RAW plugin menu"><br><sub><b>N-RAW plugin menu:</b> Live tier sync & 15-mode overview</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/log-plugin-menu.png" alt="Fenestra Log Curves menu with Log3G10 and View Assist Auto"><br><sub><b>Log Curves plugin menu:</b> S-Log3 / Log3G10 + unified View Assist toggle</sub></td>
-    <td><img src="docs/images/anamorphic-plugin-menu.png" alt="Fenestra Anamorphic menu with Ratio and File Aspect Tag"><br><sub><b>Anamorphic plugin menu:</b> `1.25x`–`2.00x` ratio + optional `pasp`/SAR file tag</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/hx-mx-cx-badges.png" alt="zf-crop clean-room HX, MX, and CX icon badges"><br><sub><b>`zf-crop` badges:</b> Clean-room `HX` (APS-H), `MX` (M43), and `CX` (1-inch) icons</sub></td>
-    <td align="center"><img src="docs/images/zf-top-display-84.webp" width="240" alt="Real Nikon Zf top display showing battery at 84% with zf-topscreen"><br><sub><b>`zf-topscreen` (real hardware):</b> Top display showing battery at 84%</sub></td>
-  </tr>
-</table>
-
----
-
-## How it works
-
-See **[How `zf-mods` Works](docs/how-it-works.md)** for the full DRAM cave map, shared `ZfVidHub` architecture, `B`-chain composition protocol, and why `zf-log` and `zf-anamorphic` are standalone modules.
-
-- **Zero firmware modification:** Every module loads from `FENESTRA/<id>.wlm` at boot, verifies stock instruction preimages before writing to DRAM, and leaves SPI-NOR flash untouched.
-- **Any subset, any load order:** Disjoint DRAM cave slices (`0x41267000..0x412CBFFF`), Burns-Lamport initialization locks, and dynamic `B`-chaining (`0x40338EE8`, `0x40338A1C`, `0x40338AEC`) let you install any combination of the 11 modules cleanly.
-- **Persistent settings:** Each module remembers its settings across power-cycles in `/FENESTRA/<4char>.sel`.
-
----
-
-## Install
-
-### Requirements
-- **Nikon Zf** running firmware **C 3.01**.
-- **[WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra)**, version **`v0.1.0-2-g67ca45f`** (commit `67ca45f`), target **`zf-c301`**.
-- An **exFAT** memory card with the `FENESTRA` folder Fenestra uses.
-
-### Steps
-1. Download the `.wlm` files you want from the GitHub **Releases** page and verify their SHA-256 against `RELEASE-HASHES.txt`.
-2. Copy them into the `FENESTRA/` folder on your SD card. **On macOS, always strip AppleDouble (`._*`) metadata files** — hidden `._*.wlm` files cause Fenestra to fail with a module fault:
+Python 3 standard library only, from `tools/firmware/library/`:
 
 ```sh
-COPYFILE_DISABLE=1 cp -X /path/to/zf-*.wlm "/Volumes/NIKON Z F  /FENESTRA/"
-find "/Volumes/NIKON Z F  /FENESTRA" -name '._*' -delete
+python3 build.py --stock-package Z_f_0301.bin \
+  --stream zf-body-stream.bin --k8 zf-digest-suffix.bin --out out
+python3 verify.py --stock-eg eg2110_030100.bi \
+  --image out/zf-c301-mod-03.01.06.eg.bin \
+  --package out/Z_f_0301.bin \
+  --stream zf-body-stream.bin --k8 zf-digest-suffix.bin
+python3 tests/test_library.py   # env vars in building.md
 ```
 
-3. Safely eject the card, insert it into the Nikon Zf, power on, and open the Fenestra menu.
+`out/Z_f_0301.bin` goes in the root of the card. `--stock-eg eg2110_030100.bi`
+builds the EG image alone. Full commands, version rules and card-staging
+safety: [Building](docs/building.md).
 
----
+## Features (24, all required)
 
-## Known limits
+One file per feature in `tools/firmware/library/features/`; each changed byte
+is written by exactly one feature, and copies read stock only, so features
+cannot be picked individually. Groups (dependency order for readers):
 
-See **[Known Limits & Hardware Status](docs/known-limits.md)** for the complete list, including the UHS-II SD speed limit for ProRes RAW HQ (`aprh`), Fenestra power-off restore behaviour, macOS `._*` cleanup, and official firmware-update precautions.
+- Platform/language: `00-platform` Fenestra v2 core, `01-language` all menu languages.
+- Video (`10`–`15`): Open Gate / ProRes core, N-RAW 6K/4K, Open Gate rows,
+  ProRes grades, video quality/H.265 bitrate, Log3G10/S-Log3.
+- Stills (`16`–`19`): image areas/crops/DX, burst speeds, H+ fps/RAW depth,
+  Pixel Shift merge.
+- Recording/display/sound (`20`–`28`): secondary-slot video, anamorphic
+  desqueeze, native battery display, High-ISO NR in Log, stills black level,
+  video orientation tag, shutter sound from card, sub-1s interval timer,
+  trilingual + 29-language mod texts.
+- Shared (`30`–`32`): menus/My Menu/icons, settings storage & reset, runtime fixes.
 
----
+Titles and hashes: [library.json](tools/firmware/library/library.json),
+[library README](tools/firmware/library/README.md).
 
-## Build & Host Tests
+## Card modules (separate from baked features)
 
-Full instructions live in **[Building & Host Tests](docs/building.md)**.
+Fenestra `.wlm` modules (topscreen, afmodels, demo, hello) remain separate
+card modules; they are not baked firmware features and are staged on the card
+separately. `zf-battery.wlm` is **retired**: the battery HUD is native in
+03.01.06 firmware (`22-battery`), so the module is no longer needed (on the
+developer card it was moved to `fw-backup/`). Module sources live under
+`modules/`; no `.wlm` binaries or hashes are published in this repo.
 
-```sh
-# Example: build and verify zf-log.wlm against your own decrypted Zf C 3.01 EG payload
-python3 modules/common/suite_build.py \
-  modules/zf-log/module.c \
-  --id zf-log \
-  --fenestra /path/to/Fenestra \
-  --eg /path/to/zf-c301.eg.bin \
-  --output-dir build/zf-log
-```
+## Previous route (superseded)
 
-`--eg` takes a decrypted Zf C 3.01 EG payload that you extracted from your own firmware; no Nikon firmware is included here.
+The older toolkit route (`toolkit/patch.py` presets such as
+`fenestra-v2-compose-final`, EG identity `03.01.02`) is history. It remains in
+the tree under `toolkit/` and `presets/` as the historical research route; it
+is **not** the current default. The library build above is now THE build route.
 
----
+## Known limits (headline)
 
-## Credits
+Backup slot mode is inert (menu stores the choice; recording stays stock
+single-slot — Overflow and Proxy recording are active); DX Open Gate `hw196`
+window unverified and `plan.aux`/`meta` not cloned; FHD Open Gate removed;
+4:3 still capture geometry stays Movie-DX; shutter sound is Tier-1 only
+(SD-card WAV, no "all modes"/picker); BlackLevel SPI register `0x2830`
+unverified on IMX410. Full list: [Known limits](docs/known-limits.md).
 
-- **[WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra)** — card-loaded `.wlm` runtime and SDK for Nikon Zf (`v0.1.0-2-g67ca45f`).
-- **[RdWing/z63patch](https://github.com/RdWing/z63patch)** — inspiration for the Open Gate, ProRes 422 tiers, N-RAW quality tiers, Log3G10/S-Log3, View Assist, and Anamorphic Desqueeze designs and documentation layout.
-- **[XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch)** — community Nikon EXPEED 7 Log colour science research and reference tables.
+## Documentation
 
----
+- [Build and host tests](docs/building.md)
+- [How the build works](docs/how-it-works.md)
+- [Known limits](docs/known-limits.md)
+- [Recovery](docs/RECOVERY.md)
+- [Library README](tools/firmware/library/README.md)
+- [Changelog](CHANGELOG.md)
 
-## Disclaimer
+## Credits and license
 
-This is an unofficial, independent project. It is **not affiliated with, authorised, or endorsed
-by Nikon Corporation** or by the Fenestra / WonderLantern authors. "Nikon" and "Zf" are trademarks
-of their owners and are used only to describe compatibility.
-
-This repository contains no Nikon firmware, no decrypted or modified firmware images, and no
-Nikon code; it contains only original source code, the minimal instruction words and addresses
-needed to verify the bound sites, clean-room icon assets, and documentation. You must supply your own camera and firmware.
-
-The software is provided **as is, without warranty of any kind**. Modifying camera firmware
-behaviour can void your warranty, damage data, or make the camera malfunction. You are solely
-responsible for any use. Do not use it on a camera you cannot afford to have fail.
-
----
-
-## License
-
-Copyright (C) 2026 QHXWL. Licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International** ([`LICENSE`](LICENSE)), with the Fenestra Commercial Photography Permission ([`EXCEPTIONS.md`](EXCEPTIONS.md)). See [`NOTICE.md`](NOTICE.md) for full attribution and third-party artifact disclosures.
+See [NOTICE.md](NOTICE.md), [EXCEPTIONS.md](EXCEPTIONS.md) and
+`toolkit/NOTICE.md`. Reference architectures are RdWing/z63patch,
+XinmiaoZhao/NikonFirmwarePatch and WonderLantern/Fenestra. Their Z8/Z6III/ZR
+constants are not reused as Zf constants. Stock Zf data is never stored: it is
+copied from the user's file at build time.

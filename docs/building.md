@@ -2,82 +2,55 @@
 
 # Building & Host Tests
 
-Every module in `zf-mods` is built from source against the public [WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra) SDK (`v0.1.0-2-g67ca45f`, commit `67ca45f`, target `zf-c301`). No Nikon firmware and no Fenestra SDK headers are included in this repository.
+Current release: firmware **03.01.06** (B-HWFIX2-r1), built by the zf-mods library from your stock file. The library build (`tools/firmware/library/build.py`) is THE build route. Python 3 standard library only for build/verify/tests.
 
----
+## 1. Inputs (supply your own; nothing secret in this repo)
 
-## 1. Prerequisites
+| Input | Identity |
+| --- | --- |
+| Stock package `Z_f_0301.bin` | 107,820,261 B, SHA-256 `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
+| Stock EG `eg2110_030100.bi` (EG-only route) | SHA-256 `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8` |
+| XOR stream (`--stream`) / digest suffix (`--k8`, 8 B) | your private key material, CLI paths only |
 
-- **AArch64 bare-metal / Linux-GNU cross toolchain:** `aarch64-linux-gnu-gcc` (GCC 13+) and GNU `binutils` 2.42 (`aarch64-linux-gnu-ld`, `objcopy`, `nm`, `readelf`).
-- **Python 3.10+** with `capstone` installed (for zero-FP/SIMD instruction verification).
-- **Host C compiler (`cc`)** with ASan/UBSan support for standalone host unit tests.
-- **Fenestra SDK checkout:** Clone [WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra) at commit `67ca45f` (`v0.1.0-2-g67ca45f`).
-- **Decrypted Zf C 3.01 EG payload:** Required when regenerating EL1 cave payloads or verifying stock preimages via `--eg /path/to/zf-c301.eg.bin`.
+This repository contains no stock firmware, stream, digest suffix or other key material. The builder rejects any package/EG whose hash differs.
 
-> `--eg` takes a decrypted Zf C 3.01 EG payload that you extracted from your own firmware; no Nikon firmware is included here.
+## 2. Build the mod package (03.01.06)
 
----
-
-## 2. Building the 5 Video / Log / Anamorphic Modules
-
-Each of the 5 modules under `modules/` (`zf-prores`, `zf-prores-raw`, `zf-nraw`, `zf-log`, `zf-anamorphic`) shares `modules/common/` and builds through `suite_build.py`:
+From `tools/firmware/library/`:
 
 ```sh
-# 1. (Optional) Regenerate a module's EL1 cave payload header against your decrypted EG
-python3 modules/<id>/generate_payload.py --eg /path/to/zf-c301.eg.bin
-
-# 2. Build and run all 6 safety gates (relocations=0, entry_abi=1, zero FP/SIMD, cave zero-ness, preimages, ZF_FONT)
-python3 modules/common/suite_build.py \
-  modules/<id>/module.c \
-  --id <id> \
-  --fenestra /path/to/Fenestra \
-  --eg /path/to/zf-c301.eg.bin \
-  --output-dir build/<id>
+python3 build.py --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin --out out
 ```
 
-*(For `zf-anamorphic`, pass `modules/zf-anamorphic/zf_anamorphic.c` as the primary source.)*
+Writes `out/Z_f_0301.bin`, `out/zf-c301-mod-03.01.06.eg.bin`, `out/receipt.json` (`camera_tested: false`); `--out` must not exist. Reference: EG `69aa2e7132954d1f1fe57ba67238026a49c545f9a38e4be916ddb82af4556c16`, package `94e8e2fb660d840c988bdc2eb64903cde59e6a8248e86c64cc0e272929cf4851`. EG only: `python3 build.py --stock-eg eg2110_030100.bi --out out-eg`.
 
-### Running the Video Suite Unit Tests
-```sh
-python3 -m unittest discover -s modules/<id> -p "test_*.py" -v
-```
+## 3. Version rules and the way back
 
----
-
-## 3. Building the 6 Standalone Photo / Body Modules
-
-Each standalone module (`zf-topscreen`, `zf-burst`, `zf-crop`, `zf-battery`, `zf-overheat`, `zf-focus-spoof`) is completely self-contained under `modules/<id>/`:
+The camera installs only a version **above** the installed one. Default is `03.01.06`; `--version 03.01.06` reproduces the reference EG byte for byte. After installing a mod build the camera refuses anything lower, including Nikon's own 3.01 — so build the way back **before** flashing any mod build:
 
 ```sh
-# 1. Verify stock pins / generate payload (where applicable)
-python3 modules/<id>/tools/verify_pins.py --eg /path/to/zf-c301.eg.bin
-
-# 2. Copy into your Fenestra SDK checkout and compile to <id>.wlm
-mkdir -p /path/to/Fenestra/modules/<id>
-cp -R modules/<id>/src/* /path/to/Fenestra/modules/<id>/
-python3 /path/to/Fenestra/host/build_sdk_module.py \
-  /path/to/Fenestra/modules/<id>/module.c \
-  --id <id> \
-  --target zf-c301 \
-  --optimize s \
-  --output-dir build/<id>
+python3 build.py --restore-stock --version 03.01.07 --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin --out restore
 ```
 
-### Running Host Unit Tests (No Camera or Emulator Required)
+This gives stock firmware at 03.01.07 acceptable over 03.01.06 (reference package `b2dae73f03fe4a98f7abc15afdd5fe6138ef90f73b34c4734554c159a4492bf4`). Not tried on a camera. Keep this file before any flash decision.
+
+## 4. Verify and test
+
 ```sh
-cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
-  -Imodules/<id>/src modules/<id>/tests/test_*.c -o /tmp/test_<id> && /tmp/test_<id>
+python3 verify.py --stock-eg eg2110_030100.bi --image out/zf-c301-mod-03.01.06.eg.bin --package out/Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin
+ZF_STOCK_EG=eg2110_030100.bi ZF_STOCK_PACKAGE=Z_f_0301.bin ZF_STREAM=zf-body-stream.bin ZF_K8=zf-digest-suffix.bin python3 tests/test_library.py
 ```
 
----
+`verify.py` is independent (does not use `build.py`'s applier): every changed byte claimed exactly once, none missing, CRC residue 0, package digest and carried image checked. Optional `ZF_V2_EG` proves packaging against a known Fenestra v2 image. Current status: `verify.py` PASS, unit tests OK.
 
-## 4. Mandatory Build Verification Gates
+## 5. Maintainer path: regenerating features (numpy)
 
-Every `.wlm` release asset in `zf-mods` must pass all 6 checks before staging:
+`build.py`/`verify.py` never need numpy; only `maint/extract.py` does. Use a venv: `python3 -m venv .venv && .venv/bin/pip install numpy`, then `.venv/bin/python maint/extract.py --zf-fw <tree> --reference <new merge8 EG>` regenerates `features/*.json` + `library.json` from a reference image and the development history. See [How it works](how-it-works.md).
 
-1. **Module ID & filename:** `1 <= len(id) <= 15`, `[a-z0-9-]` only, zero banned Zf UI font glyphs.
-2. **ABI & Relocations:** `entry_abi == 1`, `preflight.relocations == 0`.
-3. **Zero FP/SIMD:** Capstone disassembly of every instruction in both EL0 `module.elf` and EL1 cave binaries confirms zero floating-point/NEON instructions.
-4. **Disjoint Zero Cave:** Declared DRAM cave slice is page-aligned, non-overlapping with all other modules, and 100% zero in stock Zf C 3.01.
-5. **Preimage & Segment Safety:** Every `.text` (`0x40200000..0x41646FFF`) and `.data` (`0x0A02808000..0x0A02BC5FFF`) patch matches stock Zf C 3.01 with zero writes to XIP `.rodata` or the RTOS RO-guard (`0x0A02BC6000..0x0A02BC9000`).
-6. **UI Glyph & Wire Contract:** Zero banned glyphs in UI strings; every `FX_UI_PUT` sets `abi = FX_PLATFORM_ABI` and `bytes = sizeof(FxUiControl)`.
+## 6. Card staging safety
+
+Staging is separate from installation, and staging is **not** installation evidence: (1) back up the card's existing `FENESTRA` privately, preserve unrelated directories; (2) copy with `COPYFILE_DISABLE=1 cp -X`, remove AppleDouble (`._*`) files; (3) hash-verify source and on-card SHA-256, `sync`, eject. `out/Z_f_0301.bin` goes in the card root, separate from `.wlm` modules in `FENESTRA/`. Flashing needs a separate explicit decision and recovery plan — read [Recovery](RECOVERY.md) and [Known limits](known-limits.md) first.
+
+## 7. Historical toolkit route (superseded)
+
+`toolkit/patch.py` presets (e.g. `fenestra-v2-compose-final`, EG `03.01.02`) remain in the tree as the historical research route. They are not the current default and do not build 03.01.06.

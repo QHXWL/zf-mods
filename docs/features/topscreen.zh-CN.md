@@ -1,23 +1,39 @@
 <p align="right"><a href="topscreen.md">English</a> | <b>简体中文</b></p>
 
-# `zf-topscreen` — 肩屏自定义显示（电量 % / 连拍速度 / 剩余张数）
+# `zf-topscreen` — 顶屏（卡模块）
+
+> **非固件。** `zf-topscreen` 是 Fenestra `.wlm` **卡模块**。
+> 它未烘入 03.01.06（B-HWFIX2-r1）固件包，在
+> `tools/firmware/library/`（00–32）中无功能 id。
+> 它不来自固件菜单项；经 Fenestra 从卡加载。
 
 - **模块文件：** `FENESTRA/zf-topscreen.wlm`（`id = zf-topscreen`）
-- **DRAM 空洞：** `0x4127E000..0x4127EFFF`（`4 KiB`）
+- **源码：** 本仓 `modules/zf-topscreen/`
+- **DRAM cave：** `0x4127E000..0x4127EFFF`（`4 KiB`）
 - **持久化：** `/FENESTRA/zftb.sel`
-- **测试状态：** 🟢 **已在 Nikon Zf C 3.01 真机验证**（拍照/视频模式与开关机持久化）。
+- **状态：** 模块谱系内已在 Nikon Zf C 3.01 真机验证
+  （照片与影片模式、断电保持）。当前固件镜像上的读取
+  仍待硬件验证。
 
----
+## 模式（模块菜单 `Top display`）
 
-## 模式说明（`Top display` 菜单）
+取代 Zf 双位顶屏段码显示（通常为光圈），不改变后屏
+LCD、EVF 或 HDMI：
 
-仅替换机身顶部两位数码管肩屏（原厂显示光圈），不改动后屏 LCD、EVF 或 HDMI 输出：
-
-| 模式 | 肩屏显示内容 | 示例 |
+| 模式 | 顶屏显示 | 示例 |
 |---|---|---|
-| `Battery %` *（默认）* | 电池电量百分比（`FL` = 100%） | `84`、`FL` |
-| `Burst speed` | 当前释放模式连拍帧率；自拍倒计时闪烁显示 | `7.8`、`14`、`30` |
-| `Shots left (K)` | 卡内剩余可拍张数（千张）；半按快门时显示缓存余量 | `1.2`、`12`、`43` |
-| `Aperture (stock)` | 恢复原厂光圈显示 | `5.6` |
+| `Battery %`（默认） | 电量百分比（`FL` = 100%） | `84`、`FL` |
+| `Burst speed` | 当前释放模式 fps；自拍定时闪烁 | `7.8`、`14`、`30` |
+| `Shots left (K)` | 剩余张数（千）；半按时缓冲数 | `1.2`、`12`、`43` |
+| `Aperture (stock)` | 原厂光圈读数 | `5.6` |
 
-<p align="center"><img src="../images/zf-top-display-84.webp" width="320" alt="Nikon Zf 肩屏显示 84（zf-topscreen）"></p>
+<p align="center"><img src="../images/zf-top-display-84.webp" width="320" alt="使用 zf-topscreen 的 Nikon Zf 顶屏显示 84"></p>
+
+## 与固件的交互注记
+
+- 后屏 LCD/EVF/HDMI 电量百分比在 03.01.06 中为固件原生
+  （见 [battery.md](battery.md)）；本模块仅驱动顶屏段码。
+- 连拍速度读取：固件 C15/C30 载体 byte 为 0/1/2
+  （C15：15/20/25 fps，C30：30/25/20 fps）。任何
+  byte==1-only（20/25 fps）读数解码均已过期；依赖模块
+  读数前先对照 [burst.md](burst.md)。

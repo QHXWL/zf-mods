@@ -1,55 +1,89 @@
-<p align="right"><a href="how-it-works.md">English</a> | <b>简体中文</b></p>
+<p align="right"><a href="how-it-works.md"><b>English</b></a> | 简体中文</p>
 
 # `zf-mods` 工作原理
 
-`zf-mods` 中的全部 11 个模块均为面向 **Nikon Zf（固件 C 3.01）** 的存储卡加载 [Fenestra](https://github.com/WonderLantern/Fenestra)（`.wlm`）模块。所有模块均**不修改**相机闪存中的固件镜像：开机时从 exFAT 存储卡的 `FENESTRA/<id>.wlm` 加载，校验原厂指令与指针特征码，将运行时代码注入未使用的 DRAM 空洞，禁用或拔卡后即完全恢复原厂行为。
+当前构建（03.01.06，B-HWFIX2-r1）是一个直接应用到你 stock 固件上的
+feature library：`tools/firmware/library/build.py` 从你的
+`eg2110_030100.bi` 写出一个 modded EG，然后打包。24 个 feature 文件、
+一次构建、全部 feature——features 共享菜单/表格，不能单独挑选。
 
----
+## 1. Feature records 与 ops 模型（`zflib`）
 
-## 1. 运行时内存架构与安全机制
+每个 `features/NN-*.json` 文件包含若干 records
+`[address, length, stock-hash, operations]`。Operations（`zflib.apply_ops`）：
 
-在 Nikon Zf C 3.01 上，主 RTOS 的 `.text`（`0x40200000..0x41646FFF`）在冷启动时复制到 DRAM 并以只读可执行（`AP=RO, PXN=0`）方式映射；`.rodata`（`0x41647000+`）保留在 SPI-NOR 闪存中只读执行；`.data`（`0x0A02808000..0x0A02BC5FFF`）为可写 DRAM。
+| Op | 含义 |
+| --- | --- |
+| `c` | 从用户 stock 固件某 stock offset 拷贝 `n` 字节 |
+| `l` | literal 字节（本项目代码/表格，以 hex 存储） |
+| `z` | `n` 个零字节 |
+| `k` | keep stock（`n` 字节保持不变） |
 
-- **免刷机 DRAM 补丁：** 每个模块通过 `AT S1E1R` 将目标 `.text` 虚拟地址转换为可写的线性 DRAM 物理别名（`0x0A15xxxxxx+`），写入前逐字校验原厂指令，随后执行 D-cache 清理与 I-cache 失效。
-- **不写入 XIP `.rodata` 与 RO 保护页：** 共享只读 ROM 表（菜单、`i` 菜单控件、PTP 映射）在 DRAM 中一次性克隆并通过 `.text`/`.data` 引用重定向；绝不写入 RTOS MMU RO 保护区（`0x0A02BC6000..0x0A02BC9000`）。
-- **零浮点/SIMD 与零重定位：** 所有 EL0 模块和 EL1 代码空洞均使用 `-mgeneral-regs-only -mstrict-align -fpie` 编译，并经 Capstone 逐条反汇编校验，确保 `relocations = 0`、`entry_abi = 1` 且不含任何 FP/SIMD 指令。
-- **空闲门控与持久化：** 模块等待 `MOVIE_WORK == 0 && CAPTURE_WORK == 0` 后再安装补丁，用户选项通过 `/FENESTRA/<4字符>.sel` 原子保存（N-RAW 画质档位同时通过 SNOR `0x02000E25` 持久化）。
+**One writer per byte（每字节单写者）。** `apply_feature` 拒绝 stock
+preimage hash 不符的 record，也拒绝任何已被其他 record 声明过的字节
+（`written[]` bitmap）。因此文件顺序不改变结果，`verify.py` 独立复查：
+与 stock 不同的每个字节恰被声明一次、无声明字节缺失。
 
----
+**Stock-copy-only。** 在 stock 中已存在的字节存为 `c`（拷贝）或 `k`
+（保留），从不存储 stock 字节本身。Library 不含任何 stock Zf 固件数据；
+构建时从用户文件拷贝。（Literal 字节多为本项目代码；少数与 Z6III/ZR
+donor 代码/表格及 Nikon 字形美术一致——见 library README。）
 
-## 2. 互不重叠的 DRAM 空洞映射与多模块协同
+## 2. EG 地址映射
 
-全部 11 个模块使用严格分离的 DRAM 空洞区间，可按任意组合、任意发现顺序同时加载：
+Records 以虚拟地址寻址 EG（`zflib.off`/`va`）：
 
-| DRAM 空洞范围 | 大小 | 所属模块 | 说明 |
-|---|---:|---|---|
-| `0x41267000..0x4126BFFF` | `20 KiB` | `zf-burst` | 高速 RAW 连拍与预拍摄（含 `0x41274000..0x41276FFF` 空洞 B） |
-| `0x4127C000..0x4127CFFF` | `4 KiB` | `zf-battery` | 实时取景 / EVF / HDMI 电量百分比 HUD 预渲染桩 |
-| `0x4127E000..0x4127EFFF` | `4 KiB` | `zf-topscreen` | 肩屏自定义显示（电量 % / 连拍速度 / 剩余张数） |
-| `0x41280000..0x4128BFFF` | `48 KiB` | `zf-crop` | APS-H（`HX`）、M43（`MX`）、CX（`CX`）静态裁切模式 |
-| `0x4128C000..0x4128FFFF` | `16 KiB` | 共享 `ZfVidHub` | 克隆的共享视频菜单 / `i` 菜单 / PTP 表 + 有序回放分发器 |
-| `0x41290000..0x41293FFF` | `16 KiB` | 共享 `zf_raw_og_common` | 共享 RAW + 4K/6K Open Gate 传感器/ISP/后端/回放管线（`zf-nraw` 与 `zf-prores-raw` 共用） |
-| `0x41294000..0x41296FFF` | `12 KiB` | `zf-prores` | ProRes 422 四档压缩、9 种原生模式、录制锁档 |
-| `0x41297000..0x4129EFFF` | `32 KiB` | `zf-prores-raw` | ProRes RAW（`aprn`/`aprh`）、9 种原生模式含 4K 3:2 Open Gate |
-| `0x4129F000..0x412BDFFF` | `124 KiB` | `zf-nraw` | 15 种同屏 N-RAW 模式（6K OG、6K 16:9、4K OG、4K FX/DX）+ 原生 4 档画质子页 `0x4D` |
-| `0x412BE000..0x412C7FFF` | `40 KiB` | `zf-log` | 统一 S-Log3 & Log3G10 ISP 管线 + 视图辅助 + 逐片回放 + 图标 |
-| `0x412C8000..0x412CBFFF` | `16 KiB` | `zf-anamorphic` | 1.25x–2.00x 变形宽银幕反挤压（16:9 + 3:2 Open Gate）+ 可选 SAR 标签 |
-| *（无 DRAM 空洞）* | `0 B` | `zf-overheat`、`zf-focus-spoof` | 仅修补 DRAM 温控阈值表 / 两条实时取景帧率档位指令 |
+- Code/XIP：VA < `0xA0000000` 时 `offset = VA - 0x40160000`。
+- Data/DRAM：`offset = VA - 0x9FE091000`（例如 VA `0x0A02808000` ↔ offset `0x4777000`）。
 
-### 共享中枢与动态 `B` 链
-- **`ZfVidHub`（`0x4128C000`）：** 由最先启动的视频/Log/变形模块通过无活锁 5 方 Burns-Lamport 锁初始化一次，在 DRAM 中克隆 18 张共享 ROM 表使各编码模块互不干扰，按当前在线模块确定性重建 PTP `0xD0A0`，并托管有序回放入口（`0x40714EF4`、`0x407E94B8`），确保无论加载顺序如何，**3:2 Open Gate 始终先于变形反挤压执行**。
-- **动态 `B` 链（`0x40338EE8`、`0x40338A1C`、`0x40338AEC`）：** 通过 `ZfVidHub` 中的 Burns-Lamport 锁串行化安装，使 `zf-nraw`、`zf-prores-raw`、`zf-prores`、`zf-log`、`zf-crop` 与 `zf-burst` 的自定义文本/PNG 图标表按任意顺序安全拼接；禁用模块时保持链路透传，不影响下游模块。
+新增代码位于 `0x40A00000` 以下的 Window-2 caves。B-HWFIX2-r1 静态审计
+检查的不变式：cave 代码对只读范围（XIP code range 与 RO-guard window
+`0x0A02BC6000..0x0A02BC9000`）0 次 store；`.wlm` range 0 字节变化；
+code patches 中 0 个 unsane `adrp` words。Battery HUD 现为原生固件代码
+（`22-battery`），不再是卡模块。
 
----
+## 3. 构建、版本与 CRC sealing
 
-## 3. 为何 `zf-log` 与 `zf-anamorphic` 采用独立模块设计
+`build_eg` 校验 stock EG SHA-256、按 `library.json` 校验每个 feature
+文件的 hash、应用全部 features，然后 sealing：
 
-在架构设计阶段，我们对比了将 Log 曲线（`Log3G10`/`S-Log3`）与变形宽银幕反挤压内置到各编码模块，还是作为独立 `.wlm` 模块并通过 `ZfVidHub` 协同：
+- Version：`Ver.03.01.06` 写入三个 file offsets
+  （`0x14EAA8C`、`0x4A9A5B2`、`0x4B7A588`）；任何 feature 不得写入它们。
+- CRC：CRC-16/XMODEM 写入 image 最后 2 字节；残差必须为 0。
 
-- **`zf-log.wlm`（独立模块 + 统一视图辅助）：**
-  - 尼康的 ISP 色彩管线（`M1`、`RGB_LUT1`、`NLG_GAMMA`、`M2`、`CPXS`）、视图辅助（`0x402D9FE4`/`0x402DA23C`）、`NCTG` 元数据写入器以及 QuickTime `udta/meta` 钩子与 `zf-prores`、`zf-prores-raw`、`zf-nraw` **零冲突**。
-  - 保持独立后，用户既可以仅在原厂 H.265 下使用 Log3G10/S-Log3（无需加载 RAW/ProRes 模块），也可以在 N-RAW / ProRes 下保留原厂 N-Log；同时加载时自动覆盖全部 4 种编码。
-  - 将视图辅助与逐片回放整合进同一个 `zf-log.wlm`，避免色彩曲线与监听 LUT 失配。
-- **`zf-anamorphic.wlm`（独立模块 + `ZfVidHub` 协同）：**
-  - 11 组反挤压钩子中有 9 组完全独占视口/AF/触控缩放，仅 2 处回放入口（`0x40714EF4`、`0x407E94B8`）由 `ZfVidHub` 有序仲裁。
-  - 运行时读取 `ZfVidHub.hdr.og_kind`，与 `zf-nraw` 或 `zf-prores-raw` 搭配时自动计算 **3:2 Open Gate x 变形倍率**，单独使用时也适用于原厂 H.265/H.264，空洞仅占 `3.3 KiB`。
+## 4. 打包（`package.py`）
+
+Update file 从用户 package 重新构建，从不使用存储的字节：
+
+1. 校验 package size/SHA-256；用用户 XOR stream 解码 body
+   （`--stream` 仅路径传入），校验 `0x240` 处 `SHA1(body + k8) == digest`
+   （`--k8` 为 8 字节 digest suffix）。
+2. 在 body offset `0x8E0D4` 换入 EG；`0x70` 处重标 `eg2110_030106.bi`；
+   写入 body CRC 并清零 tail。
+3. 重新计算 digest `SHA1(body + k8)`（`0x240` 处 20 字节）及其后
+   12 字节的 LCG-derived tail，用 stream 重新 XOR，并前置原 header。
+   全过程不打印、不存储密钥材料。
+
+## 5. Maintainer 流程：提取 features
+
+代码在上游开发与测试（merge8 lanes、emulator），随后由
+`maint/extract.py` 冻结进 library（numpy；maintainer-only，用 venv——见
+[构建](building.zh-CN.md)）：
+
+1. 读取 reference EG 与构建历史（`patches.json`）。
+2. 把每个不同字节分配给恰好一个 feature——历史中的 last writer
+   （range-based，按 log order）。
+3. 用 `find_copies`/`encode` 编码每个 record：stock 中存在的 runs 存为
+   `c` copies，相同 runs 存 `k`，zero runs 存 `z`，其余存 `l`。
+4. 重新生成 `features/*.json` + `library.json`；然后跑 `verify.py` + tests。
+
+已知偏差：988 个 `.text` records 仍为 split-word（padding 被邻近
+feature 字节阻挡）。构建输出逐字节一致，不受影响；留作将来 minimality
+pass 处理。
+
+## 6. 验证不能证明什么
+
+`verify.py` 只证明字节记账。Static audits 证明字节确在 patches 声称的
+位置。QEMU 证明 emulator 上的 boot/menu 行为。这些都不能证明录制、
+sensor timing、card bandwidth、camera update admission 或安装——那需要
+exact artifact 在真实硬件上验证。

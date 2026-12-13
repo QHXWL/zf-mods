@@ -1,37 +1,46 @@
 <p align="right"><a href="nraw.md">English</a> | <b>简体中文</b></p>
 
-# `zf-nraw` — 12-bit N-RAW（`.NEV`）、4K/6K Open Gate 与四档画质
+# N-RAW 6K 与 4K
 
-- **模块文件：** `FENESTRA/zf-nraw.wlm`（`id = zf-nraw`）
-- **DRAM 空洞：** `0x4129F000..0x412BDFFF`（`124 KiB`，另共用 `ZfVidHub` `0x4128C000` 与 `zf_raw_og_common` `0x41290000`）
-- **持久化：** 原生 SNOR 载体 `0x02000E25` + `/FENESTRA/zfnr.sel`
-- **测试状态：** 🟡 模拟器已验证（`zf-qemu`，10/10 项单元测试通过）。*底层 4.0K FX/DX 与 4K 3:2 Open Gate 管线源自此前真机测试方案；6K 3:2 Open Gate、6K 16:9 以及独立 `.wlm` 运行时封装尚待真机验证。*
+- **库功能：** `11-nraw` "N-RAW 6K and 4K"、`12-open-gate`
+  "Open gate rows, preview, playback and badges"
+- **固件：** 03.01.06（B-HWFIX2-r1），候选 SHA-256 `69aa2e71…c16`
+- **状态：** 已在固件中实现（lane 1–2）。静态验证通过；
+  真机录制仍待验证。完整 Open Gate/DX 行表见
+  [opengate-dx.md](opengate-dx.md)。
 
----
+<p align="center"><img src="../images/nraw-opengate-frame-size.png" width="460" alt="N-RAW Open Gate 画幅菜单"></p>
 
-## 1. 同屏 15 种原生模式（无需插件切换画幅）
+## 03.01.06 模式
 
-全部 5 组 N-RAW 分辨率/画幅系列同时出现在尼康原生 **视频文件类型**、**画面尺寸/帧频**、**15 格 `i` 菜单（`0xAD`）**、**DISP 信息栏** 与 **PTP `0xD0A0`** 中：
+- **6K Open Gate（3:2）：** jt5 modes 11/13、OGKIND 保持、
+  TENC Slot-6 高 `0xFC8`。有效 `6048x4032`，编码 `6060x4040`。
+- **6K 16:9：** 有效 `6048x3402`，编码 `6060x3410`。
+- **4K Open Gate（3:2）：** 有效 `4032x2688`，编码 `4040x2692`。
+- **4.0K FX 16:9：** 有效 `4032x2268`，编码 `4040x2276`。
+- **4.0K DX 16:9：** 有效 `3984x2240`，编码 `3996x2248`
+  （原厂边距 `{6,4,6,4}` — 已验证，非 `{8,8,8,8}`）。
+- 上述 6K 与 4K 行速率均为 30p/25p/24p。DX 3984x2240
+  60/50p 标签（tid `0x6153/0x6154`）以 desc 3017/3018
+  存在；见 opengate-dx.md。
 
-| 菜单行 | `E53` | 分辨率（有效 / 编码） | 帧率 | 画质档位（`bpp`） | 验证状态 |
-|---|---|---|---|---|---|
-| `0x300B..0x300D` | `2` | **6K 3:2 Open Gate**（`6048x4032` / `6060x4040`） | 30p, 25p, 24p | High **`2.5`（限幅）** / Fine `2.0` / Normal `1.5` / Basic `1.0` | 模拟器已验证 |
-| `0x300E..0x3010` | `6` | **6K 16:9**（`6048x3402` / `6060x3410`） | 30p, 25p, 24p | High **`3.0`（不限幅）** / Fine `2.0` / Normal `1.5` / Basic `1.0` | 模拟器已验证 |
-| `0x3011..0x3013` | `3` | **4K 3:2 Open Gate**（`4032x2688` / `4040x2692`） | 30p, 25p, 24p | High `3.0` / Fine `2.0` / Normal `1.5` / Basic `1.0` | 管线源自真机；`.wlm` 模拟器已验证 |
-| `0x3014..0x3016` | `4` | **4.0K FX 16:9**（`4032x2268` / `4040x2276`） | 30p, 25p, 24p | High `3.0` / Fine `2.0` / Normal `1.5` / Basic `1.0` | 管线源自真机；`.wlm` 模拟器已验证 |
-| `0x3019..0x301B` | `5` | **4.0K DX 16:9**（`3984x2240` / `3996x2248`） | 30p, 25p, 24p | High `3.0` / Fine `2.0` / Normal `1.5` / Basic `1.0` | 管线源自真机；`.wlm` 模拟器已验证 |
+## DX Open Gate（DX32）— 新增行
 
----
+- DX32 模式行在 86 行 `MODE_TAB`（`0x40954000`）中
+  （N-RAW tid `0x615A..0x615C`，标签 `[DX 3:2] 3984x2656`）。
+- DX32 后端：size `0xA0F000` × 59 ring、TENC Slot-7 高 2664、
+  TDEC 接受 `(3996,2664)`、scaler 2656、PBKIND/PBCLASS。
+- 画幅解锁与 kind-9 carrier 锁存经 jt5 于 `0x40928024`
+  （无原厂 carrier writer — 扫描已证）。
 
-## 2. 原生四档视频画质菜单（子页 `0x4D`）
+## 录制注意事项
 
-- 仅当 **视频文件类型 == N-RAW（6）** 时在尼康视频拍摄菜单中原生显示（`视频品质 (N-RAW)`，行 `0x3030`），在 H.265、H.264、ProRes 422 与 ProRes RAW 下自动隐藏。
-- 提供 **High**、**Fine**、**Normal**、**Basic** 四档及 `HIGH` / `FINE` / `NORM` / `BASC` 摘要徽标，与 Fenestra 菜单及 `/FENESTRA/zfnr.sel` 实时同步。
-- **6K 3:2 Open Gate（`E53=2`）** 的 High 档限幅至 `2.5 bpp`（`7,651,840 B`），确保安全落在 `7,762,432 B` 的 IMBS `0x4F` 帧槽内；**6K 16:9（`E53=6`）** 的 High 档保持 `3.0 bpp` 不限幅（`7,750,656 B`）。
-
----
-
-## 3. 图标、色调模式与多模块协同
-
-- **图标：** 复用机身内置 N-RAW 文件类型图标（`0x15D1`/`0x15D2`），并通过 `B` 链化的 `0x40338A1C`/`0x40338AEC` 挂载 72 个自定义 PNG 图标（`0x7150..0x7197`）。
-- **协同：** 与 `zf-prores-raw` 幂等共用 `zf_raw_og_common`；与 `zf-log` 协同（色调模式行 `0x3002`，12-bit `.NEV` 保留 `NCTG 0x26=2` 以兼容后期软件，8-bit `.MP4` 代理写入 Log3G10/S-Log3）；通过 `ZfVidHub` 发布 `og_kind`（`3`/`6`），使 `zf-anamorphic` 在实时取景与回放中自动匹配 3:2 Open Gate 变形比例。
+- **DX32 hw196 窗口未验证**（表驱动消费者未定位）。
+  DX Open Gate 录制几何为本页主要硬件风险；勿以菜单行
+  作为拍摄证明。
+- FHD Open Gate 行已**移除**（无有界 Type-14 后端）。
+- 画质档位（High/Fine/Normal/Basic）经原生 Video quality
+  行选择；模块时代 2.5/3.0 bpp clamp 注记为历史模块
+  文档，此处不重申。
+- 交叉链接：[opengate-dx.md](opengate-dx.md) 为规范行表；
+  本页不重复其内容。
