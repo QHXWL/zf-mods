@@ -4,31 +4,29 @@
 
 - **Library feature:** `16-image-area` — "Image areas, crops and DX"
   (`tools/firmware/library/`)
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
-- **Status:** Menu/Live View implemented (lane 2). Static-verified.
-  Still capture geometry for the new 4:3 row is **not** implemented
-  (see Limitation).
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
+- **Status:** Menu, Live View, and full `4:3` (`slot 5`) photo-gated
+  still capture geometry implemented (lane 2). Static- and
+  witness-verified; physical camera capture validation is pending.
 
-## Eight still modes
+## Eight still modes & custom icon suite (`0x7110..0x711B`)
 
-Photo menu page 43 now lists eight rows, in this order:
+Photo menu page 43 and the native 8-box `i`-Menu / Fn / Quick Action picker (`0x0626` / `0x066C`) list eight still rows in this order:
 
 `[0,3,1,5,8,4,2,6]` = FX, APS-H, DX, 4:3, 1:1, 16:9, 2.39:1, 65:24.
 
-- APS-H row: tid `0x9100`, icon `0x7110`, item `0x2B17`.
-- 4:3 row: tid `0x9103` (`4:3 (32×24)`), icon `0x7116`, item `0x2B1D`.
-- APS-H screen `0x0626` and 4:3 screen `0x066C` are restored
-  (stock descs verified `count=8`, eight widgets each).
-- M43/`MX` and CX/`CX` module-era areas are **not** in this firmware;
-  do not load the standalone `zf-crop.wlm` alongside it.
+- **APS-H (`slot 3`):** tid `0x9100`, item `0x2B17`, custom `HX` icons restored from `zf-crop` (`0x7110` `36×36` menu, `0x7113` `36×32` LV/i-Menu, `0x7118` `28×28` playback).
+- **4:3 (`slot 5`, photo-gated):** tid `0x9103` (`4:3 (32×24)`), item `0x2B1D`, custom vertical-pillarbox `4:3` icons (`0x7116` `36×36` menu, `0x7117` `36×32` LV/i-Menu, `0x711B` `28×28` playback with symmetrically centered `4:3` glyphs).
+- **2.39:1 (`slot 2`) & 65:24 (`slot 6`):** custom horizontal-letterbox `2.39` (`0x7111`, `0x7114`, `0x7119`) and `65` (`0x7112`, `0x7115`, `0x711A`) icons; Still Photo Playback jump table (`0x42A33088`) wired for `[2, 3, 5, 7]` while Video Playback (`0x42A33018`) stays stock.
+- M43/`MX` and CX/`CX` module-era areas are **not** in this firmware; do not load the standalone `zf-crop.wlm` alongside it.
 
-## Live View lockup fixes (summary)
+## Z8-aligned 7-class Live View & EVF pipeline
 
-- `LV_MODE_MAP` / AF tables / bitmasks widened at six sites
-  (`0x75→0x7F`, `0xEA→0xFE`; the prompt's `0xFF/0x1FF` was rejected
-  on bit evidence).
-- BADA validator zeroing, BADCF0 tuples, ISP K0/K78 alignment,
-  `EVF_LV_SIZE` hooks, and slot-5 photo gates (`0x00001F8C`).
+- Stock Zf `1:1` (`class 4`) and `16:9` (`class 1`) architecture extended to Z8 `z8area`'s 7-class model (`0=3:2, 1=16:9, 2=5:4, 3=4:3, 4=1:1, 5=2.39:1, 6=65:24`):
+  - `window_leaf` (`0x41147968`) populates `class 3` (`910×682` LCD, `1136×852` EVF) and adds `class 5` (`1024×428` LCD, `1280×536` EVF) and `class 6` (`1024×378` LCD, `1280×472` EVF), enabling instant runtime `DISP1` transitions and non-black EVF Live View on `2.39:1` and `65:24`.
+  - Five preview class tables, three preview JPEG capacity tables, ratio classifier `0x41024598`, and `(class - 1) < 6` clamps widened cleanly; `AREA_CLASS` and `BLACKOUT` photo-gated for `slot 5 → class 3`, `slot 2 → class 5`, `slot 6 → class 6`; `BADA00` entries clone stock `16:9` (`(2,2,0,0)`) and `1:1` (`(1,1,0,0)`).
+  - `LV_MODE_MAP` / AF tables / bitmasks widened at six sites (`0x75→0x7F`, `0xEA→0xFE`), `BADCF0` tuples, ISP `K0`/`K78` alignment, and `EVF_LV_SIZE` hooks verified across LCD + EVF in QEMU (`0` exceptions).
 
 ## Auto DX crop — strict semantics
 
@@ -39,9 +37,13 @@ Photo menu page 43 now lists eight rows, in this order:
 - `Auto DX = Off` suppresses **only** DX-lens forcing. It does not
   create a general crop override for other lens/area paths.
 
-## Limitation
+## 4:3 still capture geometry (slot 5)
 
-> **4:3 capture geometry stays Movie-DX.** The 4:3 row is menu/LV/AF
-> only; slot-5 capture sizing/ISP still emit Movie-DX geometry
-> (3984×2240). Do not QA this row by output file dimensions yet.
-> This is the top hardware-QA risk for this page.
+- Full `4:3` (`slot 5`) photo-gated still capture geometry is now
+  implemented: `5376×4032` L / `4032×3024` M / `2688×2016` S
+  JPEG/HEIF and `5392×4040` RAW.
+- Uses 0-diff witness-verified `ISP_K0[5]` / `ISP_S0[5]` / `K1_43` /
+  `S1_43` / `RAWOUT_43` tables gated on `DSID 0x00001F8C == 0`, so
+  Movie-DX in video mode stays 100% stock; the `lane2_lv5`
+  return-register bug was also fixed.
+- Hardware capture validation remains pending first physical test.

@@ -4,7 +4,8 @@
 
 - **Library feature:** `17-burst` — "Burst speeds and release modes"
   (`tools/firmware/library/`)
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
 - **Status:** Implemented in firmware (lane 3). Static-verified; QEMU
   boot/shutter gates pass. Cadence/render on a real camera are still owed.
 
@@ -22,7 +23,7 @@
   (0/1/2 = 15/20/25 fps), byte 1 selects C30 (0/1/2 = 30/25/20 fps);
   0/0 is stock.
 
-## Fixes in 03.01.06
+## Fixes in 03.01.01 / 03.01.00
 
 - **C15 25 fps halving fixed:** the `(byte0-1)<=1` path at `0x408D95A0`
   now resolves correctly instead of falling back to half speed.

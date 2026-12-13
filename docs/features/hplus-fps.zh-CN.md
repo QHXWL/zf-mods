@@ -5,7 +5,8 @@
 - **库功能：** `18-hplus-fps` — "H+ fps and RAW depth"
   （`tools/firmware/library/`；由 18-raw-depth 改名，
   历史保留）
-- **固件：** 03.01.06（B-HWFIX2-r1），候选 SHA-256 `69aa2e71…c16`
+- **固件：** 03.01.01 / 03.01.00 交替版（B-HWFIX3-r1），
+  参考 EG SHA-256 `5a138b27…376`
 - **状态：** 已在固件中实现（lane 3）。静态验证通过；
   QEMU 启动/快门门限通过。RSF 菜单路径由后验证的
   D02 尾部修复覆盖（见下），非 QEMU 菜单巡览。
@@ -33,7 +34,7 @@
 - **D02/p597 干净：** `0x409D825C` veneer 尾部原分支
   至自身 hook（p597/p789 无限循环）。后验证修复为
   重播 `sub sp,#0x80` 并分支至 `0x4051FAB8`；
-  候选已重建为 `69aa2e71…`。
+  随 `B-HWFIX3-r1`（`5a138b27…376`）延续。
 - **Bird/Airplane 图标：** p788 在 base 中已有 7 行
   含 Bird 与 Airplane 主体 — 无需修补。
 - **ExpComp 拨盘覆盖（D09）：** `0x40E9AC58` veneer 在

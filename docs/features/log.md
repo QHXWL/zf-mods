@@ -1,12 +1,13 @@
 <p align="right"><b>English</b> | <a href="log.zh-CN.md">简体中文</a></p>
 
-# Log curves, High ISO NR and black level
+# Log curves and High ISO NR
 
 - **Library features:** `15-log` "Log3G10 and S-Log3", `23-log-nr`
-  "High ISO NR in Log", `24-black-level` "Stills black level flicker fix"
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+  "High ISO NR in Log"
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
 - **Status:** Implemented in firmware (lane 6). Static-verified.
-  Colour rendering and the black-level register are hardware-owed.
+  Colour rendering is hardware-owed.
 
 <p align="center"><img src="../images/log3g10-tone-mode.png" width="460" alt="Log3G10 tone mode row"></p>
 
@@ -29,14 +30,6 @@
   (TDNR `f0306384…`, FIXED `228471ef…`, EXT `9778b6d6…`).
 - Derivation replaces Zf stock columns where ZR Log ≠ ZR SDR,
   reproducing the G12 dossier layout exactly. Not hardware-tested.
-
-## Black level (G13)
-
-- SPI packets: PKT header at `0x409C1000` (`0x08302881` FAST /
-  `0x01302881` SLOW), seven hooks including DISPATCH(4)-last order.
-- Menu: PT[0x633] "Stills black level" (tids `0x61A3/0x61A4`, items
-  `0x5B33/34`, DSID `0x06001E39`), plus CSM-d row `0x32C2` patched
-  in place.
-- **Unverified note:** IMX410 register `0x2830` is in a 12-bit SPI
-  address space (`&0xFFF = 0x0830` aliasing to be checked). The header
-  words are isolated for a one-word swap if hardware shows otherwise.
+- Z6III's `0x2830` black-level SPI register (`24-black-level`) is not
+  adapted in this release because it lies outside Zf IMX410's
+  `< 0x0A00` SPI register space.

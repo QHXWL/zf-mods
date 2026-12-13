@@ -2,7 +2,7 @@
  "id": "14-video-quality",
  "title": "Video quality and H.265 bitrate",
  "summary": "Quality menus and tiers per file type.",
- "history_groups": ["FTYPE", "HBRPAGE-r1", "K", "K-r1", "N", "N-H265-BITRATE-r6", "QUALITY-r1", "SEMI-r1", "hw2-14-video-quality", "starfix"],
+ "history_groups": ["FTYPE", "HBRPAGE-r1", "K", "K-r1", "N", "N-H265-BITRATE-r6", "QUALITY-r1", "SEMI-r1", "hw3-14-video-quality", "starfix"],
  "records": [
   ["0x40194011",2,"96a296d224f285c6",[["l","7a88"]]],
   ["0x40194014",2,"96a296d224f285c6",[["l","b07c"]]],
@@ -40,6 +40,7 @@
   ["0x40576c68",4,"aed987a026705614",[["l","16000014"]]],
   ["0x4057714c",4,"c4888aabd5496946",[["l","1f2003d5"]]],
   ["0x4057715c",4,"3a9feaf4b49e3cdb",[["l","1f000014"]]],
+  ["0x4057c9bc",4,"c29aae507a6cc469",[["l","35b4f117"]]],
   ["0x408d4900",6,"b0f66adc83641586",[["l","18b696421c00"]]],
   ["0x408d5000",3,"709e80c88487a241",[["l","c97a88"]]],
   ["0x408d5004",2,"96a296d224f285c6",[["l","a97c"]]],

@@ -3,7 +3,7 @@
 # `zf-overheat` — uniform 80 °C thermal limit (card module)
 
 > **Not firmware.** `zf-overheat` is a Fenestra `.wlm` **card module**.
-> It is not baked into the 03.01.06 (B-HWFIX2-r1) firmware package and
+> It is not baked into the 03.01.01 / 03.01.00 (B-HWFIX3-r1) firmware package and
 > has no `tools/firmware/library/` feature id (00–32). It does not come
 > from a firmware menu entry; it loads from the card via Fenestra.
 
@@ -13,7 +13,7 @@
   threshold table)
 - **Persistence:** `/FENESTRA/zfoh.sel`
 - **Status:** Emulator-verified & host-tested (real-camera testing
-  pending). These are module-lineage results, not 03.01.06 evidence.
+  pending). These are module-lineage results, not 03.01.01 / 03.01.00 evidence.
 
 ## Modes (`Overheat 80C` menu, module menu)
 
@@ -29,7 +29,7 @@ icon (`SZ >= 64.69 °C`), 30-second countdown, auto-shutdown, and the
 
 ## Scope
 
-- Separate from the 03.01.06 firmware package: thermal thresholds in
+- Separate from the 03.01.01 / 03.01.00 firmware package: thermal thresholds in
   that firmware are stock unless a card module changes them at runtime.
 - Raising a thermal ceiling changes shutdown behaviour. The table
   above is the module's documented behaviour, not a safety claim

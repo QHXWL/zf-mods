@@ -4,21 +4,24 @@
 
 - **Library features:** `10-video-core` "Open gate and ProRes video
   core", `12-open-gate` "Open gate rows, preview, playback and badges"
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
 - **Status:** Implemented in firmware (lane 1). Static-verified;
   recording on a real camera is still owed. Canonical Open Gate/DX
   row map: [opengate-dx.md](opengate-dx.md).
 
-## Modes in 03.01.06
+## Modes in 03.01.01 / 03.01.00
 
 - **4K 3:2 Open Gate:** `4032x2688` active / `4040x2692` coded,
-  30p/25p/24p. All seven `size_code=4` backend hooks implemented.
+  30p/25p/24p. All seven `size_code=4` backend hooks implemented;
+  `B-HWFIX3-r1` fixes ring size `0x24F8AC00`.
 - **4.0K FX 16:9:** `4032x2268` / `4040x2276`, 30p/25p/24p.
 - **4.0K DX 16:9:** `3984x2240` / `3996x2248`, 30p/25p/24p,
   stock margins `{6,4,6,4}`.
 - **DX32 Open Gate (`[DX 3:2] 3984x2656`, tids `0x6150..0x6152`):**
-  kind-9 gated backends, `0xA0F000` × 59 ring, rate rows in the
-  lane-1 cave. See the DX32 warning below.
+  kind-9 gated backends (AF family `w0` preserved; `0x06000E65` SNOR
+  video-boot deadlock fixed & cleared in stock modes), `0xA0F000` × 59
+  ring, rate rows in the lane-1 cave. See the DX32 warning below.
 
 ## Grades and caveats
 

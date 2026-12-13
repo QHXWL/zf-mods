@@ -3,7 +3,7 @@
 # `zf-topscreen` — 顶屏（卡模块）
 
 > **非固件。** `zf-topscreen` 是 Fenestra `.wlm` **卡模块**。
-> 它未烘入 03.01.06（B-HWFIX2-r1）固件包，在
+> 它未烘入 03.01.01 / 03.01.00（B-HWFIX3-r1）固件包，在
 > `tools/firmware/library/`（00–32）中无功能 id。
 > 它不来自固件菜单项；经 Fenestra 从卡加载。
 
@@ -31,7 +31,7 @@ LCD、EVF 或 HDMI：
 
 ## 与固件的交互注记
 
-- 后屏 LCD/EVF/HDMI 电量百分比在 03.01.06 中为固件原生
+- 后屏 LCD/EVF/HDMI 电量百分比在 03.01.01 / 03.01.00 中为固件原生
   （见 [battery.md](battery.md)）；本模块仅驱动顶屏段码。
 - 连拍速度读取：固件 C15/C30 载体 byte 为 0/1/2
   （C15：15/20/25 fps，C30：30/25/20 fps）。任何

@@ -3,7 +3,7 @@
 # `zf-focus-spoof` — Photo LV 60 Hz idle lock (card module)
 
 > **Not firmware.** `zf-focus-spoof` is a Fenestra `.wlm` **card module**.
-> It is not baked into the 03.01.06 (B-HWFIX2-r1) firmware package and
+> It is not baked into the 03.01.01 / 03.01.00 (B-HWFIX3-r1) firmware package and
 > has no `tools/firmware/library/` feature id (00–32). It does not come
 > from a firmware menu entry; it loads from the card via Fenestra.
 
@@ -13,7 +13,7 @@
   `mov w8, #6 -> mov w8, #4` sites at `0x40EEF7D0` and `0x40EEE570`)
 - **Persistence:** `/FENESTRA/zffs.sel`
 - **Status:** Emulator-verified & host-tested (real-camera testing
-  pending). These are module-lineage results, not 03.01.06 evidence.
+  pending). These are module-lineage results, not 03.01.01 / 03.01.00 evidence.
 
 ## Features (module behaviour)
 
@@ -36,7 +36,7 @@ power-save stage (`Act`/`Idle`/`Eco`), and `LENSPOSI` UART/DMA state
 
 ## Scope
 
-- Separate from the 03.01.06 firmware package. Do not load this
+- Separate from the 03.01.01 / 03.01.00 firmware package. Do not load this
   module and expect firmware-menu presence, or vice versa.
 - No claim is made here about Photo LV idle behaviour baked into
-  03.01.06 firmware.
+  03.01.01 / 03.01.00 firmware.

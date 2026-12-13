@@ -2,7 +2,7 @@
  "id": "15-log",
  "title": "Log3G10 and S-Log3",
  "summary": "Log types, tone modes, view assist and clip metadata.",
- "history_groups": ["HWFIX-LOG", "L", "LOG-r1", "LOG-r2", "LOG-r3", "LOG-r4-udta", "LOG-r5-badge", "LOGMETA-r1", "M", "R3D-r3", "R3DOFF-r1", "RECSTAMP-r1", "hw2-15-log"],
+ "history_groups": ["HWFIX-LOG", "L", "LOG-r1", "LOG-r2", "LOG-r3", "LOG-r4-udta", "LOG-r5-badge", "LOGMETA-r1", "M", "R3D-r3", "R3DOFF-r1", "RECSTAMP-r1", "hw3-15-log"],
  "records": [
   ["0x40197c70",3,"709e80c88487a241",[["l","d8aa3b"]]],
   ["0x40197c80",4,"df3f619804a92fdb",[["l","0d010000"]]],

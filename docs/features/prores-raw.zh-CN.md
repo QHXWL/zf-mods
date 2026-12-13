@@ -5,21 +5,24 @@
 - **库功能：** `10-video-core` "Open gate and ProRes video
   core"、`12-open-gate` "Open gate rows, preview, playback
   and badges"
-- **固件：** 03.01.06（B-HWFIX2-r1），候选 SHA-256 `69aa2e71…c16`
+- **固件：** 03.01.01 / 03.01.00 交替版（B-HWFIX3-r1），
+  参考 EG SHA-256 `5a138b27…376`
 - **状态：** 已在固件中实现（lane 1）。静态验证通过；
   真机录制仍待验证。规范 Open Gate/DX 行表：
   [opengate-dx.md](opengate-dx.md)。
 
-## 03.01.06 模式
+## 03.01.01 / 03.01.00 模式
 
 - **4K 3:2 Open Gate：** 有效 `4032x2688` / 编码 `4040x2692`，
-  30p/25p/24p。七个 `size_code=4` 后端 hook 全部实现。
+  30p/25p/24p。七个 `size_code=4` 后端 hook 全部实现；
+  `B-HWFIX3-r1` 修复 ring 尺寸 `0x24F8AC00`。
 - **4.0K FX 16:9：** `4032x2268` / `4040x2276`，30p/25p/24p。
 - **4.0K DX 16:9：** `3984x2240` / `3996x2248`，
   30p/25p/24p，原厂边距 `{6,4,6,4}`。
 - **DX32 Open Gate（`[DX 3:2] 3984x2656`，tid `0x6150..0x6152`）：**
-  kind-9 门控后端、`0xA0F000` × 59 ring、lane-1 cave 中
-  速率行。见下 DX32 警告。
+  kind-9 门控后端（保留 AF 族 `w0`；修复 `0x06000E65` SNOR
+  视频启动死锁并在原厂模式下清除）、`0xA0F000` × 59 ring、
+  lane-1 cave 中速率行。见下 DX32 警告。
 
 ## 档位与注意事项
 

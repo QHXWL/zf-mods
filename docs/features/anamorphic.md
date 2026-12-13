@@ -4,12 +4,13 @@
 
 - **Library feature:** `21-desqueeze` — "Anamorphic desqueeze"
   (`tools/firmware/library/`)
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
 - **Status:** Desqueeze fixes implemented in firmware (lane 6 F2:
   21-A/21-B/21-C). Static-verified; EVF/LCD/HDMI on a real camera
   are still owed.
 
-## Firmware fixes in 03.01.06
+## Firmware fixes in 03.01.01 / 03.01.00
 
 - **Coprime SAR pairs (21-A):** EXTENDED_SAR numerator map
   {125→5, 130→13, 133→133, 150→3, 160→8, 180→9, 200→2} and
@@ -34,7 +35,7 @@
   `ZfVidHub` ordering). That is a **separate module lineage**, not
   the firmware path above.
 - Do not assume module menu/persistence claims transfer to the
-  03.01.06 firmware, and do not load two desqueeze implementations
-  together without a hardware check.
+  03.01.01 / 03.01.00 firmware, and do not load two desqueeze
+  implementations together without a hardware check.
 
 <p align="center"><img src="../images/anamorphic-plugin-menu.png" width="460" alt="Anamorphic module menu (module lineage, not firmware)"></p>

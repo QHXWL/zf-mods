@@ -5,7 +5,8 @@
 - **Library features:** `12-open-gate` "Open gate rows, preview,
   playback and badges", `10-video-core` "Open gate and ProRes video
   core", `11-nraw` "N-RAW 6K and 4K"
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
 - **Status:** Implemented in firmware (lane 1, 232 patches).
   Static-verified. DX32 recording geometry is **UNVERIFIED** (below).
 
@@ -17,13 +18,15 @@
   ISP `0x40E41EA4` accepts `0xA00`. Full plan.aux/meta/ISP kind-8
   clones were skipped — record-start still carries hardware risk.
 - **ProRes RAW Open Gate:** `4032x2688`, all 7 `size_code=4`
-  backend hooks. See [prores-raw.md](prores-raw.md).
-- **N-RAW 6K:** jt5 modes 11/13 + OGKIND preservation, TENC Slot-6
-  heights `0xFC8`. See [nraw.md](nraw.md).
+  backend hooks, ring size `0x24F8AC00`. See [prores-raw.md](prores-raw.md).
+- **N-RAW 6K:** jt5 modes 10/12 restored (`11/13` fixed), OGKIND
+  preservation, stock 6K 16:9 latch guard, TENC Slot-6 heights `0xFC8`.
+  See [nraw.md](nraw.md).
 - **DX32 rows (86-row `MODE_TAB` @`0x40954000`, desc @`0x40955000`):**
   tids `0x6150..0x6152` `[DX 3:2] 3984x2656; 30/25/24p` (ProRes RAW),
   `0x615A..0x615C` (N-RAW DX32); `0x6153/0x6154` `[DX] 3984x2240;
-  60/50p`. Kind-9 latch at jt5 `0x40928024`.
+  60/50p`. Kind-9 latch at jt5 `0x40928024` (AF family `w0` preserved;
+  `0x06000E65` SNOR video-boot deadlock fixed & cleared in stock modes).
 - **N-RAW DX 60/50p:** the `0x6153/0x6154` DX 3984x2240 rows above;
   distinct from DX32 (`0x6150` range).
 

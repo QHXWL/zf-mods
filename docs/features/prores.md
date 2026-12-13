@@ -5,12 +5,13 @@
 - **Library features:** `13-prores` "ProRes grades and RAW stop",
   `10-video-core` "Open gate and ProRes video core",
   `14-video-quality` "Video quality and H.265 bitrate"
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
 - **Status:** Implemented in firmware (lanes 1–2). Static-verified;
   recording on a real camera is still owed. For Open Gate/DX rows see
   [opengate-dx.md](opengate-dx.md).
 
-## What is in 03.01.06
+## What is in 03.01.01 / 03.01.00
 
 - ProRes 422 (10-bit MOV) unlock with native Video file type row
   (`ft=4`, row `0x3034`), frame-size/rate, `i`-Menu `0xAC`,
@@ -23,7 +24,7 @@
 - Grades HQ / 422 / LT / Proxy are selected from the **native Video
   quality row**. The module-era Fenestra plugin-menu tier selector
   and its anchor-hold latch description are historical `.wlm`
-  documentation, not the 03.01.06 firmware path.
+  documentation, not the 03.01.01 / 03.01.00 firmware path.
 - Open Gate rows (3840×2560, `[3:2]` labels tids `0x6140/0x6148`)
   are covered canonically in [opengate-dx.md](opengate-dx.md);
   this page does not duplicate that row map.
@@ -35,6 +36,6 @@
   Type `0x11`, ISP `0x40E41EA4`). Full plan.aux/plan.meta/ISP-pipe
   kind-8 clones were skipped, so record-start still depends on
   stock plan geometry in places — **hardware risk**.
-- **FHD Open Gate rows are removed** in 03.01.06 (see opengate-dx.md).
+- **FHD Open Gate rows are removed** in 03.01.01 / 03.01.00 (see opengate-dx.md).
 - No firmware-menu claim is made for the standalone `zf-prores.wlm`
   module under `modules/`: that is a separate card module lineage.

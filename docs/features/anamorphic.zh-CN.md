@@ -4,12 +4,13 @@
 
 - **库功能：** `21-desqueeze` — "Anamorphic desqueeze"
   （`tools/firmware/library/`）
-- **固件：** 03.01.06（B-HWFIX2-r1），候选 SHA-256 `69aa2e71…c16`
+- **固件：** 03.01.01 / 03.01.00 交替版（B-HWFIX3-r1），
+  参考 EG SHA-256 `5a138b27…376`
 - **状态：** desqueeze 修复已在固件中实现（lane 6 F2：
   21-A/21-B/21-C）。静态验证通过；真机 EVF/LCD/HDMI
   仍待验证。
 
-## 03.01.06 固件修复
+## 03.01.01 / 03.01.00 固件修复
 
 - **互质 SAR 对（21-A）：** EXTENDED_SAR 分子映射
   {125→5, 130→13, 133→133, 150→3, 160→8, 180→9, 200→2}
@@ -31,7 +32,7 @@
   `modules/zf-anamorphic/`（Fenestra 菜单、
   `/FENESTRA/zfdq.sel`、`ZfVidHub` 排序）。那是**独立
   模块谱系**，非上述固件路径。
-- 不得将模块菜单/持久化主张移至 03.01.06 固件，
+- 不得将模块菜单/持久化主张移至 03.01.01 / 03.01.00 固件，
   未经硬件检查不得同时加载两套 desqueeze 实现。
 
 <p align="center"><img src="../images/anamorphic-plugin-menu.png" width="460" alt="变形模块菜单（模块谱系，非固件）"></p>

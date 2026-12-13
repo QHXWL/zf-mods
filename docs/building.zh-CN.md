@@ -2,19 +2,19 @@
 
 # 构建与主机测试
 
-当前版本：固件 **03.01.06**（B-HWFIX2-r1），由 zf-mods library 从你自己的 stock 文件构建。Library 构建（`tools/firmware/library/build.py`）是当前唯一构建路线。构建/验证/测试仅需 Python 3 标准库。
+当前版本：固件 **`03.01.01` / `03.01.00` 交替版本**（`B-HWFIX3-r1`），由 `zf-mods` library（`tools/firmware/library/build.py`）从你自己的 stock 文件构建。Library 构建是当前唯一构建路线。构建/验证/测试仅需 Python 3 标准库。
 
 ## 1. 输入（自备；仓库不含任何密钥材料）
 
 | 输入 | 标识 |
 | --- | --- |
-| Stock package `Z_f_0301.bin` | 107,820,261 B，SHA-256 `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| Stock EG `eg2110_030100.bi`（仅 EG 路线） | SHA-256 `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8` |
+| Stock package `Z_f_0301.bin` | `107,820,261 B`，SHA-256 `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
+| Stock EG `eg2110_030100.bi`（仅 EG 路线） | `79,144,343 B`，SHA-256 `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8` |
 | XOR stream（`--stream`）/ digest suffix（`--k8`，8 B） | 你的私有密钥材料，仅以 CLI 路径传入 |
 
 本仓库不包含 stock 固件、stream、digest suffix 或任何其他密钥材料。package/EG 哈希不符时构建器会拒绝。
 
-## 2. 构建 mod package（03.01.06）
+## 2. 构建 mod package（`03.01.01` / `03.01.00`）
 
 在 `tools/firmware/library/` 下运行：
 
@@ -22,22 +22,30 @@
 python3 build.py --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin --out out
 ```
 
-输出 `out/Z_f_0301.bin`、`out/zf-c301-mod-03.01.06.eg.bin`、`out/receipt.json`（`camera_tested: false`）；`--out` 目录必须不存在。参考标识：EG `69aa2e7132954d1f1fe57ba67238026a49c545f9a38e4be916ddb82af4556c16`，package `94e8e2fb660d840c988bdc2eb64903cde59e6a8248e86c64cc0e272929cf4851`。仅构建 EG：`python3 build.py --stock-eg eg2110_030100.bi --out out-eg`。
+`build.py` 默认使用 `--version auto`，首次运行输出 `03.01.01`，此后通过 git 忽略的 `local/.last_version` 在 `03.01.01` 与 `03.01.00` 之间自动交替（传入 `--no-record-version` 可跳过更新 `local/.last_version`）。`--out` 目录必须不存在。
+
+- **首次构建（`03.01.01`）：** 输出 `out/Z_f_0301.bin`、`out/zf-c301-mod-03.01.01.eg.bin`、`out/receipt.json`（`camera_tested: false`）。参考 `B-HWFIX3-r1`（`922` 处 patch，`23` 项功能）：EG `5a138b27c84c5baa741e0b2738d2fdcbadcfb191ca594e83212851d6f831f376`，package `7ed522b26085e8f43f055d2858438055aa1ba36b6ca8dbb054deea9a94b4889b`。
+- **交替构建（`03.01.00`）：** 下一次 `auto` 运行（或 `--version 03.01.00`）输出 `out/zf-c301-mod-03.01.00.eg.bin`。参考 `03.01.00` EG：`1eac05e2b7a1cb08f2804f32ec3ed7f51c77c6304fb77e5f5fcd8cdfb83f1ca3`。
+- **仅构建 EG：** `python3 build.py --stock-eg eg2110_030100.bi --out out-eg`。
 
 ## 3. 版本规则与回退路径
 
-相机只安装**高于**当前安装版本的固件。默认版本为 `03.01.06`；`--version 03.01.06` 可逐字节复现参考 EG。装入 mod 构建后相机拒绝任何更低版本——包括 Nikon 原厂 3.01——因此**在刷入任何 mod 构建之前**先构建回退包：
+`00-platform` 将两处 EG 更新版本检查门（`0x40FE9224` 与 `0x40FE9324`）从 `strcmp(file, installed) > 0` 修补为 `strcmp(file, installed) != 0`。
+
+- Stock `03.01.00` 相机只接受高于 `03.01.00` 的版本，因此 `build.py --version auto` 首次使用 `03.01.01`。
+- 装入 modded `03.01.01` 后，已修补的版本门接受任何 `!= 03.01.01` 的版本——因此后续 mod 构建会通过 `local/.last_version` 在 `03.01.00` <-> `03.01.01` 之间自动交替（`--no-record-version` 可跳过更新）。
+- **恢复到原厂固件：**
+  - 当相机安装的是 **`03.01.01`** 时，它可直接接受未修改的 Nikon 官方 `Z_f_0301.bin`（`03.01.00`），无需额外提升版本的 stock-restore 包。
+  - 当相机安装的是 modded **`03.01.00`** 时，构建一个 `03.01.01` 的 stock-restore 包（或先刷入一个 `03.01.01` mod 构建，再刷官方 `03.01.00`）：
 
 ```sh
-python3 build.py --restore-stock --version 03.01.07 --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin --out restore
+python3 build.py --restore-stock --version 03.01.01 --no-record-version --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin --out restore
 ```
-
-这会生成 03.01.07 的 stock 固件，相机可接受它覆盖 03.01.06（参考 package `b2dae73f03fe4a98f7abc15afdd5fe6138ef90f73b34c4734554c159a4492bf4`）。该回退包未在相机上试过。任何刷机决定前都应先留好此文件。
 
 ## 4. 验证与测试
 
 ```sh
-python3 verify.py --stock-eg eg2110_030100.bi --image out/zf-c301-mod-03.01.06.eg.bin --package out/Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin
+python3 verify.py --stock-eg eg2110_030100.bi --image out/zf-c301-mod-03.01.01.eg.bin --package out/Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin
 ZF_STOCK_EG=eg2110_030100.bi ZF_STOCK_PACKAGE=Z_f_0301.bin ZF_STREAM=zf-body-stream.bin ZF_K8=zf-digest-suffix.bin python3 tests/test_library.py
 ```
 
@@ -49,8 +57,8 @@ ZF_STOCK_EG=eg2110_030100.bi ZF_STOCK_PACKAGE=Z_f_0301.bin ZF_STREAM=zf-body-str
 
 ## 6. 卡 staging 安全
 
-Staging 独立于安装，且 staging **不是**安装证据：(1) 私下备份卡上已有的 `FENESTRA`，保留无关目录；(2) 用 `COPYFILE_DISABLE=1 cp -X` 拷贝，删除 AppleDouble（`._*`）文件；(3) 源与卡上 SHA-256 双向核对，`sync` 后 eject。`out/Z_f_0301.bin` 放在卡根目录，与 `FENESTRA/` 中的 `.wlm` modules 分开。刷机需要单独的明确决定与恢复计划——先读[恢复](RECOVERY.md)与[已知限制](known-limits.zh-CN.md)。
+Staging 独立于安装，且 staging **不是**安装证据：(1) 私下备份卡上已有的 `FENESTRA`，保留无关目录，且任何经单独授权的固件更新前请使用不含 `/FENESTRA/*.wlm` 的干净卡（并断电重启）；(2) 用 `COPYFILE_DISABLE=1 cp -X` 拷贝，删除 AppleDouble（`._*`）文件；(3) 源与卡上 SHA-256 双向核对，`sync` 后 eject。`out/Z_f_0301.bin` 放在卡根目录，与 `FENESTRA/` 中的 `.wlm` modules 分开。刷机需要单独的明确决定与恢复计划——先读上文第 3 节与[已知限制](known-limits.zh-CN.md)。
 
 ## 7. 历史 toolkit 路线（已取代）
 
-`toolkit/patch.py` presets（例如 `fenestra-v2-compose-final`，EG `03.01.02`）仍保留在仓库中作为历史研究路线。它们不是当前默认路线，也不能构建 03.01.06。
+`toolkit/patch.py` presets（例如 `fenestra-v2-compose-final`，EG `03.01.02`）仍保留在仓库中作为历史研究路线。它们不是当前默认路线，也不能构建 `03.01.01` / `03.01.00`（`B-HWFIX3-r1`）。

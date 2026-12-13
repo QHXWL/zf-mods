@@ -2,6 +2,52 @@
 
 ## Unreleased — C3.01 research integration
 
+### B-HWFIX3 library regeneration, 03.01.01 / 03.01.00 alternating (2026-12-13)
+
+- Regenerated `tools/firmware/library` from the `B-HWFIX3-r1` reference build
+  (`5a138b27…`, `922` patches, `23` features in `library.json`, `0` discarded
+  strings in the binary, and all orphaned base caves removed):
+  - Reference Mod EG (`03.01.01`):
+    `5a138b27c84c5baa741e0b2738d2fdcbadcfb191ca594e83212851d6f831f376`.
+  - Mod Update Package `Z_f_0301.bin` (`03.01.01`):
+    `7ed522b26085e8f43f055d2858438055aa1ba36b6ca8dbb054deea9a94b4889b`.
+  - Alternating Mod EG (`03.01.00`):
+    `1eac05e2b7a1cb08f2804f32ec3ed7f51c77c6304fb77e5f5fcd8cdfb83f1ca3`.
+- Root-cause fixes for the `03.01.06` camera blackscreen:
+  - `22-battery`: fixed 64-bit pointer truncation and caller-saved register
+    clobbers in `lane4_tick.S`.
+  - `12-open-gate`: fixed `0x06000E65` SNOR video deadlock, N-RAW 6K OG `jt5`
+    `10/12`, ProRes RAW ring `0x24F8AC00`, and AF family `w0` save.
+  - Removed invalid Z6III `0x2830` SPI writes (outside the Zf IMX410 `< 0x0A00`
+    SPI register range).
+- Feature set and platform updates:
+  - Removed `20-dual-slot` (`Secondary slot video`) and `24-black-level`
+    (`Stills black level`) completely and cleaned up all orphaned base caves.
+  - Added `29-focal-length` (`P-FOCAL`): Setup menu `Focal length display`
+    toggle plus live Photo LV focal readout on LCD and EVF.
+  - `00-platform` & `build.py`: patched the two EG update version gates
+    (`0x40FE9224` and `0x40FE9324`) from `strcmp(file, installed) > 0` to
+    `strcmp(file, installed) != 0`; `build.py` now defaults to `--version auto`,
+    alternating `03.01.01` <-> `03.01.00` via gitignored `local/.last_version`
+    (`--no-record-version` skips recording).
+  - `16-image-area`: full photo-gated `4:3` (`5376×4032`) still capture geometry,
+    Z8-aligned 7-class LCD + EVF Live View / runtime `DISP1` pipeline for `APS-H`,
+    `4:3`, `2.39:1`, and `65:24`, native 8-box `i`-Menu/Fn picker (`0x0626`/`0x066C`),
+    and 12 custom crop icons (`0x7110..0x711B`: `zf-crop` `HX`, horizontal-letterbox
+    `2.39` & `65`, and vertical-pillarbox `4:3` with centered `28×28` playback glyphs).
+  - `26-shutter-sound`: `A:\SHUTTER.WAV` lazy-loader pool-0 `64 KiB` fix.
+  - `27-sub1s-interval`: `0x0A03CD02A0` scheduler fix.
+  - `28-localization`: polymorphic `Video quality` and live `Pixel shift merge`
+    status strings.
+- Verification: `03.01.01` (`B-HWFIX3-r1`) passes static audits, `verify.py`,
+  unit tests, and multi-state QEMU gates; not yet camera-tested on physical
+  hardware. Remaining limits: DX Open Gate `hw196` window unverified and
+  `plan.aux`/`meta` not cloned; FHD Open Gate rows removed (`0x6155–59`
+  unused); shutter sound is Tier-1 fixed `A:\SHUTTER.WAV` (`<= 64 KiB` 48 kHz
+  16-bit stereo PCM, `"All shutter modes"` behaves as default C15/C30 until a
+  mechanical release hook is proven); `989` split-word `.text` records remain
+  (byte-identical output).
+
 ### B-HWFIX2 library regeneration, 03.01.06 (2026-12-13)
 
 - Regenerated `tools/firmware/library` from the B-HWFIX2-r1 candidate

@@ -4,17 +4,19 @@
 
 - **Library features:** `11-nraw` "N-RAW 6K and 4K", `12-open-gate`
   "Open gate rows, preview, playback and badges"
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
 - **Status:** Implemented in firmware (lanes 1–2). Static-verified;
   recording on a real camera is still owed. See
   [opengate-dx.md](opengate-dx.md) for the full Open Gate/DX row map.
 
 <p align="center"><img src="../images/nraw-opengate-frame-size.png" width="460" alt="N-RAW Open Gate frame size menu"></p>
 
-## Modes in 03.01.06
+## Modes in 03.01.01 / 03.01.00
 
-- **6K Open Gate (3:2):** jt5 modes 11/13, OGKIND preservation,
-  TENC Slot-6 heights `0xFC8`. Active `6048x4032`, coded `6060x4040`.
+- **6K Open Gate (3:2):** jt5 modes 10/12 restored (`B-HWFIX3-r1`),
+  OGKIND preservation, stock 6K 16:9 latch guard, TENC Slot-6 heights
+  `0xFC8`. Active `6048x4032`, coded `6060x4040`.
 - **6K 16:9:** active `6048x3402`, coded `6060x3410`.
 - **4K Open Gate (3:2):** active `4032x2688`, coded `4040x2692`.
 - **4.0K FX 16:9:** active `4032x2268`, coded `4040x2276`.
@@ -32,6 +34,8 @@
   2664, TDEC accepts `(3996,2664)`, scaler 2656, PBKIND/PBCLASS.
 - Image-area unlock and kind-9 carrier latch via jt5 at
   `0x40928024` (no stock carrier writer exists — proven by scan).
+  `B-HWFIX3-r1` preserves AF family `w0` and fixes the `0x06000E65`
+  SNOR video-boot deadlock (cleared in stock modes).
 
 ## Recording caveats
 

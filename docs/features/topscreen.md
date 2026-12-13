@@ -3,7 +3,7 @@
 # `zf-topscreen` — top display (card module)
 
 > **Not firmware.** `zf-topscreen` is a Fenestra `.wlm` **card module**.
-> It is not baked into the 03.01.06 (B-HWFIX2-r1) firmware package and
+> It is not baked into the 03.01.01 / 03.01.00 (B-HWFIX3-r1) firmware package and
 > has no `tools/firmware/library/` feature id (00–32). It does not come
 > from a firmware menu entry; it loads from the card via Fenestra.
 
@@ -31,7 +31,7 @@ without altering Rear LCD, EVF, or HDMI:
 
 ## Firmware interaction note
 
-- Battery % on the rear LCD/EVF/HDMI is native firmware in 03.01.06
+- Battery % on the rear LCD/EVF/HDMI is native firmware in 03.01.01 / 03.01.00
   (see [battery.md](battery.md)); this module only drives the top
   segment display.
 - Burst-speed readout: firmware C15/C30 carrier bytes are

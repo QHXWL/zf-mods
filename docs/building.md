@@ -2,19 +2,19 @@
 
 # Building & Host Tests
 
-Current release: firmware **03.01.06** (B-HWFIX2-r1), built by the zf-mods library from your stock file. The library build (`tools/firmware/library/build.py`) is THE build route. Python 3 standard library only for build/verify/tests.
+Current release: firmware **`03.01.01` / `03.01.00` alternating** (`B-HWFIX3-r1`), built by the `zf-mods` library (`tools/firmware/library/build.py`) from your stock file. The library build is THE build route. Python 3 standard library only for build/verify/tests.
 
 ## 1. Inputs (supply your own; nothing secret in this repo)
 
 | Input | Identity |
 | --- | --- |
-| Stock package `Z_f_0301.bin` | 107,820,261 B, SHA-256 `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| Stock EG `eg2110_030100.bi` (EG-only route) | SHA-256 `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8` |
+| Stock package `Z_f_0301.bin` | `107,820,261 B`, SHA-256 `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
+| Stock EG `eg2110_030100.bi` (EG-only route) | `79,144,343 B`, SHA-256 `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8` |
 | XOR stream (`--stream`) / digest suffix (`--k8`, 8 B) | your private key material, CLI paths only |
 
 This repository contains no stock firmware, stream, digest suffix or other key material. The builder rejects any package/EG whose hash differs.
 
-## 2. Build the mod package (03.01.06)
+## 2. Build the mod package (`03.01.01` / `03.01.00`)
 
 From `tools/firmware/library/`:
 
@@ -22,22 +22,30 @@ From `tools/firmware/library/`:
 python3 build.py --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin --out out
 ```
 
-Writes `out/Z_f_0301.bin`, `out/zf-c301-mod-03.01.06.eg.bin`, `out/receipt.json` (`camera_tested: false`); `--out` must not exist. Reference: EG `69aa2e7132954d1f1fe57ba67238026a49c545f9a38e4be916ddb82af4556c16`, package `94e8e2fb660d840c988bdc2eb64903cde59e6a8248e86c64cc0e272929cf4851`. EG only: `python3 build.py --stock-eg eg2110_030100.bi --out out-eg`.
+`build.py` defaults to `--version auto`, starting at `03.01.01` on the first run and alternating between `03.01.01` and `03.01.00` via gitignored `local/.last_version` (pass `--no-record-version` to skip updating `local/.last_version`). `--out` must not exist.
+
+- **First build (`03.01.01`):** writes `out/Z_f_0301.bin`, `out/zf-c301-mod-03.01.01.eg.bin`, and `out/receipt.json` (`camera_tested: false`). Reference `B-HWFIX3-r1` (`922` patches, `23` features): EG `5a138b27c84c5baa741e0b2738d2fdcbadcfb191ca594e83212851d6f831f376`, package `7ed522b26085e8f43f055d2858438055aa1ba36b6ca8dbb054deea9a94b4889b`.
+- **Alternating build (`03.01.00`):** next `auto` run (or `--version 03.01.00`) writes `out/zf-c301-mod-03.01.00.eg.bin`. Reference `03.01.00` EG: `1eac05e2b7a1cb08f2804f32ec3ed7f51c77c6304fb77e5f5fcd8cdfb83f1ca3`.
+- **EG only:** `python3 build.py --stock-eg eg2110_030100.bi --out out-eg`.
 
 ## 3. Version rules and the way back
 
-The camera installs only a version **above** the installed one. Default is `03.01.06`; `--version 03.01.06` reproduces the reference EG byte for byte. After installing a mod build the camera refuses anything lower, including Nikon's own 3.01 — so build the way back **before** flashing any mod build:
+`00-platform` patches the two EG update version gates (`0x40FE9224` and `0x40FE9324`) from `strcmp(file, installed) > 0` to `strcmp(file, installed) != 0`.
+
+- A camera on stock `03.01.00` only accepts a version higher than `03.01.00`, so `build.py --version auto` starts at `03.01.01`.
+- Once on modded `03.01.01`, the patched gate accepts any version `!= 03.01.01` — so subsequent mod builds alternate `03.01.00` <-> `03.01.01` automatically via `local/.last_version` (`--no-record-version` skips updating it).
+- **Going back to stock:**
+  - When the camera has **`03.01.01`** installed, it directly accepts the unmodified official Nikon `Z_f_0301.bin` (`03.01.00`) without needing a bumped stock-restore version.
+  - When the camera has modded **`03.01.00`** installed, build a `03.01.01` stock-restore package (or flash a `03.01.01` mod build first, then official `03.01.00`):
 
 ```sh
-python3 build.py --restore-stock --version 03.01.07 --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin --out restore
+python3 build.py --restore-stock --version 03.01.01 --no-record-version --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin --out restore
 ```
-
-This gives stock firmware at 03.01.07 acceptable over 03.01.06 (reference package `b2dae73f03fe4a98f7abc15afdd5fe6138ef90f73b34c4734554c159a4492bf4`). Not tried on a camera. Keep this file before any flash decision.
 
 ## 4. Verify and test
 
 ```sh
-python3 verify.py --stock-eg eg2110_030100.bi --image out/zf-c301-mod-03.01.06.eg.bin --package out/Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin
+python3 verify.py --stock-eg eg2110_030100.bi --image out/zf-c301-mod-03.01.01.eg.bin --package out/Z_f_0301.bin --stream zf-body-stream.bin --k8 zf-digest-suffix.bin
 ZF_STOCK_EG=eg2110_030100.bi ZF_STOCK_PACKAGE=Z_f_0301.bin ZF_STREAM=zf-body-stream.bin ZF_K8=zf-digest-suffix.bin python3 tests/test_library.py
 ```
 
@@ -49,8 +57,8 @@ ZF_STOCK_EG=eg2110_030100.bi ZF_STOCK_PACKAGE=Z_f_0301.bin ZF_STREAM=zf-body-str
 
 ## 6. Card staging safety
 
-Staging is separate from installation, and staging is **not** installation evidence: (1) back up the card's existing `FENESTRA` privately, preserve unrelated directories; (2) copy with `COPYFILE_DISABLE=1 cp -X`, remove AppleDouble (`._*`) files; (3) hash-verify source and on-card SHA-256, `sync`, eject. `out/Z_f_0301.bin` goes in the card root, separate from `.wlm` modules in `FENESTRA/`. Flashing needs a separate explicit decision and recovery plan — read [Recovery](RECOVERY.md) and [Known limits](known-limits.md) first.
+Staging is separate from installation, and staging is **not** installation evidence: (1) back up the card's existing `FENESTRA` privately, preserve unrelated directories, and use a clean card without `/FENESTRA/*.wlm` (power-cycle) before any separately authorized firmware update; (2) copy with `COPYFILE_DISABLE=1 cp -X`, remove AppleDouble (`._*`) files; (3) hash-verify source and on-card SHA-256, `sync`, eject. `out/Z_f_0301.bin` goes in the card root, separate from `.wlm` modules in `FENESTRA/`. Flashing needs a separate explicit decision and recovery plan — read §3 above and [Known limits](known-limits.md) first.
 
 ## 7. Historical toolkit route (superseded)
 
-`toolkit/patch.py` presets (e.g. `fenestra-v2-compose-final`, EG `03.01.02`) remain in the tree as the historical research route. They are not the current default and do not build 03.01.06.
+`toolkit/patch.py` presets (e.g. `fenestra-v2-compose-final`, EG `03.01.02`) remain in the tree as the historical research route. They are not the current default and do not build `03.01.01` / `03.01.00` (`B-HWFIX3-r1`).

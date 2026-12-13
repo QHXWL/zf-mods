@@ -1,13 +1,13 @@
 <p align="right"><a href="log.md">English</a> | <b>简体中文</b></p>
 
-# Log 曲线、高 ISO NR 与黑电平
+# Log 曲线与高感光度降噪
 
 - **库功能：** `15-log` "Log3G10 and S-Log3"、`23-log-nr`
-  "High ISO NR in Log"、`24-black-level`
-  "Stills black level flicker fix"
-- **固件：** 03.01.06（B-HWFIX2-r1），候选 SHA-256 `69aa2e71…c16`
+  "High ISO NR in Log"
+- **固件：** 03.01.01 / 03.01.00 交替版（B-HWFIX3-r1），
+  参考 EG SHA-256 `5a138b27…376`
 - **状态：** 已在固件中实现（lane 6）。静态验证通过。
-  色彩渲染与黑电平寄存器仍待硬件验证。
+  色彩渲染仍待硬件验证。
 
 <p align="center"><img src="../images/log3g10-tone-mode.png" width="460" alt="Log3G10 色调模式行"></p>
 
@@ -31,14 +31,5 @@
   （TDNR `f0306384…`、FIXED `228471ef…`、EXT `9778b6d6…`）。
 - 派生以 ZR Log ≠ ZR SDR 处替换 Zf 原厂列，
   精确复现 G12 dossier 布局。未经硬件测试。
-
-## 黑电平（G13）
-
-- SPI 包：PKT 头于 `0x409C1000`（`0x08302881` FAST /
-  `0x01302881` SLOW），七个 hook（含 DISPATCH(4)-last 序）。
-- 菜单：PT[0x633] "Stills black level"（tid `0x61A3/0x61A4`，
-  item `0x5B33/34`，DSID `0x06001E39`），加 CSM-d 行
-  `0x32C2` 就地修补。
-- **未验证注记：** IMX410 寄存器 `0x2830` 位于 12 位 SPI
-  地址空间（`&0xFFF = 0x0830` 别名待查）。头字独立放置，
-  若硬件显示不同可一字替换。
+- Z6III 的 `0x2830` 黑电平 SPI 寄存器（`24-black-level`）未适配到本版本，
+  因其位于 Zf IMX410 的 `< 0x0A00` SPI 寄存器空间之外。

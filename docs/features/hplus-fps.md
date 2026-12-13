@@ -4,7 +4,8 @@
 
 - **Library feature:** `18-hplus-fps` — "H+ fps and RAW depth"
   (`tools/firmware/library/`; renamed from 18-raw-depth, history kept)
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
 - **Status:** Implemented in firmware (lane 3). Static-verified;
   QEMU boot/shutter gates pass. RSF menu path was covered by the
   post-verification D02 tail fix (below), not by a QEMU menu tour.
@@ -30,7 +31,7 @@
 - **D02/p597 clean:** the veneer tail at `0x409D825C` originally
   branched to its own hook (infinite loop on p597/p789). Fixed
   post-verification to replay `sub sp,#0x80` and branch to
-  `0x4051FAB8`; candidate rebuilt to `69aa2e71…`.
+  `0x4051FAB8`; carried forward in `B-HWFIX3-r1` (`5a138b27…376`).
 - **Bird/Airplane icons:** p788 already had 7 rows incl. Bird and
   Airplane subjects in base — no patch needed.
 - **ExpComp dial override (D09):** veneer at `0x40E9AC58` forces

@@ -1,64 +1,71 @@
-# Nikon Zf C 3.01 mods — firmware 03.01.06 (B-HWFIX2-r1)
+# Nikon Zf C 3.01 mods — firmware 03.01.01 / 03.01.00 (B-HWFIX3-r1)
 
 Experimental offline builder for the **Nikon Zf C 3.01** firmware. Current
-release: **03.01.06** (build `B-HWFIX2-r1`), built by the zf-mods library
-(`tools/firmware/library/build.py`) straight from your own stock
-`Z_f_0301.bin`. One build, every feature (24 features), no chain of earlier
-images. See [Building](docs/building.md), [How it works](docs/how-it-works.md)
-and [Known limits](docs/known-limits.md).
+release: **`03.01.01` / `03.01.00` alternating** (build `B-HWFIX3-r1`), built
+by the zf-mods library (`tools/firmware/library/build.py`) straight from your
+own stock `Z_f_0301.bin`. One build, every feature (`23` features in
+`library.json`), no chain of earlier images. See [Building](docs/building.md),
+[How it works](docs/how-it-works.md) and [Known limits](docs/known-limits.md).
 
-> **Status: statically verified research build, not camera-certified.**
-> 03.01.06 has **not** been flashed or tested on hardware by the team; the
-> package is staged on the developer card only. No package in this repository
-> is certified for flashing. Read [Recovery](docs/RECOVERY.md) and
-> [Known limits](docs/known-limits.md) before doing anything with a camera.
+> **Status: statically and QEMU-verified research build, not camera-certified.**
+> `03.01.01` (`B-HWFIX3-r1`) passes static audits, `verify.py`, unit tests,
+> and multi-state QEMU gates, and is **not** yet camera-tested on physical
+> hardware. No package in this repository is certified for flashing. Read
+> [Building & returning to stock](docs/building.md#3-version-rules-and-the-way-back)
+> and [Known limits](docs/known-limits.md) before
+> doing anything with a camera.
 
 This project is not affiliated with or endorsed by Nikon. Use is at your own
 risk. Each feature below is evidence-labelled separately (source / static /
 QEMU / hardware / admission / installation); results on one artifact do not
 transfer to another.
 
-## Current release (03.01.06)
+## Current release (`03.01.01` / `03.01.00`, `B-HWFIX3-r1`)
 
 | Artifact | SHA-256 |
 | --- | --- |
-| Stock input `Z_f_0301.bin` (yours, 107,820,261 B) | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| Mod EG image (03.01.06) | `69aa2e7132954d1f1fe57ba67238026a49c545f9a38e4be916ddb82af4556c16` |
-| Mod package `Z_f_0301.bin` (03.01.06) | `94e8e2fb660d840c988bdc2eb64903cde59e6a8248e86c64cc0e272929cf4851` |
-| Stock-restore package (03.01.07, escape hatch) | `b2dae73f03fe4a98f7abc15afdd5fe6138ef90f73b34c4734554c159a4492bf4` |
+| Stock package `Z_f_0301.bin` (`107,820,261 B`) | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
+| Stock EG `eg2110_030100.bi` (`79,144,343 B`) | `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8` |
+| Reference Mod EG (`03.01.01`, `B-HWFIX3-r1`, `922` patches) | `5a138b27c84c5baa741e0b2738d2fdcbadcfb191ca594e83212851d6f831f376` |
+| Mod Update Package `Z_f_0301.bin` (`03.01.01`) | `7ed522b26085e8f43f055d2858438055aa1ba36b6ca8dbb054deea9a94b4889b` |
+| Alternating Mod EG (`03.01.00`) | `1eac05e2b7a1cb08f2804f32ec3ed7f51c77c6304fb77e5f5fcd8cdfb83f1ca3` |
 
-- Base stock EG `eg2110_030100.bi` SHA-256
-  `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8`.
 - Built from the user's stock package with the private XOR stream and 8-byte
   digest suffix passed as CLI paths only (`--stream` / `--k8`). Key material,
   stock firmware and secrets are never in this repository — supply your own
   stock file.
-- Library: `tools/firmware/library/` — 24 features (`library.json`),
+- **Version alternation (`03.01.01` <-> `03.01.00`):** `00-platform` patches
+  the two EG update version gates (`0x40FE9224` and `0x40FE9324`) from
+  `strcmp(file, installed) > 0` to `strcmp(file, installed) != 0`.
+  `tools/firmware/library/build.py` defaults to `--version auto`, alternating
+  between `03.01.01` and `03.01.00` via gitignored `local/.last_version`
+  (starting at `03.01.01` so a stock `03.01.00` camera accepts the first build,
+  the next build produces `03.01.00`, then `03.01.01`, etc.; `--no-record-version`
+  skips updating `local/.last_version`).
+- **Going back to stock:** when the camera has `03.01.01` installed, it
+  directly accepts the unmodified official Nikon `Z_f_0301.bin` (`03.01.00`)
+  without needing a bumped stock-restore version. When on modded `03.01.00`,
+  build `build.py --restore-stock --version 03.01.01` (or flash a `03.01.01`
+  build first, then official `03.01.00`). See [Building](docs/building.md).
+- Library: `tools/firmware/library/` — `23` features (`library.json`), `756`
+  patches in `B-HWFIX3-r1`, `0` discarded strings in the binary,
+  CRC-16/XMODEM residue `0`, version strings `Ver.03.01.01` / `Ver.03.01.00`,
   `verify.py` PASS on the reference image, unit tests OK.
-- 789 logged patches in the B-HWFIX2-r1 build (7 lanes + settings + version),
-  CRC-16/XMODEM residue 0, version strings `Ver.03.01.06`.
-
-Finish the escape hatch **before** flashing any mod build: the camera only
-installs a higher version, so build the stock-restore 03.01.07 package first
-(`build.py --restore-stock --version 03.01.07`). See [Building](docs/building.md).
 
 ## Verification status (honest)
 
-- **Static:** independent static trace on the pre-fix image:
-  53 PASS / 1 blocking FAIL / 4 SKIP-CONFIRMED. The one defect (lane-3 D02
-  veneer tail looping to its own hook, RSF-menu path only) was fixed with a
-  2-word patch, the candidate rebuilt to `69aa2e71…`, and `audit_static.py`
-  plus the x30 return-address audit re-run PASS on the final EG.
-- **QEMU:** boot + shutter gates PASS (0 exceptions, stock control compared)
-  on the pre-D02-fix image `a0608605…`; the D02 delta is RSF-menu only and was
-  closed by static trace. Partial menu tour only: Live View clean (H+ badge
-  renders), Setup menu in zh-TW with no missing-glyph boxes; the File Type
-  submenu and full menu tour were not reached.
-- **Hardware / admission / installation:** none for 03.01.06. The first camera
-  test (03.01.03) froze in video and the battery overlay path was broken;
-  those failures drove the B-HWFIX2 fixes (x30-preservation audit, native
-  battery HUD). QEMU does not qualify recording, sensor timing, card
-  bandwidth, camera update admission or flashing.
+- **Static & library:** `922` patches (`0` discarded strings, all orphaned base
+  caves cleaned up), `verify.py` PASS on `5a138b27…` and package `7ed522b2…`,
+  unit tests OK. Root-cause fixes from the `03.01.06` blackscreen investigation
+  are in place (`22-battery` `lane4_tick.S` 64-bit pointer truncation &
+  caller-saved register clobbers; `12-open-gate` `0x06000E65` SNOR video
+  deadlock, N-RAW 6K OG `jt5` `10/12`, ProRes RAW ring `0x24F8AC00`, AF family
+  `w0` save; invalid Z6III `0x2830` SPI writes removed).
+- **QEMU:** multi-state QEMU gates pass on `03.01.01` (`B-HWFIX3-r1`).
+- **Hardware / admission / installation:** `03.01.01` (`B-HWFIX3-r1`) is not
+  yet camera-tested on physical hardware. Earlier hardware issues (`03.01.03`
+  and `03.01.06`) drove the `B-HWFIX3-r1` fixes above. QEMU does not qualify
+  recording, sensor timing, card bandwidth, camera update admission or flashing.
 
 ## Build (quick start)
 
@@ -68,32 +75,44 @@ Python 3 standard library only, from `tools/firmware/library/`:
 python3 build.py --stock-package Z_f_0301.bin \
   --stream zf-body-stream.bin --k8 zf-digest-suffix.bin --out out
 python3 verify.py --stock-eg eg2110_030100.bi \
-  --image out/zf-c301-mod-03.01.06.eg.bin \
+  --image out/zf-c301-mod-03.01.01.eg.bin \
   --package out/Z_f_0301.bin \
   --stream zf-body-stream.bin --k8 zf-digest-suffix.bin
 python3 tests/test_library.py   # env vars in building.md
 ```
 
 `out/Z_f_0301.bin` goes in the root of the card. `--stock-eg eg2110_030100.bi`
-builds the EG image alone. Full commands, version rules and card-staging
+builds the EG image alone. Full commands, version alternation and card-staging
 safety: [Building](docs/building.md).
 
-## Features (24, all required)
+## Features (23, all required)
 
 One file per feature in `tools/firmware/library/features/`; each changed byte
 is written by exactly one feature, and copies read stock only, so features
-cannot be picked individually. Groups (dependency order for readers):
+cannot be picked individually. `20-dual-slot` (`Secondary slot video`) and
+`24-black-level` (`Stills black level`) were removed completely. Groups
+(dependency order for readers):
 
-- Platform/language: `00-platform` Fenestra v2 core, `01-language` all menu languages.
-- Video (`10`–`15`): Open Gate / ProRes core, N-RAW 6K/4K, Open Gate rows,
-  ProRes grades, video quality/H.265 bitrate, Log3G10/S-Log3.
-- Stills (`16`–`19`): image areas/crops/DX, burst speeds, H+ fps/RAW depth,
+- Platform/language (`00`–`01`): `00-platform` Fenestra v2 core + `.01`/`.00`
+  version alternation, `01-language` 29 menu languages.
+- Video (`10`–`15`): `10-video-core` Open Gate / ProRes core, `11-nraw` N-RAW
+  6K/4K, `12-open-gate` Open Gate rows/preview/playback/badges, `13-prores`
+  ProRes grades & RAW stop, `14-video-quality` video quality/H.265 bitrate,
+  `15-log` Log3G10/S-Log3.
+- Stills (`16`–`19`): `16-image-area` 8 crops incl. APS-H & full `4:3`
+  `5376×4032` photo-gated capture + Auto DX, `17-burst` C15/C20/C25/C30 + RSF,
+  `18-hplus-fps` 14/15/16/17 fps + 12-bit H+/C15+, `19-pixel-shift` in-camera
   Pixel Shift merge.
-- Recording/display/sound (`20`–`28`): secondary-slot video, anamorphic
-  desqueeze, native battery display, High-ISO NR in Log, stills black level,
-  video orientation tag, shutter sound from card, sub-1s interval timer,
-  trilingual + 29-language mod texts.
-- Shared (`30`–`32`): menus/My Menu/icons, settings storage & reset, runtime fixes.
+- Recording/display/sound (`21`–`29`): `21-desqueeze` anamorphic desqueeze,
+  `22-battery` native battery % HUD, `23-log-nr` High ISO NR in Log,
+  `25-video-orientation` video orientation tag, `26-shutter-sound` shutter
+  sound from card, `27-sub1s-interval` sub-1s interval timer, `28-localization`
+  trilingual + 29-language mod texts (incl. polymorphic `Video quality` & live
+  `Pixel shift merge` status), `29-focal-length`
+  [Focal length display](docs/features/focal-length.md) Setup menu toggle +
+  live Photo LV focal readout on LCD & EVF.
+- Shared (`30`–`32`): `30-menus` menus/My Menu/icons, `31-settings` settings
+  storage & reset, `32-runtime` shared runtime fixes.
 
 Titles and hashes: [library.json](tools/firmware/library/library.json),
 [library README](tools/firmware/library/README.md).
@@ -102,10 +121,10 @@ Titles and hashes: [library.json](tools/firmware/library/library.json),
 
 Fenestra `.wlm` modules (topscreen, afmodels, demo, hello) remain separate
 card modules; they are not baked firmware features and are staged on the card
-separately. `zf-battery.wlm` is **retired**: the battery HUD is native in
-03.01.06 firmware (`22-battery`), so the module is no longer needed (on the
-developer card it was moved to `fw-backup/`). Module sources live under
-`modules/`; no `.wlm` binaries or hashes are published in this repo.
+separately. `zf-battery.wlm` is **retired** (the battery HUD is native in
+`22-battery`), and `29-focal-length` is also native in firmware — no `.wlm`
+module is needed for either. Module sources live under `modules/`; no `.wlm`
+binaries or hashes are published in this repo.
 
 ## Previous route (superseded)
 
@@ -116,19 +135,25 @@ is **not** the current default. The library build above is now THE build route.
 
 ## Known limits (headline)
 
-Backup slot mode is inert (menu stores the choice; recording stays stock
-single-slot — Overflow and Proxy recording are active); DX Open Gate `hw196`
-window unverified and `plan.aux`/`meta` not cloned; FHD Open Gate removed;
-4:3 still capture geometry stays Movie-DX; shutter sound is Tier-1 only
-(SD-card WAV, no "all modes"/picker); BlackLevel SPI register `0x2830`
-unverified on IMX410. Full list: [Known limits](docs/known-limits.md).
+- DX Open Gate `hw196` window unverified & `plan.aux`/`meta` not cloned (main
+  DX32 hardware check).
+- FHD Open Gate rows removed (`0x6155–59` unused).
+- Shutter sound is Tier-1 fixed `A:\SHUTTER.WAV` (`<= 64 KiB` 48 kHz 16-bit
+  stereo PCM; `"All shutter modes"` behaves as default C15/C30 until a
+  mechanical release hook is proven).
+- `989` split-word `.text` records remain in the library (byte-identical
+  output).
+- `03.01.01` passes static audits, `verify.py`, unit tests, and multi-state
+  QEMU gates, and is not yet camera-tested on physical hardware.
+
+Full list: [Known limits](docs/known-limits.md).
 
 ## Documentation
 
 - [Build and host tests](docs/building.md)
 - [How the build works](docs/how-it-works.md)
 - [Known limits](docs/known-limits.md)
-- [Recovery](docs/RECOVERY.md)
+- [Returning to stock](docs/building.md#3-version-rules-and-the-way-back)
 - [Library README](tools/firmware/library/README.md)
 - [Changelog](CHANGELOG.md)
 

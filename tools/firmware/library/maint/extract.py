@@ -20,53 +20,50 @@ MERGE8 = HERE.parents[1] / "merge8"
 
 # feature id -> (title, summary, group-name patterns); first match wins, order = file order
 FEATURES = [
-    ("00-platform", "Fenestra v2 core", "Module loader, link81 corrections and startup retry.", [r"^platform$"]),
+    ("00-platform", "Fenestra v2 core",
+     "Module loader, link81 corrections, startup retry, and .01/.00 version alternation.",
+     [r"^platform$", r"hw3-00-platform"]),
     ("01-language", "All menu languages", "Settings accept any language; full language page.", [r"^language$"]),
     ("10-video-core", "Open gate and ProRes video core", "Merged open gate and ProRes video lineage.", [r"^video$"]),
     ("11-nraw", "N-RAW 6K and 4K", "N-RAW sizes, donor tables and their rows.", [r"^nraw$", r"E4", r"N-?RAW6K"]),
     ("12-open-gate", "Open gate rows, preview, playback and badges", "3:2 rows for every file type.",
      [r"^OG", r"-OG", r"J-OG", r"E1-H265", r"E2-PRORES", r"Q-OG", r"^E1$", r"^E2$", r"^J$", r"HISTPIN", r"G09", r"OGBADGE", r"OGFX",
-      r"hw2-12-open-gate"]),
-    ("13-prores", "ProRes grades and RAW stop", "ProRes 422 HQ / RAW paths.", [r"prores", r"PRORES", r"hw2-13-prores"]),
+      r"hw3-12-open-gate"]),
+    ("13-prores", "ProRes grades and RAW stop", "ProRes 422 HQ / RAW paths.", [r"prores", r"PRORES", r"hw3-13-prores"]),
     ("14-video-quality", "Video quality and H.265 bitrate", "Quality menus and tiers per file type.",
      [r"^starfix$", r"^K($|-)", r"QUALITY", r"H265-BITRATE", r"^N$", r"OKQUAL", r"HBRPAGE", r"SEMI", r"FTYPE",
-      r"FTSCROLL", r"hw2-14-video-quality"]),
+      r"FTSCROLL", r"hw3-14-video-quality"]),
     ("15-log", "Log3G10 and S-Log3", "Log types, tone modes, view assist and clip metadata.",
-     [r"LOG", r"^log", r"tone", r"NLOG", r"RECSTAMP", r"R3D", r"^L$", r"^M$", r"hw2-15-log"]),
-    ("16-image-area", "Image areas, crops and DX", "2.39:1, 65:24, APS-H removal, DX switching.",
-     [r"stills", r"CROP", r"DXTOGGLE", r"AREA", r"APSH", r"I-CROP", r"^I$", r"hw2-16-image-area"]),
-    ("17-burst", "Burst speeds and release modes", "C15/C20/C25/C30, CH speed list, release icons.",
-     [r"burst", r"BURST", r"^G($|-)", r"REL", r"release", r"SPEED", r"RSF", r"OKCOMMIT", r"MYMENU-SPEEDS", r"hw2-17-burst"]),
-    ("18-hplus-fps", "H+ fps and RAW depth", "H+ fps rows/icons/pacing and 12-bit / 14-bit choice for H and H+.",
-     [r"hh-depth", r"^HH", r"H-BURST-DEPTH", r"^H$", r"hw2-18-hplus-fps"]),
-    ("19-pixel-shift", "Pixel shift merge", "In-camera merge of pixel shift sets.", [r"E6", r"PIXEL", r"^PS", r"hw2-19-pixel-shift"]),
-    ("20-dual-slot", "Secondary slot video",
-     "Secondary slot video + playback: overflow/backup menus, playback twin gates and Proxy.",
-     [r"E3", r"hw2-20-dual-slot"]),
-    ("21-desqueeze", "Anamorphic desqueeze", "Desqueeze ratios and aspect tag.", [r"DESQ", r"hw2-21-desqueeze"]),
+     [r"LOG", r"^log", r"tone", r"NLOG", r"RECSTAMP", r"R3D", r"^L$", r"^M$", r"hw3-15-log"]),
+    ("16-image-area", "Image areas, crops and DX", "APS-H, 4:3, 2.39:1, 65:24, Auto DX crop.",
+     [r"stills", r"CROP", r"DXTOGGLE", r"AREA", r"APSH", r"I-CROP", r"^I$", r"hw3-16-image-area"]),
+    ("17-burst", "Burst speeds and release modes", "C15/C20/C25/C30, CH speed list, RSF, release icons.",
+     [r"burst", r"BURST", r"^G($|-)", r"REL", r"release", r"SPEED", r"RSF", r"OKCOMMIT", r"MYMENU-SPEEDS", r"hw3-17-burst"]),
+    ("18-hplus-fps", "H+ fps and RAW depth", "H+ fps rows/icons/pacing and 12-bit H+/C15+ RAW depth.",
+     [r"hh-depth", r"^HH", r"H-BURST-DEPTH", r"^H$", r"hw3-18-hplus-fps"]),
+    ("19-pixel-shift", "Pixel shift merge", "In-camera merge of pixel shift sets.", [r"E6", r"PIXEL", r"^PS", r"hw3-19-pixel-shift"]),
+    ("21-desqueeze", "Anamorphic desqueeze", "Desqueeze ratios and aspect tag.", [r"DESQ", r"hw3-21-desqueeze"]),
     ("22-battery", "Battery display",
      "Native battery percentage HUD reactivated (APPLV tick ported from zf-battery module).",
-     [r"battery", r"BATT", r"^P($|-)", r"hw2-22-battery"]),
+     [r"battery", r"BATT", r"^P($|-)", r"hw3-22-battery"]),
     ("30-menus", "Menus, My Menu, text and icons", "Added rows and pages, labels, icon handler.",
      [r"MENU", r"^MM", r"TEXT", r"^TXT", r"ICON", r"UIART", r"LABELS", r"popup", r"POPUP", r"^C$", r"^P09$", r"^P17$",
-      r"hw2-30-menus"]),
+      r"hw3-30-menus"]),
     ("31-settings", "Settings storage and reset", "Saving, reset-all and latching of added settings.",
-     [r"PERSIST", r"SAVE", r"COLDRESEED", r"FLUSH", r"hw2-31-settings"]),
-    # B-HWFIX2 features: synthetic hw2-<id> group names classify only here (checked against every
-    # earlier pattern in main: e.g. "hw2-23-log-nr" does not match 15-log's case-sensitive LOG/^log,
-    # "hw2-25-video-orientation" does not match 10-video-core's anchored ^video$).
+     [r"PERSIST", r"SAVE", r"COLDRESEED", r"FLUSH", r"hw3-31-settings"]),
+    # B-HWFIX3 features (20-dual-slot and 24-black-level removed completely):
     ("23-log-nr", "High ISO NR in Log", "Off/Low/Normal/High NR in N-Log, S-Log3, Log3G10 (G12 tables+hooks).",
-     [r"hw2-23-log-nr"]),
-    ("24-black-level", "Stills black level flicker fix", "Sensor SPI clamp-speed packets + CSM d toggle (G13).",
-     [r"hw2-24-black-level"]),
+     [r"hw3-23-log-nr"]),
     ("25-video-orientation", "Record camera orientation (video)", "Native tkhd/NCDT orientation tag default ON + menu row.",
-     [r"hw2-25-video-orientation"]),
+     [r"hw3-25-video-orientation"]),
     ("26-shutter-sound", "Shutter sound from card", "WAV from SD via AudioApplicationService + Camera sounds menu.",
-     [r"hw2-26-shutter-sound"]),
+     [r"hw3-26-shutter-sound"]),
     ("27-sub1s-interval", "Interval timer below 1s", "0.1-0.9s interval UI + ms scheduler hooks.",
-     [r"hw2-27-sub1s-interval"]),
+     [r"hw3-27-sub1s-interval"]),
     ("28-localization", "Trilingual + 29-language mod texts", "EN/zh-CN/zh-TW dispatcher at 0x40338EE8 + Z8 RSF donor strings.",
-     [r"hw2-28-localization"]),
+     [r"hw3-28-localization"]),
+    ("29-focal-length", "Focal length display", "Live focal length in Photo Live View + Setup menu toggle.",
+     [r"hw3-29-focal-length"]),
     ("32-runtime", "Shared runtime fixes", "Deadlines, fault guards, read-only fixes, debug transport.",
      [r".*"]),
 ]
@@ -75,45 +72,27 @@ FEATURE_INDEX = {f[0]: k for k, f in enumerate(FEATURES)}
 
 
 def map_patch_to_feature(patch):
-    """B-HWFIX2-r1 patch -> feature id (None for version, '__unmapped__' for an unknown group).
-
-    Rules are on the patch `why` text (group=="31-settings"/"version" handled first), first match
-    wins, refined against the actual 789 why strings in B-HWFIX2-r1/patches.json.  Every lane has a
-    default, so no known patch can fall through; the caller asserts the unmapped count is 0.
-      lane1: ICON/icon/DISP/popup/ft7 clamp/i-Menu/imenu -> 30-menus; DX32/DX2/DX mode/MODE_TAB/
-             desc3074/carrier/jt5/hw196 -> 12-open-gate; ProRes RAW OG/size_code/praw -> 13-prores;
-             else -> 12-open-gate.  (DX checks precede praw, so "DX2 praw DX32..." -> 12.)
-      lane2 -> 16-image-area (all); lane4 -> 22-battery (all); lane5 -> 20-dual-slot (all);
-      lane7 -> 28-localization (all).
-      lane3: PixelShift/pixel/PT61F/PT3FF/PS -> 19-pixel-shift; H+fps/H+ fps/pacing and the
-             0x734f/735b/735c H+ icon slots+descriptors -> 18-hplus-fps; D01 ISO APEX -> 30-menus
-             (refinement: the spec's D0 burst rule is the RSF D02-D09/D11 series, D01 is the ISO
-             ladder/labels); RSF/D02-D09/D11 -> 17-burst; MyMenu/mymenu/cat/D6FC/tombstone ->
-             30-menus; C15/burst/HLG/33B1/speed(s) -> 17-burst; q0/SIMD -> 32-runtime;
-             else -> 30-menus.
-      lane6: G12/TDNR/nr_/4296C -> 23-log-nr; black level/PKT/SPI/BL/pt633/32C2/blinit/blset ->
-             24-black-level; orientation (incl. pid100 reloc/desc rows) -> 25-video-orientation;
-             shutter/snd/WAV/pid2D1/pt0x629/pt0x62a -> 26-shutter-sound; interval/iv_* ->
-             27-sub1s-interval; SAR/desqueeze/DESQ/21-A..F/dq* -> 21-desqueeze;
-             Log3G10/S-Log3/N-Log/7358/7359/735A/tone/subbadge/log/HUD/g9/icon_a/icon_b/ft45 ->
-             15-log; else -> 14-video-quality.
-    """
+    """B-HWFIX3-r1 patch -> feature id (None for version, '__unmapped__' for an unknown/discarded group)."""
     group = patch.get("group", "")
     why = patch.get("why", "") or ""
     w = why.lower()
     va_s = str(patch.get("va", "")).lower()
     if group == "version":
         return None
+    if group == "00-platform":
+        return "00-platform"
     if group == "31-settings":
         return "31-settings"
     if group == "lane2":
         return "16-image-area"
     if group == "lane4":
         return "22-battery"
-    if group == "lane5":
-        return "20-dual-slot"
     if group == "lane7":
         return "28-localization"
+    if group == "lane8":
+        if any(t in w for t in ("version", "admission", "strcmp")) or "40fe9224" in va_s or "40fe9324" in va_s:
+            return "00-platform"
+        return "29-focal-length"
     if group == "lane1":
         if any(t in why for t in ("ICON", "DISP", "popup", "ft7 clamp")) or "icon" in w or "imenu" in w or "i-menu" in w:
             return "30-menus"
@@ -123,6 +102,10 @@ def map_patch_to_feature(patch):
             return "13-prores"
         return "12-open-gate"
     if group == "lane3":
+        if "purge dead battery-hud" in w:
+            return "22-battery"
+        if "purge dead h/h+" in w:
+            return "18-hplus-fps"
         if any(t in w for t in ("pixelshift", "pixel", "pt61f", "pt3ff")) or why.startswith("PS "):
             return "19-pixel-shift"
         if any(t in w for t in ("h+fps", "h+ fps", "h+ pacing", "pacing", "735b", "735c", "734f")):
@@ -142,7 +125,7 @@ def map_patch_to_feature(patch):
         if any(t in w for t in ("g12", "tdnr", "nr_", "4296c")) or "4296c" in va_s:
             return "23-log-nr"
         if any(t in w for t in ("black level", "pkt", "spi", "pt633", "0x633", "32c2", "blinit", "blset")) or " bl " in w:
-            return "24-black-level"
+            return "__unmapped__"
         if "orientation" in w or "pid100 rows reloc" in w or "pid100 events reloc" in w or "pid100 desc" in w:
             return "25-video-orientation"
         if any(t in w for t in ("shutter", "snd", "wav", "pid2d1", "pt0x629", "pt0x62a", "0x629", "0x62a")):
@@ -280,29 +263,29 @@ def main():
         o = zflib.off(int(p["va"], 16))
         owner[o:o + p["len"]] = gid(group)
 
-    # 6. B-HWFIX2-r1 (03.01.06): range-based ownership from its patch log, in log order
+    # 6. B-HWFIX3-r1 (03.01.01 / 03.01.00): range-based ownership from its patch log, in log order
     #    (last-writer-wins matches the candidate build composition; pre/post hex in the log is
-    #    truncated for large patches, so ranges only).  Synthetic hw2-<feature> group names must
+    #    truncated for large patches, so ranges only).  Synthetic hw3-<feature> group names must
     #    classify to exactly that feature via feature_of() - verified before use.
-    hw2_patches = json.loads((lanes / "B-HWFIX2-r1/patches.json").read_text())["patches"]
-    hw2_counts, hw2_unmapped = {}, []
-    for p in hw2_patches:
+    hw3_patches = json.loads((lanes / "B-HWFIX3-r1/patches.json").read_text())["patches"]
+    hw3_counts, hw3_unmapped = {}, []
+    for p in hw3_patches:
         fid = map_patch_to_feature(p)
         if fid is None:                      # version patches; build.py owns the version string
             continue
         if fid == "__unmapped__":
-            hw2_unmapped.append(p)
+            hw3_unmapped.append(p)
             continue
-        hw2_counts[fid] = hw2_counts.get(fid, 0) + 1
-        va_hw2 = int(str(p["va"]).split()[0], 16) if isinstance(p["va"], str) else int(p["va"])
-        o = zflib.off(va_hw2)
-        owner[o:o + p["len"]] = gid(f"hw2-{fid}")
-    for fid in sorted(hw2_counts):
-        k = feature_of(f"hw2-{fid}")
-        assert FEATURES[k][0] == fid, f"hw2-{fid} classifies as {FEATURES[k][0]}, expected {fid}"
-    print(f"hw2 ownership: {sum(hw2_counts.values())} patches mapped, unmapped {len(hw2_unmapped)}; "
-          + ", ".join(f"{fid} {n}" for fid, n in sorted(hw2_counts.items())))
-    assert not hw2_unmapped, f"unmapped hw2 patches: {hw2_unmapped[:5]}"
+        hw3_counts[fid] = hw3_counts.get(fid, 0) + 1
+        va_hw3 = int(str(p["va"]).split()[0], 16) if isinstance(p["va"], str) else int(p["va"])
+        o = zflib.off(va_hw3)
+        owner[o:o + p["len"]] = gid(f"hw3-{fid}")
+    for fid in sorted(hw3_counts):
+        k = feature_of(f"hw3-{fid}")
+        assert FEATURES[k][0] == fid, f"hw3-{fid} classifies as {FEATURES[k][0]}, expected {fid}"
+    print(f"hw3 ownership: {sum(hw3_counts.values())} patches mapped, unmapped {len(hw3_unmapped)}; "
+          + ", ".join(f"{fid} {n}" for fid, n in sorted(hw3_counts.items())))
+    assert not hw3_unmapped, f"unmapped hw3 patches: {hw3_unmapped[:5]}"
 
     diff = S != R
     diff[-2:] = False                        # CRC trailer, sealed by build.py

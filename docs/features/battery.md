@@ -3,10 +3,12 @@
 # Battery percentage HUD (native firmware)
 
 - **Library feature:** `22-battery` — "Battery display" (`tools/firmware/library/`)
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
-- **Status:** Implemented in firmware. Static-verified; QEMU boot/shutter
-  gates pass on the pre-D02-fix candidate `a0608605…` (lane 4 delta only).
-  HUD pixels on a real camera are still owed.
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
+- **Status:** Implemented in firmware. Static-verified; QEMU boot,
+  shutter, and simulated active EN-EL15c battery bars + neighbor
+  widgets pass after `B-HWFIX3-r1` fixes. HUD pixels on a real camera
+  are still owed.
 
 ## What changed
 
@@ -19,19 +21,24 @@
 - Stock save path `0x40331AA8` is kept stock. Orphan ranges were zeroed
   (`0x408E9A00..DF`, `0x408EB024..43F` only); live `0x408EA100..FFF` is
   untouched except for precise lane-4 inserts.
+- **`B-HWFIX3-r1` fixes:** fixed the `03.01.06` `APPLV` tick 64-bit
+  pointer truncation (`ldr w14`) and caller-saved register clobbers
+  across `bl` calls.
 
 ## Module status
 
-- `zf-battery.wlm` is **RETIRED / not needed** with 03.01.06.
+- `zf-battery.wlm` is **RETIRED / not needed** with 03.01.01 /
+  03.01.00 (`B-HWFIX3-r1`).
 - Do not load it alongside the firmware HUD (double-draw risk).
 - On the development card it was moved to `fw-backup/`. The historical
   module source remains under `modules/zf-battery/` for reference only;
-  it is not part of the 03.01.06 firmware package.
+  it is not part of the `03.01.01 / 03.01.00` firmware package.
 
 ## Limits / evidence separation
 
 - Firmware commit/terminator and toggle: static evidence (lane 4).
-- QEMU: lane-4-only temp build passed 60 s with 0 exceptions after the
-  STATE-constant fix (`#0x04D8<<16`, `#0x000A<<32`).
+- QEMU: verified in QEMU with simulated active EN-EL15c battery bars +
+  neighbor widgets (0 exceptions after the `B-HWFIX3-r1` pointer-width
+  and `bl`-clobber fixes and earlier STATE-constant fix).
 - Not verified: on-camera HUD pixels, reopen/OFF behaviour, LCD/EVF/HDMI
   appearance. Full menu tour was not completed (static trace only).

@@ -21,7 +21,22 @@ sys.dont_write_bytecode = True
 import package as pkg
 import zflib
 
-DEFAULT_VERSION = "03.01.06"          # the camera only accepts a version above the installed one
+ALT_VERSIONS = ("03.01.01", "03.01.00")  # modded 00-platform accepts any version != installed (.01 <-> .00)
+DEFAULT_VERSION = "auto"
+STATE_FILE = HERE / "local/.last_version"
+
+
+def resolve_version(requested, state_file=STATE_FILE, record=True):
+    """Resolve 'auto' by alternating between 03.01.01 and 03.01.00 (starting at 03.01.01 over stock 03.01.00)."""
+    if requested == "auto":
+        last = state_file.read_text().strip() if state_file.is_file() else zflib.STOCK_VERSION
+        version = ALT_VERSIONS[1] if last == ALT_VERSIONS[0] else ALT_VERSIONS[0]
+    else:
+        version = requested
+    if record and version in ALT_VERSIONS:
+        state_file.parent.mkdir(parents=True, exist_ok=True)
+        state_file.write_text(version + "\n")
+    return version
 
 
 def build_eg(stock, version, library=HERE, features=True):
@@ -50,9 +65,12 @@ def main():
     src.add_argument("--stock-eg", type=Path, help="decoded stock main firmware")
     ap.add_argument("--stream", type=Path, help="XOR stream (with --stock-package)")
     ap.add_argument("--k8", type=Path, help="8-byte digest suffix (with --stock-package)")
-    ap.add_argument("--version", default=DEFAULT_VERSION, help=f"firmware version to report (default {DEFAULT_VERSION})")
+    ap.add_argument("--version", default=DEFAULT_VERSION,
+                    help="firmware version to report, or 'auto' to alternate 03.01.01 <-> 03.01.00 (default: auto)")
+    ap.add_argument("--no-record-version", action="store_true",
+                    help="do not update local/.last_version after building")
     ap.add_argument("--restore-stock", action="store_true",
-                    help="no features: stock firmware with a higher version, to go back after installing a mod build")
+                    help="no features: stock firmware with the chosen version, to return to stock")
     ap.add_argument("--out", type=Path, required=True, help="new directory")
     a = ap.parse_args()
     if a.out.exists():
@@ -65,19 +83,20 @@ def main():
         stock = package.stock_eg()
     else:
         stock = a.stock_eg.read_bytes()
-    eg, report = build_eg(stock, a.version, features=not a.restore_stock)
+    version = resolve_version(a.version, record=not a.no_record_version)
+    eg, report = build_eg(stock, version, features=not a.restore_stock)
     a.out.mkdir(parents=True)
-    receipt = {"version": a.version, "eg_sha256": hashlib.sha256(eg).hexdigest(), "features": report,
+    receipt = {"version": version, "eg_sha256": hashlib.sha256(eg).hexdigest(), "features": report,
                "camera_tested": False}
-    (a.out / f"zf-c301-{'stock' if a.restore_stock else 'mod'}-{a.version}.eg.bin").write_bytes(eg)
+    (a.out / f"zf-c301-{'stock' if a.restore_stock else 'mod'}-{version}.eg.bin").write_bytes(eg)
     if package:
-        data = package.build(eg, a.version)
+        data = package.build(eg, version)
         (a.out / "Z_f_0301.bin").write_bytes(data)
         receipt["package_sha256"] = hashlib.sha256(data).hexdigest()
     (a.out / "receipt.json").write_text(json.dumps(receipt, indent=1) + "\n")
     for row in report:
         print(f"  {row['id']:18s} {row['title']:45s} {row['bytes']:7d} bytes")
-    print("version", a.version, "image", receipt["eg_sha256"])
+    print("version", version, "image", receipt["eg_sha256"])
     if package:
         print("update file", receipt["package_sha256"], a.out / "Z_f_0301.bin")
 

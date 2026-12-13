@@ -4,7 +4,8 @@
 
 - **Library feature:** `19-pixel-shift` — "Pixel shift merge"
   (`tools/firmware/library/`)
-- **Firmware:** 03.01.06 (B-HWFIX2-r1), candidate SHA-256 `69aa2e71…c16`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (B-HWFIX3-r1),
+  reference EG SHA-256 `5a138b27…376`
 - **Status:** Implemented in firmware (lane 3). **Static-verified
   only — not hardware-tested.** No claim of a completed on-camera
   merge is made on this page.

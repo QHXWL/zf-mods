@@ -4,17 +4,19 @@
 
 - **库功能：** `11-nraw` "N-RAW 6K and 4K"、`12-open-gate`
   "Open gate rows, preview, playback and badges"
-- **固件：** 03.01.06（B-HWFIX2-r1），候选 SHA-256 `69aa2e71…c16`
+- **固件：** 03.01.01 / 03.01.00 交替版（B-HWFIX3-r1），
+  参考 EG SHA-256 `5a138b27…376`
 - **状态：** 已在固件中实现（lane 1–2）。静态验证通过；
   真机录制仍待验证。完整 Open Gate/DX 行表见
   [opengate-dx.md](opengate-dx.md)。
 
 <p align="center"><img src="../images/nraw-opengate-frame-size.png" width="460" alt="N-RAW Open Gate 画幅菜单"></p>
 
-## 03.01.06 模式
+## 03.01.01 / 03.01.00 模式
 
-- **6K Open Gate（3:2）：** jt5 modes 11/13、OGKIND 保持、
-  TENC Slot-6 高 `0xFC8`。有效 `6048x4032`，编码 `6060x4040`。
+- **6K Open Gate（3:2）：** `B-HWFIX3-r1` 恢复 jt5 modes 10/12、
+  OGKIND 保持、原厂 6K 16:9 锁存守卫、TENC Slot-6 高 `0xFC8`。
+  有效 `6048x4032`，编码 `6060x4040`。
 - **6K 16:9：** 有效 `6048x3402`，编码 `6060x3410`。
 - **4K Open Gate（3:2）：** 有效 `4032x2688`，编码 `4040x2692`。
 - **4.0K FX 16:9：** 有效 `4032x2268`，编码 `4040x2276`。
@@ -31,7 +33,9 @@
 - DX32 后端：size `0xA0F000` × 59 ring、TENC Slot-7 高 2664、
   TDEC 接受 `(3996,2664)`、scaler 2656、PBKIND/PBCLASS。
 - 画幅解锁与 kind-9 carrier 锁存经 jt5 于 `0x40928024`
-  （无原厂 carrier writer — 扫描已证）。
+  （无原厂 carrier writer — 扫描已证）。`B-HWFIX3-r1` 保留
+  AF 族 `w0`，并修复 `0x06000E65` SNOR 视频启动死锁
+  （原厂模式下清除）。
 
 ## 录制注意事项
 

@@ -53,6 +53,22 @@ class Library(unittest.TestCase):
         self.assertEqual(report, [])
         self.assertTrue({i for i in range(len(stock)) if stock[i] != eg[i]} <= allowed)
 
+    def test_alternating_version_resolution(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp) / ".last_version"
+            self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.01")
+            self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.00")
+            self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.01")
+            self.assertEqual(build.resolve_version("03.01.00", state_file=state), "03.01.00")
+            self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.01")
+
+    def test_discarded_features_absent(self):
+        index = json.loads((LIB / "library.json").read_text())
+        ids = {f["id"] for f in index["features"]}
+        self.assertNotIn("20-dual-slot", ids)
+        self.assertNotIn("24-black-level", ids)
+
     @unittest.skipUnless("ZF_V2_EG" in os.environ, "ZF_V2_EG not set")
     def test_packaging_reproduces_the_camera_accepted_file(self):
         p = pkg.Package(env("ZF_STOCK_PACKAGE"), env("ZF_STREAM"), env("ZF_K8"))
