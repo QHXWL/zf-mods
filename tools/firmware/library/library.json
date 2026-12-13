@@ -1,0 +1,176 @@
+{
+ "schema": "zf-mod-library/v1",
+ "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
+ "reference_sha256": "69aa2e7132954d1f1fe57ba67238026a49c545f9a38e4be916ddb82af4556c16",
+ "reference_version": "03.01.06",
+ "features": [
+  {
+   "id": "00-platform",
+   "title": "Fenestra v2 core",
+   "records": 567,
+   "bytes": 239231,
+   "sha256": "8d6ba88326eb7cf9dee370bab35d3c2e16ee6298259eed25d18904dea97e074a"
+  },
+  {
+   "id": "01-language",
+   "title": "All menu languages",
+   "records": 2,
+   "bytes": 9,
+   "sha256": "2b862cb286afe72ac3a809388ec95b5a4780656f616c68203759cb63aade7d01"
+  },
+  {
+   "id": "10-video-core",
+   "title": "Open gate and ProRes video core",
+   "records": 879,
+   "bytes": 30700,
+   "sha256": "c219888f6e42c651b4d6411a4c0f39351af4027d3576e41a7b072f72203fdf0b"
+  },
+  {
+   "id": "11-nraw",
+   "title": "N-RAW 6K and 4K",
+   "records": 320,
+   "bytes": 39956,
+   "sha256": "51f201bd21a233b49995abd60902f7705e575c477c0f19dfef05fd305981daa2"
+  },
+  {
+   "id": "12-open-gate",
+   "title": "Open gate rows, preview, playback and badges",
+   "records": 256,
+   "bytes": 11533,
+   "sha256": "51338c41ddb20975ef722d6fa052dc14eb05a1c880df37c829a93fd4acb6709d"
+  },
+  {
+   "id": "13-prores",
+   "title": "ProRes grades and RAW stop",
+   "records": 9,
+   "bytes": 106,
+   "sha256": "63ee2b64d343ccc37cb8c01f948bfb3c8a5874007e97cf154aa6708b3a362972"
+  },
+  {
+   "id": "14-video-quality",
+   "title": "Video quality and H.265 bitrate",
+   "records": 311,
+   "bytes": 2851,
+   "sha256": "c5a22edfca6a61406d177d431b621ace5761e812ec00718983cb5a72b92ca0f3"
+  },
+  {
+   "id": "15-log",
+   "title": "Log3G10 and S-Log3",
+   "records": 155,
+   "bytes": 5512,
+   "sha256": "3797135bfcb37d512271529fe9996d96adbfb8280ca00403a382a9d2d65c1fca"
+  },
+  {
+   "id": "16-image-area",
+   "title": "Image areas, crops and DX",
+   "records": 721,
+   "bytes": 15435,
+   "sha256": "93f889a3395ee427a23ea0342ebae958b1c3dee84f322fd512462daf72723d18"
+  },
+  {
+   "id": "17-burst",
+   "title": "Burst speeds and release modes",
+   "records": 860,
+   "bytes": 49877,
+   "sha256": "29f63a99cb4f847711aa75d7e6f742db6e4e755291397cfd167b1e1a2aaac70e"
+  },
+  {
+   "id": "18-hplus-fps",
+   "title": "H+ fps and RAW depth",
+   "records": 65,
+   "bytes": 3153,
+   "sha256": "b0811ae67f9bd296c0b5cf11a4a143aff3a92774fc3ffc45204b5a221e9a7742"
+  },
+  {
+   "id": "19-pixel-shift",
+   "title": "Pixel shift merge",
+   "records": 195,
+   "bytes": 47492,
+   "sha256": "164d051c269f71ab2b6c1691d9c4a47b45ff78ce753d83775fde740b891cd374"
+  },
+  {
+   "id": "20-dual-slot",
+   "title": "Secondary slot video",
+   "records": 150,
+   "bytes": 6570,
+   "sha256": "2bf1f6863369e7bad9475877b33eee5b2350fe50f5afb05c8de0f219c838db9f"
+  },
+  {
+   "id": "21-desqueeze",
+   "title": "Anamorphic desqueeze",
+   "records": 146,
+   "bytes": 6157,
+   "sha256": "9f4a5caaafafe0b1466868d19b9c5abe530d7e665c6f8e95881589eb7615c9c1"
+  },
+  {
+   "id": "22-battery",
+   "title": "Battery display",
+   "records": 47,
+   "bytes": 10820,
+   "sha256": "049b70b24935687dc714974d51f2798bf95e714f4f2fb22c48edff01d6cd342f"
+  },
+  {
+   "id": "30-menus",
+   "title": "Menus, My Menu, text and icons",
+   "records": 752,
+   "bytes": 60071,
+   "sha256": "cc15c21e810d999bd36a65a92d148ce856322ed5a385f85f33b6251b792a21cb"
+  },
+  {
+   "id": "31-settings",
+   "title": "Settings storage and reset",
+   "records": 21,
+   "bytes": 289,
+   "sha256": "da2a42ca1cbab6a76683e576b73cc971d1178141fe1c21356e16595ffae2398f"
+  },
+  {
+   "id": "23-log-nr",
+   "title": "High ISO NR in Log",
+   "records": 1786,
+   "bytes": 38404,
+   "sha256": "5bd0fa3ef3cf4870d22d14d50d4ab75d0b700a6f1f4b71f8e0ba77427c0882c1"
+  },
+  {
+   "id": "24-black-level",
+   "title": "Stills black level flicker fix",
+   "records": 59,
+   "bytes": 1195,
+   "sha256": "e16e8cb460a23e1d99b7c29cd073adfc89c2a0645077fb90be225bb50b93fbeb"
+  },
+  {
+   "id": "25-video-orientation",
+   "title": "Record camera orientation (video)",
+   "records": 5,
+   "bytes": 1363,
+   "sha256": "6ddc3c352408134ef26d700d9c4709ebd31977bbc915dc5a49b0eef7b1b1ccac"
+  },
+  {
+   "id": "26-shutter-sound",
+   "title": "Shutter sound from card",
+   "records": 103,
+   "bytes": 2572,
+   "sha256": "a82d12a6e7d88b4212a356ebaf573dded83cc8b224e4b9640d2e8a9b4323f19c"
+  },
+  {
+   "id": "27-sub1s-interval",
+   "title": "Interval timer below 1s",
+   "records": 10,
+   "bytes": 136,
+   "sha256": "966f1a81cdad623465cb5625ab63aa2259443cb552612cc0f02692b0b44c498d"
+  },
+  {
+   "id": "28-localization",
+   "title": "Trilingual + 29-language mod texts",
+   "records": 5,
+   "bytes": 26741,
+   "sha256": "6222e52c215cc4c1261e0d5fc3c53f7f30a4e9acd074a76bf3a4aa2efab129b2"
+  },
+  {
+   "id": "32-runtime",
+   "title": "Shared runtime fixes",
+   "records": 509,
+   "bytes": 7626,
+   "sha256": "a77164b109a42feef3a91eaef4e7b7470cc90cb4448f6c7f9eb100ff5582e714"
+  }
+ ]
+}
