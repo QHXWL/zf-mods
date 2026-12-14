@@ -4,11 +4,15 @@
 
 ### B-HWFIX5 release regeneration, 03.01.01 / 03.01.00 alternating (2026-12-14)
 
+- DX 3:2 Open Gate rows fixed: the six `MODE_TAB` rows were filed under size-group
+  class `2` (FHD) and never appeared on the Movie `Frame size/frame rate` page;
+  class `5` (DX group) now renders `[DX 3:2] 3984x2656` with `O★` (N-RAW) and `P★`
+  (ProRes RAW) + `[DX]` badges (QEMU-captured on the final image).
 - Regenerated `tools/firmware/library` from the `B-HWFIX5-r1` reference build
-  (`e8479c3f…`, `1,530` patches, `0` cross-lane overlaps, `0` intra-lane
+  (`5a355a6f…`, `1,530` patches, `0` cross-lane overlaps, `0` intra-lane
   duplicate writes, `22` features in `library.json`, `unmapped 0`,
   `unattributed 0`, `0` discarded strings in the binary) and expanded the
-  standalone `tools/firmware/library/validation/` suite to `59` checks:
+  standalone `tools/firmware/library/validation/` suite to `61` checks:
   - Reference Mod EG (`03.01.01`):
     `5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345`.
   - Mod Update Package `Z_f_0301.bin` (`03.01.01`):
