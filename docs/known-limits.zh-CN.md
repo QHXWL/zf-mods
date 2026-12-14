@@ -7,7 +7,7 @@
 ## `03.01.01` / `03.01.00`（`B-HWFIX5-r1`）验证状态（如实陈述）
 
 - **Static 与 library：** `library.json` 共 `22` 项功能、`1,530` 处 patch（`0` 跨 lane 重叠，`0` 同 lane 重复写入，二进制中 `0` 个废弃字符串；`20-dual-slot`、`24-black-level` 与冗余的 `25-video-orientation` 均已完全移除）。`verify.py` 与 `validation/run_all_validations.py`（`61/61`）在 Reference Mod EG `72acfe5e1b7d701ea854d9e5b2e31152ebe7bc897b7dbe2e46da68280dffae39` / Mod Update Package `dd691b07f6cc4c7a78d06524752dea6ac90ccf78ba14e4e0d57f683603f195fe`（`03.01.01`）以及交替 Mod EG `c1158cc9981accb3811c52d0d545855070ea82e86d66b43b5e64e8e9b86673d2` / Package `3f0891cc2a096be1c30576411b4e940696756a77b08d5c586624494a5c9f0e71`（`03.01.00`）上均 PASS。单元测试 OK。包含针对 `B-HWFIX4-r1`（`03.01.00`）真机测试全部 10 项缺陷的修复：`C20`/`C25` 图标、`C15`–`C30` RAW/画质/尺寸解锁、`H+ 14–17 fps` 闪烁消减置灰与自动关闭、照片 `4:3` 实时取景/回放不拉伸、EVF 8 格裁切 `i`-Menu、视频 `i`-Menu `ft=5`/`ft=7`/lane6 MMU `.text` 只读写入、完整 Open Gate 管线（`6K30` `P★/P` 与 `O★/OG`、1 字节 SNOR `0x06000E65`、`ft=2/3` `12 -> 15` 与 `ft=4` `9 -> 12` 模式）、真实 Zf `MN 0x0054=(0,0)` NEF 的 Pixel Shift 合并与 `0x0332` 实时刷新、无限电子快门音（`RawAdBits` 仅 `H+`），以及 `Battery info` 上方的 `焦距显示` 设置开关行（默认开启）。
-- **QEMU：** 两个版本 boot gates 均通过；Wave-3 视觉/运行时套件覆盖静态照片、连拍、防闪烁、像素偏移、照片 `4:3`/宽画幅/EVF 8 格裁切 `i`-Menu、视频 `i`-Menu/快捷菜单/Open Gate/`6K30` 角标，以及焦距开关/电量 HUD/CSM/本地化。QEMU 发现的 HW5 专属视频 `[APPLV]` 回归已修复（`0x40972A90`），并加入永久 validator 断言。
+- **QEMU：** 两个版本 boot gates 均通过；Wave-3 视觉/运行时套件覆盖静态照片、连拍、防闪烁、像素偏移、照片 `4:3`/宽画幅/EVF 8 格裁切 `i`-Menu、视频 `i`-Menu/快捷菜单/Open Gate/`6K30` 角标，以及焦距开关/电量 HUD/CSM/本地化。QEMU 发现的两个崩溃已修复并加入永久 validator 断言：HW5 专属视频 `[APPLV]` resume 缺陷（`0x40972A90`），以及 `B-HWFIX3-r1` 起就存在的 H.265 画幅/帧率弹窗崩溃（快门声触发页误用 `PT[0x62A]`，现已迁到空闲页号 `0x59A`）。
 - **Hardware / admission / installation：** `03.01.01` / `03.01.00`（`B-HWFIX5-r1`）**尚未**在物理相机硬件上测试。此前 `03.01.03`、`03.01.05`、`03.01.06`、`B-HWFIX3-r1`（`03.01.01`）与 `B-HWFIX4-r1`（`03.01.00`）的硬件问题促成了上述 `B-HWFIX5-r1` 修复。QEMU 不鉴定录制、sensor timing、card bandwidth、camera update admission 或刷机。旧 artifact 的结果不转移到新 artifact。
 
 ## 已知限制（`03.01.01` / `03.01.00`，`B-HWFIX5-r1`）
@@ -17,6 +17,7 @@
 3. **快门音仅 Tier-1 固定 `A:\SHUTTER.WAV`。** 通过 lazy-loader pool-0 `64 KiB` 修复读取 `A:\SHUTTER.WAV`（`<= 64 KiB` 48 kHz 16-bit 立体声 PCM）；在机械快门释放 hook 验证前，`"All shutter modes"` 表现与默认 C15/C30 相同。
 4. **Split-word library records（偏差）。** Library 中仍有 `979` 条 split-word `.text` 记录，因 padding 被邻近 feature 字节阻挡。构建输出逐字节一致，不受影响；留作将来 minimality pass。
 5. **`C15`/`C30` 现以 14-bit 记录。** 仅 `H+` 的 `RawAdBits` 契约将所有非 `H+` 模式强制为 14-bit，因此 `C15`/`C30` 不再使用原厂 12-bit HSFC 默认值。这是消除无限电子快门音触发源的刻意取舍。
+6. **QEMU 中无法观察 LV HUD 分辨率角标。** 提交 N-RAW `6K30 16:9` 后，stock、`B-HWFIX4-r1` 与 `B-HWFIX5-r1` 的 Movie LV 均只显示 `[FX]` + `N-RAW`——QEMU HUD 模型在任何镜像上都不渲染 `6.0K P★ 30` 角标。`i`-Menu 弹窗角标（`6.0K P★30` / `6.0K O★30`）已验证；LV HUD 角标需物理相机复测。
 6. **尚未在物理相机硬件上测试。** `03.01.01` / `03.01.00`（`B-HWFIX5-r1`）已通过静态审计、`verify.py`、`validation/run_all_validations.py`（`61/61`）、单元测试与多状态 QEMU gates，但尚未在物理相机硬件上测试。
 
 ## 卡 modules
