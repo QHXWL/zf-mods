@@ -6,8 +6,8 @@
 
 - DX 3:2 Open Gate rows fixed: the six `MODE_TAB` rows were filed under size-group
   class `2` (FHD) and never appeared on the Movie `Frame size/frame rate` page;
-  class `5` (DX group) now renders `[DX 3:2] 3984x2656` with `O★` (N-RAW) and `P★`
-  (ProRes RAW) + `[DX]` badges (QEMU-captured on the final image).
+  class `5` (DX group) now renders `[DX 3:2] 3984x2656` with the Open Gate `O★`/`OG`
+  badges (never `P★`/`P`) + `[DX]` labels (QEMU-captured on the final image).
 - Regenerated `tools/firmware/library` from the `B-HWFIX5-r1` reference build
   (`5a355a6f…`, `1,530` patches, `0` cross-lane overlaps, `0` intra-lane
   duplicate writes, `22` features in `library.json`, `unmapped 0`,
