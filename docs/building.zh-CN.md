@@ -24,8 +24,8 @@ python3 build.py --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 z
 
 `build.py` 默认使用 `--version auto`，首次运行输出 `03.01.01`，此后通过 git 忽略的 `local/.last_version` 在 `03.01.01` 与 `03.01.00` 之间自动交替（传入 `--no-record-version` 可跳过更新 `local/.last_version`）。`--out` 目录必须不存在。
 
-- **首次构建（`03.01.01`）：** 输出 `out/Z_f_0301.bin`、`out/zf-c301-mod-03.01.01.eg.bin`、`out/receipt.json`（`camera_tested: false`）。参考 `B-HWFIX5-r1`（`1,530` 处 patch，`22` 项功能）：EG `5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345`，package `f41cd7718a14079cc10cf4df6a4f97adde066b91e0ef4024a49fbe37fe753b70`。
-- **交替构建（`03.01.00`）：** 下一次 `auto` 运行（或 `--version 03.01.00`）输出 `out/zf-c301-mod-03.01.00.eg.bin` 与 `out/Z_f_0301.bin`。参考 `03.01.00` EG：`d4c42686c0f13e8f1ebcfc4490122f1cda6751ee7cd3548cbb39986f0c648a2b`，package `229e6d1989dc5d741ce62cbd8b40223dc835efe2f634a6c3a0c7c090f3cf05d3`。
+- **首次构建（`03.01.01`）：** 输出 `out/Z_f_0301.bin`、`out/zf-c301-mod-03.01.01.eg.bin`、`out/receipt.json`（`camera_tested: false`）。参考 `B-HWFIX5-r1`（`1,530` 处 patch，`22` 项功能）：EG `5a0c778a4ab20bd51248271f9d94cb1b4f21cfca35e65d641e4db63e3dd64f26`，package `2acdca846124f12d0219219568175e70c5c63800931ff37d85a6f63999e2771b`。
+- **交替构建（`03.01.00`）：** 下一次 `auto` 运行（或 `--version 03.01.00`）输出 `out/zf-c301-mod-03.01.00.eg.bin` 与 `out/Z_f_0301.bin`。参考 `03.01.00` EG：`9bef738b7bf34b0b728260648f7163abe9435db53b7d122956d641d95bf38770`，package `be4bd100d3141380a525d1b83b7dc0bbad03f75e304c530a188b11f4066ede2f`。
 - **仅构建 EG：** `python3 build.py --stock-eg eg2110_030100.bi --out out-eg`。
 
 ## 3. 版本规则与回退路径
@@ -50,7 +50,7 @@ python3 validation/run_all_validations.py --stock-eg eg2110_030100.bi --candidat
 ZF_STOCK_EG=eg2110_030100.bi ZF_STOCK_PACKAGE=Z_f_0301.bin ZF_STREAM=zf-body-stream.bin ZF_K8=zf-digest-suffix.bin python3 tests/test_library.py
 ```
 
-`verify.py` 是独立检查器（不使用 `build.py` 的 applier）：每个变更字节恰被声明一次、无声明字节缺失、CRC 残差为 0、package digest 与所携带 image 均校验。可选的 `ZF_V2_EG` 用已知 Fenestra v2 image 验证打包步骤。当前状态：`verify.py` PASS，`validation/run_all_validations.py` `61/61`，unit tests OK。
+`verify.py` 是独立检查器（不使用 `build.py` 的 applier）：每个变更字节恰被声明一次、无声明字节缺失、CRC 残差为 0、package digest 与所携带 image 均校验。可选的 `ZF_V2_EG` 用已知 Fenestra v2 image 验证打包步骤。当前状态：`verify.py` PASS，`validation/run_all_validations.py` 在含 library + package-seal 输入时 `89/89`（`53` 独立检查，仅 package seal 时 `61`），unit tests OK。
 
 ## 5. Maintainer 路线：重新生成 features（numpy）
 

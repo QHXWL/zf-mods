@@ -25,10 +25,10 @@ QEMU / hardware / admission / installation）；一个 artifact 上的结果不�
 | --- | --- |
 | Stock package `Z_f_0301.bin`（`107,820,261 B`） | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
 | Stock EG `eg2110_030100.bi`（`79,144,343 B`） | `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8` |
-| Reference Mod EG（`03.01.01`，`B-HWFIX5-r1`，`1,530` 处 patch） | `5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345` |
-| Mod Update Package `Z_f_0301.bin`（`03.01.01`） | `f41cd7718a14079cc10cf4df6a4f97adde066b91e0ef4024a49fbe37fe753b70` |
-| Alternating Mod EG（`03.01.00`） | `d4c42686c0f13e8f1ebcfc4490122f1cda6751ee7cd3548cbb39986f0c648a2b` |
-| Alternating Mod Update Package `Z_f_0301.bin`（`03.01.00`） | `229e6d1989dc5d741ce62cbd8b40223dc835efe2f634a6c3a0c7c090f3cf05d3` |
+| Reference Mod EG（`03.01.01`，`B-HWFIX5-r1`，`1,530` 处 patch） | `5a0c778a4ab20bd51248271f9d94cb1b4f21cfca35e65d641e4db63e3dd64f26` |
+| Mod Update Package `Z_f_0301.bin`（`03.01.01`） | `2acdca846124f12d0219219568175e70c5c63800931ff37d85a6f63999e2771b` |
+| Alternating Mod EG（`03.01.00`） | `9bef738b7bf34b0b728260648f7163abe9435db53b7d122956d641d95bf38770` |
+| Alternating Mod Update Package `Z_f_0301.bin`（`03.01.00`） | `be4bd100d3141380a525d1b83b7dc0bbad03f75e304c530a188b11f4066ede2f` |
 
 - 使用你自己的 stock package 构建，私有 XOR stream 与 8-byte digest suffix
   仅以 CLI 路径传入（`--stream` / `--k8`）。密钥材料、stock 固件和秘密信息从不进入本仓库——请自备你的
@@ -47,18 +47,20 @@ QEMU / hardware / admission / installation）；一个 artifact 上的结果不�
 - Library：`tools/firmware/library/`——`22` 项功能（`library.json`），`B-HWFIX5-r1`
   共 `1,530` 处 patch，二进制中 `0` 个废弃字符串，CRC-16/XMODEM 残差为 `0`，版本字符串为
   `Ver.03.01.01` / `Ver.03.01.00`，`verify.py` 与 `validation/run_all_validations.py`
-  （`61/61`）在 `03.01.01` 与 `03.01.00` 上均 PASS，单元测试 OK。
+  （含 library 与 package-seal 输入时 `89/89`）在 `03.01.01` 与 `03.01.00` 上均 PASS，单元测试 OK。
 
 ## 验证状态（如实说明）
 
 - **静态与 library：** `1,530` 处 patch（`0` 跨 lane 重叠，`0` 同 lane 重复写入，`0` 个废弃字符串），
-  `verify.py` 与 `validation/run_all_validations.py`（`61/61`）在 `e8479c3f…`（`03.01.01`）与
-  `1930b6ed…`（`03.01.00`）上均 PASS，单元测试 OK。已修复 `B-HWFIX4-r1`（`03.01.00`）真机测试暴露的
+  `verify.py` 与 `validation/run_all_validations.py`（含 library 与 package-seal 输入时
+  `89/89`）在 `5a0c778a…`（`03.01.01`）与 `9bef738b…`（`03.01.00`）上均 PASS，单元测试 OK。
+  已修复 `B-HWFIX4-r1`（`03.01.00`）真机测试暴露的
   全部 10 项缺陷：`C20`/`C25` 图标缺失、`C15`–`C30` RAW/画质/尺寸解锁、`H+ 14–17 fps` 闪烁消减
   置灰与自动关闭、照片 `4:3` 实时取景/回放不再拉伸、EVF 8 格裁切 `i`-Menu、视频 `i`-Menu
   `ft=5`/`ft=7`/lane6 MMU `.text` 只读写入死机、完整 Open Gate 管线（`6K30` `P★/P` 与
   `O★/OG`、1 字节 SNOR `0x06000E65`、`ft=2/3` `12 -> 15` 与 `ft=4` `9 -> 12` 模式）、
-  真实 Zf `MN 0x0054=(0,0)` NEF 的 Pixel Shift 合并与 `0x0332` 实时刷新、无限电子快门音
+  真实 Zf `MN 0x0054=(0,0)` NEF 的 Pixel Shift 合并与 `0x0332` 实时刷新（QEMU ExFAT 端到端合并
+  生成 516,596,992 B 的 `.NEFX`；FAT32 卡立即失败且不残留临时文件）、无限电子快门音
   （`RawAdBits` **仅 `H+`**），以及 `Battery info` 上方的 `焦距显示` 设置开关行（默认开启）。
   保留：100% 原厂 `CSM`、纯文字 `C15/C30 speeds`、5 档 `H+ fps`、Zf 6 释放模式 `RSF`、
   默认开启 `电量百分比` HUD 与三语字符串。

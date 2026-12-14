@@ -1,7 +1,7 @@
 {
  "schema": "zf-mod-library/v1",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
- "reference_sha256": "5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345",
+ "reference_sha256": "5a0c778a4ab20bd51248271f9d94cb1b4f21cfca35e65d641e4db63e3dd64f26",
  "reference_version": "03.01.01",
  "features": [
   {
@@ -84,9 +84,9 @@
   {
    "id": "19-pixel-shift",
    "title": "Pixel shift merge",
-   "records": 202,
-   "bytes": 50767,
-   "sha256": "aeeb3b004248b985b889203151a26fbe71ff246fe56119e074072598818afccd"
+   "records": 201,
+   "bytes": 50876,
+   "sha256": "0181660badf5b5588d05f2dd4bb52ac07f09e67fbd6d07b58caf9619dddeacd2"
   },
   {
    "id": "21-desqueeze",

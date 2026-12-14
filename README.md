@@ -27,10 +27,10 @@ transfer to another.
 | --- | --- |
 | Stock package `Z_f_0301.bin` (`107,820,261 B`) | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
 | Stock EG `eg2110_030100.bi` (`79,144,343 B`) | `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8` |
-| Reference Mod EG (`03.01.01`, `B-HWFIX5-r1`, `1,530` patches) | `5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345` |
-| Mod Update Package `Z_f_0301.bin` (`03.01.01`) | `f41cd7718a14079cc10cf4df6a4f97adde066b91e0ef4024a49fbe37fe753b70` |
-| Alternating Mod EG (`03.01.00`) | `d4c42686c0f13e8f1ebcfc4490122f1cda6751ee7cd3548cbb39986f0c648a2b` |
-| Alternating Mod Update Package `Z_f_0301.bin` (`03.01.00`) | `229e6d1989dc5d741ce62cbd8b40223dc835efe2f634a6c3a0c7c090f3cf05d3` |
+| Reference Mod EG (`03.01.01`, `B-HWFIX5-r1`, `1,530` patches) | `5a0c778a4ab20bd51248271f9d94cb1b4f21cfca35e65d641e4db63e3dd64f26` |
+| Mod Update Package `Z_f_0301.bin` (`03.01.01`) | `2acdca846124f12d0219219568175e70c5c63800931ff37d85a6f63999e2771b` |
+| Alternating Mod EG (`03.01.00`) | `9bef738b7bf34b0b728260648f7163abe9435db53b7d122956d641d95bf38770` |
+| Alternating Mod Update Package `Z_f_0301.bin` (`03.01.00`) | `be4bd100d3141380a525d1b83b7dc0bbad03f75e304c530a188b11f4066ede2f` |
 
 - Built from the user's stock package with the private XOR stream and 8-byte
   digest suffix passed as CLI paths only (`--stream` / `--k8`). Key material,
@@ -52,22 +52,25 @@ transfer to another.
 - Library: `tools/firmware/library/` — `22` features (`library.json`), `1,530`
   patches in `B-HWFIX5-r1`, `0` discarded strings in the binary,
   CRC-16/XMODEM residue `0`, version strings `Ver.03.01.01` / `Ver.03.01.00`,
-  `verify.py` and `validation/run_all_validations.py` (`61/61`) PASS on both
-  `03.01.01` and `03.01.00`, unit tests OK.
+  `verify.py` and `validation/run_all_validations.py` (`89/89` with library +
+  package-seal inputs) PASS on both `03.01.01` and `03.01.00`, unit tests OK.
 
 ## Verification status (honest)
 
 - **Static & library:** `1,530` patches (`0` cross-lane overlaps, `0` intra-lane
   duplicate writes, `0` discarded strings), `verify.py` and
-  `validation/run_all_validations.py` (`61/61`) PASS on `e8479c3f…` (`03.01.01`)
-  and `1930b6ed…` (`03.01.00`), unit tests OK. Fixes all 10 physical-camera
+  `validation/run_all_validations.py` (`89/89` with library + package-seal
+  inputs) PASS on `5a0c778a…` (`03.01.01`) and `9bef738b…` (`03.01.00`), unit
+  tests OK. Fixes all 10 physical-camera
   defects observed on `B-HWFIX4-r1` (`03.01.00`): missing `C20`/`C25` logos,
   `C15`–`C30` RAW/quality/size unlock, `H+ 14–17 fps` flicker-reduction
   grey-out & auto-off, un-stretched Photo `4:3` Live View/playback, EVF 8-tile
   crop `i`-Menu, Video `i`-Menu `ft=5`/`ft=7`/lane-6 MMU `.text` RO-write
   lockups, the full Open Gate pipeline (`6K30` `P★/P` vs `O★/OG`, 1-byte SNOR
   `0x06000E65`, `ft=2/3` `12 -> 15` and `ft=4` `9 -> 12` modes), Pixel Shift
-  merge on real Zf `MN 0x0054=(0,0)` NEFs with `0x0332` live refresh, the
+  merge on real Zf `MN 0x0054=(0,0)` NEFs with `0x0332` live refresh (QEMU
+  ExFAT end-to-end merge produces the 516,596,992 B `.NEFX`; FAT32 cards fail
+  fast with no temp file), the
   endless electronic shutter sound (`RawAdBits` is **`H+` only**), and the
   `Focal length display` Setup toggle above `Battery info` (default ON).
   Preserved: 100% stock `CSM`, text-only `C15/C30 speeds`, 5-option `H+ fps`,

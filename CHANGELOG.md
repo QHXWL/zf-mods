@@ -7,22 +7,36 @@
 - DX 3:2 Open Gate rows fixed: the six `MODE_TAB` rows were filed under size-group
   class `2` (FHD) and never appeared on the Movie `Frame size/frame rate` page;
   class `5` (DX group) now renders `[DX 3:2] 3984x2656` with the Open Gate `O★`/`OG`
-  badges (never `P★`/`P`) + `[DX]` labels (QEMU-captured on the final image).
+  badges (never `P★`/`P`) + `[DX]` labels (QEMU-captured; the Photo/menu
+  surfaces are byte-identical to the final image).
+- Pixel-shift merge write path root-caused and fixed: the QEMU synthetic FAT32
+  card failed at the final `.NEFX` name because the Zf FAT32 driver accepts
+  strict 8.3 names only (`FW_CREATE`/`FW_EXISTS` return `0x80000001` for a
+  4-character extension or long name; the engine had written the full 516 MB
+  `PSMERGE.TMP` before the failed rename). On an ExFAT card (the physical Zf
+  card's filesystem) the merge completes end-to-end in QEMU: `PSM_OK`,
+  `merged=1`, `DCIM/100NZF__/_NZF3294_MERGED.NEFX` = 516,596,992 B, SHA-256
+  `7c01eefaf9286f43ce78cd524e7320ed43e78884b4c94b9731d6259d5c7495ed`, no temp
+  file left. The engine (`job.c`) now probes the final output path
+  (`create`+`close`+`remove`) before allocating/writing: FAT32 cards fail
+  immediately with `PSM_WRITE_ERROR` and zero writes; ExFAT proceeds normally
+  (verified on both filesystem types).
 - Regenerated `tools/firmware/library` from the `B-HWFIX5-r1` reference build
-  (`5a355a6f…`, `1,530` patches, `0` cross-lane overlaps, `0` intra-lane
+  (`5a0c778a…`, `1,530` patches, `0` cross-lane overlaps, `0` intra-lane
   duplicate writes, `22` features in `library.json`, `unmapped 0`,
   `unattributed 0`, `0` discarded strings in the binary) and expanded the
-  standalone `tools/firmware/library/validation/` suite to `61` checks:
+  standalone `tools/firmware/library/validation/` suite to `89` checks with
+  library/package-seal inputs (`53` standalone, `61` with package seal):
   - Reference Mod EG (`03.01.01`):
-    `5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345`.
+    `5a0c778a4ab20bd51248271f9d94cb1b4f21cfca35e65d641e4db63e3dd64f26`.
   - Mod Update Package `Z_f_0301.bin` (`03.01.01`):
-    `f41cd7718a14079cc10cf4df6a4f97adde066b91e0ef4024a49fbe37fe753b70`.
+    `2acdca846124f12d0219219568175e70c5c63800931ff37d85a6f63999e2771b`.
   - Alternating Mod EG (`03.01.00`):
-    `d4c42686c0f13e8f1ebcfc4490122f1cda6751ee7cd3548cbb39986f0c648a2b`.
+    `9bef738b7bf34b0b728260648f7163abe9435db53b7d122956d641d95bf38770`.
   - Alternating Mod Update Package `Z_f_0301.bin` (`03.01.00`):
-    `229e6d1989dc5d741ce62cbd8b40223dc835efe2f634a6c3a0c7c090f3cf05d3`.
-  - Pixel-shift engine `zf_engine.bin` (`57,575 B`):
-    `c635260d732d5a540639640003a24a08143968aeaba14317e9543e75ceeeb6b8`.
+    `be4bd100d3141380a525d1b83b7dc0bbad03f75e304c530a188b11f4066ede2f`.
+  - Pixel-shift engine `zf_engine.bin` (`57,687 B`):
+    `20f5bf07e8008cafaa0bcaa3431c47ce48bd5a80be032605e3a5d5bc41bac46d`.
 - Root-cause fixes for all 10 physical-camera defects reported on `B-HWFIX4-r1`
   (`03.01.00`):
   - `17-burst`: restored `C20`/`C25` logos (in-place `*id_io` stores plus the
@@ -77,9 +91,10 @@
   the removal of `20-dual-slot` / `24-black-level` / `25-video-orientation` /
   M43 / CX.
 - Verification: `03.01.01` and `03.01.00` (`B-HWFIX5-r1`) pass `verify.py`,
-  `validation/run_all_validations.py` (`61/61`, `0` failures), unit tests, and
-  QEMU boot + Wave-3 visual/runtime gates; not yet camera-tested on physical
-  hardware.
+  `validation/run_all_validations.py` (`89/89` with library + package-seal
+  inputs, `0` failures), unit tests, and QEMU boot + Wave-3 visual/runtime
+  gates (incl. ExFAT pixel-shift merge producing `.NEFX`); not yet
+  camera-tested on physical hardware.
 
 ### B-HWFIX4 library regeneration, 03.01.01 / 03.01.00 alternating (2026-12-13)
 
