@@ -5,11 +5,11 @@
 - **库功能：** `10-video-core` "Open gate and ProRes video
   core"、`12-open-gate` "Open gate rows, preview, playback
   and badges"
-- **固件：** 03.01.01 / 03.01.00 交替版（`B-HWFIX4-r1`），
-  参考 EG SHA-256 `90377ec0…206`
-- **状态：** 已在固件中实现（lane 1）。静态验证通过；
-  真机录制仍待验证。规范 Open Gate/DX 行表：
-  [opengate-dx.md](opengate-dx.md)。
+- **固件：** 03.01.01 / 03.01.00 交替版（`B-HWFIX5-r1`），
+  参考 EG SHA-256 `e8479c3f…71e`
+- **状态：** 已在固件中实现（lane 1）。静态与 QEMU 验证通过
+  （Open Gate 菜单、`P★/P` 与 `O★/OG` 角标、`i`-Menu）；真机录制仍待验证。
+  规范 Open Gate/DX 行表：[opengate-dx.md](opengate-dx.md)。
 
 ## 03.01.01 / 03.01.00 模式
 
@@ -20,9 +20,12 @@
 - **4.0K DX 16:9：** `3984x2240` / `3996x2248`，
   30p/25p/24p，原厂边距 `{6,4,6,4}`。
 - **DX32 Open Gate（`[DX 3:2] 3984x2656`，tid `0x6150..0x6152`）：**
-  kind-9 门控后端（保留 AF 族 `w0`；修复 `0x06000E65` SNOR
-  视频启动死锁并在原厂模式下清除）、`0xA0F000` × 59 ring、
-  lane-1 cave 中速率行。见下 DX32 警告。
+  kind-9 门控后端（保留 AF 族 `w0`；1 字节 SNOR `0x06000E65` 编码/解码
+  消除视频启动 hydrate 窗口）、`0xA0F000` × 59 ring、lane-1 cave 中速率行。
+  见下 DX32 警告。
+- **管线：** `kind 8/9` Open Gate 路径经 `plan.aux/meta`、
+  `geom.scaler/isp_in/d980/active`、`prores.ring` 与 `og_icls` 接通；
+  `LK1/LK2/MAT` `og_kind` 匹配经 `0x404E518C`/`0x404EF0E4` 提交/清除。
 
 ## 档位与注意事项
 

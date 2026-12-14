@@ -50,7 +50,6 @@ FORBIDDEN_STRINGS = (
     "M43 (17x13)",
     "CX (13x9)",
     "Black level flicker",
-    "Focal length display",
 )
 
 
@@ -66,7 +65,19 @@ def _off(va):
     return -1
 
 
+# RW .bss tail past EG EOF: zero-initialised at runtime (lane6 relocated the
+# mutable 0xDC widget state buffer to 0x0A04D83500, which PT[0x10F] desc+0x10
+# points at). Content is not file-backed, so only range validity is checkable.
+BSS_BASE, BSS_END = 0x0A02C0D000, 0x0A04D84000
+
+
+def _in_bss(va, n=1):
+    return BSS_BASE <= va and va + n <= BSS_END
+
+
 def _valid_va(va, n=1):
+    if _in_bss(va, n):
+        return True
     o = _off(va)
     return o >= 0 and o + n <= EG_SIZE - 2
 
@@ -144,7 +155,9 @@ def _collect_noncode_bitmap(image):
         rows_va = _u64(image, desc_va + 0x10)
         evts_va = _u64(image, desc_va + 0x18)
         cnt = _u16(image, desc_va + 0x20)
-        if cnt == 0 or evts_va == 0 or not (_valid_va(rows_va, cnt * 44) and _valid_va(evts_va, cnt * 8)):
+        if cnt == 0 or evts_va == 0 or _in_bss(rows_va, cnt * 44):
+            continue
+        if not (_valid_va(rows_va, cnt * 44) and _valid_va(evts_va, cnt * 8)):
             continue
         if CODE_BASE <= rows_va < TEXT_END:
             mark(rows_va, rows_va + cnt * 44)
@@ -261,6 +274,12 @@ def verify_structural_invariants(stock, image):
         if cnt == 0 or evts_va == 0:
             continue
         n_pages += 1
+        if _in_bss(rows_va, cnt * 44):
+            # Runtime-populated rows (lane6 widget buffer): pointer validity is
+            # asserted by the code/pointer validator; skip file-content walk.
+            if not _valid_va(evts_va, cnt * 8):
+                errors.append(f"PT[{pid:#x}] events unmapped ({evts_va:#x}, cnt={cnt})")
+            continue
         if not (_valid_va(rows_va, cnt * 44) and _valid_va(evts_va, cnt * 8)):
             errors.append(f"PT[{pid:#x}] rows/events unmapped ({rows_va:#x}, {evts_va:#x}, cnt={cnt})")
             continue

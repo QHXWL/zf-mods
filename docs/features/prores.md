@@ -5,11 +5,11 @@
 - **Library features:** `13-prores` "ProRes grades and RAW stop",
   `10-video-core` "Open gate and ProRes video core",
   `14-video-quality` "Video quality and H.265 bitrate"
-- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
-  reference EG SHA-256 `90377ec0…206`
-- **Status:** Implemented in firmware (lanes 1–2). Static-verified;
-  recording on a real camera is still owed. For Open Gate/DX rows see
-  [opengate-dx.md](opengate-dx.md).
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX5-r1`),
+  reference EG SHA-256 `e8479c3f…71e`
+- **Status:** Implemented in firmware (lanes 1–2). Static- and QEMU-verified
+  (menus, `P★/P` vs `O★/OG` logos, `i`-Menu); recording on a real camera is
+  still owed. For Open Gate/DX rows see [opengate-dx.md](opengate-dx.md).
 
 ## What is in 03.01.01 / 03.01.00
 
@@ -28,6 +28,11 @@
 - Open Gate rows (3840×2560, `[3:2]` labels tids `0x6140/0x6148`)
   are covered canonically in [opengate-dx.md](opengate-dx.md);
   this page does not duplicate that row map.
+- **`ft=4` FX 3:2 expanded `9 -> 12` modes** (`ft=2/3` H.265 grew
+  `12 -> 15`): relocated tables, cloned tiles, widened banner/badge/greyout/
+  DISP/strip tables, and the `ft=4` `QMAP` moved to `0x40958800`.
+- `P★/P` and `O★/OG` badges follow the Open Gate state on the Movie Live View
+  HUD and `i`-Menu; stock modes keep `P★/P`.
 
 ## Caveats
 

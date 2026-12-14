@@ -2,7 +2,7 @@
 
 # `zf-mods` 工作原理
 
-当前发布（`03.01.01` / `03.01.00` 交替版本，`B-HWFIX4-r1`）是一个直接应用到你 stock 固件上的
+当前发布（`03.01.01` / `03.01.00` 交替版本，`B-HWFIX5-r1`）是一个直接应用到你 stock 固件上的
 feature library：`tools/firmware/library/build.py` 从你的
 `eg2110_030100.bi` 写出一个 modded EG，然后打包。`22` 个 feature 文件（已移除 `20-dual-slot`、`24-black-level` 与冗余的 `25-video-orientation`；新增 `29-focal-length`）、
 一次构建、全部 feature——features 共享菜单/表格，不能单独挑选。
@@ -36,7 +36,7 @@ Records 以虚拟地址寻址 EG（`zflib.off`/`va`）：
 - Code/XIP：VA < `0xA0000000` 时 `offset = VA - 0x40160000`。
 - Data/DRAM：`offset = VA - 0x9FE091000`（例如 VA `0x0A02808000` ↔ offset `0x4777000`）。
 
-新增代码位于 `0x40A00000` 以下的 Window-2 caves。`B-HWFIX4-r1`（`1,051` 处 patch）静态审计与 `tools/firmware/library/validation/` 检查的不变式：0 跨 lane 重叠；0 同 lane 重复写入；cave 代码对只读范围（XIP code range 与 RO-guard window `0x0A02BC6000..0x0A02BC9000`）0 次 store；`.wlm` range 0 字节变化；code patches 中 0 个 unsane `adrp` words；二进制中 `0` 个废弃字符串，且全部孤立 base caves 已清理。`22-battery` 与 `29-focal-length` 均为原生固件代码，不再是卡模块。
+新增代码位于 `0x40A00000` 以下的 Window-2 caves。`B-HWFIX5-r1`（`1,530` 处 patch）静态审计与 `tools/firmware/library/validation/` 检查的不变式：0 跨 lane 重叠；0 同 lane 重复写入；cave 代码对只读范围（XIP code range 与 RO-guard window `0x0A02BC6000..0x0A02BC9000`）0 次 store；`.wlm` range 0 字节变化；code patches 中 0 个 unsane `adrp` words；二进制中 `0` 个废弃字符串，且全部孤立 base caves 已清理。`22-battery` 与 `29-focal-length` 均为原生固件代码，不再是卡模块。
 
 `00-platform` 还将两处 EG 更新版本检查门（`0x40FE9224` 与 `0x40FE9324`）从 `strcmp(file, installed) > 0` 修补为 `strcmp(file, installed) != 0`，从而支持 `03.01.01` <-> `03.01.00` 交替刷写以及从 `03.01.01` 直接刷回官方 `03.01.00`。
 
@@ -68,7 +68,7 @@ Update file 从用户 package 重新构建，从不使用存储的字节：
    `c` copies，相同 runs 存 `k`，zero runs 存 `z`，其余存 `l`。
 4. 重新生成 `features/*.json` + `library.json`；然后跑 `verify.py` + tests。
 
-已知偏差：`997` 个 `.text` records 仍为 split-word（padding 被邻近
+已知偏差：`979` 个 `.text` records 仍为 split-word（padding 被邻近
 feature 字节阻挡）。构建输出逐字节一致，不受影响；留作将来 minimality
 pass 处理。
 

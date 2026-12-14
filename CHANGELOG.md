@@ -2,6 +2,81 @@
 
 ## Unreleased — C3.01 research integration
 
+### B-HWFIX5 release regeneration, 03.01.01 / 03.01.00 alternating (2026-12-14)
+
+- Regenerated `tools/firmware/library` from the `B-HWFIX5-r1` reference build
+  (`e8479c3f…`, `1,530` patches, `0` cross-lane overlaps, `0` intra-lane
+  duplicate writes, `22` features in `library.json`, `unmapped 0`,
+  `unattributed 0`, `0` discarded strings in the binary) and expanded the
+  standalone `tools/firmware/library/validation/` suite to `59` checks:
+  - Reference Mod EG (`03.01.01`):
+    `72acfe5e1b7d701ea854d9e5b2e31152ebe7bc897b7dbe2e46da68280dffae39`.
+  - Mod Update Package `Z_f_0301.bin` (`03.01.01`):
+    `dd691b07f6cc4c7a78d06524752dea6ac90ccf78ba14e4e0d57f683603f195fe`.
+  - Alternating Mod EG (`03.01.00`):
+    `c1158cc9981accb3811c52d0d545855070ea82e86d66b43b5e64e8e9b86673d2`.
+  - Alternating Mod Update Package `Z_f_0301.bin` (`03.01.00`):
+    `3f0891cc2a096be1c30576411b4e940696756a77b08d5c586624494a5c9f0e71`.
+  - Pixel-shift engine `zf_engine.bin` (`57,575 B`):
+    `c635260d732d5a540639640003a24a08143968aeaba14317e9543e75ceeeb6b8`.
+- Root-cause fixes for all 10 physical-camera defects reported on `B-HWFIX4-r1`
+  (`03.01.00`):
+  - `17-burst`: restored `C20`/`C25` logos (in-place `*id_io` stores plus the
+    Photo Shooting Menu summary mapping `C20 -> 0x1280`, `C25 -> 0x17E5`) and
+    unlocked `C15`–`C30` `Image quality`, `Image size` (`L/M/S`) and
+    `RAW recording` (SDR `C15/C30`, i-Menu tiles, native `L/M/S` publish,
+    `PT[0x33].vec[3]`) while keeping the CSM 100% stock.
+  - `18-hplus-fps`: `H+ 14–17 fps` now grey out and force `Photo flicker
+    reduction` off (`DSID 0x1F6E = 0`); option `0` (`Standard (14-bit)`) leaves
+    it enabled.
+  - `16-image-area`: Photo `4:3` uses the full FX `LV_SOURCE` plane with
+    isotropic `K1_43`/`K0_43` `w[80]`, so Live View is a true 4:3 pillarbox,
+    never a stretched `1:1` field, and playback/thumbnails use the photo-gated
+    `PB_CLASS`/decode tables. EVF 8-tile crop `i`-Menu now populates per-tile
+    `MON8`/`EVF8` rects (`idx * 8` stride) for both banks.
+  - `12-open-gate`, `30-menus`, `14-video-quality`: Video `i`-Menu `ft=5`
+    NULL path fixed (`subs[9..11]` + 17 `T2d` words), `ft=7` clamp67 applied at
+    8 sites + `0x40576024` guard + LV HUD `7 -> 6` + `QMAP`, and the lane-6
+    mutable `0xDC` widget buffer moved from RO `.text` `0x409BC240` to RW
+    `.bss` `0x0A04D83500` with both runtime re-pointers hooked (MMU RO-write).
+  - `10-video-core`/`11-nraw`/`12-open-gate`/`13-prores`: full Open Gate
+    pipeline — `kind 6/8/9`, `lv.readout`, `sensor.jt5`, `plan.aux/meta`,
+    `geom.*`, `af.family`, `be.pool48`, `prores.ring`, N-RAW
+    `n6k_select6 11/13` + `JT3_OG` + `E54SLOT`, `6K30` `P★/P` vs `O★/OG`
+    logos (`0x42A072B4..CB` + `QMAP`), 1-byte SNOR `0x06000E65` encode/decode,
+    and `ft=2/3` `12 -> 15` / `ft=4` `9 -> 12` FX 3:2 modes with relocated
+    tables, widened banners/badges/greyout/DISP/strip tables and cloned tiles.
+  - `19-pixel-shift`: recompiled engine detects the constant real-Zf
+    `MN 0x0054 = (0,0)` across frames, removes the `% 64` lattice rejection,
+    fills Nikon's deterministic 4/8/16/32-shot lattice, adds Pool 1 fallback
+    and the `[APPMENU] 0x0332` live refresh (`rec[14] = 0x0332` in all four
+    `PT[0x61F]` event groups).
+  - `18-hplus-fps` + `26-shutter-sound`: endless electronic shutter sound
+    removed structurally — `RawAdBits` is **`H+` only** (12-bit selector
+    reachable only from the guard's H+ path `0x409DB1CC`; every other mode is
+    forced 14-bit), sequencer-active means no `PROPSET`, `0x40F643EC` runs
+    before any `PROPSET`, plus the lane-6 WAV clamp `>= 8 ms`, atomic
+    `state = 3 -> 1/2` and `FCBD` guard.
+  - `29-focal-length`: restored the Setup menu `Focal length display` toggle
+    at row 37 directly above `Battery info` (default ON, inverted `0 = ON`
+    carrier `0x06000E20`), plus My Menu row 39 and trilingual
+    EN/zh-CN/zh-TW strings. Stock `LCD 0x3B` / `EVF 0x3C` vtables stay
+    untouched; live focal rendering remains gated by the toggle.
+- Fixed a HW5-only Movie-mode `[APPLV]` regression found by the QEMU gate:
+  `T_LVHUD_CONT` was defined twice (the clamp67 veneer re-bound it to
+  `0x40425D00`), so the non-`kind 9` `i`-Menu path resumed into the wrong
+  function. The clamp resume is now `T_HUD43_CONT` (`0x40425D00`) and
+  `T_LVHUD_CONT` is back to the stock `0x40972A90`, with a permanent
+  `verify_all_rows` §1f / `validate_code_and_pointers` assertion.
+- Preserved: 100% stock `CSM`, text-only `C15/C30 speeds`, 5-option `H+ fps`,
+  Zf 6-mode `RSF`, default-ON `Battery percentage` HUD, trilingual strings, and
+  the removal of `20-dual-slot` / `24-black-level` / `25-video-orientation` /
+  M43 / CX.
+- Verification: `03.01.01` and `03.01.00` (`B-HWFIX5-r1`) pass `verify.py`,
+  `validation/run_all_validations.py` (`61/61`, `0` failures), unit tests, and
+  QEMU boot + Wave-3 visual/runtime gates; not yet camera-tested on physical
+  hardware.
+
 ### B-HWFIX4 library regeneration, 03.01.01 / 03.01.00 alternating (2026-12-13)
 
 - Regenerated `tools/firmware/library` from the `B-HWFIX4-r1` (`r3`) reference

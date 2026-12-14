@@ -3,7 +3,7 @@
 # `zf-focus-spoof` — 照片 LV 60 Hz 空闲锁定（卡模块）
 
 > **非固件。** `zf-focus-spoof` 是 Fenestra `.wlm` **卡模块**。
-> 它未烘入 03.01.01 / 03.01.00（`B-HWFIX4-r1`）固件包，在
+> 它未烘入 03.01.01 / 03.01.00（`B-HWFIX5-r1`）固件包，在
 > `tools/firmware/library/`（00–32）中无功能 id。
 > 它不来自固件菜单项；经 Fenestra 从卡加载。
 

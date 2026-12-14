@@ -5,11 +5,31 @@
 - **库功能：** `12-open-gate` "Open gate rows, preview,
   playback and badges"、`10-video-core` "Open gate and
   ProRes video core"、`11-nraw` "N-RAW 6K and 4K"
-- **固件：** 03.01.01 / 03.01.00 交替版（`B-HWFIX4-r1`），
-  参考 EG SHA-256 `90377ec0…206`
-- **状态：** 已在固件中实现（`lane 1`，299 处 patch）。
+- **固件：** 03.01.01 / 03.01.00 交替版（`B-HWFIX5-r1`），
+  参考 EG SHA-256 `e8479c3f…71e`
+- **状态：** 已在固件中实现（`lane 1`，660 处 patch）。
   静态与 QEMU 验证通过（覆盖菜单、`i`-Menu 与视频实时取景 HUD）。
   DX32 录制几何仍待真机验证（见下）。
+
+## 完整 Open Gate 管线
+
+- **`kind 6/8/9`：** `hw5_lane1_zfcore_og.py` cave（4,704 B @`0x40973000`）
+  移除 `kind 8` 的杀手/否决逻辑，并接通 `lv.readout`、`sensor.jt5`、
+  `plan.aux/meta`、`geom.scaler/isp_in/d980/active`、`af.family`、`be.pool48`、
+  `prores.ring`、`E2`、`NCTG`、`og_icls`，以及 N-RAW `n6k_select6 11/13` +
+  `geom.bayer {1,1}` + `JT3_OG` + `E54SLOT` 路径。
+- **`6K30` 角标：** LV HUD pair 表 `0x42A072B4..CB` 现提供 16:9 `P★/P` 对，
+  `tab6` 交换不再是无操作；`0x733D/8`、`0x733C/7`、`0x733B/6` 追加到迁移后的
+  `ft=6` `QMAP`（`0x40948310`）。`6K 16:9` 显示 `P★/P`；`6K 3:2` Open Gate
+  显示 `O★/OG`。
+- **1 字节 SNOR `0x06000E65`：** 在 `0x409F4128` 恢复 `bl SNOR_SAVE`；DX 3:2
+  byte 编码 `0x10|clamp_ft`，`lane1_ogkind_body` 从 byte 0 加实时 size/rate
+  解码 kind，冷启动即可解析 `kind 6/9`，无 hydrate 窗口。
+- **`ft=2/3` `12 -> 15` 与 `ft=4` `9 -> 12` FX 3:2 模式：** 迁移表格
+  （`0x40957000..0x40959000`）、加宽 banner/badge/greyout/DISP/strip 表、
+  克隆磁贴控件，并重指向全部指针/计数点；`ft=4` `QMAP` 移至 `0x40958800`。
+- **摘要/提交：** 22 行 `PT[0x100]` @`0x40948000`、`LK1/LK2/MAT` `og_kind`
+  匹配，以及 `0x404E518C`/`0x404EF0E4` 提交/清除。
 
 ## 各编码器模式
 

@@ -4,11 +4,12 @@
 
 - **Library feature:** `16-image-area` — "Image areas, crops and DX"
   (`tools/firmware/library/`)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
-  reference EG SHA-256 `90377ec0…206`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX5-r1`),
+  reference EG SHA-256 `e8479c3f…71e`
 - **Status:** Menu, Live View, and full `4:3` (`slot 5`) photo-gated
-  still capture geometry implemented (lane 2). Static- and
-  witness-verified; physical camera capture validation is pending.
+  still capture geometry implemented (lane 2). Static- and QEMU-verified
+  (true `4:3` pillarbox, EVF 8-tile crop `i`-Menu, wide-crop LV); physical
+  camera capture validation is pending.
 
 ## Eight still modes & custom icon suite (`0x7110..0x711B`)
 
@@ -42,8 +43,19 @@ Photo menu page 43 and the native 8-box `i`-Menu / Fn / Quick Action picker (`0x
 - Full `4:3` (`slot 5`) photo-gated still capture geometry is now
   implemented: `5376×4032` L / `4032×3024` M / `2688×2016` S
   JPEG/HEIF and `5392×4040` RAW.
-- Uses 0-diff witness-verified `ISP_K0[5]` / `ISP_S0[5]` / `K1_43` /
-  `S1_43` / `RAWOUT_43` tables gated on `DSID 0x00001F8C == 0`, so
-  Movie-DX in video mode stays 100% stock; the `lane2_lv5`
-  return-register bug was also fixed.
+- `LV_SOURCE[5]` uses the full FX plane `(6048, 4032, 2016, 1338)` gated on
+  `[0x0A03E5C3F8] == 0` (Photo), with isotropic `K1_43`/`K0_43` `w[80]`
+  (`597/597`, `893/893`) and `isp_mode 23`, so the `1152×864` LCD pillarbox
+  packs a true 4:3 image instead of double-cropping and stretching `9/8×`.
+  The same path applies when entering `4:3` from `1:1` or `65:24`; Movie-DX
+  `slot 5` stays stock. The 0-diff witness-verified `ISP_K0[5]` / `ISP_S0[5]`
+  / `S1_43` / `RAWOUT_43` tables are retained under `DSID 0x00001F8C == 0`.
+- Playback/thumbnails are photo-gated: `PB_CLASS[5] = 3` (was `0`), the
+  decode-size category mask enables category 2, and the `65:24` thumb entry
+  moves to `352×130`, producing `1440×1080` / `640×480` / `320×240`
+  embedded previews rather than 3:2 sizes.
+- **EVF 8-tile crop `i`-Menu:** both `PANEL8_VA` banks (`0x40963000`
+  Monitor `0x0626`, `0x40963300` EVF `0x066C`) point `+0x18/+0x20/+0x28/+0x30`
+  at `MON8_NORM_RECT` / `MON8_FOC_RECT` / `EVF8_NORM_RECT` / `EVF8_FOC_RECT`
+  with an `idx * 8` stride; previously the EVF tiles were stacked at slot 0.
 - Hardware capture validation remains pending first physical test.

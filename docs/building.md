@@ -2,7 +2,7 @@
 
 # Building & Host Tests
 
-Current release: firmware **`03.01.01` / `03.01.00` alternating** (`B-HWFIX4-r1`), built by the `zf-mods` library (`tools/firmware/library/build.py`) from your stock file. The library build is THE build route. Python 3 standard library only for build/verify/validation/tests.
+Current release: firmware **`03.01.01` / `03.01.00` alternating** (`B-HWFIX5-r1`), built by the `zf-mods` library (`tools/firmware/library/build.py`) from your stock file. The library build is THE build route. Python 3 standard library only for build/verify/validation/tests.
 
 ## 1. Inputs (supply your own; nothing secret in this repo)
 
@@ -24,8 +24,8 @@ python3 build.py --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 z
 
 `build.py` defaults to `--version auto`, starting at `03.01.01` on the first run and alternating between `03.01.01` and `03.01.00` via gitignored `local/.last_version` (pass `--no-record-version` to skip updating `local/.last_version`). `--out` must not exist.
 
-- **First build (`03.01.01`):** writes `out/Z_f_0301.bin`, `out/zf-c301-mod-03.01.01.eg.bin`, and `out/receipt.json` (`camera_tested: false`). Reference `B-HWFIX4-r1` (`1,051` patches, `22` features): EG `90377ec001f126674f568772ea582b1a7848bffbae3edcaf3d11cfb8b2119206`, package `370ade55d1c2062e58e3a73415317a5b336d5c133b2201a9a450f9a47625c906`.
-- **Alternating build (`03.01.00`):** next `auto` run (or `--version 03.01.00`) writes `out/zf-c301-mod-03.01.00.eg.bin` and `out/Z_f_0301.bin`. Reference `03.01.00` EG: `236d50df78c07e994c1061676222533fe4d8bc27c8d65bcb508a67a130539d58`, package `3c5e18bf4ff0b187e36418704f9cdd81df410a6721814443b7452dcf96e4031f`.
+- **First build (`03.01.01`):** writes `out/Z_f_0301.bin`, `out/zf-c301-mod-03.01.01.eg.bin`, and `out/receipt.json` (`camera_tested: false`). Reference `B-HWFIX5-r1` (`1,530` patches, `22` features): EG `72acfe5e1b7d701ea854d9e5b2e31152ebe7bc897b7dbe2e46da68280dffae39`, package `dd691b07f6cc4c7a78d06524752dea6ac90ccf78ba14e4e0d57f683603f195fe`.
+- **Alternating build (`03.01.00`):** next `auto` run (or `--version 03.01.00`) writes `out/zf-c301-mod-03.01.00.eg.bin` and `out/Z_f_0301.bin`. Reference `03.01.00` EG: `c1158cc9981accb3811c52d0d545855070ea82e86d66b43b5e64e8e9b86673d2`, package `3f0891cc2a096be1c30576411b4e940696756a77b08d5c586624494a5c9f0e71`.
 - **EG only:** `python3 build.py --stock-eg eg2110_030100.bi --out out-eg`.
 
 ## 3. Version rules and the way back
@@ -50,7 +50,7 @@ python3 validation/run_all_validations.py --stock-eg eg2110_030100.bi --candidat
 ZF_STOCK_EG=eg2110_030100.bi ZF_STOCK_PACKAGE=Z_f_0301.bin ZF_STREAM=zf-body-stream.bin ZF_K8=zf-digest-suffix.bin python3 tests/test_library.py
 ```
 
-`verify.py` is independent (does not use `build.py`'s applier): every changed byte claimed exactly once, none missing, CRC residue 0, package digest and carried image checked. Optional `ZF_V2_EG` proves packaging against a known Fenestra v2 image. Current status: `verify.py` PASS, unit tests OK.
+`verify.py` is independent (does not use `build.py`'s applier): every changed byte claimed exactly once, none missing, CRC residue 0, package digest and carried image checked. Optional `ZF_V2_EG` proves packaging against a known Fenestra v2 image. Current status: `verify.py` PASS, `validation/run_all_validations.py` `61/61`, unit tests OK.
 
 ## 5. Maintainer path: regenerating features (numpy)
 
@@ -62,4 +62,4 @@ Staging is separate from installation, and staging is **not** installation evide
 
 ## 7. Historical toolkit route (superseded)
 
-`toolkit/patch.py` presets (e.g. `fenestra-v2-compose-final`, EG `03.01.02`) remain in the tree as the historical research route. They are not the current default and do not build `03.01.01` / `03.01.00` (`B-HWFIX4-r1`).
+`toolkit/patch.py` presets (e.g. `fenestra-v2-compose-final`, EG `03.01.02`) remain in the tree as the historical research route. They are not the current default and do not build `03.01.01` / `03.01.00` (`B-HWFIX5-r1`).

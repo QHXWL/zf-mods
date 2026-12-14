@@ -3,7 +3,7 @@
 # `zf-topscreen` — top display (card module)
 
 > **Not firmware.** `zf-topscreen` is a Fenestra `.wlm` **card module**.
-> It is not baked into the 03.01.01 / 03.01.00 (`B-HWFIX4-r1`) firmware package and
+> It is not baked into the 03.01.01 / 03.01.00 (`B-HWFIX5-r1`) firmware package and
 > has no `tools/firmware/library/` feature id (00–32). It does not come
 > from a firmware menu entry; it loads from the card via Fenestra.
 

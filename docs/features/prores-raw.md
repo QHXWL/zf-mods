@@ -4,11 +4,12 @@
 
 - **Library features:** `10-video-core` "Open gate and ProRes video
   core", `12-open-gate` "Open gate rows, preview, playback and badges"
-- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
-  reference EG SHA-256 `90377ec0…206`
-- **Status:** Implemented in firmware (lane 1). Static-verified;
-  recording on a real camera is still owed. Canonical Open Gate/DX
-  row map: [opengate-dx.md](opengate-dx.md).
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX5-r1`),
+  reference EG SHA-256 `e8479c3f…71e`
+- **Status:** Implemented in firmware (lane 1). Static- and QEMU-verified
+  (Open Gate menus, `P★/P` vs `O★/OG` logos, `i`-Menu); recording on a real
+  camera is still owed. Canonical Open Gate/DX row map:
+  [opengate-dx.md](opengate-dx.md).
 
 ## Modes in 03.01.01 / 03.01.00
 
@@ -19,9 +20,13 @@
 - **4.0K DX 16:9:** `3984x2240` / `3996x2248`, 30p/25p/24p,
   stock margins `{6,4,6,4}`.
 - **DX32 Open Gate (`[DX 3:2] 3984x2656`, tids `0x6150..0x6152`):**
-  kind-9 gated backends (AF family `w0` preserved; `0x06000E65` SNOR
-  video-boot deadlock fixed & cleared in stock modes), `0xA0F000` × 59
-  ring, rate rows in the lane-1 cave. See the DX32 warning below.
+  kind-9 gated backends (AF family `w0` preserved; the 1-byte SNOR
+  `0x06000E65` encode/decode removes the video-boot hydrate window), `0xA0F000`
+  × 59 ring, rate rows in the lane-1 cave. See the DX32 warning below.
+- **Pipeline:** `kind 8/9` Open Gate paths are wired through
+  `plan.aux/meta`, `geom.scaler/isp_in/d980/active`, `prores.ring` and
+  `og_icls`; `LK1/LK2/MAT` `og_kind` matching commits/clears via
+  `0x404E518C`/`0x404EF0E4`.
 
 ## Grades and caveats
 

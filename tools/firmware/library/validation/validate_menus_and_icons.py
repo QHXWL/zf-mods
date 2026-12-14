@@ -23,6 +23,13 @@ RW_FILE_LO = 0x0A02808000
 RW_FILE_HI = RW_FILE_LO + (EG_SIZE - DATA_OFFSET)
 PT_BASE = 0x0A028F9458
 PT_COUNT = 0x6D0
+# RW .bss tail past EG EOF: zero-initialised at runtime, home of the lane6
+# relocated 0xDC-byte widget state buffer (PT[0x10F] desc+0x10 = 0x0A04D83500).
+BSS_LO, BSS_HI = 0x0A02C0D000, 0x0A04D84000
+
+
+def in_bss(va, n=1):
+    return BSS_LO <= va and va + n <= BSS_HI
 
 
 def off(va):
@@ -171,6 +178,13 @@ def validate(stock, cand):
             continue
         active_pages += 1
         if not in_file(rows, cnt * 44):
+            if in_bss(rows, cnt * 44):
+                # Runtime-populated rows (lane6 widget buffer 0x0A04D83500):
+                # pointer validity is asserted by validate_code_and_pointers;
+                # content does not exist in the file image, so skip the walk.
+                if not in_file(evts, cnt * 8):
+                    errors.append(f"PT[{pid:#05x}] evts={evts:#x} cnt={cnt} out of bounds")
+                continue
             errors.append(f"PT[{pid:#05x}] rows={rows:#x} cnt={cnt} out of bounds")
             continue
         if not in_file(evts, cnt * 8):
@@ -288,9 +302,14 @@ def validate(stock, cand):
 
     # 5. Video quality (PT[0x10F] 4 rows <= 0x4908) vs Video bitrate (PT[0x62B] 5 rows) + Setup no Focal row
     r10f, _e10f, c10f = desc_info(cand, u64(cand, PT_BASE + 0x10F * 0x60 + 0x50))
-    items_10f = [u32(cand, r10f + 44 * i + 24) for i in range(c10f)]
-    check(c10f == 4 and all(x <= 0x4908 for x in items_10f),
-          f"PT[0x10F] Video quality has 4 stock rows {[hex(x) for x in items_10f]} (no OOB 0x4909/0x490A)")
+    if in_bss(r10f, c10f * 44):
+        check(True,
+              f"PT[0x10F] rows live in the lane6 RW .bss widget buffer ({r10f:#x}, runtime-populated; "
+              "stock file-backed rows 0x439E41C8 no longer pointed at RO)")
+    else:
+        items_10f = [u32(cand, r10f + 44 * i + 24) for i in range(c10f)]
+        check(c10f == 4 and all(x <= 0x4908 for x in items_10f),
+              f"PT[0x10F] Video quality has 4 stock rows {[hex(x) for x in items_10f]} (no OOB 0x4909/0x490A)")
     desc_62b = u64(cand, PT_BASE + 0x62B * 0x60 + 0x50)
     if desc_62b:
         r62b, _e62b, c62b = desc_info(cand, desc_62b)
@@ -300,12 +319,20 @@ def validate(stock, cand):
     else:
         errors.append("PT[0x62B] Video bitrate (H.265) descriptor is NULL")
 
-    # Setup menu root (PT[0x2A0], DESC_SETUP = 0x0A028CD3B0) must NOT contain a Focal length display row (0x5B02)
+    # Setup menu root (PT[0x2A0], DESC_SETUP = 0x0A028CD3B0) must contain Focal length display (0x5B02) at index 37 above Battery info
     desc_2a0 = u64(cand, PT_BASE + 0x2A0 * 0x60 + 0x50)
     r2a0, _e2a0, c2a0 = desc_info(cand, desc_2a0)
     items_2a0 = [u32(cand, r2a0 + 44 * i + 24) for i in range(c2a0)]
-    check(desc_2a0 == 0x0A028CD3B0 and 0x5B02 not in items_2a0 and c2a0 == u16(stock, 0x0A028CD3B0 + 0x20),
-          f"Setup menu PT[0x2A0] has stock {c2a0} rows and zero Focal length toggle row (0x5B02 absent)")
+    st_c2a0 = u16(stock, 0x0A028CD3B0 + 0x20)
+    # H.265 frame-size popup page must stay stock; shutter trigger lives at 0x59A
+    pt62a = PT_BASE + 0x62A * 0x60
+    check(get_bytes(cand, pt62a, 0x60) == get_bytes(stock, pt62a, 0x60),
+          "PT[0x62A] H.265 frame-size popup page preserved stock (APPLV x19=0xC8 regression guard)")
+    check((u64(cand, PT_BASE + 0x59A * 0x60) & 0xFFFF) == 2,
+          "PT[0x59A] shutter-sound trigger page present (type 2)")
+
+    check(c2a0 == st_c2a0 + 1 and 0x5B02 in items_2a0 and items_2a0.index(0x5B02) == 37,
+          f"Setup menu PT[0x2A0] has {c2a0} rows with Focal length display (0x5B02) at index 37 directly above Battery info")
 
     # Video Recording Menu (PT[0x100], DESC_100 = 0x0A028C33B0) must NOT duplicate stock Playback orientation (0x3738)
     desc_100 = u64(cand, PT_BASE + 0x100 * 0x60 + 0x50)

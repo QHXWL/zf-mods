@@ -2,7 +2,7 @@
 
 # How `zf-mods` Works
 
-The current release (`03.01.01` / `03.01.00` alternating, `B-HWFIX4-r1`) is a feature library applied straight to your stock firmware: `tools/firmware/library/build.py` writes one modded EG from the user's `eg2110_030100.bi`, then packages it. `22` feature files (`20-dual-slot`, `24-black-level`, and redundant `25-video-orientation` removed; `29-focal-length` added), one build, every feature — features share menus/tables and cannot be picked individually.
+The current release (`03.01.01` / `03.01.00` alternating, `B-HWFIX5-r1`) is a feature library applied straight to your stock firmware: `tools/firmware/library/build.py` writes one modded EG from the user's `eg2110_030100.bi`, then packages it. `22` feature files (`20-dual-slot`, `24-black-level`, and redundant `25-video-orientation` removed; `29-focal-length` added), one build, every feature — features share menus/tables and cannot be picked individually.
 
 ## 1. Feature records and the ops model (`zflib`)
 
@@ -35,7 +35,7 @@ Records address the EG by virtual address (`zflib.off`/`va`):
 - Code/XIP: `offset = VA - 0x40160000` for VA < `0xA0000000`.
 - Data/DRAM: `offset = VA - 0x9FE091000` (e.g. VA `0x0A02808000` ↔ offset `0x4777000`).
 
-Added code lives in Window-2 caves below `0x40A00000`. Invariants checked by the static audit and `tools/firmware/library/validation/` on `B-HWFIX4-r1` (`1,051` patches): 0 cross-lane overlaps, 0 intra-lane duplicate writes, 0 stores from cave code to read-only ranges (XIP code range and the RO-guard window `0x0A02BC6000..0x0A02BC9000`), 0 changed bytes in the `.wlm` range, 0 unsane `adrp` words in code patches, 0 discarded strings in the binary, and all orphaned base caves removed. Both `22-battery` and `29-focal-length` are native firmware code, not card modules.
+Added code lives in Window-2 caves below `0x40A00000`. Invariants checked by the static audit and `tools/firmware/library/validation/` on `B-HWFIX5-r1` (`1,530` patches): 0 cross-lane overlaps, 0 intra-lane duplicate writes, 0 stores from cave code to read-only ranges (XIP code range and the RO-guard window `0x0A02BC6000..0x0A02BC9000`), 0 changed bytes in the `.wlm` range, 0 unsane `adrp` words in code patches, 0 discarded strings in the binary, and all orphaned base caves removed. Both `22-battery` and `29-focal-length` are native firmware code, not card modules.
 
 `00-platform` also patches the two EG update version gates (`0x40FE9224` and `0x40FE9324`) from `strcmp(file, installed) > 0` to `strcmp(file, installed) != 0`, enabling `03.01.01` <-> `03.01.00` alternation and direct return to official `03.01.00` from `03.01.01`.
 
@@ -67,7 +67,7 @@ into the library by `maint/extract.py` (numpy; maintainer-only, venv — see
    become `c` copies, identical runs `k`, zero runs `z`, the rest `l`.
 4. Regenerate `features/*.json` + `library.json`; then `verify.py` + tests.
 
-Known deviation: `997` `.text` records remain split-word (padding blocked by
+Known deviation: `979` `.text` records remain split-word (padding blocked by
 neighbouring-feature bytes). The build is byte-identical regardless; this is
 flagged for a future minimality pass.
 

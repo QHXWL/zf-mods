@@ -25,10 +25,11 @@ LABEL_OFFSET = 0x70
 EG_AT = 0x8E0D4
 
 FORBIDDEN_FEATURE_IDS = {"20-dual-slot", "24-black-level", "p-focal"}
+# HW5 item #10 restores `Focal length display` as a required Setup toggle, so it
+# is no longer a discarded string; only the truly removed features stay banned.
 FORBIDDEN_ASCII = (
     b"Secondary slot video",
     b"Proxy to slot 2",
-    b"Focal length display",
 )
 FORBIDDEN_UTF16 = tuple(s.decode().encode("utf-16le") for s in FORBIDDEN_ASCII)
 
@@ -100,7 +101,7 @@ def validate(stock, cand, library_dir=None, patches_json=None,
         if pat in cand and pat not in stock:
             errors.append(f"discarded feature string present in candidate: {pat!r}")
     if not any("discarded feature string" in e for e in errors):
-        checks.append("zero discarded feature strings (Secondary slot video / Proxy / Focal length Setup row)")
+        checks.append("zero discarded feature strings (Secondary slot video / Proxy to slot 2)")
 
     # Patches log single-writer check (when B-HWFIX4-r1 patches.json is supplied)
     if patches_json is not None:

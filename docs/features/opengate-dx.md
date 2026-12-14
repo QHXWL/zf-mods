@@ -5,11 +5,34 @@
 - **Library features:** `12-open-gate` "Open gate rows, preview,
   playback and badges", `10-video-core` "Open gate and ProRes video
   core", `11-nraw` "N-RAW 6K and 4K"
-- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
-  reference EG SHA-256 `90377ec0…206`
-- **Status:** Implemented in firmware (`lane 1`, 299 patches).
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX5-r1`),
+  reference EG SHA-256 `e8479c3f…71e`
+- **Status:** Implemented in firmware (`lane 1`, 660 patches).
   Static- and QEMU-verified across menus, `i`-Menu, and Movie Live View HUD.
   DX32 recording geometry remains hardware-unverified (below).
+
+## Full Open Gate pipeline
+
+- **`kind 6/8/9`:** the `hw5_lane1_zfcore_og.py` cave (4,704 B @`0x40973000`)
+  removes the `kind 8` killers/vetoes and wires `lv.readout`, `sensor.jt5`,
+  `plan.aux/meta`, `geom.scaler/isp_in/d980/active`, `af.family`, `be.pool48`,
+  `prores.ring`, `E2`, `NCTG`, `og_icls` and the N-RAW
+  `n6k_select6 11/13` + `geom.bayer {1,1}` + `JT3_OG` + `E54SLOT` paths.
+- **`6K30` logos:** LV HUD pair table `0x42A072B4..CB` now serves the 16:9
+  `P★/P` pairs, so `tab6` swapping is no longer a no-op, and
+  `0x733D/8`, `0x733C/7`, `0x733B/6` are appended to the relocated `ft=6`
+  `QMAP` (`0x40948310`). `6K 16:9` displays `P★/P`; `6K 3:2` Open Gate
+  displays `O★/OG`.
+- **1-byte SNOR `0x06000E65`:** `bl SNOR_SAVE` restored at `0x409F4128`; the
+  DX 3:2 byte encodes `0x10|clamp_ft` and `lane1_ogkind_body` decodes the kind
+  from byte 0 plus live size/rate, so cold boot resolves `kind 6/9` with no
+  hydrate window.
+- **`ft=2/3` `12 -> 15` and `ft=4` `9 -> 12` FX 3:2 modes:** relocated tables
+  (`0x40957000..0x40959000`), widened banner/badge/greyout/DISP/strip tables,
+  cloned tile widgets, and all pointer/count sites repointed; `ft=4` `QMAP`
+  moves to `0x40958800`.
+- **Summary/commit:** 22-row `PT[0x100]` @`0x40948000`, `LK1/LK2/MAT`
+  `og_kind` matching, and `0x404E518C`/`0x404EF0E4` commit/clear.
 
 ## Modes per codec
 

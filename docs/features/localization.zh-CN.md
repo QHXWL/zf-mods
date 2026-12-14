@@ -5,8 +5,8 @@
 - **库功能：** `28-localization` — "Trilingual + 29-language
   mod texts"（`tools/firmware/library/`）。与原厂
   `01-language` "All menu languages" 不同。
-- **固件：** 03.01.01 / 03.01.00 交替版（`B-HWFIX4-r1`），
-  参考 EG SHA-256 `90377ec0…206`
+- **固件：** 03.01.01 / 03.01.00 交替版（`B-HWFIX5-r1`），
+  参考 EG SHA-256 `e8479c3f…71e`
 - **状态：** 已在固件中实现（lane 7，202 tids，399 个唯一字符串）。
   静态验证通过；代码内字形验证。全部语言完整菜单巡览未完成
   （仅静态追踪）。

@@ -1,7 +1,7 @@
 {
  "schema": "zf-mod-library/v1",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
- "reference_sha256": "90377ec001f126674f568772ea582b1a7848bffbae3edcaf3d11cfb8b2119206",
+ "reference_sha256": "72acfe5e1b7d701ea854d9e5b2e31152ebe7bc897b7dbe2e46da68280dffae39",
  "reference_version": "03.01.01",
  "features": [
   {
@@ -21,72 +21,72 @@
   {
    "id": "10-video-core",
    "title": "Open gate and ProRes video core",
-   "records": 882,
-   "bytes": 30686,
-   "sha256": "ccfba9f4eed56fd73b2f31c3f5691a46fa75407de3e2328674b8272517ab9e3c"
+   "records": 827,
+   "bytes": 30562,
+   "sha256": "39780edf7e89734ca255f806d64484299e7276e61059d973e12f8f00c28a7284"
   },
   {
    "id": "11-nraw",
    "title": "N-RAW 6K and 4K",
-   "records": 319,
-   "bytes": 39964,
-   "sha256": "f42c4936c50f046b5e2ccf14b69bd200c4143f2a19bd5c67334e5e60296f9969"
+   "records": 306,
+   "bytes": 39807,
+   "sha256": "b084c9bc050ab7967a09c9a53d69ee0162b2cddbaed83b4e6c8a4295d0df317f"
   },
   {
    "id": "12-open-gate",
    "title": "Open gate rows, preview, playback and badges",
-   "records": 260,
-   "bytes": 11031,
-   "sha256": "eb76d1d1adc8101d9658ff14387d09e9efbe3b5b667d18c9e26b0c97dedad5ff"
+   "records": 490,
+   "bytes": 15887,
+   "sha256": "f2252d4307ca4981c706120f3ec783dd94e56cef6aeb36fa65a2eaee55dddd0b"
   },
   {
    "id": "13-prores",
    "title": "ProRes grades and RAW stop",
-   "records": 9,
-   "bytes": 106,
-   "sha256": "e152f010e0b7dc521796dd3a07dd8204f19c55a95744f6b9bf137ae6b5a0ffcc"
+   "records": 12,
+   "bytes": 187,
+   "sha256": "cbc9ece46f7456fee2d6cd4031c68f201b8d20898fa54064ae463f63b68ae38b"
   },
   {
    "id": "14-video-quality",
    "title": "Video quality and H.265 bitrate",
-   "records": 425,
-   "bytes": 6293,
-   "sha256": "19ab7ec733b9b89a27d3ca0ceddf2d8731c44d8307ebd490ab1ed32dc2284df3"
+   "records": 470,
+   "bytes": 7011,
+   "sha256": "e2364f4e3813bb0c0250fd6582e239f9b2ae9f1ade52a61c7ae1b1abe8c24b69"
   },
   {
    "id": "15-log",
    "title": "Log3G10 and S-Log3",
-   "records": 156,
-   "bytes": 6738,
-   "sha256": "5f721a9003a4a72a92d4d9fba0c710f94662433aca4c719526cdf4c937a96918"
+   "records": 155,
+   "bytes": 6735,
+   "sha256": "ecad81128d5f7263298c9e2798e472ee4a03169f8e5684057e28a8186010caf6"
   },
   {
    "id": "16-image-area",
    "title": "Image areas, crops and DX",
-   "records": 927,
-   "bytes": 22845,
-   "sha256": "f929e507f20041225901bd44c980d1a110cbb7365b985cc41c3fb1c1441fe9f2"
+   "records": 944,
+   "bytes": 23584,
+   "sha256": "10c3dd88b74b077ac1ba8eec9f40137ce93fc02300d0a0c419110c1036921092"
   },
   {
    "id": "17-burst",
    "title": "Burst speeds and release modes",
-   "records": 857,
-   "bytes": 49326,
-   "sha256": "b0ffdac7482c6deda96179c1dd6765c4456345b5d6984ea181d4491ea2cb847b"
+   "records": 856,
+   "bytes": 49310,
+   "sha256": "903fe4fecc8e51c949843b59ad70a371ff33b8e358c7f2e3a9176fcb6b85bc5b"
   },
   {
    "id": "18-hplus-fps",
    "title": "H+ fps and RAW depth",
-   "records": 65,
-   "bytes": 2014,
-   "sha256": "3f410d13b23db433ecab73ac95c116b8f800559c4a2a5b4a05427d301a266c1e"
+   "records": 68,
+   "bytes": 2486,
+   "sha256": "ebbc4064d9fce3aac06e85e575e8352b07cafaa487cdd91c4185e66e85e86c38"
   },
   {
    "id": "19-pixel-shift",
    "title": "Pixel shift merge",
-   "records": 197,
-   "bytes": 49861,
-   "sha256": "fd2db3a0fb86e5fb9d91bcbc684864bc459f2d7595a0322a9c4ff7b496a7a108"
+   "records": 202,
+   "bytes": 50767,
+   "sha256": "aeeb3b004248b985b889203151a26fbe71ff246fe56119e074072598818afccd"
   },
   {
    "id": "21-desqueeze",
@@ -98,37 +98,37 @@
   {
    "id": "22-battery",
    "title": "Battery display",
-   "records": 195,
-   "bytes": 11825,
-   "sha256": "dd4f192705da1444f24a24b4ef02409fdbaa718fe526bf1292298333c5ac754c"
+   "records": 191,
+   "bytes": 11814,
+   "sha256": "199a44a53b0952115efa15f7d1f8c2bb256a214bb8f95f2229f68405bf10645c"
   },
   {
    "id": "30-menus",
    "title": "Menus, My Menu, text and icons",
-   "records": 812,
-   "bytes": 68033,
-   "sha256": "b3ce63046594baa9acd71b2813f7cc169580d3269751d11a9d7328b6d5ea9da7"
+   "records": 967,
+   "bytes": 70347,
+   "sha256": "28c641e8d98ddf8c46ba216d7f2f94fe248f8d12e2e337fb3ef0d1cfb45c8df0"
   },
   {
    "id": "31-settings",
    "title": "Settings storage and reset",
-   "records": 21,
-   "bytes": 277,
-   "sha256": "11acf944dcd21d69a552c006d03f9e7b5013dd51ec4e9cc38ad2a3a7f6e1b9ac"
+   "records": 20,
+   "bytes": 275,
+   "sha256": "595ec1cec2cb770d866a316c015c8eab83592d33b91b4962258cc5d7aac3ad87"
   },
   {
    "id": "23-log-nr",
    "title": "High ISO NR in Log",
    "records": 1786,
    "bytes": 38404,
-   "sha256": "d01e6b25ffb84fed7f22e7af63e177d663164a48fcdf15bebafc550d93d44ec5"
+   "sha256": "45cb3b2d3eaa638f76843fa06b38867d8c23e08432fa0c6a0286a4e5ae55a2c9"
   },
   {
    "id": "26-shutter-sound",
    "title": "Shutter sound from card",
-   "records": 121,
-   "bytes": 2812,
-   "sha256": "6916fb1d7aa3cddaa61912c6df8381a353192935244acf27c6c795c6f21ae72b"
+   "records": 83,
+   "bytes": 2348,
+   "sha256": "8a7641fa1ec95cc9ba55b144910b0d053d625362a816d1a63ca047fe95ba6ed9"
   },
   {
    "id": "27-sub1s-interval",
@@ -141,22 +141,22 @@
    "id": "28-localization",
    "title": "Trilingual + 29-language mod texts",
    "records": 5,
-   "bytes": 25787,
-   "sha256": "86f3d7f9dcb55f3be5320304eb90747eff6dd7d1f14109d5ec082f40d3f8393d"
+   "bytes": 25985,
+   "sha256": "c6a80b93713ef83e8716210127ecc145c25a8a5699700557d20aa69bb36339a8"
   },
   {
    "id": "29-focal-length",
    "title": "Focal length display",
-   "records": 3,
-   "bytes": 81,
-   "sha256": "10bcb5d383d1da59daa22584f8a58faf4cd6d4674c630916061662b5a78cbeaf"
+   "records": 24,
+   "bytes": 3114,
+   "sha256": "857f7132b4d4ad9fb20f3acaf9ab52f3d2c8b39c98e6661d07157e378c727395"
   },
   {
    "id": "32-runtime",
    "title": "Shared runtime fixes",
    "records": 503,
-   "bytes": 7455,
-   "sha256": "340ee4b7a2486e8996a0ed9eddeeddc1fbe87fa70a732091c50ccf9ff9f56ef2"
+   "bytes": 7403,
+   "sha256": "55fa29e58f935e66d6c84d968de58909d836258668646866f19e2519da1e0adf"
   }
  ]
 }

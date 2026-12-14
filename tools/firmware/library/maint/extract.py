@@ -23,9 +23,9 @@ FEATURES = [
     ("00-platform", "Fenestra v2 core",
      "Module loader, link81 corrections, startup retry, and .01/.00 version alternation.",
      [r"^platform$", r"hw3-00-platform"]),
-    ("01-language", "All menu languages", "Settings accept any language; full language page.", [r"^language$"]),
-    ("10-video-core", "Open gate and ProRes video core", "Merged open gate and ProRes video lineage.", [r"^video$"]),
-    ("11-nraw", "N-RAW 6K and 4K", "N-RAW sizes, donor tables and their rows.", [r"^nraw$", r"E4", r"N-?RAW6K"]),
+    ("01-language", "All menu languages", "Settings accept any language; full language page.", [r"^language$", r"hw3-01-language"]),
+    ("10-video-core", "Open gate and ProRes video core", "Merged open gate and ProRes video lineage.", [r"^video$", r"hw3-10-video-core"]),
+    ("11-nraw", "N-RAW 6K and 4K", "N-RAW sizes, donor tables and their rows.", [r"^nraw$", r"E4", r"N-?RAW6K", r"hw3-11-nraw"]),
     ("12-open-gate", "Open gate rows, preview, playback and badges", "3:2 rows for every file type.",
      [r"^OG", r"-OG", r"J-OG", r"E1-H265", r"E2-PRORES", r"Q-OG", r"^E1$", r"^E2$", r"^J$", r"HISTPIN", r"G09", r"OGBADGE", r"OGFX",
       r"hw3-12-open-gate"]),
@@ -60,7 +60,8 @@ FEATURES = [
      [r"hw3-27-sub1s-interval"]),
     ("28-localization", "Trilingual + 29-language mod texts", "EN/zh-CN/zh-TW dispatcher at 0x40338EE8 + Z8 RSF donor strings.",
      [r"hw3-28-localization"]),
-    ("29-focal-length", "Focal length display", "Always-on live focal length in Live View for all reporting lenses.",
+    ("29-focal-length", "Focal length display",
+     "Setup menu ON/OFF toggle (default ON) for live focal length in Live View across all reporting lenses.",
      [r"hw3-29-focal-length"]),
     ("32-runtime", "Shared runtime fixes", "Deadlines, fault guards, read-only fixes, debug transport.",
      [r".*"]),
@@ -83,6 +84,15 @@ def map_patch_to_feature(patch):
         return "00-platform"
     if group == "31-settings":
         return "31-settings"
+    if group == "lane1_zfcore":
+        # HW5-A Open Gate core module (zfcore synthesis): N-RAW 6K pieces stay
+        # with 11-nraw, the ProRes ring with 13-prores, everything else is the
+        # shared Open Gate pipeline (12-open-gate).
+        if any(t in w for t in ("nraw", "n6k", "bayer", "jt3_og", "e54slot", "e53s", "e53f", "afe")):
+            return "11-nraw"
+        if any(t in w for t in ("prores", "ring")):
+            return "13-prores"
+        return "12-open-gate"
     if group == "lane2":
         return "16-image-area"
     if group == "lane4":
@@ -99,12 +109,14 @@ def map_patch_to_feature(patch):
             return "29-focal-length"
         return "29-focal-length"
     if group == "lane1":
-        if any(t in why for t in ("ICON", "DISP", "popup", "ft7 clamp")) or "icon" in w or "imenu" in w or "i-menu" in w:
+        if any(t in why for t in ("ICON", "DISP", "popup", "ft7 clamp", "clamp67")) or "icon" in w or "imenu" in w or "i-menu" in w or "quick menu" in w or "t2d" in w:
             return "30-menus"
+        if any(t in w for t in ("nraw", "n-raw", "n6k", "e54slot", "jt3_og", "bayer")):
+            return "11-nraw"
+        if any(t in w for t in ("prores raw og", "prores.ring", "prores ring", "size_code", "praw")):
+            return "13-prores"
         if any(t in w for t in ("dx32", "mode_tab", "mode-tab", "desc3074", "carrier", "jt5", "hw196", "dx2", "dx mode")):
             return "12-open-gate"
-        if "prores raw og" in w or "size_code" in w or "praw" in w:
-            return "13-prores"
         return "12-open-gate"
     if group == "lane3":
         if "purge dead battery-hud" in w:
@@ -113,7 +125,7 @@ def map_patch_to_feature(patch):
             return "18-hplus-fps"
         if any(t in w for t in ("pixelshift", "pixel", "pt61f", "pt3ff")) or why.startswith("PS "):
             return "19-pixel-shift"
-        if any(t in w for t in ("h+fps", "h+ fps", "h+ pacing", "pacing", "735b", "735c", "734f")):
+        if any(t in w for t in ("h+fps", "h+ fps", "h+ pacing", "pacing", "735b", "735c", "734f", "deflicker", "flicker", "rawadbits", "4019c")):
             return "18-hplus-fps"
         if "d01" in w:
             return "30-menus"
@@ -121,7 +133,7 @@ def map_patch_to_feature(patch):
             return "17-burst"
         if any(t in w for t in ("mymenu", "cat", "d6fc", "tombstone")):
             return "30-menus"
-        if any(t in w for t in ("c15", "burst", "hlg", "33b1", "speed")):
+        if any(t in w for t in ("c15", "c20", "c25", "c30", "burst", "hlg", "33b1", "speed", "raw recording", "image quality", "image size")):
             return "17-burst"
         if "q0" in w or "simd" in w:
             return "32-runtime"
@@ -129,7 +141,9 @@ def map_patch_to_feature(patch):
     if group == "lane6":
         if any(t in w for t in ("g12", "tdnr", "nr_", "4296c")) or "4296c" in va_s:
             return "23-log-nr"
-        if any(t in w for t in ("black level", "pkt", "spi", "pt633", "0x633", "32c2", "blinit", "blset")) or " bl " in w:
+        if any(t in w for t in ("shutter", "snd", "wav", "pid2d1", "pt0x629", "pt0x62a", "0x629", "0x62a", "2d1", "fcbd", "fcb8", "40f64620")):
+            return "26-shutter-sound"
+        if any(t in w for t in ("black level", "pkt", "spi", "pt633", "0x633", "32c2", "blinit", "blset")):
             return "__unmapped__"
         if ("orientation" in w or "pid100 rows reloc" in w or "pid100 events reloc" in w
                 or "pid100 desc" in w or "3738" in w):

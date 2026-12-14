@@ -5,8 +5,8 @@
 - **Library feature:** `28-localization` — "Trilingual + 29-language
   mod texts" (`tools/firmware/library/`). Distinct from stock
   `01-language` "All menu languages".
-- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
-  reference EG SHA-256 `90377ec0…206`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX5-r1`),
+  reference EG SHA-256 `e8479c3f…71e`
 - **Status:** Implemented in firmware (lane 7, 202 tids, 399 unique
   strings). Static-verified; glyph-verified in code. Full menu tour in
   all languages was not completed (static trace only).

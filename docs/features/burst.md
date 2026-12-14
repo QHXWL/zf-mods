@@ -4,10 +4,25 @@
 
 - **Library feature:** `17-burst` — "Burst speeds and release modes"
   (`tools/firmware/library/`)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
-  reference EG SHA-256 `90377ec0…206`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX5-r1`),
+  reference EG SHA-256 `e8479c3f…71e`
 - **Status:** Implemented in firmware (`lane 3`). Static- and QEMU-verified
-  (`Photo[13]` cursor hover, drill-down, commit, and 100% stock `CSM`).
+  (`Photo[13]` cursor hover, drill-down, commit, 100% stock `CSM`, and the
+  `C20`/`C25` + `C15`–`C30` menu paths).
+
+## C20/C25 logos & C15–C30 RAW unlock
+
+- **`C20`/`C25` logos restored:** in-place cave `0x409CFA30..50` writes
+  `0x0A6D`/`0x1733` into `*id_io` for the `i`-Menu tiles, and
+  `0x405E72B4 -> 0x409CFC50..8F` maps the Photo Shooting Menu summary to
+  `0x1280` (`C20`) / `0x17E5` (`C25`), resuming at `0x405E72C0`.
+- **`C15`–`C30` unlocked:** SDR gate `0x408D97AC -> 0x408D9848`; HLG stays
+  locked; `CAP_UPDATE [69]/[279]` offered in SDR; i-Menu tiles `0x10`/`0x63`
+  unlocked unless RAW-only; native `0x04001F0E` `L/M/S` publish with
+  `[M+0x298]/[M+0x29C]` stamping. `Image quality`, `Image size` (`L/M/S`) and
+  `RAW recording` are fully selectable in `C15/C30`.
+- **`RAW recording` parity:** `.data 0x0A028EA920` (`PT[0x33].vec[3]`) points
+  at stock `0x405E7FF8`, so the row behaves exactly as in `Single Shot`.
 
 ## C15/C30 speeds — regular Photo Shooting Menu style & 100% stock CSM
 

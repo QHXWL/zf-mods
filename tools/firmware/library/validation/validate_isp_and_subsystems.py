@@ -105,15 +105,31 @@ def validate(stock, cand):
           "Battery HUD hooks all 4 APPLV redraw epilogues (D314/D3F8/D910/DB8C) with prologues restored to stock")
     cat4_cnt = u32(cand, 0x42A20D30)
     cat4_ptr = u64(cand, 0x42A20D60)
-    cat4_items = [u16(cand, cat4_ptr + 10 * i) for i in range(cat4_cnt)]
-    check(0x5B01 not in cat4_items and 0x5B03 not in cat4_items,
-          f"MyMenu cat[4] (Setup, count={cat4_cnt}) omits child/removed items 0x5B01 & 0x5B03")
+    cat4_first = [u16(cand, cat4_ptr + 10 * i) for i in range(cat4_cnt)]
+    entry53 = tuple(u16(cand, cat4_ptr + 10 * 53 + 2 * j) for j in range(5))
+    check(cat4_cnt == 54 and entry53 == (0x5B02, 0x5B03, 0x02A0, 0x02A0, 1)
+          and 0x5B01 not in cat4_first,
+          f"MyMenu cat[4] (Setup) count={cat4_cnt} entry[53]={[hex(x) for x in entry53]} "
+          "(Focal length display 0x5B02 -> 0x5B03 enrolled, legacy 0x5B01 absent)")
 
-    # 4. Minimal always-on Focal length display: 0x41042A24 hook + 0x4044342C Non-CPU manual Standard-DISP gate
-    check(is_b_or_bl(u32(cand, 0x41042A24)) and u32(cand, 0x41042A24) != u32(stock, 0x41042A24),
-          "Focal length display hooks focal-packet sender 0x41042A24 (minimal always-on for all lenses)")
-    check(u32(cand, 0x4044342C) == 0x36000137 and u32(cand, 0x40428A64) == u32(stock, 0x40428A64),
-          "Focal length display: 0x4044342C tbz w23,#0 (Non-CPU Standard DISP) & stock 0x40428A64 formatter untouched")
+    # 4. Focal length display Setup toggle (default ON: 0=ON @ 0x0A03E4E120) + 0x41042A24 packet hook
+    check(is_b_or_bl(u32(cand, 0x41042A24)) and u32(cand, 0x41042A24) != u32(stock, 0x41042A24)
+          and u32(cand, 0x40428A64) == u32(stock, 0x40428A64),
+          "Focal length display hooks focal-packet sender 0x41042A24 (gated on 0x0A03E4E120==0 default ON) & leaves 0x40428A64 stock")
+
+    # 5. B-HWFIX5-r1 Hardware Fixes: Photo 4:3 LV_SOURCE[5], EVF 8-tile PANEL8_VA, H+ Deflicker, C20/C25 & C15-30 RAW, Open Gate
+    lv_src5 = struct.unpack_from("<4H", cand, off(0x408E5A78))
+    check(lv_src5 == (6048, 4032, 2016, 1338) and u64(cand, 0x0A02BAFBB0 + 8 * 3) == 0x41134220,
+          f"Photo 4:3 LV_SOURCE[5]={lv_src5} (un-stretched FX source) & SAPP_MODE_JT[3]=0x41134220 verified")
+    check(all(u64(cand, base + delta) != 0 for base in (0x40963000, 0x40963300) for delta in (0x18, 0x20, 0x28, 0x30)),
+          "EVF & Monitor 8-tile crop i-Menu PANEL8_VA (Bank A 0x40963000 & Bank B 0x40963300) +0x18..+0x30 rect tables populated")
+    check(all(u32(cand, va) != u32(stock, va) for va in (0x403ADC18, 0x40EB41E8, 0x40EB4634)),
+          "H+ 14-17 fps Photo flicker reduction grey-out & auto-disable hooks (0x403ADC18/0x40EB41E8/0x40EB4634) active")
+    check(is_b_or_bl(u32(cand, 0x405E72B4)) and u64(cand, 0x0A028EA920) == 0x405E7FF8,
+          "C20/C25 Photo Menu summary logo hook (0x405E72B4) & C15-C30 RAW/quality/size unlock (0x0A028EA920) active")
+    lv_6k30_pair = struct.unpack_from("<2H", cand, off(0x42A072B4))
+    check(lv_6k30_pair == (0x731E, 0x731F) and u32(cand, 0x0A0288D6E0) == 9,
+          f"6K30 16:9 N-RAW LV HUD pair={tuple(hex(x) for x in lv_6k30_pair)} ([6.0K|P* 30]) & ft=5 ProRes RAW i-Menu count=9")
 
     return checks, errors
 

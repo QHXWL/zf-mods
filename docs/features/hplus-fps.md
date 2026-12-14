@@ -4,10 +4,11 @@
 
 - **Library feature:** `18-hplus-fps` — "H+ fps and RAW depth"
   (`tools/firmware/library/`; renamed from 18-raw-depth, history kept)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX4-r1`),
-  reference EG SHA-256 `90377ec0…206`
+- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX5-r1`),
+  reference EG SHA-256 `e8479c3f…71e`
 - **Status:** Implemented in firmware (`lane 3`). Static- and QEMU-verified
-  (`PT[0x61B]` 5-row UI/icons and `CSM f2 -> fn61/fn88` 6-mode `p598`/`p790`).
+  (`PT[0x61B]` 5-row UI/icons, `H+ 14–17 fps` deflicker auto-off, and
+  `CSM f2 -> fn61/fn88` 6-mode `p598`/`p790`).
 
 ## 5-Option "H+ fps" (`Standard (14-bit)` `[frames]11` + `14–17 fps`)
 
@@ -24,14 +25,22 @@
     `wbits=11` menu icons `0x10BF / 0x1493 / 0x735B / 0x735C`, selecting 12-bit
     RAW in `H+` with `{71, 66, 62, 58}` ms frame pacing.
 - Live View `[frames]H+` badge (`0x17D8`) is **100% untouched**.
+- **`H+ 14–17 fps` deflicker:** Options `1..4` grey out `Photo flicker
+  reduction` and force `DSID 0x1F6E = 0`; Option `0` leaves it enabled.
+  `asm/lane3_deflicker.S` @`0x409DAF00` (344 B) hooks `0x403ADC18` (scoped to
+  `0x42CE9660`), `0x40EB41E8`, `0x40EB4634`, and `0x408ED950`; the gate is
+  `H+` (`rel_a == 1 && rel_b == 0 && rel == 2`) with the option `∈ 1..4`.
 - **`H+`-only 12/14-bit `RawAdBits` (`0x0600040A`):** only **`H+`**
   (`rel_a == 1 && rel_b == 2`) switches between 14-bit (`1`, Option `0`) and
-  12-bit (`0`, Options `1..4`). `Single`, `Self-timer`, `Continuous L`, and
-  `Continuous H` always stay 14-bit (`1`); `C15` and `C30` (`rel_b >= 3`)
-  always force 12-bit (`0`). Post-update hook `0x40FA071C -> V_D07`
-  (`0x409D8380`) calls `0x4019C264` after every release-mode writer (`rel_a` /
-  `rel_b`), keeping live and RSF (`fn61`/`fn88`) transitions in lockstep while
-  `0x40E977BC` stays 100% stock.
+  12-bit (`0`, Options `1..4`). `Single`, `Self-timer`, `Continuous L`,
+  `Continuous H`, and `C15`/`C30` are forced to 14-bit through the stock tail
+  `0x4019C2D0`; the H+ fps option DSID is never consulted outside `H+`.
+  Guard `asm/lane3_rawguard.S` @`0x409DB180` (hook `0x4019C264`) returns with
+  no `PROPSET` while a Pixel Shift / Interval / Focus Shift sequencer is
+  active; `asm/lane3_rawstop.S` @`0x409DB200` calls `0x40F643EC` before any
+  `RawAdBits` `PROPSET`. A whole-image xref proves the 12-bit selector
+  `[0x4019C268, 0x4019C2D0)` is reachable only from `0x409DB1CC` (enforced in
+  `verify_all_rows` §1e and `validate_code_and_pointers`).
 - **Caller-1-safe pacing (`0x408D7D00`):** validates `x8 − x9 == 8` (immune to
   Caller 1 `w0 = 0x200` clobber) and applies `{71, 66, 62, 58}` ms only for
   `H+` Options `1..4` in 12-bit RAW; `Single`/`CL`/`CH` and Option `0` are
