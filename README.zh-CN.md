@@ -25,10 +25,10 @@ QEMU / hardware / admission / installation）；一个 artifact 上的结果不�
 | --- | --- |
 | Stock package `Z_f_0301.bin`（`107,820,261 B`） | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
 | Stock EG `eg2110_030100.bi`（`79,144,343 B`） | `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8` |
-| Reference Mod EG（`03.01.01`，`B-HWFIX5-r1`，`1,530` 处 patch） | `72acfe5e1b7d701ea854d9e5b2e31152ebe7bc897b7dbe2e46da68280dffae39` |
-| Mod Update Package `Z_f_0301.bin`（`03.01.01`） | `dd691b07f6cc4c7a78d06524752dea6ac90ccf78ba14e4e0d57f683603f195fe` |
-| Alternating Mod EG（`03.01.00`） | `c1158cc9981accb3811c52d0d545855070ea82e86d66b43b5e64e8e9b86673d2` |
-| Alternating Mod Update Package `Z_f_0301.bin`（`03.01.00`） | `3f0891cc2a096be1c30576411b4e940696756a77b08d5c586624494a5c9f0e71` |
+| Reference Mod EG（`03.01.01`，`B-HWFIX5-r1`，`1,530` 处 patch） | `5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345` |
+| Mod Update Package `Z_f_0301.bin`（`03.01.01`） | `f41cd7718a14079cc10cf4df6a4f97adde066b91e0ef4024a49fbe37fe753b70` |
+| Alternating Mod EG（`03.01.00`） | `d4c42686c0f13e8f1ebcfc4490122f1cda6751ee7cd3548cbb39986f0c648a2b` |
+| Alternating Mod Update Package `Z_f_0301.bin`（`03.01.00`） | `229e6d1989dc5d741ce62cbd8b40223dc835efe2f634a6c3a0c7c090f3cf05d3` |
 
 - 使用你自己的 stock package 构建，私有 XOR stream 与 8-byte digest suffix
   仅以 CLI 路径传入（`--stream` / `--k8`）。密钥材料、stock 固件和秘密信息从不进入本仓库——请自备你的

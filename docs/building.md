@@ -24,8 +24,8 @@ python3 build.py --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 z
 
 `build.py` defaults to `--version auto`, starting at `03.01.01` on the first run and alternating between `03.01.01` and `03.01.00` via gitignored `local/.last_version` (pass `--no-record-version` to skip updating `local/.last_version`). `--out` must not exist.
 
-- **First build (`03.01.01`):** writes `out/Z_f_0301.bin`, `out/zf-c301-mod-03.01.01.eg.bin`, and `out/receipt.json` (`camera_tested: false`). Reference `B-HWFIX5-r1` (`1,530` patches, `22` features): EG `72acfe5e1b7d701ea854d9e5b2e31152ebe7bc897b7dbe2e46da68280dffae39`, package `dd691b07f6cc4c7a78d06524752dea6ac90ccf78ba14e4e0d57f683603f195fe`.
-- **Alternating build (`03.01.00`):** next `auto` run (or `--version 03.01.00`) writes `out/zf-c301-mod-03.01.00.eg.bin` and `out/Z_f_0301.bin`. Reference `03.01.00` EG: `c1158cc9981accb3811c52d0d545855070ea82e86d66b43b5e64e8e9b86673d2`, package `3f0891cc2a096be1c30576411b4e940696756a77b08d5c586624494a5c9f0e71`.
+- **First build (`03.01.01`):** writes `out/Z_f_0301.bin`, `out/zf-c301-mod-03.01.01.eg.bin`, and `out/receipt.json` (`camera_tested: false`). Reference `B-HWFIX5-r1` (`1,530` patches, `22` features): EG `5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345`, package `f41cd7718a14079cc10cf4df6a4f97adde066b91e0ef4024a49fbe37fe753b70`.
+- **Alternating build (`03.01.00`):** next `auto` run (or `--version 03.01.00`) writes `out/zf-c301-mod-03.01.00.eg.bin` and `out/Z_f_0301.bin`. Reference `03.01.00` EG: `d4c42686c0f13e8f1ebcfc4490122f1cda6751ee7cd3548cbb39986f0c648a2b`, package `229e6d1989dc5d741ce62cbd8b40223dc835efe2f634a6c3a0c7c090f3cf05d3`.
 - **EG only:** `python3 build.py --stock-eg eg2110_030100.bi --out out-eg`.
 
 ## 3. Version rules and the way back

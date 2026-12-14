@@ -24,8 +24,8 @@ python3 build.py --stock-package Z_f_0301.bin --stream zf-body-stream.bin --k8 z
 
 `build.py` 默认使用 `--version auto`，首次运行输出 `03.01.01`，此后通过 git 忽略的 `local/.last_version` 在 `03.01.01` 与 `03.01.00` 之间自动交替（传入 `--no-record-version` 可跳过更新 `local/.last_version`）。`--out` 目录必须不存在。
 
-- **首次构建（`03.01.01`）：** 输出 `out/Z_f_0301.bin`、`out/zf-c301-mod-03.01.01.eg.bin`、`out/receipt.json`（`camera_tested: false`）。参考 `B-HWFIX5-r1`（`1,530` 处 patch，`22` 项功能）：EG `72acfe5e1b7d701ea854d9e5b2e31152ebe7bc897b7dbe2e46da68280dffae39`，package `dd691b07f6cc4c7a78d06524752dea6ac90ccf78ba14e4e0d57f683603f195fe`。
-- **交替构建（`03.01.00`）：** 下一次 `auto` 运行（或 `--version 03.01.00`）输出 `out/zf-c301-mod-03.01.00.eg.bin` 与 `out/Z_f_0301.bin`。参考 `03.01.00` EG：`c1158cc9981accb3811c52d0d545855070ea82e86d66b43b5e64e8e9b86673d2`，package `3f0891cc2a096be1c30576411b4e940696756a77b08d5c586624494a5c9f0e71`。
+- **首次构建（`03.01.01`）：** 输出 `out/Z_f_0301.bin`、`out/zf-c301-mod-03.01.01.eg.bin`、`out/receipt.json`（`camera_tested: false`）。参考 `B-HWFIX5-r1`（`1,530` 处 patch，`22` 项功能）：EG `5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345`，package `f41cd7718a14079cc10cf4df6a4f97adde066b91e0ef4024a49fbe37fe753b70`。
+- **交替构建（`03.01.00`）：** 下一次 `auto` 运行（或 `--version 03.01.00`）输出 `out/zf-c301-mod-03.01.00.eg.bin` 与 `out/Z_f_0301.bin`。参考 `03.01.00` EG：`d4c42686c0f13e8f1ebcfc4490122f1cda6751ee7cd3548cbb39986f0c648a2b`，package `229e6d1989dc5d741ce62cbd8b40223dc835efe2f634a6c3a0c7c090f3cf05d3`。
 - **仅构建 EG：** `python3 build.py --stock-eg eg2110_030100.bi --out out-eg`。
 
 ## 3. 版本规则与回退路径

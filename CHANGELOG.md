@@ -10,13 +10,13 @@
   `unattributed 0`, `0` discarded strings in the binary) and expanded the
   standalone `tools/firmware/library/validation/` suite to `59` checks:
   - Reference Mod EG (`03.01.01`):
-    `72acfe5e1b7d701ea854d9e5b2e31152ebe7bc897b7dbe2e46da68280dffae39`.
+    `5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345`.
   - Mod Update Package `Z_f_0301.bin` (`03.01.01`):
-    `dd691b07f6cc4c7a78d06524752dea6ac90ccf78ba14e4e0d57f683603f195fe`.
+    `f41cd7718a14079cc10cf4df6a4f97adde066b91e0ef4024a49fbe37fe753b70`.
   - Alternating Mod EG (`03.01.00`):
-    `c1158cc9981accb3811c52d0d545855070ea82e86d66b43b5e64e8e9b86673d2`.
+    `d4c42686c0f13e8f1ebcfc4490122f1cda6751ee7cd3548cbb39986f0c648a2b`.
   - Alternating Mod Update Package `Z_f_0301.bin` (`03.01.00`):
-    `3f0891cc2a096be1c30576411b4e940696756a77b08d5c586624494a5c9f0e71`.
+    `229e6d1989dc5d741ce62cbd8b40223dc835efe2f634a6c3a0c7c090f3cf05d3`.
   - Pixel-shift engine `zf_engine.bin` (`57,575 B`):
     `c635260d732d5a540639640003a24a08143968aeaba14317e9543e75ceeeb6b8`.
 - Root-cause fixes for all 10 physical-camera defects reported on `B-HWFIX4-r1`

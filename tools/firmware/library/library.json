@@ -1,7 +1,7 @@
 {
  "schema": "zf-mod-library/v1",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
- "reference_sha256": "72acfe5e1b7d701ea854d9e5b2e31152ebe7bc897b7dbe2e46da68280dffae39",
+ "reference_sha256": "5a355a6fd2c2ff715dd9b86223e76cbc32b2acac35a1820ca77c322c04d7b345",
  "reference_version": "03.01.01",
  "features": [
   {
@@ -37,7 +37,7 @@
    "title": "Open gate rows, preview, playback and badges",
    "records": 490,
    "bytes": 15887,
-   "sha256": "f2252d4307ca4981c706120f3ec783dd94e56cef6aeb36fa65a2eaee55dddd0b"
+   "sha256": "2adf14112a32b0546cfa748a11a5cc62e73e2a5e606ba086dd58a88f3cac6dff"
   },
   {
    "id": "13-prores",
