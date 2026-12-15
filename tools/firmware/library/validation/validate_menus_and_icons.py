@@ -63,7 +63,7 @@ def desc_info(buf, desc_va):
     return rows, evts, cnt
 
 
-def verify_png_wbits(png_bytes, label, errors, max_cinfo=3, allow_blank=False, require_zero_corners=False):
+def verify_png_wbits(png_bytes, label, errors, max_cinfo=3, allow_blank=False, require_zero_corners=False, pixels=None):
     if len(png_bytes) < 33 or png_bytes[:8] != b"\x89PNG\r\n\x1a\n":
         errors.append(f"{label}: invalid PNG header ({png_bytes[:8]!r})")
         return False
@@ -137,6 +137,8 @@ def verify_png_wbits(png_bytes, label, errors, max_cinfo=3, allow_blank=False, r
             return False
         if line:
             max_px = max(max_px, max(line))
+        if pixels is not None:
+            pixels.extend(line)
         prev = line
     if not allow_blank and max_px == 0:
         errors.append(f"{label}: decoded PNG is completely blank (all 0x00)")
