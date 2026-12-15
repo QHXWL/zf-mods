@@ -1,25 +1,52 @@
-# H+ speed, RAW depth and recall
+<p align="right"><b>English</b> | <a href="hplus-fps.zh-CN.md">简体中文</a></p>
 
-[Feature index](<../../README.md>) · [简体中文](<hplus-fps.zh-CN.md>)
+# Continuous H+ frame rate
 
-Choose **Photo shooting menu → H+ fps**, then select **Continuous H (extended)** in the release mode selector. Use **Standard (14-bit)** when RAW depth or photo flicker reduction matters. Choose a faster target for short action sequences when 12-bit RAW is acceptable.
+Status: 🟢 Scheduler pacing (58 ms at 17 fps) and 14-bit exit restoration verified in QEMU and host suites. Real camera fps unmeasured in v0.2.0.
 
-| H+ choice | RAW depth requested | Photo flicker reduction |
-|---|---|---|
-| Standard (14-bit), default | 14-bit, Nikon timing | Nikon’s usual availability rules |
-| 14 fps | 12-bit | Off while accelerated H+ is active |
-| 15 fps | 12-bit | Off while accelerated H+ is active |
-| 16 fps | 12-bit | Off while accelerated H+ is active |
-| 17 fps | 12-bit | Off while accelerated H+ is active |
+## What it does
 
-The live view badge remains **H+**. Check the selected rate in **H+ fps**. Under artificial lighting, return to **Standard** and check **Photo flicker reduction** if you see banding.
+Adds a **H+ fps** selector in the Photo shooting menu, with five options:
 
-The faster settings apply to H+ only, including H+ activated by recall. They do not replace the saved RAW depth. Pixel Shift, interval shooting, focus shift and time-lapse video bypass the accelerated timing. The two [C15/C30 slots](<burst.md>) have their own speed and RAW rules.
+| Option | RAW depth | Target period |
+| --- | --- | --- |
+| Standard (14-bit) | Stock 14-bit RAW | 71 ms mechanical, 71 ms EFCS, 66 ms electronic |
+| 14 fps | Temporary 12-bit RAW | 71 ms (mechanical / EFCS / electronic) |
+| 15 fps | Temporary 12-bit RAW | 66 ms |
+| 16 fps | Temporary 12-bit RAW | 62 ms |
+| 17 fps | Temporary 12-bit RAW | 58 ms |
 
-## Put a shooting setup on a button
+Note the asymmetry: the custom `14 fps` option sets the electronic shutter to 71 ms as well, whereas `Standard (14-bit)` keeps Nikon's stock 66 ms electronic period.
 
-Under **Custom Settings → f2 Custom controls (shooting)**, select a compatible button and assign **Recall shooting functions** or its **hold** variant. Choose the settings to recall. The regular assignment applies while you press the button. The hold variant stays active until you press again.
+## How you use it
 
-The release mode list includes **Single frame**, **Continuous L** (1–7 fps), **Continuous H**, **H+** and the two configured high-speed slots. For example, selecting H+ here lets you switch from single frames to your H+ target without opening the menu.
+- Open **Photo shooting menu → H+ fps** and choose `Standard (14-bit)` or `14`–`17 fps`.
+- Your saved 14-bit RAW bit-depth setting is never overwritten. Switching away from H+ — to Single, CL, CH, movie mode, Pixel Shift, interval timer, focus shift or time-lapse — immediately restores 14-bit RAW and stock pacing. Returning to H+ re-applies your chosen target rate.
+- While an accelerated H+ rate (14–17 fps) is active, effective photo flicker reduction is temporarily suspended, without changing your saved flicker preference. It is restored when you leave H+.
 
-These rates are timing targets. The menu leaves Nikon’s shutter availability rules in place. Actual cadence, shutter operation and RAW depth in saved files still need camera verification.
+## Design notes
+
+The effective 12-bit depth is computed on the stack, and the three pacing timers in memory are updated alongside the depth decision whenever H+ is active, including through Recall shooting functions, without writing to NVRAM — your saved settings stay as they are.
+
+During [Pixel Shift shooting](pixelshift.md), interval timer, focus shift and time-lapse sequences, the feature defers completely to Nikon's stock 14-bit depth, pacing and anti-flicker decisions.
+
+Persisted in Nikon's native settings store (reset by Reset all settings; not in NCSET).
+
+## Tested so far
+
+In QEMU:
+
+- Full-press checks returned the exact requested periods (89/71/66/62/58 ms across Standard → 17 fps).
+- Flicker-reduction restoration on exit from H+ was confirmed.
+
+In host suites:
+
+- 28,224 linked depth cases.
+- 164,640 drive transitions, 10,080 H+ exits restoring 14-bit, and 49,392 pacing inputs.
+
+## Still unknown
+
+- These periods are scheduler requests, not measured physical sensor frame rates. Earlier card samples on Zf averaged ~72.3 ms (~13.8 fps) at 1/125 s and do not prove 17 fps.
+- The actual achieved fps across mechanical, EFCS, electronic and silent shutter at fast shutter speeds (for example 1/1000 s) must be measured on a real Zf.
+
+See [known limits](../known-limits.md).

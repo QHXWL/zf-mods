@@ -1,32 +1,59 @@
 <p align="right"><b>English</b> | <a href="prores.zh-CN.md">简体中文</a></p>
 
-# ProRes 422 10-bit video
+# ProRes 422 grades
 
-Choose **Video recording menu → Video file type → ProRes 422 10-bit (MOV)**. This adds four recording grades and 12 combinations of frame size and frame rate. For 12-bit recording, see [ProRes RAW](<prores-raw.md>).
+Status: 🟡 Menus, grade scaling, container headers and stop/drain logic verified in host suites; emulator cannot record ProRes. Never run on a real camera in v0.2.0.
 
-## Set the recording grade
+## What it does
 
-Open **Video quality** and choose a grade. The main menu shows its short name. At the same frame size and rate, target data rates decrease from HQ to Proxy.
+The Zf records ProRes 422 in HQ only. Four grades are offered under **Video quality**, so you can trade data rate for file size:
 
-| Video quality | Main menu | MOV codec tag |
-|---|---|---|
-| ProRes 422 HQ | `HQ` | `apch` |
-| ProRes 422 | `422` | `apcn` |
-| ProRes 422 LT | `LT` | `apcs` |
-| ProRes 422 Proxy | `PRXY` | `apco` |
+| Grade | Short name | Use |
+| --- | --- | --- |
+| ProRes 422 HQ | HQ | Stock. Highest quality |
+| ProRes 422 | 422 | Most grading work, smaller files |
+| ProRes 422 LT | LT | Long takes and lighter editing |
+| ProRes 422 Proxy | PRXY | Offline editing and review |
 
-**ProRes 422 Proxy** sets the quality of the main recording. Selecting it does not create an additional editing copy.
+12 frame sizes and rates are available. The first nine are the stock 16:9 choices; the last three are the new 3:2 Open Gate choices. Note that there is no 1080p at 30p, 25p or 24p:
 
-## Choose a frame size
+| Frame size | Frame rates |
+| --- | --- |
+| 3840×2160 (16:9) | 60p, 50p, 30p, 25p, 24p |
+| 1920×1080 (16:9) | 120p, 100p, 60p, 50p |
+| 3840×2560 (3:2 Open Gate) | 30p, 25p, 24p |
 
-| Frame size/frame rate | Menu frame rates |
-|---|---|
-| UHD 3840 × 2160 | 60p, 50p, 30p, 25p, 24p |
-| Full HD 1920 × 1080 | 120p, 100p, 60p, 50p |
-| Open Gate 3840 × 2560 | 30p, 25p, 24p |
+## How you use it
 
-For [Open Gate](<opengate-dx.md>), set **Electronic VR → Off**, choose the 3:2 row and select FX or DX under **Image area**. For [Log recording](<log.md>), choose a curve under the file type’s **Tone mode** options. High ISO NR is available in Log with this format.
+1. Choose **Video recording menu → Video file type → ProRes 422 10-bit (MOV)**.
+2. Open **Video quality** and choose HQ, 422, LT or PRXY. The main menu shows the short name of the grade you picked. Proxy here is the grade of the main recording, not an extra editing copy.
+3. Choose the frame size in **Frame size/frame rate**.
 
-## Recording limits
+For the 3840×2560 Open Gate rows, electronic VR must be off, and FX or DX follows the **Image area** setting (including Auto DX). See [3:2 Open Gate and DX framing](opengate-dx.md). For 12-bit ProRes, see [ProRes RAW](prores-raw.md).
 
-The firmware adjusts 3:2 recording buffers and waits for outstanding file writes before reusing them. A stalled write can still block the next recording. A full buffer can cut off the last part of the audio. Sustained recording, stop behavior and MOV integrity on real cards remain unverified. Check the final frames and audio of a short test clip.
+<img src="../images/v020-video-file-types.png" alt="Video file type list showing ProRes 422 10-bit (MOV) and the H.265 choices">
+
+<sub>Emulator screenshot: the Video file type list, with ProRes 422 10-bit (MOV) shown among the choices.</sub>
+
+## Design notes
+
+The grades scale the ProRes encoder budget relative to HQ. The relative values are 220 / 147 / 102 / 45 for HQ / 422 / LT / Proxy, so every grade below HQ asks for less data. Eligible 3:2 budgets are scaled further by 32/27 to cover the taller frame.
+
+Files are written as standard QuickTime clips with the usual FourCC headers — `apch`, `apcn`, `apcs` and `apco` for the four grades — and camera playback recognises them. ProRes 422 and ProRes RAW share the same sealed-drain stop: stopping a recording waits for the file-saving process to finish cleanly before its space is reused. If the saving process stalls without reporting back, ownership is kept rather than forcing a release that could corrupt the file, which can block the next recording. If the buffer fills up, the tail of the audio may be dropped.
+
+## Tested so far
+
+All on the host-machine test suites, because the emulator cannot record ProRes:
+
+- Grade scaling from HQ down to Proxy.
+- The MOV file templates for all four grades.
+- Open Gate buffer sizing, at 116 slots.
+- Sealed-drain stop and fault-injection cases: 12 cases where saving finished late, and 6 control cases where the saving process never reported finishing, so ownership must be retained.
+
+## Still unknown
+
+- Whether the hardware encoder accepts all four grades cleanly on a real Zf.
+- Real bitrates, file closure and audio sync.
+- Playback of LT, Proxy and 3:2 clips, and sustained card speeds, on a physical camera.
+
+See also [known limits](../known-limits.md).

@@ -1,11 +1,16 @@
 # Local files and release boundaries
 
-[Library guide](<../README.md>) · [Build instructions](<../../../../docs/building.md>)
+[Developer notes](../README.md) · [Building](../../../../docs/building.md)
 
-Keep the original update separate from generated files. Both use the name `Z_f_0301.bin`. The default command puts the result and its receipt under `build/03.01.01/`. The alternate target uses `build/03.01.00/`. These directories are ignored by Git. Choose `--out` for a new build if one already exists.
+Keep your original Nikon download separate from generated builds. Both use the filename `Z_f_0301.bin`. By default `merge.py` writes into `build/03.01.01/`, and `--version 03.01.00` writes into `build/03.01.00/`. The `build/` folder is ignored by Git. Pass a new `--out` directory if the target folder already exists.
 
-The package merger has no saved version preference. The older maintainer command can use `local/.last_version` when `--version auto` is selected. That value records a previous build on this computer. It cannot identify the software installed on a camera.
+`merge.py` does not store any version preference on disk. The lower-level maintainer tool `build.py` can read `local/.last_version` when run with `--version auto`; that file only remembers what was last built on your computer and cannot know what is installed on a camera.
 
-Keep private material outside releases, including original or rebuilt firmware, decoded bodies, packaging inputs, flash images, card copies, build traces with original bytes, logs and camera identifiers. Never upload those files with an issue. For a build failure, share only the script version, platform, command with private paths removed, input SHA-256 and error text.
+Keep private and proprietary material outside this repository and any issue reports:
 
-The release archive contains the Python tools, stock-relative records, layout, tests, documentation and licensing files. It can be checked by extracting into an empty directory, building both target versions and comparing the results with [the reference hashes](<../../../../RELEASE-HASHES.txt>).
+- Original or rebuilt Nikon firmware files (`Z_f_0301.bin`), decoded bodies or EG images.
+- Private packaging material (`stream`, `k8`), flash dumps, card copies, build traces with original firmware bytes, or camera identifiers.
+
+When reporting a build failure, share only the release version, operating system, Python version, command (with private paths removed), input SHA-256 and error output.
+
+You can check a clean release archive by extracting it into an empty directory, building both `03.01.01` and `03.01.00`, and comparing them against [RELEASE-HASHES.txt](../../../../RELEASE-HASHES.txt).

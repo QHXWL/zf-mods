@@ -1,31 +1,50 @@
-# How the stock merge works
+<p align="right"><b>English</b> | <a href="how-it-works.zh-CN.md">简体中文</a></p>
 
-[Features](<../README.md>) · [简体中文](<how-it-works.zh-CN.md>) · [Build guide](<building.md>)
+# How the patch behaves
 
-## A single collection of changes
+This page describes how the v0.2.0 integrated build is designed to behave on a Nikon Zf running C 3.01. Every claim below has been checked through static analysis, host A64 execution suites and the `zf-qemu` emulator. **v0.2.0 has not been admitted, installed or shot on a physical Nikon Zf yet.** See [Known limits](known-limits.md) for what is untested or has quirks.
 
-The release groups 2,177 changes into [22 feature files](<../tools/firmware/library/library.json>). Several controls share the same menu, icons, settings and recording logic. All groups are applied together. Mixing releases or removing one group can break other controls.
+## One integrated build
 
-| Groups | Role |
-|---|---|
-| 00–01 | Fenestra link81, update version handling and the expanded language list |
-| 10–15 | File types, movie sizes and rates, N-RAW, 3:2 recording, ProRes, grades and Log |
-| 16–19 | Photo areas, burst and pre-release, H+ speed and Pixel Shift |
-| 21–23 | Desqueeze, battery percentage and Log noise reduction |
-| 26–29 | Card sound, subsecond intervals, translated text and focal length |
-| 30–32 | Menu assembly, settings reset and shared runtime behavior |
+There is one integrated build, and it includes all 22 feature groups listed in the [README](../README.md#features). You do not pick individual features when building the update, because several features share Nikon's menu tables, persistence slots, video pipelines and runtime hooks.
 
-## From stock to a verified update
+Unlike card-loaded plugins or arm-file gates, the integrated features live directly inside the camera's main firmware image (EG). Once installed, they appear in Nikon's own Photo, Video and Setup menus with no extra file required on the memory card.
 
-1. The [merger](<../merge.py>) requires the exact size and SHA-256 of Nikon’s original update. It verifies the index and each feature file against a pinned hash.
-2. Each record contains an address, length, a short hash of the original main firmware bytes and a difference mask. Applying the mask to the corresponding original package bytes produces the new bytes at that position. All reads use the original file. The builder checks bounds and rejects overlaps.
-3. The selected version supplies fixed changes for the version strings, directory label and integrity fields. These small differences are specific to the two reviewed outputs. The tool cannot repackage arbitrary modifications.
-4. The completed package must have the expected size and SHA-256. The script writes it in a new directory, reads it back and adds a receipt. It needs no private packaging inputs or network service.
+## Menus, My Menu and settings
 
-Maintainers can also [check a decoded image](<../tools/firmware/library/README.md>). The layout records distinguish executable code from data. Validation checks the stock preimages, complete replay, control flow, menus, recording tables, capture settings and artwork. A matching hash identifies the bytes. It does not establish vendor approval or hardware compatibility.
+The new controls use Nikon's native menu layouts and save through Nikon's own settings store:
 
-## How settings interact
+- **Power-off saving.** The 10 new custom settings (plus the dependent RAW bit-depth key) live inside Nikon's native Store B settings store, which Nikon flushes to non-volatile memory during a normal power-off. Cutting power or pulling the battery before a normal shutdown can discard recent changes.
+- **Reset all settings.** Running **Reset all settings** resets the custom settings back to their defaults alongside Nikon's stock reset list (25 entries total: 14 stock, 10 custom and the RAW bit-depth key). Display toggles such as **Battery percentage** and **Focal length display** default to **On**; **Auto DX crop** defaults to **On**; **Log** defaults to **N-Log** for every format; **Anamorphic desqueeze** defaults to **Off**; **H+ fps** defaults to **Standard (14-bit)**; **Shutter sound source** defaults to **Default**.
+- **Save/load menu settings (NCSET).** Nikon's card-based settings export does **not** include the custom settings. They are not saved to or restored from an `NCSET` file.
+- **My Menu.** Most top-level added rows—such as **Anamorphic desqueeze**, **Focal length display** and added Photo menu items—can be added to My Menu. Internal sub-toggles such as the **Battery percentage** switch inside **Battery info** are not individually addable (add **Battery info** itself instead).
+- **Languages.** All 29 camera UI languages are unlocked in **Setup → Language**. Custom menu labels provide English, Simplified Chinese and Traditional Chinese (plus Japanese/Korean safe fallbacks on select rows and 29-language Recall Shooting Functions donor labels); all other languages fall back to glyph-checked English.
 
-- **Video quality** changes meaning with file type. The N-RAW grade uses one byte of a shared setting, leaving ProRes and H.265 values intact. A separate Nikon field keeps the original starred and unstarred badge classes. An inconsistent older selection falls back to High or Normal.
-- **Pixel Shift** uses Nikon’s capture sequence. During that sequence the accelerated H+ timing, high-speed RAW handling and custom audio paths step aside. The separate [merge page](<features/pixelshift.md>) reads completed NEFs.
-- **My Menu and reset** use Nikon’s menu and settings system. The build extends Reset all settings to include the new controls. Recheck old shortcuts and saved selections. A card settings export may omit custom fields. Allow a normal shutdown before removing power.
+## Two version targets (`03.01.01` and `03.01.00`)
+
+Nikon's update menu only offers a firmware file whose version differs from the version already installed on the camera. The platform patch (`00-platform`) changes the version check to accept **any version that is not equal** to the installed one:
+
+- A stock Zf C 3.01 camera reports `03.01.00`, so `merge.py` builds **`03.01.01`** by default.
+- If a camera is already running a `03.01.01` modified build, build **`03.01.00`** (`--version 03.01.00`) so the updater sees a different version.
+- Both `03.01.01` and `03.01.00` contain the exact same features; they differ only in three version strings, the package header label and checksums.
+
+## Going back to stock
+
+By the same unequal-version rule, if a camera is running `03.01.01`, Nikon's unmodified official `Z_f_0301.bin` (`03.01.00`) has a different version and is designed to be accepted through Nikon's normal **Firmware version** menu. If a camera is running a modified `03.01.00` build, you would first alternate to `03.01.01` before installing stock `03.01.00`.
+
+Update admission, installation and returning to stock have **not** been tested on a physical Zf with v0.2.0.
+
+## Fenestra runtime and standalone card modules
+
+The integrated firmware includes the **Fenestra `link81`** runtime (`Setup menu → Fenestra` and `WonderLantern`), so compatible standalone `.wlm` modules can still be loaded from a memory card.
+
+<img src="images/v020-setup-menu.png" width="520" alt="Setup menu showing Fenestra and WonderLantern above Format memory card and Language">
+
+<sub>Emulator screenshot (<code>03.01.01</code>): the Setup menu with Fenestra and WonderLantern at the top.</sub>
+
+- **Compatible separate modules** (maintained as standalone sources under `modules/`): [Top LCD display](features/topscreen.md) (`zf-topscreen`), [Focus spoof](features/focus-spoof.md) (`zf-focus-spoof`) and [Thermal control](features/overheat.md) (`zf-overheat`).
+- **Do not load superseded modules.** Older standalone card modules for battery percentage, burst, crop, N-RAW, ProRes, ProRes RAW, Log or anamorphic desqueeze (`zf-battery`, `zf-burst`, `zf-crop`, `zf-nraw`, `zf-prores`, `zf-prores-raw`, `zf-log`, `zf-anamorphic`) are replaced by the integrated firmware. Loading them alongside v0.2.0 will conflict with the built-in hooks.
+
+## Other modified firmware
+
+The build replaces the camera's main application firmware (EG) inside Nikon's update container while leaving the other four components untouched. It cannot be merged on top of another modified firmware file; `merge.py` accepts only Nikon's unmodified C 3.01 update.

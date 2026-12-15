@@ -1,21 +1,40 @@
-# Custom shutter sound from the card
+<p align="right"><b>English</b> | <a href="shutter-sound.zh-CN.md">简体中文</a></p>
 
-[Feature index](<../../README.md>) · [简体中文](<shutter-sound.zh-CN.md>)
+# Custom shutter sound
 
-**Setup → Camera sounds → Shutter sound source** offers **Default** and **From card**. This changes the electronic shutter sound sample. The camera still decides when to play it and uses the usual sound and volume settings. The mechanical shutter’s physical noise is unchanged.
+Status: 🟡 Static checks and host tests of the sound timings, including keeping Pixel Shift separate, have passed. Sound from the real speaker is not verified in v0.2.0.
 
-## Prepare the sound
+## What it does
 
-1. Export a short **48 kHz, 16-bit stereo PCM** WAV. The file must have a standard 44-byte header, complete stereo samples and no extra chunks. Maximum total size is **65,536 bytes**, including the header. Aim for 0.30 seconds or less.
-2. Save it as `SHUTTER.WAV` at the **root of the card** that the camera identifies as `A:`. The firmware looks only at `A:\SHUTTER.WAV`.
-3. Select **From card**, enable the camera’s shutter sound and try an eligible shot. Return to **Default** to use Nikon’s sound.
+You can replace Nikon's electronic shutter sound with your own `.WAV` file on the memory card. During [Pixel Shift shooting](pixelshift.md), the camera keeps using Nikon's own sound path.
 
-If you have FFmpeg installed, this command converts the first 0.30 seconds of a recording. It leaves an existing output file untouched.
+## How you use it
 
-```sh
-ffmpeg -n -i input.wav -t 0.30 -ar 48000 -ac 2 -c:a pcm_s16le -map_metadata -1 -fflags +bitexact SHUTTER.WAV
-```
+Prepare a WAV file named **`SHUTTER.WAV`** in the root folder of your memory card (drive A) with these exact specifications:
 
-A missing, oversized or unsupported file falls back to Nikon’s sound. After fixing a failed load, select **From card** again or remount the card. A successful load is cached until restart, so power-cycle after replacing a working file.
+- A standard 44-byte WAV header, with no extra information or trailing chunks.
+- **48 kHz** sample rate, **16-bit PCM**, **stereo (2 channels)**.
+- Audio data that is not empty, is a multiple of 4 bytes, and is at most **65,492 bytes** — about **0.34 seconds**. The whole file is at most 65,536 bytes.
 
-[Pixel Shift](<pixelshift.md>) uses Nikon’s audio path even when a custom file is cached. Playback, timing and card access on a physical camera still need verification.
+Then enable it under **Setup menu → Camera sounds → Shutter sound source → From card**. Choose **Default** to use Nikon's built-in sound instead.
+
+The first file that loads correctly is kept for that power cycle. If loading fails because the file is missing or not valid, putting the card back in or choosing **From card** again tries again.
+
+## Design notes
+
+Only Nikon's standard shutter sound is replaced, and only outside Pixel Shift. Other camera sounds stay as Nikon made them. Every stage of Pixel Shift shooting is checked, from getting the sound to how long it plays and finishing playback, so Pixel Shift always uses Nikon's native sound path without being disturbed.
+
+Your choice is saved with your other settings when you turn the camera off normally. It defaults to **Default**. **Reset all settings** puts it back to **Default**, and saving menu settings (NCSET) does not include it.
+
+## Tested so far
+
+- Static checks confirmed the file name, folder and header requirements.
+- Host tests covered 96 Pixel Shift sound timings matched to Nikon's own, turning the feature off, a playback request that fails, time-lapse shooting, and normal custom sound playback.
+
+## Still unknown
+
+- Whether the sound can be heard from the real speaker on a Zf, and its clipping, volume and timing.
+- The sound after Pixel Shift finishes normally, and after it is cancelled.
+- Whether loading again after a card swap works on real hardware.
+
+See [known limits](../known-limits.md) for the full v0.2.0 list.

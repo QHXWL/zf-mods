@@ -1,29 +1,51 @@
-# Merge Pixel Shift photographs in camera
+<p align="right"><b>English</b> | <a href="pixelshift.zh-CN.md">简体中文</a></p>
 
-[Feature index](<../../README.md>) · [简体中文](<pixelshift.zh-CN.md>)
+# Pixel Shift shooting and in-camera merge
 
-Use Nikon’s **Pixel shift shooting** to capture a sequence, then use the added **Setup → Pixel shift merge** page to combine the files on the card. The merge is a separate step. You can also add it to **My Menu**.
+Status: 🟢 End-to-end 16-frame exFAT merge and FAT32 fast-fail verified in QEMU; capture isolation verified in host suites. Never run on a real camera in v0.2.0.
 
-## Capture and merge
+## What it does
 
-1. Select **FX**, **RAW** and **Lossless compression**. Use a tripod and a stationary subject. Choose a complete set of **4, 8, 16 or 32** frames in **Photo shooting menu → Pixel shift shooting**.
-2. Wait for card activity to finish. Back up the original NEFs and leave room for a large output file. For testing, prefer a spare camera-compatible exFAT card. One emulated 16-frame merge produced a file of about 517 MB.
-3. Open **Setup → Pixel shift merge → Scan cards**. Check the number of ready groups. Choose **Merge all groups** to process every eligible group. Stay on the page to see progress.
-4. Wait for the saved count and card activity to finish. Each output goes beside the first frame of its group, with a name such as `DSC_0001_MERGED.NEFX`. Keep the originals until you have inspected the result on a computer.
+Adds an in-camera **Pixel shift merge** page right below Nikon's **Pixel shift shooting** menu, so you can merge eligible 4-, 8-, 16- or 32-shot Pixel Shift sequences directly on the camera into a `.NEFX` file, with live progress display and sleep keep-alive while merging.
 
-**Cancel merge** requests a stop. Leaving the page during a job also requests cancellation. Wait for the operation to finish before removing a card or turning off the camera.
+Pixel Shift **shooting** itself stays completely stock. It is isolated from custom shutter audio, accelerated H+ timing/12-bit depth/flicker overrides and high-speed burst RAW buffers.
 
-| Message | What to check |
-|---|---|
-| No PS files | Check that the card contains original Zf Pixel Shift NEFs. Ordinary bursts lack the required sequence information. |
-| Need Lossless RAW | Check the compression used at capture. HE and HE★ files cannot be merged. Changing the preference after capture leaves the files unchanged. |
-| Unsupported crop | Use full-size FX images with a 6048 × 4032 active area. |
-| Incomplete grp or Duplicate frame | Check that the set contains exactly one original for each frame. Scan again after restoring missing files. |
-| Already merged | Look for the existing `.NEFX` beside the first frame. |
-| Card full/write err | Check free space and write protection. A FAT32 test volume rejected the long output filename even with space available. |
+## How you use it
 
-## What changed during shooting
+- Shoot your Pixel Shift sequence normally using Nikon's **Photo shooting menu → Pixel shift shooting** (4, 8, 16 or 32 shots). During capture, Nikon's sequence controls take priority over custom shutter sound, H+ fps and HSFC RAW handling.
+- Open **Photo shooting menu → Pixel shift merge**, immediately below **Pixel shift shooting**:
+  - **Scan cards**: scans for eligible, unmerged Pixel Shift groups.
+  - **Merge all groups**: merges the discovered groups into long-name `.NEFX` files (`_NZF..._MERGED.NEFX`) while showing live progress.
+  - **Cancel merge**: cancels an active merge cleanly, without leaving partial output files.
 
-During Pixel Shift capture and cleanup, [custom shutter audio](<shutter-sound.md>), [H+ speed and depth](<hplus-fps.md>) and [high-speed RAW buffering](<burst.md>) defer to Nikon’s shooting sequence. The fixes cover single sets, series, cancellation and restart.
+**exFAT memory card required:** because `.NEFX` uses long filenames, merging requires an **exFAT** card. On a **FAT32** card, the pre-merge filename check fails fast with a write-error notice and leaves all source NEFs untouched.
 
-Host tests compare shooting behavior with stock firmware. A separate emulated build completed a 16-frame merge on exFAT and preserved all originals. Actual camera stability, alignment, write performance and software compatibility with the output remain unverified.
+## Design notes
+
+The merge engine operates only on already-recorded files, and performs a create/close/remove probe for the long `.NEFX` filename before allocating scratch memory.
+
+While a merge job is running, the camera's inactivity timers are refreshed so the body does not go to sleep mid-merge. Normal sleep resumes once the merge finishes or is cancelled.
+
+Capture-time isolation checks all Pixel Shift lifecycle signals, so [custom shutter sound](shutter-sound.md) falls back to Nikon's native audio path, [H+ fps](hplus-fps.md) restores stock 14-bit depth/pacing/flicker, and [C15/C30 burst](burst.md) never claims Pixel Shift RAW buffers. Time-lapse video remains cleanly separated.
+
+## Tested so far
+
+In QEMU, on emulated media:
+
+- A 16-frame NEF group on exFAT scanned, showed percentage progress, and produced a deterministic 516.6 MB `.NEFX` file — identical SHA-256 across two runs.
+- Re-merging an already-merged group was refused.
+- A merge cancelled cleanly with zero partial files.
+- On FAT32 the merge failed fast, with all 16 source NEFs intact.
+
+In host suites:
+
+- 192 Pixel Shift sequences (2,880 synthetic frames).
+- 96 stock-matched audio schedules, 640 depth/timing/flicker checks, 600 RAW lifecycles and merge inactivity keep-alive.
+
+## Still unknown
+
+- End-to-end merging has been run in QEMU only on a 16-frame fixture. The 4-, 8- and 32-frame merges have math and source checks only.
+- Real-camera merge speed, heat, battery draw and image alignment quality.
+- Storage removal during a merge, normal sleep after cleanup, and physical audio timing during capture, remain untested on hardware.
+
+See [known limits](../known-limits.md).

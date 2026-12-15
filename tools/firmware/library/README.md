@@ -1,31 +1,52 @@
-# Zf C 3.01 release library
+# Developer notes & release library
 
-[Feature guide](<../../../README.md>) · [简体中文](<../../../README.zh-CN.md>) · [Architecture](<../../../docs/how-it-works.md>) · [Local inputs](<docs/temp-files.md>)
+[English README](../../../README.md) · [简体中文](../../../README.zh-CN.md) · [Building](../../../docs/building.md) · [Local files](docs/temp-files.md)
 
-From the repository root, `python3 merge.py Z_f_0301.bin` builds the full release from a stock package. It needs only Python 3.9+ and the original download. The merger works offline, refuses modified inputs and writes into a new directory. See [target selection](<../../../docs/building.md>) for the alternate version.
+This page is for people who want to inspect the stock-relative patch library, run the test suites, or validate decoded firmware images. To build an update file from Nikon's download, see [Building the update](../../../docs/building.md).
 
-## What ships
+## Layout
 
-| File | Purpose |
-|---|---|
-| [library.json](<library.json>) | SHA-256 of the stock package and main firmware, the 22 feature files, layout and both expected outputs. Also lists version-specific package changes. |
-| `features/*.json` | Records in the form `[virtual_address, byte_count, preimage_hash_prefix, operations]`. Each release operation `x` applies a bytewise difference mask at the same offset in the original. |
-| [layout.json](<layout.json>) | Executable record addresses, reserved ranges, owners and resource identifiers for structural validation. |
-| [merge.py](<../../../merge.py>) | Stock-package entry point. The index hash is pinned in this file. |
-| [build.py](<build.py>) · [verify.py](<verify.py>) | Maintainer tools for decoded application images. The lower-level builder also supports older libraries and explicit private packaging inputs. |
-| [freeze.py](<maint/freeze.py>) | Converts two reviewed application builds and matching packages to the current format. Requires the source build traces. Never run against a working release directory. |
+| Path | What it holds |
+| --- | --- |
+| `merge.py` (repo root) | Offline single-command builder (`python3 merge.py Z_f_0301.bin`). Pins `library.json`'s SHA-256 and applies all 22 feature files plus version-specific package fields directly to Nikon's unmodified update file. |
+| `library.json` | Schema `zf-mod-library/v2`: SHA-256 hashes of Nikon's stock package and main firmware (EG), all 22 feature files, `layout.json`, and both expected targets (`03.01.00` and `03.01.01`) with their version-specific XOR masks. |
+| `features/*.json` | 22 stock-relative feature files. Each record has `[virtual_address, byte_count, preimage_hash_prefix, operations]`, where `x` applies a bytewise XOR difference mask against Nikon's unmodified C 3.01 image. |
+| `layout.json` | Executable record addresses, reserved ranges, feature owners and resource IDs for structural validation. |
+| `package.py` · `zflib.py` | Shared Nikon package offsets, stock hashes and record-application helpers. |
+| `build.py` · `verify.py` | Maintainer tools for decoded EG images. `build.py` supports `--stock-eg`, `--version`, `--no-record-version`, `--restore-stock`, `--expect-eg-sha256`, `--development-library`, and optional private packaging inputs (`--stock-package`, `--stream`, `--k8`). `verify.py` runs `validate_release` on v2 libraries. |
+| `maint/freeze.py` · `maint/extract.py` | Maintainer utilities for freezing reviewed builds into the v2 library format (requires local build traces; never run against a working release tree). |
+| `tests/` | `test_merge.py` (public merger integrity, tamper and package tests) and `test_library.py` (maintainer library and decoded-EG tests). |
+| `validation/` | Disassembly, hook-frame, artwork, catalogue and release validators (`run_all_validations.py` and helpers). |
 
-The 2,177 common records change 490,892 bytes before version edits and the CRC. `03.01.01` additionally changes three version strings. Every feature reads the original input. The complete set is required because features share tables, menus and handlers.
+The 22 feature files contain **2,177 common records** changing **490,892 bytes** before version strings and CRCs (`03.01.01` adds three version-string edits, header label and updated checksums). Every feature is anchored directly to stock C 3.01; the complete set is required because features share menus, tables and handlers.
 
-## Reproduce and verify
+## Running the tests
 
-Run these commands from the repository root. The public merger tests include bad input, changed patch data, version selection, repeat builds and both full packages when `ZF_STOCK_PACKAGE` is supplied.
+Run these commands from the repository root.
+
+### Public merger tests (`test_merge.py`)
+
+Runs integrity and bad-input/existing-directory checks immediately without any firmware file. When `ZF_STOCK_PACKAGE` points to Nikon's unmodified `Z_f_0301.bin`, it also builds both targets in a temp directory, verifies receipts and SHA-256 hashes, and checks tamper rejection:
 
 ```sh
 ZF_STOCK_PACKAGE=/path/to/Z_f_0301.bin python3 -B tools/firmware/library/tests/test_merge.py -v
 ```
 
-With your own decoded C 3.01 main image, the following commands check an explicit version without changing any saved version preference. Use a fresh directory for each build.
+### Maintainer library tests (`test_library.py`)
+
+Runs unconditional library checks without env vars; supply your own local decoded EG and private packaging inputs to run the full set:
+
+```sh
+ZF_STOCK_EG=/path/to/eg2110_030100.bi \
+ZF_STOCK_PACKAGE=/path/to/Z_f_0301.bin \
+ZF_STREAM=/path/to/stream \
+ZF_K8=/path/to/k8 \
+  python3 -B tools/firmware/library/tests/test_library.py -v
+```
+
+### Building and verifying a decoded EG image
+
+With your own decoded Zf C 3.01 main firmware (`eg2110_030100.bi`), build an explicit target without touching any local version preference file, then verify it:
 
 ```sh
 lib=tools/firmware/library
@@ -35,10 +56,12 @@ image=build/eg01/zf-c301-mod-03.01.01.eg.bin
 python3 -B "$lib/verify.py" --stock-eg "$stock" --image "$image"
 ```
 
-For disassembly and structural checks install Capstone 5 in a separate Python environment, then run the following in the same shell.
+### Deep disassembly and structural validation
+
+Install Capstone 5 in a separate Python environment, then run the v2 validation runner against your decoded stock and candidate images:
 
 ```sh
 python3 -B "$lib/validation/run_all_validations.py" --stock-eg "$stock" --candidate-eg "$image"
 ```
 
-The v2 validators reconstruct the code and data layout, replay from stock, check the movie catalogue, follow direct branches and stack frames, validate icons and test damaged menu bindings. Additional package checks require private local packaging inputs. The v1 layout checks and historical extractor apply only to previous releases. Neither path establishes physical camera safety.
+The v2 runner checks byte accounting, code/data layout, replay from stock, the 82-row movie catalogue, direct branches and hook stack frames, icon artwork and damaged menu bindings. Additional package checks accept optional `--package`, `--stock-package`, `--stream` and `--k8` arguments. Legacy v1 layout checks apply only to older releases. Static and host checks do not establish physical camera safety.

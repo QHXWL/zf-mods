@@ -1,13 +1,38 @@
-# Battery percentage in live view
+<p align="right"><b>English</b> | <a href="battery.zh-CN.md">简体中文</a></p>
 
-[Feature index](<../../README.md>) · [简体中文](<battery.zh-CN.md>)
+# Battery percentage
 
-Open **Setup → Battery info → Battery percentage**. The switch is **On** by default. It adds the camera’s remaining charge as digits beside the battery indicator in photo and video live view. For example, `84` means 84% charge.
+Status: 🟢 The menu switch, the fix for 100%, and the shooting display logic are verified in the emulator (QEMU) and in host tests. Never run on a real camera in v0.2.0.
 
-- Press **OK** once to toggle the setting, then return to live view. **Off** hides the added digits and keeps Nikon’s battery indicator.
-- For quicker access, add **Battery info** to **My Menu**. The switch is inside that page.
-- **Reset all settings** returns the display to **On**.
+## What it does
 
-The reading comes from the camera. The firmware checks for a stable value from 0 to 100 before drawing it. If the digits are missing, switch to a DISP view that shows the battery indicator and check the switch again. The percentage cannot predict remaining recording time.
+Next to Nikon's battery icon, the camera shows the remaining charge as plain digits. For example, `84` means 84%. There is no `%` sign. The digits turn red when the charge is 20% or less.
 
-The feature is built into the firmware. The [top aperture display](<topscreen.md>) keeps its original function. Placement with different power sources and display layouts still needs camera testing.
+You see them on the rear screen, in the viewfinder and over HDMI. The setting is **On** by default.
+
+## How you use it
+
+Turn it on or off under **Setup menu → Battery info → Battery percentage**.
+
+The **Battery percentage** switch sits inside the **Battery info** page, so you cannot add the switch on its own to **My Menu**. You can add **Battery info** itself instead, then open it from there.
+
+This is built into the firmware. It replaces the old standalone `zf-battery.wlm` card module, so do not load `zf-battery.wlm` alongside v0.2.0.
+
+## Design notes
+
+The digits sit beside Nikon's own battery icon, in a size that matches it. They get smaller when other icons are close by. At `100` they leave a little extra space at the right edge, so they stay clear of the icons on that side of the rear screen. The footer of the **Battery info** page is tidied up too, so the background behind the Done button does not overlap the page.
+
+Your choice is saved with your other settings when you turn the camera off normally. **Reset all settings** puts it back to **On**. Saving or loading menu settings (NCSET) does not include it.
+
+## Tested so far
+
+- In the emulator (QEMU), the **Battery info** switch works and is **On** by default.
+- Host tests checked the extra space at `100`, the tidied footer, and the shooting display logic.
+
+## Still unknown
+
+- Turning it **Off** and reopening it on a real body.
+- How the digits actually look on the rear screen, in the viewfinder and over HDMI, in every DISP mode and at every charge level.
+- Whether the choice is still there after a cold start on real hardware.
+
+See [known limits](../known-limits.md) for the full v0.2.0 list.
