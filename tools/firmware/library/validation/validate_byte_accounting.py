@@ -51,7 +51,11 @@ def _apply_ops(stock, out, offset, ops):
     p = offset
     for op in ops:
         kind = op[0]
-        if kind == "c":
+        if kind == "x":
+            delta = bytes.fromhex(op[1])
+            n = len(delta)
+            out[p:p+n] = bytes(a ^ b for a, b in zip(stock[p:p+n], delta))
+        elif kind == "c":
             src, n = op[1], op[2]
             out[p:p + n] = stock[src:src + n]
         elif kind == "l":

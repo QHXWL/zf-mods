@@ -2,34 +2,25 @@
 
 # Log curves and High ISO NR
 
-- **Library features:** `15-log` "Log3G10 and S-Log3", `23-log-nr`
-  "High ISO NR in Log"
-- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX5-r1`),
-  reference EG SHA-256 `e8479c3f…71e`
-- **Status:** Implemented in firmware (lane 6). Static-verified.
-  Colour rendering is hardware-owed.
+The firmware adds **S-Log3** and **Log3G10** alongside Nikon’s **N-Log**. Each supported file type has its own curve selection. For example, you can use N-Log for H.265 10-bit and S-Log3 for ProRes 422.
 
-<p align="center"><img src="../images/log3g10-tone-mode.png" width="460" alt="Log3G10 tone mode row"></p>
+## Choose a curve
 
-## Log icons and labels
+1. In **Video recording menu → Video file type**, highlight a supported format and open its **Tone mode** options.
+2. Select **N-Log**, **S-Log3** or **Log3G10** and confirm with **OK**. Repeat for any other format you use. The original SDR and HLG choices remain available where the camera offers them.
+3. Check the active profile beside **Video file type** or on the live view display. In Log, the disabled Picture Control tile in the video *i* menu also shows the profile. Change the curve through **Tone mode**.
 
-- ZR Log3G10 PNG copied verbatim to icon `0x7358` (108×36).
-- Generated S-Log3 `0x7359` and N-Log `0x735A` wordmarks (108×36, ct0),
-  rendered at 3× with box-blur AA.
-- Raise bound `cmp #0x57→#0x66` (`0x40980008/88`); HUD swap hook at
-  `0x40752F6C`; builder subbadge mode=1 at four sites; `NCTG` typo fix.
-- File-type naming follows each clip's curve (Log3G10 / S-Log3 / N-Log);
-  playback label hook at `0x4065AB58` (label port, PB_INFO-gated).
+| File type | Log choices | High ISO NR in Log |
+|---|---|---|
+| H.265 10-bit | All three | Available |
+| [ProRes 422](<prores.md>) | All three | Available |
+| [ProRes RAW](<prores-raw.md>) | All three | Disabled |
+| [N-RAW](<nraw.md>) | All three | Disabled |
 
-## High ISO NR in Log (G12) — implemented, static-verified
+H.264 and H.265 8-bit retain their original tone options.
 
-- Menu row offers **Off / Low / Normal / High** (hook `0x40EED7D0`
-  `cmp #2→#3`, plus NR/TDNR/header-copy hooks).
-- Tables derived at build time in lane 6: 83 dedup tables,
-  131,632 B, total cave 138,168 B at `0x4296C000`
-  (TDNR `f0306384…`, FIXED `228471ef…`, EXT `9778b6d6…`).
-- Derivation replaces Zf stock columns where ZR Log ≠ ZR SDR,
-  reproducing the G12 dossier layout exactly. Not hardware-tested.
-- Z6III's `0x2830` black-level SPI register (`24-black-level`) is not
-  adapted in this release because it lies outside Zf IMX410's
-  `< 0x0A00` SPI register space.
+## Noise reduction and editing
+
+With H.265 10-bit or ProRes 422 selected, open **Video recording menu → High ISO NR** and choose **High**, **Normal**, **Low** or **Off**. Compare short clips of the same scene at the same ISO to judge the trade-off between noise and fine detail.
+
+The selected profile affects preview processing, View assist and clip metadata. For 12-bit RAW, the curve name is stored alongside Nikon’s native Log tone and gamut information. Check the input profile in your editor before applying a transform. Color rendering, automatic profile recognition and the effect of noise reduction on recorded footage still need camera tests.

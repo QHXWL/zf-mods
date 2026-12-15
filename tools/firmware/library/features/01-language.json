@@ -1,10 +1,27 @@
 {
  "id": "01-language",
- "title": "All menu languages",
- "summary": "Settings accept any language; full language page.",
- "history_groups": ["language"],
  "records": [
-  ["0x410abf20",8,"85b54ed1fefdcea1",[["l","20008052c0035fd6"]]],
-  ["0x42a21a80",4,"781aa0029ddada32",[["l","58865a40"]]]
+  [
+   "0x410abf20",
+   8,
+   "85b54ed1fefdcea1",
+   [
+    [
+     "x",
+     "d37b3ffb33005ffc"
+    ]
+   ]
+  ],
+  [
+   "0x42a21a80",
+   4,
+   "781aa0029ddada32",
+   [
+    [
+     "x",
+     "fc010000"
+    ]
+   ]
+  ]
  ]
 }

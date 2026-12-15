@@ -72,7 +72,21 @@ def main():
     ap.add_argument("--restore-stock", action="store_true",
                     help="no features: stock firmware with the chosen version, to return to stock")
     ap.add_argument("--out", type=Path, required=True, help="new directory")
+    ap.add_argument("--development-library", type=Path,
+                    help="isolated export_stock output, requires an explicit version and tested EG hash")
+    ap.add_argument("--expect-eg-sha256", help="reject a different image before writing any output")
     a = ap.parse_args()
+    if a.development_library:
+        if a.restore_stock or a.version not in ALT_VERSIONS or not a.expect_eg_sha256:
+            ap.error("development replay requires features, --version and --expect-eg-sha256")
+        index = json.loads((a.development_library / 'library.json').read_bytes())
+        owners = [entry['id'] for entry in index['features']]
+        zflib.require(index['release_approved'] is False and index['version'] == a.version
+                      and index['stock_sha256'] == zflib.STOCK_EG_SHA
+                      and index['reference_sha256'] == a.expect_eg_sha256
+                      and owners == index['implemented_steps'] and len(set(owners)) == len(owners) == 22
+                      and index['resources']['pngs'] == 107,
+                      'expected the complete tested development export for this version')
     if a.out.exists():
         ap.error("--out already exists")
     package = None
@@ -83,17 +97,24 @@ def main():
         stock = package.stock_eg()
     else:
         stock = a.stock_eg.read_bytes()
-    version = resolve_version(a.version, record=not a.no_record_version)
-    eg, report = build_eg(stock, version, features=not a.restore_stock)
+    version = resolve_version(a.version, record=False)
+    eg, report = build_eg(stock, version, library=a.development_library or HERE, features=not a.restore_stock)
+    eg_hash = hashlib.sha256(eg).hexdigest()
+    if a.expect_eg_sha256 is not None:
+        zflib.require(eg_hash == a.expect_eg_sha256, 'rebuilt EG differs from the tested image')
     a.out.mkdir(parents=True)
-    receipt = {"version": version, "eg_sha256": hashlib.sha256(eg).hexdigest(), "features": report,
-               "camera_tested": False}
+    receipt = {"version": version, "eg_sha256": eg_hash, "features": report, "camera_tested": False}
+    if a.development_library:
+        receipt.update(release_approved=False, source='stock-development-replay',
+                       stock_sha256=zflib.STOCK_EG_SHA, expected_eg_sha256=a.expect_eg_sha256)
     (a.out / f"zf-c301-{'stock' if a.restore_stock else 'mod'}-{version}.eg.bin").write_bytes(eg)
     if package:
         data = package.build(eg, version)
         (a.out / "Z_f_0301.bin").write_bytes(data)
         receipt["package_sha256"] = hashlib.sha256(data).hexdigest()
     (a.out / "receipt.json").write_text(json.dumps(receipt, indent=1) + "\n")
+    if not a.no_record_version and not a.development_library:
+        resolve_version(version, record=True)
     for row in report:
         print(f"  {row['id']:18s} {row['title']:45s} {row['bytes']:7d} bytes")
     print("version", version, "image", receipt["eg_sha256"])

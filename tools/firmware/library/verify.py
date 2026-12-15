@@ -5,8 +5,8 @@
   verify.py --stock-eg S --image I.eg.bin --package Z_f_0301.bin --stream X --k8 K
 
 Every byte of I that differs from stock must be claimed by exactly one feature record, the version string
-or the CRC trailer, and no claimed byte may be missing.  In addition, deep per-row code/menu/EVG/icon/ISP
-structural invariants are verified automatically on every image.
+or the CRC trailer. V2 uses the source layout to check hook targets and movie menu bindings.
+Use validation/run_all_validations.py for disassembly, frame, artwork and subsystem checks.
 """
 import argparse
 import binascii
@@ -14,7 +14,6 @@ import hashlib
 import json
 from pathlib import Path
 import struct
-import sys
 import zlib
 
 HERE = Path(__file__).resolve().parent
@@ -487,7 +486,11 @@ def main():
             claimed[p:p + length] = b"\x01" * length
             end = p + length
             for op in ops:
-                if op[0] == "c":
+                if op[0] == "x":
+                    for mask in bytes.fromhex(op[1]):
+                        want[p] = stock[p] ^ mask
+                        p += 1
+                elif op[0] == "c":
                     want[p:p + op[2]] = stock[op[1]:op[1] + op[2]]
                     p += op[2]
                 elif op[0] == "l":
@@ -509,7 +512,14 @@ def main():
     if bytes(want) != image:
         first = next(i for i in range(len(image)) if want[i] != image[i])
         fail(f"image byte {first:#x} is not what the library describes")
-    verify_structural_invariants(stock, image)
+    if index.get('schema') == 'zf-mod-library/v2':
+        from validation.validate_release import validate
+        for check in validate(stock, image, HERE)[0]:
+            print('OK', check)
+        if a.package and hashlib.sha256(a.package.read_bytes()).hexdigest() != index['versions'][version[4:].decode()]['package_sha256']:
+            fail('package SHA-256 differs from release')
+    else:
+        verify_structural_invariants(stock, image)
     print("OK image", hashlib.sha256(image).hexdigest(), version.decode())
     if version == b"Ver." + index["reference_version"].encode():
         print("OK identical to the reference image" if hashlib.sha256(image).hexdigest() == index["reference_sha256"]

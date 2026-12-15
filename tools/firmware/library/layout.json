@@ -1,0 +1,5797 @@
+{
+ "caves": [
+  [
+   1075445760,
+   1075738528,
+   "00-platform",
+   "Fenestra link81 core and card adapters"
+  ],
+  [
+   1083064320,
+   1083064672,
+   "16-image-area",
+   "area rows"
+  ],
+  [
+   1083065344,
+   1083065408,
+   "16-image-area",
+   "area event pointers"
+  ],
+  [
+   1083065600,
+   1083067904,
+   "16-image-area",
+   "custom area event groups"
+  ],
+  [
+   1083069696,
+   1083069792,
+   "16-image-area",
+   "custom commit handlers"
+  ],
+  [
+   1083070976,
+   1083071120,
+   "16-image-area",
+   "LV source selector and table"
+  ],
+  [
+   1083071232,
+   1083071456,
+   "16-image-area",
+   "APS-H and 2.39 LV plans"
+  ],
+  [
+   1083071488,
+   1083071600,
+   "16-image-area",
+   "2.39 still plan and guide"
+  ],
+  [
+   1083071616,
+   1083071632,
+   "16-image-area",
+   "2.39 origin"
+  ],
+  [
+   1083071744,
+   1083071856,
+   "16-image-area",
+   "65:24 still plan and guide"
+  ],
+  [
+   1083071872,
+   1083071888,
+   "16-image-area",
+   "65:24 origin"
+  ],
+  [
+   1083072000,
+   1083072096,
+   "16-image-area",
+   "65:24 LV plan"
+  ],
+  [
+   1083072512,
+   1083075504,
+   "16-image-area",
+   "ISP, guide and picker inputs"
+  ],
+  [
+   1083075888,
+   1083075952,
+   "16-image-area",
+   "item and icon summaries"
+  ],
+  [
+   1083078144,
+   1083078272,
+   "16-image-area",
+   "wide LCD and AF routines"
+  ],
+  [
+   1083080704,
+   1083080848,
+   "16-image-area",
+   "Bayer and AE routines"
+  ],
+  [
+   1083083008,
+   1083083520,
+   "16-image-area",
+   "dynamic photo picker"
+  ],
+  [
+   1083576320,
+   1083577744,
+   "16-image-area",
+   "Auto DX and crop handlers"
+  ],
+  [
+   1083577856,
+   1083578176,
+   "16-image-area",
+   "photo 4:3 primary single AF selector and rows"
+  ],
+  [
+   1083580032,
+   1083580096,
+   "16-image-area",
+   "canonical map"
+  ],
+  [
+   1083580416,
+   1083581616,
+   "16-image-area",
+   "4:3 descriptors"
+  ],
+  [
+   1083581632,
+   1083581648,
+   "16-image-area",
+   "4:3 LV guide"
+  ],
+  [
+   1083581696,
+   1083584512,
+   "16-image-area",
+   "photo-only capture selectors"
+  ],
+  [
+   1083584512,
+   1083586432,
+   "16-image-area",
+   "Monitor and EVF native QA panels"
+  ],
+  [
+   1083586560,
+   1083590656,
+   "16-image-area",
+   "crop icon descriptors and PNGs"
+  ],
+  [
+   1083590656,
+   1083592448,
+   "16-image-area",
+   "seven preview classes and window tables"
+  ],
+  [
+   1083592704,
+   1083593376,
+   "16-image-area",
+   "playback and LV gates"
+  ],
+  [
+   1083844144,
+   1083844192,
+   "16-image-area",
+   "Auto DX lens predicate"
+  ],
+  [
+   1083844352,
+   1083846528,
+   "16-image-area",
+   "Auto DX menu records"
+  ],
+  [
+   1083884096,
+   1083884448,
+   "16-image-area",
+   "Auto DX toggle and refresh"
+  ],
+  [
+   1083269120,
+   1083278368,
+   "22-battery",
+   "APPLV battery and menu callbacks"
+  ],
+  [
+   1083133952,
+   1083134864,
+   "29-focal-length",
+   "Photo-only focal widget, toggle and summary"
+  ],
+  [
+   1083134976,
+   1083135488,
+   "29-focal-length",
+   "Focal switch Right, OK and touch events"
+  ],
+  [
+   1083793456,
+   1083794000,
+   "17-burst",
+   "C25 menu 72x36"
+  ],
+  [
+   1083794000,
+   1083794464,
+   "17-burst",
+   "C25 fill 64x32"
+  ],
+  [
+   1083794464,
+   1083795184,
+   "17-burst",
+   "C25 outline 68x36"
+  ],
+  [
+   1083793408,
+   1083793456,
+   "17-burst",
+   "C25 menu, fill and outline descriptors"
+  ],
+  [
+   1083785216,
+   1083785536,
+   "17-burst",
+   "Release-mode list 15/25, stock events and item IDs"
+  ],
+  [
+   1083785536,
+   1083785856,
+   "17-burst",
+   "Release-mode list 15/20, stock events and item IDs"
+  ],
+  [
+   1083785856,
+   1083786176,
+   "17-burst",
+   "Release-mode list 20/30, stock events and item IDs"
+  ],
+  [
+   1083786176,
+   1083786496,
+   "17-burst",
+   "Release-mode list 20/25, stock events and item IDs"
+  ],
+  [
+   1083786496,
+   1083786816,
+   "17-burst",
+   "Release-mode list 25/30, stock events and item IDs"
+  ],
+  [
+   1083015168,
+   1083034320,
+   "17-burst",
+   "HSFC .text"
+  ],
+  [
+   1083034320,
+   1083035600,
+   "17-burst",
+   "HSFC .rodata"
+  ],
+  [
+   1083846656,
+   1083848096,
+   "17-burst",
+   "Photo page 0x68d"
+  ],
+  [
+   1083850752,
+   1083853632,
+   "17-burst",
+   "Photo speed row full 90-event group including 0x3dc"
+  ],
+  [
+   1084096512,
+   1084147584,
+   "17-burst",
+   "Z8 localized recall strings"
+  ],
+  [
+   1084064256,
+   1084064720,
+   "17-burst",
+   "RSF code"
+  ],
+  [
+   1084064768,
+   1084065360,
+   "17-burst",
+   "Fn append fn61 and fn88"
+  ],
+  [
+   1084065360,
+   1084065952,
+   "17-burst",
+   "AE-L/AF-L append fn61 and fn88"
+  ],
+  [
+   1084065952,
+   1084066448,
+   "17-burst",
+   "Record append fn61 and fn88"
+  ],
+  [
+   1084066448,
+   1084066464,
+   "17-burst",
+   "ISO 140 ASCII badge"
+  ],
+  [
+   1084066464,
+   1084066480,
+   "17-burst",
+   "ISO 280 ASCII badge"
+  ],
+  [
+   1084066480,
+   1084066496,
+   "17-burst",
+   "ISO 560 ASCII badge"
+  ],
+  [
+   1084066496,
+   1084066512,
+   "17-burst",
+   "ISO 1100 ASCII badge"
+  ],
+  [
+   1084066512,
+   1084067248,
+   "17-burst",
+   "Zf p53 ISO value, row and native ASCII badge"
+  ],
+  [
+   1084067248,
+   1084067280,
+   "17-burst",
+   "AF subject choice to property"
+  ],
+  [
+   1084067280,
+   1084067344,
+   "17-burst",
+   "AF property to row"
+  ],
+  [
+   1084067344,
+   1084069376,
+   "17-burst",
+   "ISO entries"
+  ],
+  [
+   1084069376,
+   1084069744,
+   "17-burst",
+   "shared native ISO event"
+  ],
+  [
+   1084069744,
+   1084070064,
+   "17-burst",
+   "Zf subject list"
+  ],
+  [
+   1084070064,
+   1084070128,
+   "17-burst",
+   "native AF subject events"
+  ],
+  [
+   1084070128,
+   1084070400,
+   "17-burst",
+   "Single CL H H+ C15 C30"
+  ],
+  [
+   1084070400,
+   1084070448,
+   "17-burst",
+   "only CL drills down"
+  ],
+  [
+   1084070448,
+   1084072480,
+   "17-burst",
+   "ISO entries"
+  ],
+  [
+   1084072480,
+   1084072848,
+   "17-burst",
+   "shared native ISO event"
+  ],
+  [
+   1084072848,
+   1084073168,
+   "17-burst",
+   "Zf subject list"
+  ],
+  [
+   1084073168,
+   1084073232,
+   "17-burst",
+   "native AF subject events"
+  ],
+  [
+   1084073232,
+   1084073504,
+   "17-burst",
+   "Single CL H H+ C15 C30"
+  ],
+  [
+   1084073504,
+   1084073552,
+   "17-burst",
+   "only CL drills down"
+  ],
+  [
+   1083786816,
+   1083789504,
+   "17-burst",
+   "Recall burst labels"
+  ],
+  [
+   1084075776,
+   1084077056,
+   "18-hplus-fps",
+   "H+ drive policy"
+  ],
+  [
+   1084077056,
+   1084077840,
+   "18-hplus-fps",
+   "H+ choice artwork"
+  ],
+  [
+   1083011840,
+   1083013280,
+   "18-hplus-fps",
+   "Photo page 0x61b"
+  ],
+  [
+   1083099904,
+   1083102784,
+   "18-hplus-fps",
+   "H+ navigation"
+  ],
+  [
+   1083326464,
+   1083342848,
+   "19-pixel-shift",
+   "Pixel shift worker state via DRAM alias 0xA16324000"
+  ],
+  [
+   42991706608,
+   42991706624,
+   "19-pixel-shift",
+   "Pixel shift boot sentinel, initialized by stock data copy"
+  ],
+  [
+   1083179008,
+   1083237376,
+   "19-pixel-shift",
+   "Source-built PSZF engine"
+  ],
+  [
+   1083252736,
+   1083255616,
+   "19-pixel-shift",
+   "Photo navigation to PT[61F]"
+  ],
+  [
+   1083260928,
+   1083261104,
+   "19-pixel-shift",
+   "Merge action rows"
+  ],
+  [
+   1083261440,
+   1083261472,
+   "19-pixel-shift",
+   "Merge event pointers"
+  ],
+  [
+   1083261952,
+   1083262304,
+   "19-pixel-shift",
+   "Merge page header"
+  ],
+  [
+   1083265024,
+   1083265536,
+   "19-pixel-shift",
+   "Merge row 0 actions and APPMENU refresh"
+  ],
+  [
+   1083265536,
+   1083266048,
+   "19-pixel-shift",
+   "Merge row 1 actions and APPMENU refresh"
+  ],
+  [
+   1083266048,
+   1083266560,
+   "19-pixel-shift",
+   "Merge row 2 actions and APPMENU refresh"
+  ],
+  [
+   1083266560,
+   1083267072,
+   "19-pixel-shift",
+   "Merge row 3 actions and APPMENU refresh"
+  ],
+  [
+   1083262464,
+   1083262512,
+   "19-pixel-shift",
+   "Merge lifecycle and stock list callbacks"
+  ],
+  [
+   1083262528,
+   1083262624,
+   "19-pixel-shift",
+   "Four-row list geometry"
+  ],
+  [
+   42991705600,
+   42991705632,
+   "26-shutter-sound",
+   "Atomic sound cache, worker snapshot and CapSnd request flag"
+  ],
+  [
+   1083353344,
+   1083354848,
+   "26-shutter-sound",
+   "AudioApplicationService card WAV and Setup callbacks"
+  ],
+  [
+   1083354848,
+   1083355360,
+   "26-shutter-sound",
+   "Camera sounds Volume navigation to source"
+  ],
+  [
+   1083355360,
+   1083355632,
+   "26-shutter-sound",
+   "Camera sounds rows and source"
+  ],
+  [
+   1083355632,
+   1083355680,
+   "26-shutter-sound",
+   "Camera sounds events"
+  ],
+  [
+   1083355680,
+   1083356032,
+   "26-shutter-sound",
+   "Source picker title and controls"
+  ],
+  [
+   1083356032,
+   1083356544,
+   "26-shutter-sound",
+   "use_stock events"
+  ],
+  [
+   1083356544,
+   1083357056,
+   "26-shutter-sound",
+   "use_card events"
+  ],
+  [
+   1083357056,
+   1083357152,
+   "26-shutter-sound",
+   "Default and From card"
+  ],
+  [
+   1083357152,
+   1083357168,
+   "26-shutter-sound",
+   "Source choice events"
+  ],
+  [
+   1083357168,
+   1083357248,
+   "26-shutter-sound",
+   "Camera sounds source layout"
+  ],
+  [
+   1083357248,
+   1083357296,
+   "26-shutter-sound",
+   "Source picker callbacks"
+  ],
+  [
+   1083392000,
+   1083392144,
+   "27-sub1s-interval",
+   "Interval Timer scheduling"
+  ],
+  [
+   1117152768,
+   1117152800,
+   "10-video-core",
+   "PTP D0A0 choices"
+  ],
+  [
+   1117152800,
+   1117152848,
+   "10-video-core",
+   "PTP D0A0 value map"
+  ],
+  [
+   1083523072,
+   1083525040,
+   "10-video-core",
+   "PT10E mode matrix"
+  ],
+  [
+   1083525040,
+   1083528656,
+   "10-video-core",
+   "Frame rows"
+  ],
+  [
+   1083528656,
+   1083529312,
+   "10-video-core",
+   "Frame event pointers"
+  ],
+  [
+   1083529312,
+   1083529520,
+   "10-video-core",
+   "Frame availability predicates"
+  ],
+  [
+   1083529520,
+   1083530512,
+   "10-video-core",
+   "PT10E grade pairs"
+  ],
+  [
+   1083530512,
+   1083530576,
+   "10-video-core",
+   "ft2 frame-size picker greyout conditions"
+  ],
+  [
+   1083530576,
+   1083530704,
+   "10-video-core",
+   "ft2 frame-size picker dial steps"
+  ],
+  [
+   1083530704,
+   1083531072,
+   "10-video-core",
+   "ft2 frame-size picker title strip"
+  ],
+  [
+   1083531072,
+   1083531136,
+   "10-video-core",
+   "ft2 frame-size picker DISP titles"
+  ],
+  [
+   1083531136,
+   1083531504,
+   "10-video-core",
+   "ft2 frame-size picker icon strip"
+  ],
+  [
+   1083531504,
+   1083531536,
+   "10-video-core",
+   "ft2 frame-size picker DISP icons"
+  ],
+  [
+   1083531536,
+   1083531568,
+   "10-video-core",
+   "ft2 frame-size picker alternate DISP icons"
+  ],
+  [
+   1083531568,
+   1083531936,
+   "10-video-core",
+   "ft2 frame-size picker selections"
+  ],
+  [
+   1083531936,
+   1083532064,
+   "10-video-core",
+   "ft2 frame-size picker inhibition codes"
+  ],
+  [
+   1083532064,
+   1083532128,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083532128,
+   1083532176,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083532176,
+   1083532240,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083532240,
+   1083532288,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083532288,
+   1083532352,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083532352,
+   1083532400,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083532400,
+   1083532464,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083532464,
+   1083532512,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083532512,
+   1083532576,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083532576,
+   1083532624,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083532624,
+   1083532688,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083532688,
+   1083532736,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083532736,
+   1083532864,
+   "10-video-core",
+   "ft2 frame-size picker LV icon pairs"
+  ],
+  [
+   1083532864,
+   1083532912,
+   "10-video-core",
+   "ft4 frame-size picker greyout conditions"
+  ],
+  [
+   1083532912,
+   1083533008,
+   "10-video-core",
+   "ft4 frame-size picker dial steps"
+  ],
+  [
+   1083533008,
+   1083533296,
+   "10-video-core",
+   "ft4 frame-size picker title strip"
+  ],
+  [
+   1083533296,
+   1083533344,
+   "10-video-core",
+   "ft4 frame-size picker DISP titles"
+  ],
+  [
+   1083533344,
+   1083533632,
+   "10-video-core",
+   "ft4 frame-size picker icon strip"
+  ],
+  [
+   1083533632,
+   1083533664,
+   "10-video-core",
+   "ft4 frame-size picker DISP icons"
+  ],
+  [
+   1083533664,
+   1083533696,
+   "10-video-core",
+   "ft4 frame-size picker alternate DISP icons"
+  ],
+  [
+   1083533696,
+   1083533984,
+   "10-video-core",
+   "ft4 frame-size picker selections"
+  ],
+  [
+   1083533984,
+   1083534080,
+   "10-video-core",
+   "ft4 frame-size picker inhibition codes"
+  ],
+  [
+   1083534080,
+   1083534144,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083534144,
+   1083534192,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083534192,
+   1083534256,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083534256,
+   1083534304,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083534304,
+   1083534368,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083534368,
+   1083534416,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083534416,
+   1083534480,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083534480,
+   1083534528,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083534528,
+   1083534592,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083534592,
+   1083534640,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083534640,
+   1083534704,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083534704,
+   1083534752,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083534752,
+   1083534848,
+   "10-video-core",
+   "ft4 frame-size picker LV icon pairs"
+  ],
+  [
+   1083534848,
+   1083534896,
+   "10-video-core",
+   "ft5 frame-size picker greyout conditions"
+  ],
+  [
+   1083534896,
+   1083535184,
+   "10-video-core",
+   "ft5 frame-size picker title strip"
+  ],
+  [
+   1083535184,
+   1083535232,
+   "10-video-core",
+   "ft5 frame-size picker DISP titles"
+  ],
+  [
+   1083535232,
+   1083535520,
+   "10-video-core",
+   "ft5 frame-size picker icon strip"
+  ],
+  [
+   1083535520,
+   1083535552,
+   "10-video-core",
+   "ft5 frame-size picker DISP icons"
+  ],
+  [
+   1083535552,
+   1083535584,
+   "10-video-core",
+   "ft5 frame-size picker alternate DISP icons"
+  ],
+  [
+   1083535584,
+   1083535872,
+   "10-video-core",
+   "ft5 frame-size picker selections"
+  ],
+  [
+   1083535872,
+   1083535968,
+   "10-video-core",
+   "ft5 frame-size picker inhibition codes"
+  ],
+  [
+   1083535968,
+   1083536032,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083536032,
+   1083536080,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083536080,
+   1083536144,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083536144,
+   1083536192,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083536192,
+   1083536256,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083536256,
+   1083536304,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083536304,
+   1083536368,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083536368,
+   1083536416,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083536416,
+   1083536512,
+   "10-video-core",
+   "ft5 frame-size picker LV icon pairs"
+  ],
+  [
+   1083536512,
+   1083536592,
+   "10-video-core",
+   "ft6 frame-size picker greyout conditions"
+  ],
+  [
+   1083536592,
+   1083536752,
+   "10-video-core",
+   "ft6 frame-size picker dial steps"
+  ],
+  [
+   1083536752,
+   1083537232,
+   "10-video-core",
+   "ft6 frame-size picker title strip"
+  ],
+  [
+   1083537232,
+   1083537312,
+   "10-video-core",
+   "ft6 frame-size picker DISP titles"
+  ],
+  [
+   1083537312,
+   1083537792,
+   "10-video-core",
+   "ft6 frame-size picker icon strip"
+  ],
+  [
+   1083537792,
+   1083537840,
+   "10-video-core",
+   "ft6 frame-size picker DISP icons"
+  ],
+  [
+   1083537840,
+   1083538320,
+   "10-video-core",
+   "ft6 frame-size picker selections"
+  ],
+  [
+   1083538320,
+   1083538480,
+   "10-video-core",
+   "ft6 frame-size picker inhibition codes"
+  ],
+  [
+   1083538480,
+   1083538960,
+   "10-video-core",
+   "ft6 frame-size picker icon strip"
+  ],
+  [
+   1083538960,
+   1083539008,
+   "10-video-core",
+   "ft6 frame-size picker DISP icons"
+  ],
+  [
+   1083539008,
+   1083539488,
+   "10-video-core",
+   "ft6 frame-size picker selections"
+  ],
+  [
+   1083539488,
+   1083539648,
+   "10-video-core",
+   "ft6 frame-size picker inhibition codes"
+  ],
+  [
+   1083539648,
+   1083539712,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083539712,
+   1083539776,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083539776,
+   1083539856,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083539856,
+   1083539920,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083539920,
+   1083539984,
+   "10-video-core",
+   "Additional native frame widget"
+  ],
+  [
+   1083539984,
+   1083540064,
+   "10-video-core",
+   "Native frame widget group"
+  ],
+  [
+   1083540064,
+   1083540224,
+   "10-video-core",
+   "ft6 frame-size picker LV icon pairs"
+  ],
+  [
+   1083540224,
+   1083540272,
+   "10-video-core",
+   "LV bank pointers"
+  ],
+  [
+   1083540272,
+   1083540320,
+   "10-video-core",
+   "Popup grade lookup"
+  ],
+  [
+   1083540320,
+   1083540384,
+   "10-video-core",
+   "DISP grade lookup"
+  ],
+  [
+   1083703296,
+   1083703872,
+   "10-video-core",
+   "4K P 30p star=False (64, 32)"
+  ],
+  [
+   1083703872,
+   1083704560,
+   "10-video-core",
+   "4K P 30p star=False (68, 36)"
+  ],
+  [
+   1083704560,
+   1083705200,
+   "10-video-core",
+   "4K P 30p star=False (72, 36)"
+  ],
+  [
+   1083705200,
+   1083705840,
+   "10-video-core",
+   "4K P 30p star=True (64, 32)"
+  ],
+  [
+   1083705840,
+   1083706608,
+   "10-video-core",
+   "4K P 30p star=True (68, 36)"
+  ],
+  [
+   1083706608,
+   1083707344,
+   "10-video-core",
+   "4K P 30p star=True (72, 36)"
+  ],
+  [
+   1083707344,
+   1083707904,
+   "10-video-core",
+   "4K P 25p star=False (64, 32)"
+  ],
+  [
+   1083707904,
+   1083708560,
+   "10-video-core",
+   "4K P 25p star=False (68, 36)"
+  ],
+  [
+   1083708560,
+   1083709184,
+   "10-video-core",
+   "4K P 25p star=False (72, 36)"
+  ],
+  [
+   1083709184,
+   1083709792,
+   "10-video-core",
+   "4K P 25p star=True (64, 32)"
+  ],
+  [
+   1083709792,
+   1083710528,
+   "10-video-core",
+   "4K P 25p star=True (68, 36)"
+  ],
+  [
+   1083710528,
+   1083711232,
+   "10-video-core",
+   "4K P 25p star=True (72, 36)"
+  ],
+  [
+   1083711232,
+   1083711760,
+   "10-video-core",
+   "4K P 24p star=False (64, 32)"
+  ],
+  [
+   1083711760,
+   1083712400,
+   "10-video-core",
+   "4K P 24p star=False (68, 36)"
+  ],
+  [
+   1083712400,
+   1083712960,
+   "10-video-core",
+   "4K P 24p star=False (72, 36)"
+  ],
+  [
+   1083712960,
+   1083713552,
+   "10-video-core",
+   "4K P 24p star=True (64, 32)"
+  ],
+  [
+   1083713552,
+   1083714272,
+   "10-video-core",
+   "4K P 24p star=True (68, 36)"
+  ],
+  [
+   1083714272,
+   1083714928,
+   "10-video-core",
+   "4K P 24p star=True (72, 36)"
+  ],
+  [
+   1083714928,
+   1083715520,
+   "10-video-core",
+   "4K OG 30p star=False (64, 32)"
+  ],
+  [
+   1083715520,
+   1083716224,
+   "10-video-core",
+   "4K OG 30p star=False (68, 36)"
+  ],
+  [
+   1083716224,
+   1083716880,
+   "10-video-core",
+   "4K OG 30p star=False (72, 36)"
+  ],
+  [
+   1083716880,
+   1083717520,
+   "10-video-core",
+   "4K OG 30p star=True (64, 32)"
+  ],
+  [
+   1083717520,
+   1083718288,
+   "10-video-core",
+   "4K OG 30p star=True (68, 36)"
+  ],
+  [
+   1083718288,
+   1083719008,
+   "10-video-core",
+   "4K OG 30p star=True (72, 36)"
+  ],
+  [
+   1083719008,
+   1083719568,
+   "10-video-core",
+   "4K OG 25p star=False (64, 32)"
+  ],
+  [
+   1083719568,
+   1083720240,
+   "10-video-core",
+   "4K OG 25p star=False (68, 36)"
+  ],
+  [
+   1083720240,
+   1083720864,
+   "10-video-core",
+   "4K OG 25p star=False (72, 36)"
+  ],
+  [
+   1083720864,
+   1083721472,
+   "10-video-core",
+   "4K OG 25p star=True (64, 32)"
+  ],
+  [
+   1083721472,
+   1083722208,
+   "10-video-core",
+   "4K OG 25p star=True (68, 36)"
+  ],
+  [
+   1083722208,
+   1083722896,
+   "10-video-core",
+   "4K OG 25p star=True (72, 36)"
+  ],
+  [
+   1083722896,
+   1083723440,
+   "10-video-core",
+   "4K OG 24p star=False (64, 32)"
+  ],
+  [
+   1083723440,
+   1083724096,
+   "10-video-core",
+   "4K OG 24p star=False (68, 36)"
+  ],
+  [
+   1083724096,
+   1083724672,
+   "10-video-core",
+   "4K OG 24p star=False (72, 36)"
+  ],
+  [
+   1083724672,
+   1083725264,
+   "10-video-core",
+   "4K OG 24p star=True (64, 32)"
+  ],
+  [
+   1083725264,
+   1083725984,
+   "10-video-core",
+   "4K OG 24p star=True (68, 36)"
+  ],
+  [
+   1083725984,
+   1083726640,
+   "10-video-core",
+   "4K OG 24p star=True (72, 36)"
+  ],
+  [
+   1083726640,
+   1083727296,
+   "10-video-core",
+   "6K P 30p star=False (64, 32)"
+  ],
+  [
+   1083727296,
+   1083728080,
+   "10-video-core",
+   "6K P 30p star=False (68, 36)"
+  ],
+  [
+   1083728080,
+   1083728800,
+   "10-video-core",
+   "6K P 30p star=False (72, 36)"
+  ],
+  [
+   1083728800,
+   1083729504,
+   "10-video-core",
+   "6K P 30p star=True (64, 32)"
+  ],
+  [
+   1083729504,
+   1083730368,
+   "10-video-core",
+   "6K P 30p star=True (68, 36)"
+  ],
+  [
+   1083730368,
+   1083731184,
+   "10-video-core",
+   "6K P 30p star=True (72, 36)"
+  ],
+  [
+   1083731184,
+   1083731792,
+   "10-video-core",
+   "6K P 25p star=False (64, 32)"
+  ],
+  [
+   1083731792,
+   1083732544,
+   "10-video-core",
+   "6K P 25p star=False (68, 36)"
+  ],
+  [
+   1083732544,
+   1083733248,
+   "10-video-core",
+   "6K P 25p star=False (72, 36)"
+  ],
+  [
+   1083733248,
+   1083733920,
+   "10-video-core",
+   "6K P 25p star=True (64, 32)"
+  ],
+  [
+   1083733920,
+   1083734752,
+   "10-video-core",
+   "6K P 25p star=True (68, 36)"
+  ],
+  [
+   1083734752,
+   1083735536,
+   "10-video-core",
+   "6K P 25p star=True (72, 36)"
+  ],
+  [
+   1083735536,
+   1083736128,
+   "10-video-core",
+   "6K P 24p star=False (64, 32)"
+  ],
+  [
+   1083736128,
+   1083736864,
+   "10-video-core",
+   "6K P 24p star=False (68, 36)"
+  ],
+  [
+   1083736864,
+   1083737520,
+   "10-video-core",
+   "6K P 24p star=False (72, 36)"
+  ],
+  [
+   1083737520,
+   1083738192,
+   "10-video-core",
+   "6K P 24p star=True (64, 32)"
+  ],
+  [
+   1083738192,
+   1083739008,
+   "10-video-core",
+   "6K P 24p star=True (68, 36)"
+  ],
+  [
+   1083739008,
+   1083739760,
+   "10-video-core",
+   "6K P 24p star=True (72, 36)"
+  ],
+  [
+   1083739760,
+   1083740432,
+   "10-video-core",
+   "6K OG 30p star=False (64, 32)"
+  ],
+  [
+   1083740432,
+   1083741232,
+   "10-video-core",
+   "6K OG 30p star=False (68, 36)"
+  ],
+  [
+   1083741232,
+   1083741968,
+   "10-video-core",
+   "6K OG 30p star=False (72, 36)"
+  ],
+  [
+   1083741968,
+   1083742672,
+   "10-video-core",
+   "6K OG 30p star=True (64, 32)"
+  ],
+  [
+   1083742672,
+   1083743536,
+   "10-video-core",
+   "6K OG 30p star=True (68, 36)"
+  ],
+  [
+   1083743536,
+   1083744336,
+   "10-video-core",
+   "6K OG 30p star=True (72, 36)"
+  ],
+  [
+   1083744336,
+   1083744976,
+   "10-video-core",
+   "6K OG 25p star=False (64, 32)"
+  ],
+  [
+   1083744976,
+   1083745760,
+   "10-video-core",
+   "6K OG 25p star=False (68, 36)"
+  ],
+  [
+   1083745760,
+   1083746480,
+   "10-video-core",
+   "6K OG 25p star=False (72, 36)"
+  ],
+  [
+   1083746480,
+   1083747168,
+   "10-video-core",
+   "6K OG 25p star=True (64, 32)"
+  ],
+  [
+   1083747168,
+   1083748016,
+   "10-video-core",
+   "6K OG 25p star=True (68, 36)"
+  ],
+  [
+   1083748016,
+   1083748784,
+   "10-video-core",
+   "6K OG 25p star=True (72, 36)"
+  ],
+  [
+   1083748784,
+   1083749408,
+   "10-video-core",
+   "6K OG 24p star=False (64, 32)"
+  ],
+  [
+   1083749408,
+   1083750176,
+   "10-video-core",
+   "6K OG 24p star=False (68, 36)"
+  ],
+  [
+   1083750176,
+   1083750848,
+   "10-video-core",
+   "6K OG 24p star=False (72, 36)"
+  ],
+  [
+   1083750848,
+   1083751520,
+   "10-video-core",
+   "6K OG 24p star=True (64, 32)"
+  ],
+  [
+   1083751520,
+   1083752336,
+   "10-video-core",
+   "6K OG 24p star=True (68, 36)"
+  ],
+  [
+   1083752336,
+   1083753072,
+   "10-video-core",
+   "6K OG 24p star=True (72, 36)"
+  ],
+  [
+   1083753072,
+   1083753648,
+   "10-video-core",
+   "4K P 60p star=False (64, 32)"
+  ],
+  [
+   1083753648,
+   1083754336,
+   "10-video-core",
+   "4K P 60p star=False (68, 36)"
+  ],
+  [
+   1083754336,
+   1083754960,
+   "10-video-core",
+   "4K P 60p star=False (72, 36)"
+  ],
+  [
+   1083754960,
+   1083755600,
+   "10-video-core",
+   "4K P 60p star=True (64, 32)"
+  ],
+  [
+   1083755600,
+   1083756368,
+   "10-video-core",
+   "4K P 60p star=True (68, 36)"
+  ],
+  [
+   1083756368,
+   1083757088,
+   "10-video-core",
+   "4K P 60p star=True (72, 36)"
+  ],
+  [
+   1083757088,
+   1083757648,
+   "10-video-core",
+   "4K P 50p star=False (64, 32)"
+  ],
+  [
+   1083757648,
+   1083758320,
+   "10-video-core",
+   "4K P 50p star=False (68, 36)"
+  ],
+  [
+   1083758320,
+   1083758928,
+   "10-video-core",
+   "4K P 50p star=False (72, 36)"
+  ],
+  [
+   1083758928,
+   1083759552,
+   "10-video-core",
+   "4K P 50p star=True (64, 32)"
+  ],
+  [
+   1083759552,
+   1083760304,
+   "10-video-core",
+   "4K P 50p star=True (68, 36)"
+  ],
+  [
+   1083760304,
+   1083760992,
+   "10-video-core",
+   "4K P 50p star=True (72, 36)"
+  ],
+  [
+   1083540384,
+   1083541728,
+   "10-video-core",
+   "Frame size icon descriptors"
+  ],
+  [
+   42991706592,
+   42991706608,
+   "10-video-core",
+   "Frame popup E65 rollback snapshot"
+  ],
+  [
+   1083541728,
+   1083541776,
+   "10-video-core",
+   "PT10E per-format badge bounds"
+  ],
+  [
+   1083568128,
+   1083569648,
+   "10-video-core",
+   "Video UI and selection handlers"
+  ],
+  [
+   1083375616,
+   1083392000,
+   "11-nraw",
+   "Private W2 page for two FE banks and their mutable tails"
+  ],
+  [
+   1083654144,
+   1083656096,
+   "12-open-gate",
+   "Movie pool lifecycle and checked checkout"
+  ],
+  [
+   1083650048,
+   1083653712,
+   "12-open-gate",
+   "Movie geometry, display, AF and encoder"
+  ],
+  [
+   1117159424,
+   1117159904,
+   "13-prores",
+   "RAWQ Standard rate table"
+  ],
+  [
+   42991706624,
+   42991706688,
+   "13-prores",
+   "PRRS ticket, deferred events and admission guards"
+  ],
+  [
+   1083457536,
+   1083461792,
+   "13-prores",
+   "ProRes recording paths, Open Gate budgets and MOV templates"
+  ],
+  [
+   1075766592,
+   1075769440,
+   "13-prores",
+   "ProRes RAW flag-only sensor tables"
+  ],
+  [
+   1083973632,
+   1083974832,
+   "14-video-quality",
+   "quality handlers and rate scaler"
+  ],
+  [
+   1083949632,
+   1083950144,
+   "14-video-quality",
+   "read-only quality tables"
+  ],
+  [
+   42991706688,
+   42991706704,
+   "15-log",
+   "View Assist dirty byte and playback classification"
+  ],
+  [
+   1075417088,
+   1075425824,
+   "15-log",
+   "Log calibration, metadata, menu tables and badges"
+  ],
+  [
+   1075412992,
+   1075415808,
+   "15-log",
+   "Log mode selectors, playback and container"
+  ],
+  [
+   1083916288,
+   1083916768,
+   "21-desqueeze",
+   "Movie panel and metadata"
+  ],
+  [
+   1083917312,
+   1083917584,
+   "21-desqueeze",
+   "Ratio selection, Video summary and recording guard"
+  ],
+  [
+   1083917584,
+   1083918032,
+   "21-desqueeze",
+   "Video quality choice events through 0x3dc"
+  ],
+  [
+   1083918032,
+   1083918656,
+   "21-desqueeze",
+   "Ratio page chrome and text choices"
+  ],
+  [
+   1083918656,
+   1083918720,
+   "21-desqueeze",
+   "Ratio choice event pointers"
+  ],
+  [
+   1083918720,
+   1083918800,
+   "21-desqueeze",
+   "Ratio page layout"
+  ],
+  [
+   1083918800,
+   1083918864,
+   "21-desqueeze",
+   "Ratio choice entry vector"
+  ],
+  [
+   1084036736,
+   1084036848,
+   "31-settings",
+   "Reset all settings list"
+  ],
+  [
+   1075740672,
+   1075748384,
+   "11-nraw",
+   "RAW plan, timing, TICO and NEV adapters"
+  ],
+  [
+   1083920384,
+   1083920864,
+   "30-menus",
+   "Video opener for 0x61c"
+  ],
+  [
+   1083920864,
+   1083922848,
+   "30-menus",
+   "Video menu rows in stock order with added choices"
+  ],
+  [
+   1083922848,
+   1083923216,
+   "30-menus",
+   "Video menu event pointers"
+  ],
+  [
+   1083923216,
+   1083925200,
+   "30-menus",
+   "Video menu rows in stock order with added choices"
+  ],
+  [
+   1083925200,
+   1083925568,
+   "30-menus",
+   "Video menu event pointers"
+  ],
+  [
+   1083925568,
+   1083926064,
+   "30-menus",
+   "Video My Menu records preserving existing indices"
+  ],
+  [
+   1083453440,
+   1083455728,
+   "30-menus",
+   "Photo rows"
+  ],
+  [
+   1083456000,
+   1083456416,
+   "30-menus",
+   "Photo event pointers"
+  ],
+  [
+   1083103744,
+   1083104032,
+   "30-menus",
+   "Photo summary"
+  ],
+  [
+   1083077760,
+   1083077824,
+   "30-menus",
+   "shared icon ranges"
+  ],
+  [
+   1083077632,
+   1083077728,
+   "30-menus",
+   "shared virtual icon accessor"
+  ],
+  [
+   1083077888,
+   1083077984,
+   "30-menus",
+   "shared virtual icon accessor"
+  ],
+  [
+   1083136000,
+   1083138112,
+   "30-menus",
+   "PT[0x2a0] Setup and Add items rows"
+  ],
+  [
+   1083138304,
+   1083138688,
+   "30-menus",
+   "PT[0x2a0] Setup and Add items events"
+  ],
+  [
+   1083138816,
+   1083140976,
+   "30-menus",
+   "PT[0x3ed] Setup and Add items rows"
+  ],
+  [
+   1083141024,
+   1083141424,
+   "30-menus",
+   "PT[0x3ed] Setup and Add items events"
+  ],
+  [
+   1083091776,
+   1083092320,
+   "30-menus",
+   "My Menu Setup additions"
+  ],
+  [
+   42995572352,
+   42995572448,
+   "30-menus",
+   "Native type-5 PT[0x61f] for modes 4 and 5"
+  ],
+  [
+   42995572448,
+   42995572544,
+   "30-menus",
+   "Native type-5 PT[0x62b] for modes 4 and 5"
+  ],
+  [
+   42995572544,
+   42995572640,
+   "30-menus",
+   "Native type-5 PT[0x68d] for modes 4 and 5"
+  ],
+  [
+   1083452928,
+   1083453056,
+   "30-menus",
+   "Native modal lookup"
+  ],
+  [
+   1083449344,
+   1083451632,
+   "30-menus",
+   "Photo Add items rows"
+  ],
+  [
+   1083451696,
+   1083452112,
+   "30-menus",
+   "Photo Add items events"
+  ],
+  [
+   1083452160,
+   1083452816,
+   "30-menus",
+   "Photo My Menu records, stock indices first"
+  ],
+  [
+   1084198912,
+   1084199216,
+   "28-localization",
+   "JA/KO title fallbacks and stock Off"
+  ],
+  [
+   1083279360,
+   1083284128,
+   "28-localization",
+   "custom label dispatcher and strings"
+  ],
+  [
+   1075372032,
+   1075372160,
+   "32-runtime",
+   "Warm startup before boot tasks"
+  ],
+  [
+   1075376128,
+   1075382608,
+   "32-runtime",
+   "Immutable XIP copy of RAW geometry"
+  ]
+ ],
+ "claims": [
+  [
+   "DSID",
+   100666908,
+   "22-battery",
+   "battery display disabled when 1"
+  ],
+  [
+   "DSID",
+   100666912,
+   "29-focal-length",
+   "Focal HUD (0 = on)"
+  ],
+  [
+   "DSID",
+   100666981,
+   "10-video-core",
+   "Open Gate selection in SNOR slot 35E, default 0"
+  ],
+  [
+   "DSID",
+   100671003,
+   "26-shutter-sound",
+   "Camera sounds source, low byte"
+  ],
+  [
+   "DSID",
+   100671021,
+   "14-video-quality",
+   "quality bytes +0 N-RAW, +1 422, +2 RAW is-HQ, +3 HEVC"
+  ],
+  [
+   "DSID",
+   100671030,
+   "18-hplus-fps",
+   "H+ fps, Store B serializer 34 offset 0xD8, default zero"
+  ],
+  [
+   "DSID",
+   100671035,
+   "15-log",
+   "Log mode pairs for ft3..6 in low byte"
+  ],
+  [
+   "DSID",
+   100671063,
+   "17-burst",
+   "C15/C30 pair ordinal, 0..5"
+  ],
+  [
+   "DSID",
+   100671067,
+   "21-desqueeze",
+   "Anamorphic ratio, zero default"
+  ],
+  [
+   "DSID",
+   117441885,
+   "16-image-area",
+   "Auto DX crop"
+  ],
+  [
+   "PT",
+   672,
+   "30-menus",
+   "Setup focal switch or Add items proxy"
+  ],
+  [
+   "PT",
+   737,
+   "22-battery",
+   "Battery info"
+  ],
+  [
+   "PT",
+   989,
+   "30-menus",
+   "Photo Add items"
+  ],
+  [
+   "PT",
+   1005,
+   "30-menus",
+   "Setup focal switch or Add items proxy"
+  ],
+  [
+   "PT",
+   1434,
+   "26-shutter-sound",
+   "Camera sounds source"
+  ],
+  [
+   "PT",
+   1563,
+   "18-hplus-fps",
+   "H+ fps"
+  ],
+  [
+   "PT",
+   1564,
+   "21-desqueeze",
+   "Anamorphic ratio"
+  ],
+  [
+   "PT",
+   1567,
+   "19-pixel-shift",
+   "Pixel shift merge"
+  ],
+  [
+   "PT",
+   1579,
+   "14-video-quality",
+   "H.265 bitrate"
+  ],
+  [
+   "PT",
+   1677,
+   "17-burst",
+   "C15/C30 speeds"
+  ],
+  [
+   "PTP",
+   38368,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "PTP",
+   38369,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "PTP",
+   38370,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "PTP",
+   38371,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "RAM",
+   42995572256,
+   "17-burst",
+   "HSFC native allocation pointer"
+  ],
+  [
+   "RAM",
+   42995572352,
+   "30-menus",
+   "Native type-5 PT[0x61f] for modes 4 and 5"
+  ],
+  [
+   "RAM",
+   42995572448,
+   "30-menus",
+   "Native type-5 PT[0x62b] for modes 4 and 5"
+  ],
+  [
+   "RAM",
+   42995572544,
+   "30-menus",
+   "Native type-5 PT[0x68d] for modes 4 and 5"
+  ],
+  [
+   "RAM",
+   42995572696,
+   "12-open-gate",
+   "Movie view with verified pool reservations"
+  ],
+  [
+   "RAM",
+   42995572704,
+   "12-open-gate",
+   "Open Gate kind, frozen before MOVIE_WORK"
+  ],
+  [
+   "RAM",
+   43030946592,
+   "22-battery",
+   "Battery HUD state, 0x80 bytes"
+  ],
+  [
+   "RAM",
+   43030950656,
+   "16-image-area",
+   "crop picker scratch 0x80 bytes"
+  ],
+  [
+   "RAM",
+   43030951936,
+   "21-desqueeze",
+   "Last movie panel ratio and Open Gate bit"
+  ],
+  [
+   "RAM",
+   43030951952,
+   "29-focal-length",
+   "Last widget 0x3B focal key, 4 bytes"
+  ],
+  [
+   "event",
+   11031,
+   "16-image-area",
+   "APS-H"
+  ],
+  [
+   "event",
+   11033,
+   "16-image-area",
+   "2.39:1"
+  ],
+  [
+   "event",
+   11035,
+   "16-image-area",
+   "65:24"
+  ],
+  [
+   "event",
+   11037,
+   "16-image-area",
+   "4:3"
+  ],
+  [
+   "event",
+   11294,
+   "16-image-area",
+   "Auto DX crop movie_wrap"
+  ],
+  [
+   "event",
+   13230,
+   "14-video-quality",
+   "video quality selection"
+  ],
+  [
+   "event",
+   13235,
+   "14-video-quality",
+   "video quality selection"
+  ],
+  [
+   "event",
+   16059,
+   "10-video-core",
+   "Open Gate frame size"
+  ],
+  [
+   "event",
+   16291,
+   "10-video-core",
+   "Open Gate frame size"
+  ],
+  [
+   "event",
+   16293,
+   "10-video-core",
+   "Open Gate frame size"
+  ],
+  [
+   "event",
+   16295,
+   "10-video-core",
+   "Open Gate frame size"
+  ],
+  [
+   "event",
+   16734,
+   "10-video-core",
+   "Open Gate frame size"
+  ],
+  [
+   "event",
+   16738,
+   "10-video-core",
+   "Open Gate frame size"
+  ],
+  [
+   "event",
+   23296,
+   "22-battery",
+   "Battery info child toggle"
+  ],
+  [
+   "event",
+   23298,
+   "29-focal-length",
+   "Focal Setup switch"
+  ],
+  [
+   "event",
+   23312,
+   "19-pixel-shift",
+   "Pixel shift merge"
+  ],
+  [
+   "event",
+   23313,
+   "19-pixel-shift",
+   "Scan cards"
+  ],
+  [
+   "event",
+   23314,
+   "19-pixel-shift",
+   "Merge all groups"
+  ],
+  [
+   "event",
+   23315,
+   "19-pixel-shift",
+   "Cancel merge"
+  ],
+  [
+   "event",
+   23316,
+   "19-pixel-shift",
+   "Live merge status"
+  ],
+  [
+   "event",
+   23344,
+   "26-shutter-sound",
+   "Shutter sound source"
+  ],
+  [
+   "event",
+   23345,
+   "26-shutter-sound",
+   "Default"
+  ],
+  [
+   "event",
+   23346,
+   "26-shutter-sound",
+   "From card"
+  ],
+  [
+   "event",
+   23392,
+   "18-hplus-fps",
+   "H+ fps"
+  ],
+  [
+   "event",
+   23393,
+   "18-hplus-fps",
+   "H+ fps"
+  ],
+  [
+   "event",
+   23394,
+   "18-hplus-fps",
+   "H+ fps"
+  ],
+  [
+   "event",
+   23395,
+   "18-hplus-fps",
+   "H+ fps"
+  ],
+  [
+   "event",
+   23396,
+   "18-hplus-fps",
+   "H+ fps"
+  ],
+  [
+   "event",
+   23397,
+   "18-hplus-fps",
+   "H+ fps"
+  ],
+  [
+   "event",
+   23408,
+   "17-burst",
+   "C15/C30 speeds"
+  ],
+  [
+   "event",
+   23409,
+   "17-burst",
+   "C15/C30 speeds"
+  ],
+  [
+   "event",
+   23410,
+   "17-burst",
+   "C15/C30 speeds"
+  ],
+  [
+   "event",
+   23411,
+   "17-burst",
+   "C15/C30 speeds"
+  ],
+  [
+   "event",
+   23412,
+   "17-burst",
+   "C15/C30 speeds"
+  ],
+  [
+   "event",
+   23413,
+   "17-burst",
+   "C15/C30 speeds"
+  ],
+  [
+   "event",
+   23414,
+   "17-burst",
+   "C15/C30 speeds"
+  ],
+  [
+   "event",
+   23424,
+   "16-image-area",
+   "Auto DX crop photo_wrap"
+  ],
+  [
+   "event",
+   23457,
+   "15-log",
+   "S-Log3"
+  ],
+  [
+   "event",
+   23458,
+   "15-log",
+   "Log3G10"
+  ],
+  [
+   "event",
+   23808,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23809,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23810,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23811,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23812,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23813,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23814,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23815,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23816,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23817,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23818,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23819,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23824,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23825,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23826,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23827,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23828,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23829,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23830,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23831,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23832,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23833,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23834,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23835,
+   "17-burst",
+   "extra ISO row"
+  ],
+  [
+   "event",
+   23840,
+   "17-burst",
+   "AF subject selection"
+  ],
+  [
+   "event",
+   23841,
+   "17-burst",
+   "AF subject selection"
+  ],
+  [
+   "event",
+   23842,
+   "17-burst",
+   "AF subject selection"
+  ],
+  [
+   "event",
+   23843,
+   "17-burst",
+   "AF subject selection"
+  ],
+  [
+   "event",
+   24960,
+   "14-video-quality",
+   "video quality selection"
+  ],
+  [
+   "event",
+   24961,
+   "14-video-quality",
+   "video quality selection"
+  ],
+  [
+   "event",
+   24962,
+   "14-video-quality",
+   "video quality selection"
+  ],
+  [
+   "event",
+   24963,
+   "14-video-quality",
+   "video quality selection"
+  ],
+  [
+   "event",
+   24964,
+   "14-video-quality",
+   "video quality selection"
+  ],
+  [
+   "event",
+   27648,
+   "21-desqueeze",
+   "Anamorphic menu"
+  ],
+  [
+   "event",
+   27649,
+   "21-desqueeze",
+   "Anamorphic menu"
+  ],
+  [
+   "event",
+   27650,
+   "21-desqueeze",
+   "Anamorphic menu"
+  ],
+  [
+   "event",
+   27651,
+   "21-desqueeze",
+   "Anamorphic menu"
+  ],
+  [
+   "event",
+   27652,
+   "21-desqueeze",
+   "Anamorphic menu"
+  ],
+  [
+   "event",
+   27653,
+   "21-desqueeze",
+   "Anamorphic menu"
+  ],
+  [
+   "event",
+   27654,
+   "21-desqueeze",
+   "Anamorphic menu"
+  ],
+  [
+   "event",
+   27655,
+   "21-desqueeze",
+   "Anamorphic menu"
+  ],
+  [
+   "event",
+   27656,
+   "21-desqueeze",
+   "Anamorphic menu"
+  ],
+  [
+   "event",
+   27658,
+   "21-desqueeze",
+   "Anamorphic menu"
+  ],
+  [
+   "icon",
+   28705,
+   "17-burst",
+   "C25 menu"
+  ],
+  [
+   "icon",
+   28707,
+   "17-burst",
+   "C25 fill"
+  ],
+  [
+   "icon",
+   28709,
+   "17-burst",
+   "C25 outline"
+  ],
+  [
+   "icon",
+   28944,
+   "16-image-area",
+   "7110_menu_36x36_hx.png"
+  ],
+  [
+   "icon",
+   28945,
+   "16-image-area",
+   "7111_menu_36x36_239.png"
+  ],
+  [
+   "icon",
+   28946,
+   "16-image-area",
+   "7112_menu_36x36_65.png"
+  ],
+  [
+   "icon",
+   28947,
+   "16-image-area",
+   "7113_lv_36x32_hx.png"
+  ],
+  [
+   "icon",
+   28948,
+   "16-image-area",
+   "7114_lv_36x32_239.png"
+  ],
+  [
+   "icon",
+   28949,
+   "16-image-area",
+   "7115_lv_36x32_65.png"
+  ],
+  [
+   "icon",
+   28950,
+   "16-image-area",
+   "7116_menu_36x36_43.png"
+  ],
+  [
+   "icon",
+   28951,
+   "16-image-area",
+   "7117_lv_36x32_43.png"
+  ],
+  [
+   "icon",
+   28952,
+   "16-image-area",
+   "7118_pb_28x28_hx.png"
+  ],
+  [
+   "icon",
+   28953,
+   "16-image-area",
+   "7119_pb_28x28_239.png"
+  ],
+  [
+   "icon",
+   28954,
+   "16-image-area",
+   "711a_pb_28x28_65.png"
+  ],
+  [
+   "icon",
+   28955,
+   "16-image-area",
+   "711b_pb_28x28_43.png"
+  ],
+  [
+   "icon",
+   29514,
+   "15-log",
+   "S-Log3 fill"
+  ],
+  [
+   "icon",
+   29515,
+   "15-log",
+   "S-Log3 outline"
+  ],
+  [
+   "icon",
+   29516,
+   "15-log",
+   "Log3G10 fill"
+  ],
+  [
+   "icon",
+   29517,
+   "15-log",
+   "Log3G10 outline"
+  ],
+  [
+   "icon",
+   29528,
+   "15-log",
+   "Log3G10 wordmark"
+  ],
+  [
+   "icon",
+   29529,
+   "15-log",
+   "S-Log3 wordmark"
+  ],
+  [
+   "icon",
+   29531,
+   "18-hplus-fps",
+   "H+ [frames]16"
+  ],
+  [
+   "icon",
+   29532,
+   "18-hplus-fps",
+   "H+ [frames]17"
+  ],
+  [
+   "icon",
+   29696,
+   "10-video-core",
+   "4K P 30p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29697,
+   "10-video-core",
+   "4K P 30p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29698,
+   "10-video-core",
+   "4K P 30p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29699,
+   "10-video-core",
+   "4K P 30p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29700,
+   "10-video-core",
+   "4K P 30p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29701,
+   "10-video-core",
+   "4K P 30p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29702,
+   "10-video-core",
+   "4K P 25p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29703,
+   "10-video-core",
+   "4K P 25p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29704,
+   "10-video-core",
+   "4K P 25p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29705,
+   "10-video-core",
+   "4K P 25p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29706,
+   "10-video-core",
+   "4K P 25p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29707,
+   "10-video-core",
+   "4K P 25p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29708,
+   "10-video-core",
+   "4K P 24p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29709,
+   "10-video-core",
+   "4K P 24p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29710,
+   "10-video-core",
+   "4K P 24p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29711,
+   "10-video-core",
+   "4K P 24p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29712,
+   "10-video-core",
+   "4K P 24p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29713,
+   "10-video-core",
+   "4K P 24p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29714,
+   "10-video-core",
+   "4K OG 30p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29715,
+   "10-video-core",
+   "4K OG 30p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29716,
+   "10-video-core",
+   "4K OG 30p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29717,
+   "10-video-core",
+   "4K OG 30p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29718,
+   "10-video-core",
+   "4K OG 30p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29719,
+   "10-video-core",
+   "4K OG 30p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29720,
+   "10-video-core",
+   "4K OG 25p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29721,
+   "10-video-core",
+   "4K OG 25p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29722,
+   "10-video-core",
+   "4K OG 25p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29723,
+   "10-video-core",
+   "4K OG 25p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29724,
+   "10-video-core",
+   "4K OG 25p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29725,
+   "10-video-core",
+   "4K OG 25p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29726,
+   "10-video-core",
+   "4K OG 24p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29727,
+   "10-video-core",
+   "4K OG 24p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29728,
+   "10-video-core",
+   "4K OG 24p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29729,
+   "10-video-core",
+   "4K OG 24p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29730,
+   "10-video-core",
+   "4K OG 24p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29731,
+   "10-video-core",
+   "4K OG 24p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29732,
+   "10-video-core",
+   "6K P 30p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29733,
+   "10-video-core",
+   "6K P 30p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29734,
+   "10-video-core",
+   "6K P 30p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29735,
+   "10-video-core",
+   "6K P 30p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29736,
+   "10-video-core",
+   "6K P 30p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29737,
+   "10-video-core",
+   "6K P 30p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29738,
+   "10-video-core",
+   "6K P 25p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29739,
+   "10-video-core",
+   "6K P 25p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29740,
+   "10-video-core",
+   "6K P 25p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29741,
+   "10-video-core",
+   "6K P 25p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29742,
+   "10-video-core",
+   "6K P 25p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29743,
+   "10-video-core",
+   "6K P 25p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29744,
+   "10-video-core",
+   "6K P 24p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29745,
+   "10-video-core",
+   "6K P 24p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29746,
+   "10-video-core",
+   "6K P 24p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29747,
+   "10-video-core",
+   "6K P 24p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29748,
+   "10-video-core",
+   "6K P 24p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29749,
+   "10-video-core",
+   "6K P 24p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29750,
+   "10-video-core",
+   "6K OG 30p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29751,
+   "10-video-core",
+   "6K OG 30p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29752,
+   "10-video-core",
+   "6K OG 30p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29753,
+   "10-video-core",
+   "6K OG 30p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29754,
+   "10-video-core",
+   "6K OG 30p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29755,
+   "10-video-core",
+   "6K OG 30p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29756,
+   "10-video-core",
+   "6K OG 25p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29757,
+   "10-video-core",
+   "6K OG 25p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29758,
+   "10-video-core",
+   "6K OG 25p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29759,
+   "10-video-core",
+   "6K OG 25p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29760,
+   "10-video-core",
+   "6K OG 25p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29761,
+   "10-video-core",
+   "6K OG 25p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29762,
+   "10-video-core",
+   "6K OG 24p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29763,
+   "10-video-core",
+   "6K OG 24p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29764,
+   "10-video-core",
+   "6K OG 24p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29765,
+   "10-video-core",
+   "6K OG 24p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29766,
+   "10-video-core",
+   "6K OG 24p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29767,
+   "10-video-core",
+   "6K OG 24p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29768,
+   "10-video-core",
+   "4K P 60p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29769,
+   "10-video-core",
+   "4K P 60p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29770,
+   "10-video-core",
+   "4K P 60p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29771,
+   "10-video-core",
+   "4K P 60p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29772,
+   "10-video-core",
+   "4K P 60p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29773,
+   "10-video-core",
+   "4K P 60p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29774,
+   "10-video-core",
+   "4K P 50p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29775,
+   "10-video-core",
+   "4K P 50p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29776,
+   "10-video-core",
+   "4K P 50p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29777,
+   "10-video-core",
+   "4K P 50p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29778,
+   "10-video-core",
+   "4K P 50p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29779,
+   "10-video-core",
+   "4K P 50p star=True (72, 36)"
+  ],
+  [
+   "mymenu",
+   23299,
+   "29-focal-length",
+   "Add items focal proxy"
+  ],
+  [
+   "mymenu",
+   23317,
+   "30-menus",
+   "Photo enrollment proxy"
+  ],
+  [
+   "mymenu",
+   23398,
+   "30-menus",
+   "Photo enrollment proxy"
+  ],
+  [
+   "mymenu",
+   23415,
+   "30-menus",
+   "Photo enrollment proxy"
+  ],
+  [
+   "string",
+   2898,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2899,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2900,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2901,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2902,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2903,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2904,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2905,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2906,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2907,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2908,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2909,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2910,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2911,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2912,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2913,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2914,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2915,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2916,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2917,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2918,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2919,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2920,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2921,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2922,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2923,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2924,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2925,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2926,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2927,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2928,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2929,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2930,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2931,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2932,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2933,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2934,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2935,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2936,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2937,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2938,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2939,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2940,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2941,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2942,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2943,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2944,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2945,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2946,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2947,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2948,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2949,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2950,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2951,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2952,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2953,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2954,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2955,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2956,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2957,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2958,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2959,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2960,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2961,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2962,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2963,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2964,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2965,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2966,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2967,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2968,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2969,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2970,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2971,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2972,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2973,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2974,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2975,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2976,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2977,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2978,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2979,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2980,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2981,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2982,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2983,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2984,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2985,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2986,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2987,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2988,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2989,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2990,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2991,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2992,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2993,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2994,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2995,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2996,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   2997,
+   "00-platform",
+   "Fenestra native namespace"
+  ],
+  [
+   "string",
+   24591,
+   "14-video-quality",
+   "dynamic text at 0x409c2060"
+  ],
+  [
+   "string",
+   24592,
+   "14-video-quality",
+   "dynamic text at 0x409c2080"
+  ],
+  [
+   "string",
+   24593,
+   "14-video-quality",
+   "dynamic text at 0x409c2080"
+  ],
+  [
+   "string",
+   24594,
+   "14-video-quality",
+   "dynamic text at 0x409c2080"
+  ],
+  [
+   "string",
+   24595,
+   "14-video-quality",
+   "dynamic text at 0x409c2080"
+  ],
+  [
+   "string",
+   24598,
+   "16-image-area",
+   "Auto DX crop"
+  ],
+  [
+   "string",
+   24599,
+   "17-burst",
+   "15/30 fps"
+  ],
+  [
+   "string",
+   24600,
+   "17-burst",
+   "15/25 fps"
+  ],
+  [
+   "string",
+   24601,
+   "17-burst",
+   "15/20 fps"
+  ],
+  [
+   "string",
+   24602,
+   "17-burst",
+   "20/30 fps"
+  ],
+  [
+   "string",
+   24603,
+   "17-burst",
+   "20/25 fps"
+  ],
+  [
+   "string",
+   24604,
+   "17-burst",
+   "25/30 fps"
+  ],
+  [
+   "string",
+   24624,
+   "18-hplus-fps",
+   "H+ fps"
+  ],
+  [
+   "string",
+   24625,
+   "18-hplus-fps",
+   "14 fps"
+  ],
+  [
+   "string",
+   24627,
+   "18-hplus-fps",
+   "16 fps"
+  ],
+  [
+   "string",
+   24628,
+   "18-hplus-fps",
+   "Choose frame rate for H+ mode (Standard uses 14-bit RAW)."
+  ],
+  [
+   "string",
+   24629,
+   "18-hplus-fps",
+   "17 fps"
+  ],
+  [
+   "string",
+   24630,
+   "18-hplus-fps",
+   "Standard (14-bit)"
+  ],
+  [
+   "string",
+   24656,
+   "17-burst",
+   "Recall shooting functions"
+  ],
+  [
+   "string",
+   24657,
+   "17-burst",
+   "Recall shooting functions (hold)"
+  ],
+  [
+   "string",
+   24658,
+   "17-burst",
+   "Save current settings"
+  ],
+  [
+   "string",
+   24665,
+   "17-burst",
+   "Current settings saved."
+  ],
+  [
+   "string",
+   24666,
+   "17-burst",
+   "Recall shooting functions:\nWhile the button is pressed, settings\nsuch as shutter speed and aperture will\nbe set to previously-stored values."
+  ],
+  [
+   "string",
+   24667,
+   "17-burst",
+   "Recall shooting functions\n(hold):\nPress the button to recall\npreviously-saved values for\nsettings such as shutter speed\nand aperture. The settings last\nin effect before the saved\nvalues were recalled will be\nrestored when the button is\npressed a second time or the\nstand-by timer expires."
+  ],
+  [
+   "string",
+   24668,
+   "17-burst",
+   "-5.0 - +5.0"
+  ],
+  [
+   "string",
+   24768,
+   "22-battery",
+   "Battery percentage"
+  ],
+  [
+   "string",
+   24769,
+   "29-focal-length",
+   "Focal length display"
+  ],
+  [
+   "string",
+   24770,
+   "29-focal-length",
+   "Show focal length in photo live view for all lenses."
+  ],
+  [
+   "string",
+   24832,
+   "19-pixel-shift",
+   "Pixel shift merge"
+  ],
+  [
+   "string",
+   24833,
+   "19-pixel-shift",
+   "Scan cards"
+  ],
+  [
+   "string",
+   24834,
+   "19-pixel-shift",
+   "Merge all groups"
+  ],
+  [
+   "string",
+   24835,
+   "19-pixel-shift",
+   "Cancel merge"
+  ],
+  [
+   "string",
+   24836,
+   "19-pixel-shift",
+   "Live merge status"
+  ],
+  [
+   "string",
+   24960,
+   "14-video-quality",
+   "100%"
+  ],
+  [
+   "string",
+   24961,
+   "14-video-quality",
+   "80%"
+  ],
+  [
+   "string",
+   24962,
+   "14-video-quality",
+   "60%"
+  ],
+  [
+   "string",
+   24963,
+   "14-video-quality",
+   "40%"
+  ],
+  [
+   "string",
+   24964,
+   "14-video-quality",
+   "20%"
+  ],
+  [
+   "string",
+   24972,
+   "14-video-quality",
+   "Video bitrate (H.265)"
+  ],
+  [
+   "string",
+   24982,
+   "17-burst",
+   "C20"
+  ],
+  [
+   "string",
+   24983,
+   "17-burst",
+   "C25"
+  ],
+  [
+   "string",
+   24985,
+   "17-burst",
+   "C15/C30 speeds"
+  ],
+  [
+   "string",
+   24986,
+   "17-burst",
+   "dynamic text at 0x408dc8e8"
+  ],
+  [
+   "string",
+   24987,
+   "17-burst",
+   "dynamic text at 0x408dc8e8"
+  ],
+  [
+   "string",
+   25008,
+   "26-shutter-sound",
+   "Shutter sound source"
+  ],
+  [
+   "string",
+   25010,
+   "26-shutter-sound",
+   "Default"
+  ],
+  [
+   "string",
+   25011,
+   "26-shutter-sound",
+   "From card"
+  ],
+  [
+   "string",
+   25040,
+   "14-video-quality",
+   "Video quality"
+  ],
+  [
+   "string",
+   25041,
+   "14-video-quality",
+   "High\u2605"
+  ],
+  [
+   "string",
+   25042,
+   "14-video-quality",
+   "Normal"
+  ],
+  [
+   "string",
+   25043,
+   "14-video-quality",
+   "ProRes RAW HQ"
+  ],
+  [
+   "string",
+   25044,
+   "14-video-quality",
+   "ProRes RAW Standard"
+  ],
+  [
+   "string",
+   25045,
+   "14-video-quality",
+   "ProRes 422 HQ"
+  ],
+  [
+   "string",
+   25046,
+   "14-video-quality",
+   "ProRes 422 LT"
+  ],
+  [
+   "string",
+   25047,
+   "14-video-quality",
+   "ProRes 422"
+  ],
+  [
+   "string",
+   25048,
+   "14-video-quality",
+   "ProRes 422 Proxy"
+  ],
+  [
+   "string",
+   25049,
+   "14-video-quality",
+   "Fine\u2605"
+  ],
+  [
+   "string",
+   25050,
+   "14-video-quality",
+   "Basic"
+  ],
+  [
+   "string",
+   27649,
+   "17-burst",
+   "Aperture-priority auto"
+  ],
+  [
+   "string",
+   27650,
+   "17-burst",
+   "Shutter-priority auto"
+  ],
+  [
+   "string",
+   27651,
+   "17-burst",
+   "Programmed auto"
+  ],
+  [
+   "string",
+   27652,
+   "17-burst",
+   "1/8000 s"
+  ],
+  [
+   "string",
+   27653,
+   "17-burst",
+   "1/6400 s"
+  ],
+  [
+   "string",
+   27654,
+   "17-burst",
+   "1/6000 s"
+  ],
+  [
+   "string",
+   27655,
+   "17-burst",
+   "1/5000 s"
+  ],
+  [
+   "string",
+   27656,
+   "17-burst",
+   "1/3000 s"
+  ],
+  [
+   "string",
+   27657,
+   "17-burst",
+   "1/1500 s"
+  ],
+  [
+   "string",
+   27658,
+   "17-burst",
+   "1/750 s"
+  ],
+  [
+   "string",
+   27659,
+   "17-burst",
+   "1/350 s"
+  ],
+  [
+   "string",
+   27660,
+   "17-burst",
+   "1/180 s"
+  ],
+  [
+   "string",
+   27661,
+   "17-burst",
+   "1/90 s"
+  ],
+  [
+   "string",
+   27662,
+   "17-burst",
+   "1/45 s"
+  ],
+  [
+   "string",
+   27663,
+   "17-burst",
+   "1/1.5 s"
+  ],
+  [
+   "string",
+   27664,
+   "17-burst",
+   "    1.3 s"
+  ],
+  [
+   "string",
+   27665,
+   "17-burst",
+   "    1.5 s"
+  ],
+  [
+   "string",
+   27666,
+   "17-burst",
+   "    1.6 s"
+  ],
+  [
+   "string",
+   27667,
+   "17-burst",
+   "    2.5 s"
+  ],
+  [
+   "string",
+   27668,
+   "17-burst",
+   "    6 s"
+  ],
+  [
+   "string",
+   27669,
+   "17-burst",
+   "  13 s"
+  ],
+  [
+   "string",
+   27670,
+   "17-burst",
+   "  20 s"
+  ],
+  [
+   "string",
+   27671,
+   "17-burst",
+   "  25 s"
+  ],
+  [
+   "string",
+   27672,
+   "17-burst",
+   "F0.95"
+  ],
+  [
+   "string",
+   27673,
+   "17-burst",
+   "F1"
+  ],
+  [
+   "string",
+   27674,
+   "17-burst",
+   "F1.1"
+  ],
+  [
+   "string",
+   27675,
+   "17-burst",
+   "F1.2"
+  ],
+  [
+   "string",
+   27676,
+   "17-burst",
+   "F1.3"
+  ],
+  [
+   "string",
+   27677,
+   "17-burst",
+   "F1.4"
+  ],
+  [
+   "string",
+   27678,
+   "17-burst",
+   "F1.6"
+  ],
+  [
+   "string",
+   27679,
+   "17-burst",
+   "F1.7"
+  ],
+  [
+   "string",
+   27680,
+   "17-burst",
+   "F1.8"
+  ],
+  [
+   "string",
+   27681,
+   "17-burst",
+   "F2"
+  ],
+  [
+   "string",
+   27682,
+   "17-burst",
+   "F2.2"
+  ],
+  [
+   "string",
+   27683,
+   "17-burst",
+   "F2.4"
+  ],
+  [
+   "string",
+   27684,
+   "17-burst",
+   "F2.5"
+  ],
+  [
+   "string",
+   27685,
+   "17-burst",
+   "F2.8"
+  ],
+  [
+   "string",
+   27686,
+   "17-burst",
+   "F3.2"
+  ],
+  [
+   "string",
+   27687,
+   "17-burst",
+   "F3.3"
+  ],
+  [
+   "string",
+   27688,
+   "17-burst",
+   "F3.5"
+  ],
+  [
+   "string",
+   27689,
+   "17-burst",
+   "F4"
+  ],
+  [
+   "string",
+   27690,
+   "17-burst",
+   "F4.5"
+  ],
+  [
+   "string",
+   27691,
+   "17-burst",
+   "F4.8"
+  ],
+  [
+   "string",
+   27692,
+   "17-burst",
+   "F5"
+  ],
+  [
+   "string",
+   27693,
+   "17-burst",
+   "F5.6"
+  ],
+  [
+   "string",
+   27694,
+   "17-burst",
+   "F6.3"
+  ],
+  [
+   "string",
+   27695,
+   "17-burst",
+   "F6.7"
+  ],
+  [
+   "string",
+   27696,
+   "17-burst",
+   "F7.1"
+  ],
+  [
+   "string",
+   27697,
+   "17-burst",
+   "F8"
+  ],
+  [
+   "string",
+   27698,
+   "17-burst",
+   "F9"
+  ],
+  [
+   "string",
+   27699,
+   "17-burst",
+   "F9.5"
+  ],
+  [
+   "string",
+   27700,
+   "17-burst",
+   "F10"
+  ],
+  [
+   "string",
+   27701,
+   "17-burst",
+   "F11"
+  ],
+  [
+   "string",
+   27702,
+   "17-burst",
+   "F13"
+  ],
+  [
+   "string",
+   27703,
+   "17-burst",
+   "F14"
+  ],
+  [
+   "string",
+   27704,
+   "17-burst",
+   "F16"
+  ],
+  [
+   "string",
+   27705,
+   "17-burst",
+   "F18"
+  ],
+  [
+   "string",
+   27706,
+   "17-burst",
+   "F19"
+  ],
+  [
+   "string",
+   27707,
+   "17-burst",
+   "F20"
+  ],
+  [
+   "string",
+   27708,
+   "17-burst",
+   "F22"
+  ],
+  [
+   "string",
+   27709,
+   "17-burst",
+   "F25"
+  ],
+  [
+   "string",
+   27710,
+   "17-burst",
+   "F27"
+  ],
+  [
+   "string",
+   27711,
+   "17-burst",
+   "F29"
+  ],
+  [
+   "string",
+   27712,
+   "17-burst",
+   "F32"
+  ],
+  [
+   "string",
+   27713,
+   "17-burst",
+   "F36"
+  ],
+  [
+   "string",
+   27714,
+   "17-burst",
+   "F38"
+  ],
+  [
+   "string",
+   27715,
+   "17-burst",
+   "F40"
+  ],
+  [
+   "string",
+   27716,
+   "17-burst",
+   "F45"
+  ],
+  [
+   "string",
+   27717,
+   "17-burst",
+   "F51"
+  ],
+  [
+   "string",
+   27718,
+   "17-burst",
+   "F54"
+  ],
+  [
+   "string",
+   27719,
+   "17-burst",
+   "F57"
+  ],
+  [
+   "string",
+   27720,
+   "17-burst",
+   "F64"
+  ],
+  [
+   "string",
+   27721,
+   "17-burst",
+   "F72"
+  ],
+  [
+   "string",
+   27722,
+   "17-burst",
+   "F76"
+  ],
+  [
+   "string",
+   27723,
+   "17-burst",
+   "F81"
+  ],
+  [
+   "string",
+   27724,
+   "17-burst",
+   "F90"
+  ],
+  [
+   "string",
+   29952,
+   "10-video-core",
+   "ProRes 422 10-bit (MOV)"
+  ],
+  [
+   "string",
+   29953,
+   "10-video-core",
+   "ProRes RAW 12-bit (MOV)"
+  ],
+  [
+   "string",
+   29954,
+   "10-video-core",
+   "N-RAW 12-bit (NEV)"
+  ],
+  [
+   "string",
+   29956,
+   "10-video-core",
+   "[3:2] 3840x2560; 30p"
+  ],
+  [
+   "string",
+   29957,
+   "10-video-core",
+   "[3:2] 3840x2560; 25p"
+  ],
+  [
+   "string",
+   29958,
+   "10-video-core",
+   "[3:2] 3840x2560; 24p"
+  ],
+  [
+   "string",
+   29959,
+   "10-video-core",
+   "[FX] 4032x2268; 30p"
+  ],
+  [
+   "string",
+   29960,
+   "10-video-core",
+   "[FX] 4032x2268; 25p"
+  ],
+  [
+   "string",
+   29961,
+   "10-video-core",
+   "[FX] 4032x2268; 24p"
+  ],
+  [
+   "string",
+   29962,
+   "10-video-core",
+   "[DX] 3984x2240; 30p"
+  ],
+  [
+   "string",
+   29963,
+   "10-video-core",
+   "[DX] 3984x2240; 25p"
+  ],
+  [
+   "string",
+   29964,
+   "10-video-core",
+   "[DX] 3984x2240; 24p"
+  ],
+  [
+   "string",
+   29965,
+   "10-video-core",
+   "[FX 3:2] 4032x2688; 30p"
+  ],
+  [
+   "string",
+   29966,
+   "10-video-core",
+   "[FX 3:2] 4032x2688; 25p"
+  ],
+  [
+   "string",
+   29967,
+   "10-video-core",
+   "[FX 3:2] 4032x2688; 24p"
+  ],
+  [
+   "string",
+   29968,
+   "10-video-core",
+   "[DX 3:2] 3984x2656; 30p"
+  ],
+  [
+   "string",
+   29969,
+   "10-video-core",
+   "[DX 3:2] 3984x2656; 25p"
+  ],
+  [
+   "string",
+   29970,
+   "10-video-core",
+   "[DX 3:2] 3984x2656; 24p"
+  ],
+  [
+   "string",
+   29971,
+   "10-video-core",
+   "[FX] 6048x3402; 30p"
+  ],
+  [
+   "string",
+   29972,
+   "10-video-core",
+   "[FX] 6048x3402; 25p"
+  ],
+  [
+   "string",
+   29973,
+   "10-video-core",
+   "[FX] 6048x3402; 24p"
+  ],
+  [
+   "string",
+   29974,
+   "10-video-core",
+   "[FX 3:2] 6048x4032; 30p"
+  ],
+  [
+   "string",
+   29975,
+   "10-video-core",
+   "[FX 3:2] 6048x4032; 25p"
+  ],
+  [
+   "string",
+   29976,
+   "10-video-core",
+   "[FX 3:2] 6048x4032; 24p"
+  ],
+  [
+   "string",
+   29977,
+   "10-video-core",
+   "[DX] 3984x2240; 60p"
+  ],
+  [
+   "string",
+   29978,
+   "10-video-core",
+   "[DX] 3984x2240; 50p"
+  ],
+  [
+   "string",
+   29988,
+   "10-video-core",
+   "[DX 3:2] 3840x2560; 30p"
+  ],
+  [
+   "string",
+   29989,
+   "10-video-core",
+   "[DX 3:2] 3840x2560; 25p"
+  ],
+  [
+   "string",
+   29990,
+   "10-video-core",
+   "[DX 3:2] 3840x2560; 24p"
+  ],
+  [
+   "string",
+   30000,
+   "10-video-core",
+   "dynamic text at 0x4095f5c8"
+  ],
+  [
+   "string",
+   30001,
+   "10-video-core",
+   "dynamic text at 0x4095f5c8"
+  ],
+  [
+   "string",
+   30002,
+   "10-video-core",
+   "dynamic text at 0x4095f5c8"
+  ],
+  [
+   "string",
+   31233,
+   "15-log",
+   "S-Log3"
+  ],
+  [
+   "string",
+   31234,
+   "15-log",
+   "Log3G10"
+  ],
+  [
+   "string",
+   31235,
+   "15-log",
+   " "
+  ],
+  [
+   "string",
+   31744,
+   "21-desqueeze",
+   "Anamorphic desqueeze"
+  ],
+  [
+   "string",
+   31745,
+   "21-desqueeze",
+   "Off"
+  ],
+  [
+   "string",
+   31746,
+   "21-desqueeze",
+   "1.25x"
+  ],
+  [
+   "string",
+   31747,
+   "21-desqueeze",
+   "1.30x"
+  ],
+  [
+   "string",
+   31748,
+   "21-desqueeze",
+   "1.33x"
+  ],
+  [
+   "string",
+   31749,
+   "21-desqueeze",
+   "1.50x"
+  ],
+  [
+   "string",
+   31750,
+   "21-desqueeze",
+   "1.60x"
+  ],
+  [
+   "string",
+   31751,
+   "21-desqueeze",
+   "1.80x"
+  ],
+  [
+   "string",
+   31752,
+   "21-desqueeze",
+   "2.00x"
+  ],
+  [
+   "string",
+   37120,
+   "16-image-area",
+   "APS-H"
+  ],
+  [
+   "string",
+   37121,
+   "16-image-area",
+   "2.39:1 (36\u00d715)"
+  ],
+  [
+   "string",
+   37122,
+   "16-image-area",
+   "65:24 (36\u00d713)"
+  ],
+  [
+   "string",
+   37123,
+   "16-image-area",
+   "4:3 (32\u00d724)"
+  ]
+ ],
+ "code": [
+  "0x401e7600",
+  "0x401e7720",
+  "0x40361d08",
+  "0x403b8024",
+  "0x404093e8",
+  "0x4040943c",
+  "0x4040c664",
+  "0x4040c6ac",
+  "0x40511508",
+  "0x40511548",
+  "0x4062385c",
+  "0x4062391c",
+  "0x40625da8",
+  "0x40625e00",
+  "0x407f39b8",
+  "0x407f5000",
+  "0x40d64e7c",
+  "0x40fe9224",
+  "0x40fe9324",
+  "0x410abf20",
+  "0x40eefda4",
+  "0x40ef7c7c",
+  "0x40ef30dc",
+  "0x40ef77b0",
+  "0x40ef78dc",
+  "0x40ef861c",
+  "0x406c0d88",
+  "0x406c0d8c",
+  "0x406c0ef4",
+  "0x406c0ef8",
+  "0x406e80e0",
+  "0x406e80e4",
+  "0x40961000",
+  "0x40961040",
+  "0x40961080",
+  "0x409610c0",
+  "0x40961100",
+  "0x40961140",
+  "0x40961180",
+  "0x409611c0",
+  "0x40961280",
+  "0x409612c0",
+  "0x40961340",
+  "0x40961380",
+  "0x40961400",
+  "0x40961420",
+  "0x40961440",
+  "0x40961480",
+  "0x40961580",
+  "0x40f03240",
+  "0x40e96800",
+  "0x40687070",
+  "0x405ecf20",
+  "0x40628b5c",
+  "0x4083043c",
+  "0x408307b4",
+  "0x41030838",
+  "0x410308b8",
+  "0x40efcc24",
+  "0x40fff5f4",
+  "0x405e8600",
+  "0x41030288",
+  "0x40961600",
+  "0x40f07eb0",
+  "0x40962500",
+  "0x4102c398",
+  "0x4102c3b0",
+  "0x4102c3c8",
+  "0x4102c3e0",
+  "0x4100f4f0",
+  "0x4100f510",
+  "0x4100f530",
+  "0x4114796c",
+  "0x41147990",
+  "0x40ef9bd8",
+  "0x40db8a54",
+  "0x40dba9c4",
+  "0x41030bb0",
+  "0x41030dc0",
+  "0x4102c300",
+  "0x4102c31c",
+  "0x4102c424",
+  "0x4102c440",
+  "0x4102c458",
+  "0x4102c500",
+  "0x4102c51c",
+  "0x4102c5c4",
+  "0x4102c670",
+  "0x4102c68c",
+  "0x4100f440",
+  "0x4100f468",
+  "0x41028c70",
+  "0x4102f7a0",
+  "0x4102f5d0",
+  "0x4102fb68",
+  "0x4102fc08",
+  "0x40e7d2ac",
+  "0x406e076c",
+  "0x41027db4",
+  "0x41027f70",
+  "0x404265f4",
+  "0x41138588",
+  "0x410081a0",
+  "0x41020940",
+  "0x41021730",
+  "0x40eed5f8",
+  "0x40ef9ca0",
+  "0x40ef48ec",
+  "0x40f63694",
+  "0x410245ac",
+  "0x410301e0",
+  "0x41098dd8",
+  "0x41098dfc",
+  "0x407ac728",
+  "0x40965000",
+  "0x41030290",
+  "0x407a7c38",
+  "0x407a7c80",
+  "0x407dc260",
+  "0x407dcb00",
+  "0x407ddb40",
+  "0x407e8a94",
+  "0x407ec60c",
+  "0x407eea78",
+  "0x408e5a08",
+  "0x408e8000",
+  "0x41027d84",
+  "0x408e8028",
+  "0x41027ee0",
+  "0x408e8050",
+  "0x40dfcf54",
+  "0x408e8070",
+  "0x40dfdd04",
+  "0x408e63c0",
+  "0x408e6440",
+  "0x408e5b00",
+  "0x408e6460",
+  "0x408e5c00",
+  "0x408e5c80",
+  "0x408e7600",
+  "0x408e5b80",
+  "0x408e7640",
+  "0x408e5d00",
+  "0x408e5d80",
+  "0x408e7620",
+  "0x408e5e00",
+  "0x408e7660",
+  "0x408e5500",
+  "0x408e5520",
+  "0x405e8730",
+  "0x408e8900",
+  "0x404a4ec0",
+  "0x404a81d8",
+  "0x40453500",
+  "0x404f425c",
+  "0x404f4ff8",
+  "0x405e86fc",
+  "0x405e8650",
+  "0x40453664",
+  "0x4044f554",
+  "0x404569b8",
+  "0x404569d0",
+  "0x404f4aa4",
+  "0x404f5014",
+  "0x404a505c",
+  "0x404a506c",
+  "0x4045de10",
+  "0x4045de14",
+  "0x40496c84",
+  "0x40496c88",
+  "0x404a6ee0",
+  "0x404a6ee4",
+  "0x404a96f0",
+  "0x404a96f4",
+  "0x4045deb8",
+  "0x4045debc",
+  "0x40496d34",
+  "0x40496d38",
+  "0x4044f4b4",
+  "0x4044f4b8",
+  "0x4044f53c",
+  "0x4044f540",
+  "0x404569a4",
+  "0x404569a8",
+  "0x404a6f78",
+  "0x404a6f7c",
+  "0x404a81c4",
+  "0x404a81cc",
+  "0x404f484c",
+  "0x404f4850",
+  "0x404f499c",
+  "0x404f49a0",
+  "0x404f4a00",
+  "0x404f4a04",
+  "0x404f4a8c",
+  "0x404f4a90",
+  "0x404f5004",
+  "0x404f5008",
+  "0x409ac240",
+  "0x409a2630",
+  "0x403ac25c",
+  "0x40916000",
+  "0x4042d314",
+  "0x4042d3f8",
+  "0x4042d910",
+  "0x4042db8c",
+  "0x40330584",
+  "0x408f5000",
+  "0x4044335c",
+  "0x4044342c",
+  "0x40428af4",
+  "0x408d8000",
+  "0x409a34e0",
+  "0x403adb30",
+  "0x403adbcc",
+  "0x40e9fc6c",
+  "0x40e9ef54",
+  "0x40fd8a68",
+  "0x40fd8ea4",
+  "0x403b5828",
+  "0x40fdb278",
+  "0x404f76a4",
+  "0x40e51d4c",
+  "0x404c9d24",
+  "0x405e68f8",
+  "0x405e7fa4",
+  "0x405f3430",
+  "0x405f3440",
+  "0x410183fc",
+  "0x41018448",
+  "0x40e6d648",
+  "0x40f60c64",
+  "0x4087355c",
+  "0x40e68920",
+  "0x40cc06d8",
+  "0x40e6d678",
+  "0x40e6d6c8",
+  "0x40e67cb4",
+  "0x40f5aa70",
+  "0x405e72b4",
+  "0x409d8200",
+  "0x40e9ab00",
+  "0x4051d8d0",
+  "0x4051e2b4",
+  "0x4051e7c0",
+  "0x4051fab4",
+  "0x4051d768",
+  "0x4053e62c",
+  "0x4053e630",
+  "0x4053e638",
+  "0x4053e6d8",
+  "0x4053e6dc",
+  "0x4053e6e4",
+  "0x4053e738",
+  "0x4053e73c",
+  "0x4053e74c",
+  "0x4051e5b8",
+  "0x4051e5c0",
+  "0x4051e724",
+  "0x4051e728",
+  "0x4052130c",
+  "0x40521314",
+  "0x4051e5cc",
+  "0x4051e778",
+  "0x4051e770",
+  "0x40521360",
+  "0x40521558",
+  "0x4052155c",
+  "0x4051fa54",
+  "0x4051fa58",
+  "0x40521550",
+  "0x4051fa4c",
+  "0x405210f4",
+  "0x4051d5c4",
+  "0x4051e26c",
+  "0x4051e258",
+  "0x405211c4",
+  "0x40520198",
+  "0x40521674",
+  "0x40520208",
+  "0x40521604",
+  "0x4052160c",
+  "0x40520370",
+  "0x40520378",
+  "0x40520390",
+  "0x40e9a910",
+  "0x40e9a918",
+  "0x409daf00",
+  "0x40e9a680",
+  "0x403adc18",
+  "0x40eb41e8",
+  "0x40eb4634",
+  "0x40e9a744",
+  "0x408d77e0",
+  "0x40900000",
+  "0x4039a6c0",
+  "0x4092a900",
+  "0x40e2cd00",
+  "0x40e2ce00",
+  "0x40e2d240",
+  "0x40f64620",
+  "0x40e29d60",
+  "0x40d64f34",
+  "0x405f85d8",
+  "0x405f88f4",
+  "0x405f8908",
+  "0x40601f9c",
+  "0x40601fa0",
+  "0x40601fac",
+  "0x40601fb0",
+  "0x40601fb8",
+  "0x40934000",
+  "0x40f840f0",
+  "0x40f84150",
+  "0x40f90428",
+  "0x40576a58",
+  "0x40576a74",
+  "0x40576aa0",
+  "0x40851f14",
+  "0x40851f18",
+  "0x40851f68",
+  "0x40851f6c",
+  "0x40852020",
+  "0x40852024",
+  "0x408520f0",
+  "0x408520f4",
+  "0x40852164",
+  "0x40852168",
+  "0x40852064",
+  "0x4085206c",
+  "0x40852070",
+  "0x40851f24",
+  "0x40851f78",
+  "0x40852034",
+  "0x40852058",
+  "0x4085203c",
+  "0x40852100",
+  "0x40852154",
+  "0x40852308",
+  "0x40576038",
+  "0x4057603c",
+  "0x4057a39c",
+  "0x4057a3a0",
+  "0x4057ce48",
+  "0x4057ce50",
+  "0x40576120",
+  "0x4057a3ac",
+  "0x4057ce7c",
+  "0x405761a8",
+  "0x40576724",
+  "0x40576728",
+  "0x40576760",
+  "0x404e7844",
+  "0x404eb8f0",
+  "0x404ef290",
+  "0x404eef8c",
+  "0x404e4f58",
+  "0x4046595c",
+  "0x404eef4c",
+  "0x404eef54",
+  "0x404eef70",
+  "0x404eef78",
+  "0x4046593c",
+  "0x40465944",
+  "0x4046594c",
+  "0x40465940",
+  "0x40465948",
+  "0x40465950",
+  "0x404e7834",
+  "0x404e7838",
+  "0x404eb8e0",
+  "0x404eb8e4",
+  "0x404ef280",
+  "0x404ef284",
+  "0x404e5084",
+  "0x404e5088",
+  "0x404eef48",
+  "0x404eef50",
+  "0x404eef6c",
+  "0x404eef74",
+  "0x404e4f48",
+  "0x404e4f4c",
+  "0x404e77f8",
+  "0x404eb898",
+  "0x404ef238",
+  "0x404eefb4",
+  "0x404e4c54",
+  "0x40465934",
+  "0x404eef98",
+  "0x404eefa0",
+  "0x40465914",
+  "0x4046591c",
+  "0x40465924",
+  "0x40465918",
+  "0x40465920",
+  "0x40465928",
+  "0x404e77e8",
+  "0x404e77ec",
+  "0x404eb888",
+  "0x404eb88c",
+  "0x404ef228",
+  "0x404ef22c",
+  "0x404e5064",
+  "0x404e5068",
+  "0x404eef94",
+  "0x404eef9c",
+  "0x404e4c44",
+  "0x404e4c48",
+  "0x404e77e0",
+  "0x404eb880",
+  "0x404ef220",
+  "0x404eefdc",
+  "0x404e4f70",
+  "0x40465984",
+  "0x404eefc0",
+  "0x404eefc8",
+  "0x40465964",
+  "0x4046596c",
+  "0x40465974",
+  "0x40465968",
+  "0x40465970",
+  "0x40465978",
+  "0x404e77d0",
+  "0x404e77d4",
+  "0x404eb870",
+  "0x404eb874",
+  "0x404ef210",
+  "0x404ef214",
+  "0x404e5098",
+  "0x404e509c",
+  "0x404eefbc",
+  "0x404eefc4",
+  "0x404e4f60",
+  "0x404e4f64",
+  "0x404e782c",
+  "0x404eb8cc",
+  "0x404ef26c",
+  "0x404ef024",
+  "0x404e4fac",
+  "0x404659c8",
+  "0x404eeffc",
+  "0x404ef008",
+  "0x404659a0",
+  "0x404659ac",
+  "0x404659bc",
+  "0x40465994",
+  "0x4046599c",
+  "0x404659a8",
+  "0x404e7808",
+  "0x404e7810",
+  "0x404eb8a8",
+  "0x404eb8b0",
+  "0x404ef248",
+  "0x404ef250",
+  "0x404e50b8",
+  "0x404e50c0",
+  "0x404eeff0",
+  "0x404eeff8",
+  "0x404e4f88",
+  "0x404e4f90",
+  "0x40465990",
+  "0x40465998",
+  "0x404659a4",
+  "0x404e7804",
+  "0x404e780c",
+  "0x404eb8a4",
+  "0x404eb8ac",
+  "0x404ef244",
+  "0x404ef24c",
+  "0x404e50b4",
+  "0x404e50bc",
+  "0x404eefec",
+  "0x404eeff4",
+  "0x404e4f84",
+  "0x404e4f8c",
+  "0x4095f000",
+  "0x404e4fdc",
+  "0x404e6154",
+  "0x4057a404",
+  "0x404e518c",
+  "0x404ef0e4",
+  "0x404d7df8",
+  "0x40576118",
+  "0x4057ced8",
+  "0x40576794",
+  "0x404e786c",
+  "0x404eb918",
+  "0x404ef2b8",
+  "0x40425cfc",
+  "0x404defb4",
+  "0x406a9530",
+  "0x404659cc",
+  "0x40576800",
+  "0x40d6f1ec",
+  "0x40974000",
+  "0x40e5fe5c",
+  "0x40e63f48",
+  "0x40e55970",
+  "0x40e55d30",
+  "0x40e55b14",
+  "0x40e55b48",
+  "0x40e55b90",
+  "0x40e55bd8",
+  "0x40e55c0c",
+  "0x40e55c6c",
+  "0x40e55cc0",
+  "0x4100dcc8",
+  "0x40cde398",
+  "0x40cde3cc",
+  "0x41016b88",
+  "0x410193a0",
+  "0x4100dce8",
+  "0x40e5051c",
+  "0x40cde224",
+  "0x4100d3e4",
+  "0x4100d404",
+  "0x40e5fdb4",
+  "0x40e6401c",
+  "0x40973000",
+  "0x40827838",
+  "0x40d221ec",
+  "0x40f418b0",
+  "0x40f43750",
+  "0x4113423c",
+  "0x4113421c",
+  "0x4102eacc",
+  "0x4102f4a4",
+  "0x4102c368",
+  "0x410304b8",
+  "0x410304ac",
+  "0x41030b24",
+  "0x41030048",
+  "0x4103008c",
+  "0x40eed604",
+  "0x40ef9ca4",
+  "0x40ef5238",
+  "0x4102a734",
+  "0x40ef145c",
+  "0x40ef3dfc",
+  "0x41020944",
+  "0x41021748",
+  "0x411478ec",
+  "0x40714ef4",
+  "0x40f07ed0",
+  "0x4101934c",
+  "0x41016b1c",
+  "0x402fcc4c",
+  "0x40e41b30",
+  "0x402fd8e0",
+  "0x40cfc41c",
+  "0x40e41ea4",
+  "0x40cc6bec",
+  "0x40cc645c",
+  "0x40cfa6a4",
+  "0x40cee100",
+  "0x40cee500",
+  "0x406d1524",
+  "0x40d223c8",
+  "0x40d22dd0",
+  "0x40d22dd4",
+  "0x40cf7000",
+  "0x40cf7010",
+  "0x40944000",
+  "0x40d1f71c",
+  "0x40726de4",
+  "0x40d214f4",
+  "0x40d215ac",
+  "0x4072906c",
+  "0x40729294",
+  "0x40d219f0",
+  "0x40d21a78",
+  "0x40d21a90",
+  "0x40d2625c",
+  "0x40d21f60",
+  "0x40d21f24",
+  "0x40d21fcc",
+  "0x40cf0e2c",
+  "0x40cf102c",
+  "0x40cec3f4",
+  "0x40cec398",
+  "0x40d24e50",
+  "0x40d2588c",
+  "0x40d24a34",
+  "0x40d24b48",
+  "0x40d25648",
+  "0x40d26644",
+  "0x40d244c0",
+  "0x40d2451c",
+  "0x40d24ba0",
+  "0x40d24a10",
+  "0x40d24b24",
+  "0x40d25624",
+  "0x40d1c374",
+  "0x40d1c6f8",
+  "0x40d1b370",
+  "0x40d1c818",
+  "0x40d1b424",
+  "0x40d1b5dc",
+  "0x40d25cec",
+  "0x40d1b6d4",
+  "0x40d25e40",
+  "0x40d2561c",
+  "0x40ca59f4",
+  "0x40d1fc10",
+  "0x40d1ff4c",
+  "0x40d25d9c",
+  "0x40d2053c",
+  "0x40d22938",
+  "0x40d210d4",
+  "0x40d2113c",
+  "0x40d211c8",
+  "0x40cb50dc",
+  "0x40d25c10",
+  "0x4101095c",
+  "0x40728eac",
+  "0x40728edc",
+  "0x40d21588",
+  "0x40d21560",
+  "0x40d2156c",
+  "0x40d21efc",
+  "0x4102ea08",
+  "0x41030b8c",
+  "0x401ee540",
+  "0x40d23e30",
+  "0x409c2000",
+  "0x4057c9bc",
+  "0x40576834",
+  "0x405768b0",
+  "0x4057cd28",
+  "0x402fcc48",
+  "0x40198000",
+  "0x404264a8",
+  "0x4057cfd4",
+  "0x404d7da8",
+  "0x40576d94",
+  "0x40576e08",
+  "0x40576e84",
+  "0x40576f48",
+  "0x410e8a2c",
+  "0x410e3564",
+  "0x410e7880",
+  "0x410decd8",
+  "0x410df9b4",
+  "0x410e34cc",
+  "0x410e77e8",
+  "0x402d9fe4",
+  "0x402da23c",
+  "0x402d66c8",
+  "0x402d672c",
+  "0x402dea68",
+  "0x402deabc",
+  "0x40577744",
+  "0x40577a1c",
+  "0x40577b00",
+  "0x4057782c",
+  "0x4065ab58",
+  "0x40d8c06c",
+  "0x40d8c1b4",
+  "0x40ea94c0",
+  "0x40d0c0ac",
+  "0x40d1c8f4",
+  "0x40eed7d0",
+  "0x409b4000",
+  "0x40ef7a64",
+  "0x40ef9d48",
+  "0x40ef699c",
+  "0x40cf2708",
+  "0x40cf0f40",
+  "0x40cf10a4",
+  "0x402fe30c",
+  "0x409b4400",
+  "0x40fd9f18",
+  "0x40fd9f1c",
+  "0x40fd9f24",
+  "0x40fd9f34",
+  "0x40fd9f50",
+  "0x40fd9f58",
+  "0x40fd9f5c",
+  "0x401e8000",
+  "0x4102fdac",
+  "0x4102ea2c",
+  "0x4102ee64",
+  "0x4102ec30",
+  "0x4102ec18",
+  "0x4102ff80",
+  "0x410300b8",
+  "0x410300f0",
+  "0x410301ac",
+  "0x4106fb70",
+  "0x4106fc00",
+  "0x410707dc",
+  "0x4106f364",
+  "0x407ea1b4",
+  "0x40d26218",
+  "0x4071f6e8",
+  "0x40cfd9b8",
+  "0x40cfdcb4",
+  "0x40e4dd50",
+  "0x40cb40e0",
+  "0x40cfa6f4",
+  "0x406cde58",
+  "0x40d05998",
+  "0x40cfd188",
+  "0x40d059f0",
+  "0x40712d28",
+  "0x406cddbc",
+  "0x407ea7f8",
+  "0x407ade10",
+  "0x406d154c",
+  "0x406d1554",
+  "0x406d1a04",
+  "0x406d1a10",
+  "0x40f5c4fc",
+  "0x40cfd704",
+  "0x407ed21c",
+  "0x407ed368",
+  "0x407ed370",
+  "0x403510a4",
+  "0x403525b4",
+  "0x410a20fc",
+  "0x410a2470",
+  "0x410a21fc",
+  "0x40d21834",
+  "0x406be778",
+  "0x40869c58",
+  "0x406d14c4",
+  "0x406d14cc",
+  "0x406d14d4",
+  "0x406d1544",
+  "0x406d19f4",
+  "0x406d19f8",
+  "0x406d1a00",
+  "0x406d1a0c",
+  "0x40d2130c",
+  "0x40d21310",
+  "0x40d21398",
+  "0x40d2139c",
+  "0x406cd470",
+  "0x406cd474",
+  "0x4058d864",
+  "0x408eda00",
+  "0x408e7400",
+  "0x40338a1c",
+  "0x408e7500",
+  "0x40338aec",
+  "0x4058d768",
+  "0x4058d89c",
+  "0x40942e00",
+  "0x403e42b4",
+  "0x4058d848",
+  "0x4058d740",
+  "0x4058d74c",
+  "0x401a0000",
+  "0x409f9000",
+  "0x40918800",
+  "0x40338ee8",
+  "0x40338f6c",
+  "0x40339034",
+  "0x40339070",
+  "0x40339134",
+  "0x40339228",
+  "0x40339280",
+  "0x40339324",
+  "0x403393e8",
+  "0x4018e000",
+  "0x40d6d680",
+  "0x41147d80"
+ ]
+}

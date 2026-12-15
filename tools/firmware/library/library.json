@@ -1,162 +1,214 @@
 {
- "schema": "zf-mod-library/v1",
+ "schema": "zf-mod-library/v2",
+ "layout_sha256": "55a68ef114a99e846bb37347bad05bcf54fffec00ebe3acbc70b0a6bd5822fc9",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
- "reference_sha256": "5a0c778a4ab20bd51248271f9d94cb1b4f21cfca35e65d641e4db63e3dd64f26",
- "reference_version": "03.01.01",
+ "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
+ "reference_sha256": "06b88a050cf21cf6cbbcdf29e1903ea4e5458437eb077ffa242b4b1ca206d1ee",
+ "reference_version": "03.01.00",
  "features": [
   {
    "id": "00-platform",
-   "title": "Fenestra v2 core",
-   "records": 569,
-   "bytes": 239234,
-   "sha256": "e5fa11d447eb7740a0b4bcd72ce0ca7a9586c8735c38d3a634b25baa0e1710cd"
+   "title": "Fenestra link81 and update version checks",
+   "records": 21,
+   "bytes": 238483,
+   "sha256": "484d951af8bca5371bd475b981d7cb2e2e131c9eeab8116b984696225f094c95"
   },
   {
    "id": "01-language",
    "title": "All menu languages",
    "records": 2,
    "bytes": 9,
-   "sha256": "2b862cb286afe72ac3a809388ec95b5a4780656f616c68203759cb63aade7d01"
-  },
-  {
-   "id": "10-video-core",
-   "title": "Open gate and ProRes video core",
-   "records": 827,
-   "bytes": 30562,
-   "sha256": "39780edf7e89734ca255f806d64484299e7276e61059d973e12f8f00c28a7284"
-  },
-  {
-   "id": "11-nraw",
-   "title": "N-RAW 6K and 4K",
-   "records": 306,
-   "bytes": 39807,
-   "sha256": "b084c9bc050ab7967a09c9a53d69ee0162b2cddbaed83b4e6c8a4295d0df317f"
-  },
-  {
-   "id": "12-open-gate",
-   "title": "Open gate rows, preview, playback and badges",
-   "records": 490,
-   "bytes": 15887,
-   "sha256": "2adf14112a32b0546cfa748a11a5cc62e73e2a5e606ba086dd58a88f3cac6dff"
-  },
-  {
-   "id": "13-prores",
-   "title": "ProRes grades and RAW stop",
-   "records": 12,
-   "bytes": 187,
-   "sha256": "cbc9ece46f7456fee2d6cd4031c68f201b8d20898fa54064ae463f63b68ae38b"
-  },
-  {
-   "id": "14-video-quality",
-   "title": "Video quality and H.265 bitrate",
-   "records": 470,
-   "bytes": 7011,
-   "sha256": "e2364f4e3813bb0c0250fd6582e239f9b2ae9f1ade52a61c7ae1b1abe8c24b69"
-  },
-  {
-   "id": "15-log",
-   "title": "Log3G10 and S-Log3",
-   "records": 155,
-   "bytes": 6735,
-   "sha256": "ecad81128d5f7263298c9e2798e472ee4a03169f8e5684057e28a8186010caf6"
+   "sha256": "7db82feb1b5896bfe75df31c983b6de1dcd5cbccc99a2221616c9a03d6a8492d"
   },
   {
    "id": "16-image-area",
-   "title": "Image areas, crops and DX",
-   "records": 944,
-   "bytes": 23584,
-   "sha256": "10c3dd88b74b077ac1ba8eec9f40137ce93fc02300d0a0c419110c1036921092"
-  },
-  {
-   "id": "17-burst",
-   "title": "Burst speeds and release modes",
-   "records": 856,
-   "bytes": 49310,
-   "sha256": "903fe4fecc8e51c949843b59ad70a371ff33b8e358c7f2e3a9176fcb6b85bc5b"
-  },
-  {
-   "id": "18-hplus-fps",
-   "title": "H+ fps and RAW depth",
-   "records": 68,
-   "bytes": 2486,
-   "sha256": "ebbc4064d9fce3aac06e85e575e8352b07cafaa487cdd91c4185e66e85e86c38"
-  },
-  {
-   "id": "19-pixel-shift",
-   "title": "Pixel shift merge",
-   "records": 201,
-   "bytes": 50876,
-   "sha256": "0181660badf5b5588d05f2dd4bb52ac07f09e67fbd6d07b58caf9619dddeacd2"
-  },
-  {
-   "id": "21-desqueeze",
-   "title": "Anamorphic desqueeze",
-   "records": 147,
-   "bytes": 6165,
-   "sha256": "f9041e5eaa10c2bc92c689dce2e20e39b0d0861650bacf4200d15d95a210f779"
+   "title": "Photo image areas and Auto DX crop",
+   "records": 656,
+   "bytes": 17887,
+   "sha256": "35c5ee76f795938e3693e17fb50cc8e908428e3f65b845b599008d7df415d28f"
   },
   {
    "id": "22-battery",
-   "title": "Battery display",
-   "records": 191,
-   "bytes": 11814,
-   "sha256": "199a44a53b0952115efa15f7d1f8c2bb256a214bb8f95f2229f68405bf10645c"
+   "title": "Battery percentage",
+   "records": 19,
+   "bytes": 8234,
+   "sha256": "ef421fd7f114e3d1f72c86b7abe87ba526a4240126cae9a78c74dd16f6977412"
+  },
+  {
+   "id": "29-focal-length",
+   "title": "Live focal length",
+   "records": 6,
+   "bytes": 894,
+   "sha256": "4d241ac918db75c8a1a503aea7d59e385e976c7ac92a194fd4f548272ed7def1"
+  },
+  {
+   "id": "17-burst",
+   "title": "High-speed capture and RAW pre-capture",
+   "records": 379,
+   "bytes": 60589,
+   "sha256": "13412377d8aeaa5dde88152c622a081a8cf8c0140458bb4b0cfa93cd33b0d5fe"
+  },
+  {
+   "id": "18-hplus-fps",
+   "title": "Continuous H+ frame rate",
+   "records": 17,
+   "bytes": 3032,
+   "sha256": "851fe77f7fed5b98648bd5fd2c8be87791b5535ce5b6e3334c048b9208b05432"
+  },
+  {
+   "id": "19-pixel-shift",
+   "title": "Pixel Shift merge",
+   "records": 14,
+   "bytes": 51259,
+   "sha256": "4f6177f6d949292ce9107c4f0a54f57395fa78ce821f1fbaaede5e777b5ac1cc"
+  },
+  {
+   "id": "26-shutter-sound",
+   "title": "Custom shutter sound",
+   "records": 20,
+   "bytes": 2054,
+   "sha256": "d8661417627f4a225c95890b7bb5dde9d3d12d843ba3454785a090afa6159cd6"
+  },
+  {
+   "id": "27-sub1s-interval",
+   "title": "Subsecond intervals",
+   "records": 12,
+   "bytes": 151,
+   "sha256": "23aa15a7a4b24d65ba8b32b04d38b10c52d1c67845c3904e5a80b3e18d664c9e"
+  },
+  {
+   "id": "10-video-core",
+   "title": "Movie file types, sizes and frame rates",
+   "records": 569,
+   "bytes": 64842,
+   "sha256": "4d6fd43680e42d054703b96d5d3fb830273bf03129ff2d670b3948e9d8a6555a"
+  },
+  {
+   "id": "11-nraw",
+   "title": "N-RAW recording and playback",
+   "records": 150,
+   "bytes": 6872,
+   "sha256": "e1f95aa0944a27399478f667fa46b07615e4a384d159633bf14e2fcf8399b139"
+  },
+  {
+   "id": "12-open-gate",
+   "title": "3:2 Open Gate and DX framing",
+   "records": 69,
+   "bytes": 4933,
+   "sha256": "6b9b1768a3254872501cb3a0d5a3760b41f5b2c0a537c9491ead08a68f6fe5c6"
+  },
+  {
+   "id": "13-prores",
+   "title": "ProRes 422 and ProRes RAW",
+   "records": 67,
+   "bytes": 5140,
+   "sha256": "a1734702a6abaa34fb901c552e5049bc871b23167b15efd61ab09fe025ee2737"
+  },
+  {
+   "id": "14-video-quality",
+   "title": "N-RAW, ProRes and H.265 quality controls",
+   "records": 24,
+   "bytes": 1342,
+   "sha256": "0a70e47eae19cd0f8b8f5a276bd658f5cae33ecb20bed95c4ff8bad1a6d0c6cf"
+  },
+  {
+   "id": "15-log",
+   "title": "S-Log3 and Log3G10",
+   "records": 60,
+   "bytes": 10107,
+   "sha256": "813db9b059446ddf4a49b499213bfabf1a22f3b846a74d9cef3823a911b9e903"
+  },
+  {
+   "id": "23-log-nr",
+   "title": "High ISO noise reduction in Log",
+   "records": 2,
+   "bytes": 2,
+   "sha256": "2e1484905085a80e0803ee12e71325e0690527bcdc3d3caaca99c2e44cc43b7a"
+  },
+  {
+   "id": "21-desqueeze",
+   "title": "Anamorphic desqueeze and aspect metadata",
+   "records": 18,
+   "bytes": 1131,
+   "sha256": "54704431c84661da5f38d49f5cd95c03d603ef517a6e9e83da0da10a5b45e72f"
+  },
+  {
+   "id": "28-localization",
+   "title": "Localized labels and language fallback",
+   "records": 13,
+   "bytes": 3028,
+   "sha256": "c56607c7b33a2a6a9cf2b19a37cf505e73ed6149dea93085ebfbc40216b83eaf"
   },
   {
    "id": "30-menus",
-   "title": "Menus, My Menu, text and icons",
-   "records": 967,
-   "bytes": 70347,
-   "sha256": "28c641e8d98ddf8c46ba216d7f2f94fe248f8d12e2e337fb3ef0d1cfb45c8df0"
+   "title": "Native menus, icons and My Menu",
+   "records": 47,
+   "bytes": 9834,
+   "sha256": "51dbf4d5d9e37a779611b9a263443b554d22d387297267be478283c994579c6d"
   },
   {
    "id": "31-settings",
    "title": "Settings storage and reset",
-   "records": 20,
-   "bytes": 275,
-   "sha256": "595ec1cec2cb770d866a316c015c8eab83592d33b91b4962258cc5d7aac3ad87"
-  },
-  {
-   "id": "23-log-nr",
-   "title": "High ISO NR in Log",
-   "records": 1786,
-   "bytes": 38404,
-   "sha256": "45cb3b2d3eaa638f76843fa06b38867d8c23e08432fa0c6a0286a4e5ae55a2c9"
-  },
-  {
-   "id": "26-shutter-sound",
-   "title": "Shutter sound from card",
-   "records": 83,
-   "bytes": 2348,
-   "sha256": "8a7641fa1ec95cc9ba55b144910b0d053d625362a816d1a63ca047fe95ba6ed9"
-  },
-  {
-   "id": "27-sub1s-interval",
-   "title": "Interval timer below 1s",
-   "records": 10,
-   "bytes": 136,
-   "sha256": "6a0a85060c127bdd79d508ac15bbeab387f396829d3bb0a19dbfdbbedd5ef596"
-  },
-  {
-   "id": "28-localization",
-   "title": "Trilingual + 29-language mod texts",
-   "records": 5,
-   "bytes": 25985,
-   "sha256": "c6a80b93713ef83e8716210127ecc145c25a8a5699700557d20aa69bb36339a8"
-  },
-  {
-   "id": "29-focal-length",
-   "title": "Focal length display",
-   "records": 24,
-   "bytes": 3114,
-   "sha256": "857f7132b4d4ad9fb20f3acaf9ab52f3d2c8b39c98e6661d07157e378c727395"
+   "records": 8,
+   "bytes": 63,
+   "sha256": "4307737b506c5f8308ac0f0e5dc913efaf0ba070f7542e80c6305f7eee93874b"
   },
   {
    "id": "32-runtime",
    "title": "Shared runtime fixes",
-   "records": 503,
-   "bytes": 7403,
-   "sha256": "55fa29e58f935e66d6c84d968de58909d836258668646866f19e2519da1e0adf"
+   "records": 4,
+   "bytes": 1006,
+   "sha256": "ced5f6033eb98a9ffeb2a66f15f085defff6c999ac3c67af6b9102eef881eed7"
   }
- ]
+ ],
+ "versions": {
+  "03.01.00": {
+   "eg_sha256": "06b88a050cf21cf6cbbcdf29e1903ea4e5458437eb077ffa242b4b1ca206d1ee",
+   "package_sha256": "ba56f0535ffa67a7996f3d337580d4bf92eb3c25b58ddf2b22a1c0242b9a3f4e",
+   "fields": [
+    [
+     576,
+     "9eeca3fd8a79e4827c8798e589ddc7556a836390b8f8249d461e98fa3c247e9d"
+    ],
+    [
+     79726793,
+     "0244"
+    ]
+   ]
+  },
+  "03.01.01": {
+   "eg_sha256": "ecbb10b141d6cae30e81109b7a2dc9d65f34c021f13bb484355cc989d0a6f7de",
+   "package_sha256": "83cdf789a2242537af5c7311a033562997d634386ccdea743e4c6a976bd2efe3",
+   "fields": [
+    [
+     576,
+     "b04cb6ef2171e0c6eae5fa39068991b45a2f7721dbf70c3d335985256f88eed7"
+    ],
+    [
+     720,
+     "00000000000000000000000001000000"
+    ],
+    [
+     22515136,
+     "000000000000000000000001"
+    ],
+    [
+     78809318,
+     "000000000000000000000001"
+    ],
+    [
+     79726780,
+     "000000000000000000000001"
+    ],
+    [
+     79726793,
+     "f773"
+    ],
+    [
+     107820245,
+     "4c27"
+    ]
+   ]
+  }
+ }
 }

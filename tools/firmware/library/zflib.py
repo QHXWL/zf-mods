@@ -31,7 +31,12 @@ def apply_ops(stock, out, offset, ops):
     p = offset
     for op in ops:
         kind = op[0]
-        if kind == "c":                      # copy n bytes of the user's own firmware
+        if kind == "x":                      # same offset in a stock image or package
+            mask = bytes.fromhex(op[1])
+            n = len(mask)
+            require(p >= 0 and p + n <= len(stock), 'delta outside input')
+            out[p:p + n] = bytes(a ^ b for a, b in zip(stock[p:p + n], mask))
+        elif kind == "c":                    # copy n bytes of the user's own firmware
             src, n = op[1], op[2]
             out[p:p + n] = stock[src:src + n]
         elif kind == "l":                    # literal

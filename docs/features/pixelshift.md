@@ -1,46 +1,29 @@
-<p align="right"><b>English</b> | <a href="pixelshift.zh-CN.md">简体中文</a></p>
+# Merge Pixel Shift photographs in camera
 
-# Pixel shift merge (in-camera)
+[Feature index](<../../README.md>) · [简体中文](<pixelshift.zh-CN.md>)
 
-- **Library feature:** `19-pixel-shift` — "Pixel shift merge"
-  (`tools/firmware/library/`)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX5-r1`),
-  reference EG SHA-256 `e8479c3f…71e`
-- **Status:** Implemented in firmware (`lane 3`). Static- and QEMU-UI-verified
-  (`PT[0x61F]` opens cleanly, no `>` arrows, physical `OK` `0x2D7` triggers
-  `Scan cards` -> `No PS files`, and the engine now accepts real Zf NEF
-  lattice metadata); an end-to-end merge of a physical Zf NEF sequence on
-  camera hardware is still owed.
+Use Nikon’s **Pixel shift shooting** to capture a sequence, then use the added **Setup → Pixel shift merge** page to combine the files on the card. The merge is a separate step. You can also add it to **My Menu**.
 
-## What changed
+## Capture and merge
 
-- Merge engine `57,575 B` at `0x40900000` (SHA-256
-  `c635260d732d5a540639640003a24a08143968aeaba14317e9543e75ceeeb6b8`),
-  `ZF_H1_VERIFIED=1` (`-DZF_AF=0 -DZF_SHIFT_SIGN=1 -DZF_SHIFT_BASE0=0
-  -DZF_SHIFT_BASE1=0`).
-- **`B-HWFIX5-r1` real-Zf NEF fixes:**
-  - Removed the `% 64` lattice rejection (`group.c`); `psm_group_config()`
-    detects a constant `MN 0x0054` across frames (real Zf Pixel Shift NEFs
-    record `(0,0)`) and populates Nikon's deterministic 4/8/16/32-shot
-    lattice, or subtracts the first frame's shift when the value varies.
-  - `allocate()` falls back from Pool 0 (`7 MiB` General) to Pool 1
-    (`4 MiB` Heap) on exhaustion, covering 16/32-shot working sets.
-  - Supports the `MN 0x001D = "       "` path and emits the
-    `[APPMENU] 0x0332` live refresh: all four `PT[0x61F]` event groups use
-    `rec[14] = {0x0332, 0, 0x4090003C, 0, 0x6C6}` with `rec[15]` as the
-    `0x3DC` sentinel.
-- **`B-HWFIX4-r1` lockup & UI fixes (preserved):**
-  - `PT[0x61F]` EVGs (`0x40915000`, `0x40915200`, `0x40915400`, `0x40915600`)
-    records `5, 6, 11` (`0x2AF` RIGHT, `0x2B4` Touch Tap, `0x2D7` physical `OK`)
-    patched from `arg = 0` (`PT[0]` crash!) to `arg = 0x6C6`, keeping all 3
-    commit triggers active without pushing a subpage.
-  - All 4 rows at `0x40914000` updated from `0x00101040` to `0x00101000`
-    (no misleading `>` drill-down arrows).
-- Page lifecycle bind via `PT[0x61F]`: `vec[1]` → engine exit `0x40900038`;
-  `vec[0]` → cave veneer `0x409D8440`; `PT[0x3FF]` vector block stays 100% stock.
+1. Select **FX**, **RAW** and **Lossless compression**. Use a tripod and a stationary subject. Choose a complete set of **4, 8, 16 or 32** frames in **Photo shooting menu → Pixel shift shooting**.
+2. Wait for card activity to finish. Back up the original NEFs and leave room for a large output file. For testing, prefer a spare camera-compatible exFAT card. One emulated 16-frame merge produced a file of about 517 MB.
+3. Open **Setup → Pixel shift merge → Scan cards**. Check the number of ready groups. Choose **Merge all groups** to process every eligible group. Stay on the page to see progress.
+4. Wait for the saved count and card activity to finish. Each output goes beside the first frame of its group, with a name such as `DSC_0001_MERGED.NEFX`. Keep the originals until you have inspected the result on a computer.
 
-## "Need Lossless RAW"
+**Cancel merge** requests a stop. Leaving the page during a job also requests cancellation. Wait for the operation to finish before removing a card or turning off the camera.
 
-- When a scan finds only `PSM_UNSUPPORTED_NEF (9)` groups (HE / HE★ files) and
-  nothing mergeable, the status row shows **"Need Lossless RAW"** (`需无损压缩RAW` /
-  `需無損壓縮 RAW`). Lossless RAW input is required by design.
+| Message | What to check |
+|---|---|
+| No PS files | Check that the card contains original Zf Pixel Shift NEFs. Ordinary bursts lack the required sequence information. |
+| Need Lossless RAW | Check the compression used at capture. HE and HE★ files cannot be merged. Changing the preference after capture leaves the files unchanged. |
+| Unsupported crop | Use full-size FX images with a 6048 × 4032 active area. |
+| Incomplete grp or Duplicate frame | Check that the set contains exactly one original for each frame. Scan again after restoring missing files. |
+| Already merged | Look for the existing `.NEFX` beside the first frame. |
+| Card full/write err | Check free space and write protection. A FAT32 test volume rejected the long output filename even with space available. |
+
+## What changed during shooting
+
+During Pixel Shift capture and cleanup, [custom shutter audio](<shutter-sound.md>), [H+ speed and depth](<hplus-fps.md>) and [high-speed RAW buffering](<burst.md>) defer to Nikon’s shooting sequence. The fixes cover single sets, series, cancellation and restart.
+
+Host tests compare shooting behavior with stock firmware. A separate emulated build completed a 16-frame merge on exFAT and preserved all originals. Actual camera stability, alignment, write performance and software compatibility with the output remain unverified.

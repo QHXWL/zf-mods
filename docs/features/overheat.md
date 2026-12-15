@@ -1,36 +1,9 @@
-<p align="right"><b>English</b> | <a href="overheat.zh-CN.md">简体中文</a></p>
+# Archive · Thermal limits
 
-# `zf-overheat` — uniform 80 °C thermal limit (card module)
+[Feature index](<../../README.md>) · [简体中文](<overheat.zh-CN.md>)
 
-> **Not firmware.** `zf-overheat` is a Fenestra `.wlm` **card module**.
-> It is not baked into the 03.01.01 / 03.01.00 (`B-HWFIX5-r1`) firmware package and
-> has no `tools/firmware/library/` feature id (00–32). It does not come
-> from a firmware menu entry; it loads from the card via Fenestra.
+**Excluded from the one-command firmware build.** The optional Fenestra card module `zf-overheat` experimented with changing temperature thresholds. References to an **80 °C** option describe that archived module.
 
-- **Module file:** `FENESTRA/zf-overheat.wlm` (`id = zf-overheat`)
-- **Source:** `modules/zf-overheat/` in this repo
-- **DRAM cave:** None (`0 B` — patches only the live DRAM thermal
-  threshold table)
-- **Persistence:** `/FENESTRA/zfoh.sel`
-- **Status:** Emulator-verified & host-tested (real-camera testing
-  pending). These are module-lineage results, not 03.01.01 / 03.01.00 evidence.
+The current build keeps Nikon’s temperature thresholds and adds no **Overheat** menu. A higher recording bitrate can still increase heat and shorten recording time. Take temperature warnings seriously and allow the camera to cool before resuming use.
 
-## Modes (`Overheat 80C` menu, module menu)
-
-Never disables thermal protection: keeps Nikon's warm-body warning
-icon (`SZ >= 64.69 °C`), 30-second countdown, auto-shutdown, and the
-**70 °C EN-EL15c lithium-ion battery guard** 100% active.
-
-| Mode | Nikon Setup = `Standard` | Nikon Setup = `High` |
-|---|---|---|
-| `Off (Stock)` | Factory (`SZ 68 °C`, `MAIN 84.4 °C`, `WiFi 73.5 °C`) | Factory (`SZ 73 °C`, `MAIN 84.4 °C`, `WiFi 73.5 °C`) |
-| `High: 80C Limit` *(default)* | Factory (`SZ 68 °C`) | **80 °C ceiling** (`SZ 80.0 °C`, `MAIN 79.8 °C`, `WiFi 79.8 °C`) |
-| `All: 80C Limit` | **80 °C ceiling** (`SZ 80.0 °C`, `MAIN 79.8 °C`, `WiFi 79.8 °C`) | **80 °C ceiling** (`SZ 80.0 °C`, `MAIN 79.8 °C`, `WiFi 79.8 °C`) |
-
-## Scope
-
-- Separate from the 03.01.01 / 03.01.00 firmware package: thermal thresholds in
-  that firmware are stock unless a card module changes them at runtime.
-- Raising a thermal ceiling changes shutdown behaviour. The table
-  above is the module's documented behaviour, not a safety claim
-  for any particular card, climate, or recording mode.
+The archived module’s compatibility and thermal safety with this build have not been established. The firmware’s recording features do not require it.

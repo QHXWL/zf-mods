@@ -63,6 +63,34 @@ class Library(unittest.TestCase):
             self.assertEqual(build.resolve_version("03.01.00", state_file=state), "03.01.00")
             self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.01")
 
+    def test_development_replay_requires_tested_image(self):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            stock = root / 'stock.bi'
+            stock.write_bytes(b'fixture')
+            out = root / 'output'
+            expected = hashlib.sha256(b'tested').hexdigest()
+            owners = [str(i) for i in range(22)]
+            index = dict(release_approved=False, version='03.01.00', stock_sha256=build.zflib.STOCK_EG_SHA,
+                         reference_sha256=expected, implemented_steps=owners, resources={'pngs': 107},
+                         features=[{'id': name} for name in owners])
+            command = ['build.py', '--stock-eg', str(stock), '--development-library', str(root),
+                       '--expect-eg-sha256', expected, '--version', '03.01.00', '--out', str(out)]
+            with patch.object(sys, 'argv', command), patch.object(build, 'build_eg') as merge:
+                for change in ({'version': '03.01.01'}, {'resources': {'pngs': 92}},
+                               {'features': index['features'][:-1]}, {'reference_sha256': '0'*64}):
+                    (root / 'library.json').write_text(json.dumps({**index, **change}))
+                    with self.assertRaises(ValueError):
+                        build.main()
+                merge.assert_not_called()
+                (root / 'library.json').write_text(json.dumps(index))
+                merge.return_value = (b'unexpected', [])
+                with self.assertRaisesRegex(ValueError, 'rebuilt EG'):
+                    build.main()
+                self.assertFalse(out.exists())
+
     def test_discarded_features_absent(self):
         index = json.loads((LIB / "library.json").read_text())
         ids = {f["id"] for f in index["features"]}

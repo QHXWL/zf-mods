@@ -2,40 +2,20 @@
 
 # Anamorphic desqueeze
 
-- **Library feature:** `21-desqueeze` — "Anamorphic desqueeze"
-  (`tools/firmware/library/`)
-- **Firmware:** 03.01.01 / 03.01.00 alternating (`B-HWFIX5-r1`),
-  reference EG SHA-256 `e8479c3f…71e`
-- **Status:** Desqueeze fixes implemented in firmware (lane 6 F2:
-  21-A/21-B/21-C). Static-verified; EVF/LCD/HDMI on a real camera
-  are still owed.
+**Video recording menu → Anamorphic desqueeze** now shows the selected ratio on the main menu, beside the setting name. You can check lens squeeze and video quality without opening either picker.
 
-## Firmware fixes in 03.01.01 / 03.01.00
+1. Switch to video and stop recording.
+2. Match the setting to the squeeze factor marked on your lens. Choose **Off**, **1.25x**, **1.30x**, **1.33x**, **1.50x**, **1.60x**, **1.80x** or **2.00x**. The 1.33x setting uses exactly 133/100.
+3. Press **OK** and check the value on the Video recording menu. Return to **Off** for a spherical lens. Recheck this setting if you used an earlier seven-choice build.
 
-- **Coprime SAR pairs (21-A):** EXTENDED_SAR numerator map
-  {125→5, 130→13, 133→133, 150→3, 160→8, 180→9, 200→2} and
-  denominator map {5→4, 13→10, 133→100, 3→2, 8→5, 9→5, 2→1}
-  at `0x409B4C80/88`, reading the shared stock table at
-  `0x409B5000` (shared table itself not patched; ProRes `pasp`
-  still uses `dq_num/100`).
-- **Navigator guard (21-B):** `dq_nav_rect_hook` at `0x409B4870`
-  now checks `[0x0A03E5C3F8]==1` (movie) before applying the
-  desqueeze rect; otherwise returns stock `w0=0` with the rect
-  untouched.
-- **Star/plain pairs and LV guards (21-C area):** 14-A guards and
-  LV star/plain pairs landed with the same lane; one star hook
-  (`0x40425DC4`) was skipped as a stale VA.
-- Typo fix: `'Q'→'q'` at `0x409B617E` (corrected VA; `0x409B6180`
-  in the dossier is the following `'u'`).
+## Preview and editing
 
-## Module distinction
+The LCD and EVF preview adjusts the image height to restore proportions in 16:9 and [3:2 Open Gate](<opengate-dx.md>). The recorded pixel dimensions stay the same. For example, a 3:2 frame with a 1.60x lens displays at 2.40:1 after correction.
 
-- The standalone `zf-anamorphic.wlm` card module still exists under
-  `modules/zf-anamorphic/` (Fenestra menu, `/FENESTRA/zfdq.sel`,
-  `ZfVidHub` ordering). That is a **separate module lineage**, not
-  the firmware path above.
-- Do not assume module menu/persistence claims transfer to the
-  03.01.01 / 03.01.00 firmware, and do not load two desqueeze
-  implementations together without a hardware check.
+The same control sets the video track display width, ProRes pixel spacing and H.265 sample aspect ratio where applicable. Check a short clip in your editor before applying a manual stretch. If the editor already displays the correct proportions, applying the factor again will make the image too wide.
 
-<p align="center"><img src="../images/anamorphic-plugin-menu.png" width="460" alt="Anamorphic module menu (module lineage, not firmware)"></p>
+**Limits**
+
+- Focus points, touch targets and the navigation overlay retain their original coordinates and may appear offset.
+- HDMI and in-camera playback desqueeze are unverified. Check [N-RAW](<nraw.md>) originals and proxies separately because they have no dedicated anamorphic tags in this build.
+- Host tests covered all eight choices alongside all four N-RAW grades. Actual screen alignment, settings after a power cycle and editor behavior still need camera tests. Keep any separate card-based desqueeze module disabled.

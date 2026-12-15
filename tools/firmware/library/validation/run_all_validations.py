@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Master Standalone Validation Suite Runner for Nikon Zf (C 3.01) Firmware Builds.
 
-Runs all 4 independent validation modules:
+V2 checks ownership, the package seal when supplied, compiled layout, linked menus,
+artwork, capture state, control flow and stack frames. Requires Capstone 5 for V2.
+
+Earlier v1 libraries use the original four modules:
   1. validate_byte_accounting   -- single-writer bijection, commutation, CRC, .wlm safety, package seal
   2. validate_code_and_pointers -- per-row prologue/veneer/movk/jump-table target audit
   3. validate_menus_and_icons   -- 1,744 PT slots, 0x3DC EVG walk, stock CSM parity, custom PNG wbits<=11
@@ -52,6 +55,16 @@ def main():
         ("4. EXPEED 7 Crop ISP, H+ RawAdBits, Battery HUD & Focal Length",
          lambda: validate_isp_and_subsystems.validate(stock, cand)),
     ]
+
+    # V1 allocated mutable widgets and code at different addresses. Use the
+    # source compiler's code/data boundaries and linked bindings for V2.
+    import json
+    library = a.library or HERE.parent
+    if json.loads((library / 'library.json').read_bytes()).get('schema') == 'zf-mod-library/v2':
+        import validate_release
+        a.library = library
+        suites = [suites[0], ('2. Release layout and linked behavior',
+                              lambda: validate_release.validate(stock, cand, library, deep=True))]
 
     total_pass, total_fail = 0, 0
     for title, fn in suites:
