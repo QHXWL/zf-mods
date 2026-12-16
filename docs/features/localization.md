@@ -2,7 +2,7 @@
 
 # Languages & localization
 
-Status: 🟢 All 29 languages shown in the emulator (QEMU), with the characters the camera can show checked for all 29 languages. Never tested on a real camera in v0.2.0.
+Status: 🟢 All 29 languages shown in the earlier emulator (QEMU), with glyph coverage checked statically for all 29 languages; v0.3.0 passed static/host replay. Never tested on a real camera.
 
 ## What it does
 
@@ -33,4 +33,4 @@ Every added label and message is checked character by character against the char
 - How the translated text wraps or is cut off on the rear screen and in the viewfinder.
 - Whether the language choice stays after power cycles on real hardware.
 
-See [known limits](../known-limits.md) for the full v0.2.0 list.
+See [known limits](../known-limits.md) for the full v0.3.0 list.

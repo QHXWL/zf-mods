@@ -7,7 +7,7 @@ Verifies hardware-level invariants across:
      5 DIST_* scale tables, LV_AREA_ENUM, LV_SOURCE #0x155, & 7-class LUT.
   2. H+ 5-option RawAdBits (opt 0 -> 14-bit, opt 1..4 -> 12-bit) & Caller-1 safe pacing.
   3. Battery percentage default-ON (0=ON) polarity & all 4 APPLV redraw epilogue hooks.
-  4. Minimal always-on Focal length display hook at 0x41042A24 (+ Non-CPU 0x4044342C).
+  4. Stock lens packet, isolated photo focal widget and stock W/T transfer.
 """
 import argparse
 import struct
@@ -38,17 +38,10 @@ def is_b_or_bl(word):
     return (word >> 26) in (0b000101, 0b100101)
 
 
-def validate(stock, cand):
+def photo_crop_errors(cand):
+    """Check shared ISP constraints independently of legacy release hooks."""
     errors = []
-    checks = []
-
-    def check(cond, msg):
-        if cond:
-            checks.append(msg)
-        else:
-            errors.append(msg)
-
-    # 1. All 8 photo crop slots {0, 1, 2, 3, 4, 5, 6, 8}
+    # All 8 photo crop slots {0, 1, 2, 3, 4, 5, 6, 8}
     photo_slots = (0, 1, 2, 3, 4, 5, 6, 8)
     dist_tables = (0x0A02AE9428, 0x0A02AEF1D0, 0x0A02AEF1E2, 0x0A02AEF1F4, 0x0A02AEF206)
     valid_enums = {1, 2, 4, 7, 8}
@@ -84,18 +77,30 @@ def validate(stock, cand):
         if sl >= 1 and u32(cand, 0x43DBEA30 + 4 * (sl - 1)) not in valid_enums:
             errors.append(f"slot {sl} LV_AREA_ENUM={u32(cand, 0x43DBEA30 + 4 * (sl - 1))} invalid")
 
-    check(not any("slot " in e for e in errors),
+    return errors
+
+
+def validate(stock, cand):
+    errors = photo_crop_errors(cand)
+    checks = []
+
+    def check(cond, msg):
+        if cond:
+            checks.append(msg)
+        else:
+            errors.append(msg)
+
+    check(not errors,
           "all 8 photo crop slots {0,1,2,3,4,5,6,8} pass BADCF0, ISP_K0/K1 Record-3, SAPP, DIST_*, & LV_AREA_ENUM")
     check(u32(cand, 0x410301E0) == 0x52802AAA and u32(cand, 0x41098DFC) == 0xF1001D1F
           and all(is_b_or_bl(u32(cand, va)) for va in (0x408E8010, 0x41027DB4, 0x408E8038, 0x41027F70)),
           "wide crops (2.39:1 & 65:24) LV_SOURCE #0x155, 7-class LUT, & 4 Bayer stats DMA hooks verified")
 
-    # 2. H+ 5-option RawAdBits & Caller-1 safe pacing (sub x13, x8, x9 = 0xCB09010D)
-    check(u32(cand, 0x4019C2AC) == 0x7100097F and u32(cand, 0x4019C2C0) == 0x5100058C
-          and u32(cand, 0x4019C2C4) == 0x71000D9F,
-          "RawAdBits 0x4019C2AC..C4: Option 0 stays 14-bit RAW, Options 1..4 -> 12-bit RAW")
-    check(u32(cand, 0x408D7D00) == 0xCB09010D and u32(cand, 0x408D7D44) == 71,
-          "H+ pacing 0x408D7D00 checks x8-x9==8 (immune to Caller 1 w0=0x200 clobber) with {71,66,62,58} ms")
+    # 2. H+ effective depth, recall block, flicker restriction and 040A normalization
+    check(all(is_b_or_bl(u32(cand, va)) for va in
+              (0x40E9A680, 0x403ADC18, 0x40EB41E8, 0x40EB4634, 0x40F07958))
+          and u32(cand, 0x40E9A744) == 0xB9406BF5,
+          "H+ effective-depth, flicker-restriction and normalized-RawAdBits hooks active with shared second depth lookup")
 
     # 3. Battery percentage HUD: all 4 APPLV redraw epilogue hooks + no prologue hooks + MyMenu child 0x5B01 removed
     epilogues = (0x4042D314, 0x4042D3F8, 0x4042D910, 0x4042DB8C)
@@ -112,10 +117,11 @@ def validate(stock, cand):
           f"MyMenu cat[4] (Setup) count={cat4_cnt} entry[53]={[hex(x) for x in entry53]} "
           "(Focal length display 0x5B02 -> 0x5B03 enrolled, legacy 0x5B01 absent)")
 
-    # 4. Focal length display Setup toggle (default ON: 0=ON @ 0x0A03E4E120) + 0x41042A24 packet hook
-    check(is_b_or_bl(u32(cand, 0x41042A24)) and u32(cand, 0x41042A24) != u32(stock, 0x41042A24)
-          and u32(cand, 0x40428A64) == u32(stock, 0x40428A64),
-          "Focal length display hooks focal-packet sender 0x41042A24 (gated on 0x0A03E4E120==0 default ON) & leaves 0x40428A64 stock")
+    # 4. Keep the shared PZ packet and W/T bar native. Only widget 0x3B is extended.
+    check(all(u32(cand, va) == u32(stock, va) for va in (0x41042A24, 0x40432AA0, 0x40443E98))
+          and all(u32(cand, va) == 0x14000000 | ((target - va) // 4) for va, target in
+                  ((0x4044335C, 0x408F5000), (0x4044342C, 0x408F5070), (0x40428AF4, 0x408F5178))),
+          "Focal display extends widget 0x3B only and preserves the stock PZ packet")
 
     # 5. B-HWFIX5-r1 Hardware Fixes: Photo 4:3 LV_SOURCE[5], EVF 8-tile PANEL8_VA, H+ Deflicker, C20/C25 & C15-30 RAW, Open Gate
     lv_src5 = struct.unpack_from("<4H", cand, off(0x408E5A78))
@@ -128,8 +134,9 @@ def validate(stock, cand):
     check(is_b_or_bl(u32(cand, 0x405E72B4)) and u64(cand, 0x0A028EA920) == 0x405E7FF8,
           "C20/C25 Photo Menu summary logo hook (0x405E72B4) & C15-C30 RAW/quality/size unlock (0x0A028EA920) active")
     lv_6k30_pair = struct.unpack_from("<2H", cand, off(0x42A072B4))
-    check(lv_6k30_pair == (0x731E, 0x731F) and u32(cand, 0x0A0288D6E0) == 9,
-          f"6K30 16:9 N-RAW LV HUD pair={tuple(hex(x) for x in lv_6k30_pair)} ([6.0K|P* 30]) & ft=5 ProRes RAW i-Menu count=9")
+    stock_pair = struct.unpack_from("<2H", stock, off(0x42A072B4))
+    check(lv_6k30_pair == stock_pair and u32(cand, 0x0A0288D6E0) == u32(stock, 0x0A0288D6E0),
+          f"6K30 16:9 N-RAW LV HUD pair={tuple(hex(x) for x in lv_6k30_pair)} & ft=5 i-Menu count remain stock")
 
     return checks, errors
 

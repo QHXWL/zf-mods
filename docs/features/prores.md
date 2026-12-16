@@ -2,7 +2,7 @@
 
 # ProRes 422 grades
 
-Status: 🟡 Menus, grade scaling, container headers and stop/drain logic verified in host suites; emulator cannot record ProRes. Never run on a real camera in v0.2.0.
+Status: 🟡 Menus, grade scaling, container headers and stop/drain logic verified in host suites; emulator cannot record ProRes; v0.3.0 passed static/host replay. Never run on a real camera.
 
 ## What it does
 

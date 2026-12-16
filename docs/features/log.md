@@ -2,7 +2,7 @@
 
 # Log curves, colour spaces, and High ISO NR in Log
 
-Status: 🟢 Tone mode page, badges, metadata, and Log High ISO NR unlock checked in computer tests. Never run on a real Nikon Zf in v0.2.0.
+Status: 🟢 Tone mode page, badges, metadata and Log High ISO NR unlock checked in host tests; v0.3.0 passed static/host replay. Never run on a real Nikon Zf.
 
 ## What it does
 

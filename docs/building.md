@@ -3,7 +3,7 @@
 # Building the update
 
 > [!CAUTION]
-> **v0.2.0 has not been admitted, installed or tested on a real Nikon Zf.**
+> **v0.3.0 has not been admitted, installed or tested on a real Nikon Zf.**
 > A firmware update that fails early in startup can disable a camera with no known recovery path outside Nikon service. This page explains how to build and verify the update file offline. Keep backups of your original Nikon download and memory card contents.
 
 `merge.py` is an offline command-line tool that runs on your computer. It reads your unmodified copy of Nikon's official Zf C 3.01 update file (`Z_f_0301.bin`), applies the 22 stock-relative feature files from `tools/firmware/library/`, verifies the result and writes a new update file into a fresh folder. Nothing is downloaded and nothing is sent anywhere.
@@ -35,8 +35,8 @@ python3 merge.py /path/to/Z_f_0301.bin --version 03.01.01 --out build/03.01.01
 When the build succeeds, `merge.py` prints four lines and writes two files into the output folder:
 
 ```text
-Nikon Zf C3.01 | v0.2.0 | 03.01.01 | 22 features
-SHA-256 83cdf789a2242537af5c7311a033562997d634386ccdea743e4c6a976bd2efe3
+Nikon Zf C3.01 | v0.3.0 | 03.01.01 | 22 features
+SHA-256 05fe1f7cbee1624e500227858253c88be419893f1266f3a2d1795baa7ffe5026
 Verified build/03.01.01/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 ```
@@ -80,8 +80,8 @@ The same unmodified stock file always produces the exact same output bytes on an
 | File | SHA-256 |
 | --- | --- |
 | Stock `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.01/Z_f_0301.bin` | `83cdf789a2242537af5c7311a033562997d634386ccdea743e4c6a976bd2efe3` |
-| `build/03.01.00/Z_f_0301.bin` | `ba56f0535ffa67a7996f3d337580d4bf92eb3c25b58ddf2b22a1c0242b9a3f4e` |
+| `build/03.01.01/Z_f_0301.bin` | `05fe1f7cbee1624e500227858253c88be419893f1266f3a2d1795baa7ffe5026` |
+| `build/03.01.00/Z_f_0301.bin` | `93039afa485bad01de17f2032f8c94906335e6af893aee85ef150ce569886bcb` |
 
 To verify a single file yourself:
 
@@ -106,7 +106,7 @@ ZF_STOCK_PACKAGE=/path/to/Z_f_0301.bin python3 -B tools/firmware/library/tests/t
 
 If a camera is running the `03.01.01` build, Nikon's unmodified `Z_f_0301.bin` (`03.01.00`) has a different version number and is designed to be accepted through Nikon's normal **Setup → Firmware version** menu. If a camera is running the `03.01.00` build, alternate to `03.01.01` first, then install stock `03.01.00`.
 
-Returning to stock has **not** been tested on a physical Zf running v0.2.0.
+Returning to stock has **not** been tested on a physical Zf running v0.3.0.
 
 ## Troubleshooting
 

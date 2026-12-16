@@ -2,7 +2,7 @@
 
 # ProRes RAW
 
-Status: 🟡 All 12 menu selections swept in QEMU; sensor tables and sealed-drain stop verified in host suites. Never run on a real camera in v0.2.0.
+Status: 🟡 All 12 menu selections swept in earlier QEMU; sensor tables and sealed-drain stop verified in host suites; v0.3.0 passed static/host replay. Never run on a real camera.
 
 ## What it does
 

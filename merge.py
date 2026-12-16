@@ -13,8 +13,8 @@ sys.path.insert(0, str(LIB))
 import package
 import zflib
 
-RELEASE = 'v0.2.0'
-INDEX_SHA256 = 'a0ff4bbf13af08ac70e639ead27231cade59ce6322813f45dede49b55ba39ffc'
+RELEASE = 'v0.3.0'
+INDEX_SHA256 = '641c4903cd52b5ab63aa1eb714338e1924116fe71dc5f11d630985d1a948ff00'
 VERSIONS = ('03.01.01', '03.01.00')
 FILENAME = 'Z_f_0301.bin'
 EG_START = package.BODY_OFFSET + package.EG_AT

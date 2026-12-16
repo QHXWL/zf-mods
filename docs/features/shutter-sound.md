@@ -2,7 +2,7 @@
 
 # Custom shutter sound
 
-Status: 🟡 Static checks and host tests of the sound timings, including keeping Pixel Shift separate, have passed. Sound from the real speaker is not verified in v0.2.0.
+Status: 🟡 Static checks and host tests of the sound timings, including keeping Pixel Shift separate, have passed on v0.3.0. Sound from the real speaker is not verified.
 
 ## What it does
 
@@ -37,4 +37,4 @@ Your choice is saved with your other settings when you turn the camera off norma
 - The sound after Pixel Shift finishes normally, and after it is cancelled.
 - Whether loading again after a card swap works on real hardware.
 
-See [known limits](../known-limits.md) for the full v0.2.0 list.
+See [known limits](../known-limits.md) for the full v0.3.0 list.

@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.3.0 · December 15, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+### Offline stock-only merger
+
+- Refreshed [merge.py](merge.py) and the 22 stock-relative feature files from a fresh source rebuild of both targets. The same single command still builds from Nikon's unmodified Zf C 3.01 package with only Python 3.9+ and the standard library: `python3 merge.py Z_f_0301.bin`.
+- Both targets carry the same 22 feature groups (2,204 stock-relative records, 502,128 changed bytes before version strings and CRCs). Default target `03.01.01`; `--version 03.01.00` alternates for a camera already on `03.01.01`.
+- Verifies exact input size/SHA-256, pinned index/feature hashes, non-overlapping extents, exact output SHA-256 and disk readback, and refuses an existing output directory.
+
+### Stills, crops and burst fixes
+
+- **Retain full RAW image when cropped** (Photo-only toggle, default Off): keeps the full FX RAW plane (6064×4040), writes standard full-FX Nikon tags plus XMP `crs:`/`zfraw:SelectedArea`/`zfraw:CropRect` selected-crop metadata, and leaves JPEG/HEIF, Live View, AF, previews and thumbnails cropped.
+- **Image area/Auto DX fixes:** private 4:3 single/multi AF grids and photo-gated class mapping, Auto DX redraw-only guard, readout-8 sizing, custom CropHiSpeed code 11 policy, and width/origin/RAWOUT handling. Cross-mode playback/EXIF/PTP remains live-mode-keyed and is documented as an open limit.
+- **C15/C30 fixes:** versioned Recall release rows, refreshed C25 artwork/captions, submit-time L/M/S class snapshots, DCF cleanup, corrected Nikon MakerNote TIFF+8 placement, Policy B NEF/XMP metadata for all eight crop areas, SDR crop selection with f16 present, guarded single-queue RAW decoder ownership, honest HE★ fallback without overwriting saved Lossless, and **stock d3 pre-release times only** (Off / 0.3 / 0.5 / 1.0 s).
+- **Continuous H+ hardening:** tagged setting `0x06001E36` (Standard `0`, custom `0x00100000+0..3`), legacy untagged values treated as Standard, recalled custom H+ blocked, interrupt-masked atomic pacing updates, temporary photo flicker suspension, dirty saved `RawAdBits=0` normalized to safe 14-bit effective depth (including Pixel Shift), and the 14-bit physical floor (~85.6 ms + Tv) documented.
+- **Pixel Shift fixes:** guarded shutter-sound stop hooks at Pixel Shift set end/cancel/mode-off and one-shot re-arm, zero-shift lattice synthesis from real Zf NEF evidence with constant-nonzero-base refusal (`PSM_BAD_LATTICE`), repeated-merge refusal, merge-owned inactivity keep-alive, and capture-time feature deferral.
+- **Settings and intervals:** new full-RAW DSID registration reaches the exact 26-key reset frame limit (16 bytes before saved LR); sub-second interval summary/persistence fixes; battery/focal/shutter-sound/localization behavior carried forward.
+
+### Video and modules
+
+- Retained the six-format movie catalogue (82 frame-size/frame-rate rows), N-RAW four quality tiers, 3:2 Open Gate and DX framing, four ProRes 422 grades, ProRes RAW Standard/HQ, five H.265 bitrate tiers, S-Log3/Log3G10 per-format Tone mode selection with Log High ISO NR, and panel/display-aspect anamorphic desqueeze.
+- Separate Fenestra card modules (`zf-topscreen`, `zf-focus-spoof`, `zf-overheat`) remain outside the integrated firmware build; the integrated firmware includes the Fenestra `link81` runtime.
+
+### Documentation and validation
+
+- Rewrote the bilingual user guides, feature pages, known limits, build guide and feature overview for v0.3.0, including exact screen paths, persisted settings, evidence boundaries and physical test checklists.
+- Fresh `03.01.00` and `03.01.01` source builds passed stock-trace replay, static/host A64 and Unicorn suites, and byte-exact package verification. Targeted feature verifiers and causal regression checks passed on the fresh full build.
+- **No v0.3.0 build has been QEMU-booted or tested on a physical Nikon Zf.** QEMU screenshots and menu results in the guides are historical v0.2.0-lineage evidence; physical camera and external-editor validation remain open. See [Known limits](docs/known-limits.md).
+
 ## v0.2.0 · December 15, 2026
 
 [English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)

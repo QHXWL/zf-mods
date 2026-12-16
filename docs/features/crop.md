@@ -2,7 +2,7 @@
 
 # Image areas and Auto DX crop
 
-Status: 🟢 Eight-area picker, display framing, artwork, and Auto DX switches checked in computer tests. Never run on a real Nikon Zf in v0.2.0.
+Status: 🟢 Eight-area picker, display framing, artwork, Auto DX switches, slot-5 AF and full-RAW retention checked in host/Unicorn tests and earlier emulator lineage; v0.3.0 passed static/host/Unicorn replay. Never run on a real Nikon Zf.
 
 ## What it does
 
@@ -33,22 +33,43 @@ The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for
 
 **4:3 is photo-only.** In Movie mode, the camera falls back cleanly to Nikon's stock Movie DX area.
 
+**4:3 autofocus (slot 5).** Photo 4:3 now uses private full-height AF grids, leaving Nikon's stock AF tables and Movie-DX slot 5 untouched:
+
+- `AF_SINGLE_0`: all nine sets have a private 4:3 record. Set 0 (single-point) is calibrated at 33 × 23 cells (846..5202 × 367..3665); sets 2/3/4/7 keep 19 × 13, 19 × 13, 17 × 11 and 19 × 13; shared sets 1/5/6 are trimmed from the FX records to full-height 19 × 13, 17 × 11 and 13 × 9 across x 528..5520 (set 5's exact symmetric trim is 529..5520, matching Nikon's trimming of the stock 1:1 column); set 8 mirrors set 7 at 19 × 13 because its stock 16:9 row is Nikon's set-7 cut to 3400.
+- `AF_MULTI_0` (primary 77-set custom wide-area bank): 70 of 77 sets have a private 4:3 record with maximum 19 × 13; the trim rule reproduces the native stock 1:1 column 77/77 exactly before it is applied to 4:3.
+- `LIT_AF_MAP[slot 5]` and `AF_GUI_MAP_RW[slot 5]` stay `5` for Movie-DX and resolve to class `0` only in Photo mode at all three real readers. Class `0` is the same full-height class used for APS-H, and maps to `AF_GUI_IDX` 0. Nikon has no stock 4:3 AF GUI class/template, so GUI point masks still use the stock full-frame class-0 pattern.
+- The alternate “fine” AF tables (0x0A02B6C24C / 0x0A02B716F4) still contain stock Movie-DX slot-5 rows and are not photo-gated. Their use in Photo 4:3 is not established.
+
+**Cross-mode playback is still keyed on the live camera mode.** Every slot-5 photo gate (capture/display getters, playback class, playback preview sizes, PTP dimensions, EXIF factor, EVF) checks the live mode word `[0x0A03E5C3F8] == 0`, not the stored file's capture mode. Consequently a 4:3 still reviewed while the camera is in Movie mode is handled as Movie-DX (16:9 preview/class geometry), and a Movie-DX clip reviewed in Photo mode is handled as 4:3. The blocker is concrete: the six PB_CLASS readers (`0x407DC260`, `0x407DCB00`, `0x407DDB40`, `0x407E8A94`, `0x407EC60C`, `0x407EEA78`) and the playback preview dispatch (`0x407E38E8`..`0x407E3B48`) receive the shared area slot 5 from record field `[record+0x26c]` plus a preview size/aspect class, and no statically verified file-kind/capture-mode field exists in that record (fields such as `+0x12d` are documented for unrelated purposes); guessing an unverified field could corrupt playback. PTP dimensions (`0x407F6D74` reads the live area through `0x40827040`) and the EXIF factor writer (`0x406E076C`) are live capture/device-property paths, while shared display getters (for example `0x4102C40C`, called by preview code at `0x407E3888` with only a slot argument) are used by both capture and playback. A safe fix therefore needs a traced file-kind/playback metadata source or separate playback call sites. This remains unresolved; `f16_test.py` records the current live-mode vectors.
+
+**CropHiSpeed metadata policy.** MakerNote `0x001B` (`CropHiSpeed`) for the four custom areas (slots 2, 3, 5, 6) now selects the standard FX Uncropped code `11` leaf instead of reusing misleading Nikon codes `3` (5:4 Crop), `4` (3:2 Crop 1.2×), `7` (unknown) or `13` (2.8× Movie Crop). Stock slots 0/1/4/8 and stock slot 7 keep codes `11/2/6/17/20`. The window/origin fields are unchanged, so ExifTool displays for example `FX Uncropped (6064x4040 cropped to 5392x4040 at pixel 336,0)`. A later full-RAW/NEF metadata policy may need to revisit this code choice.
+
 **Auto DX crop** defaults to On, which is Nikon's stock behaviour. Turning it Off stops the camera forcing DX when a DX lens is mounted, and the change is passed through Nikon's normal lens-change handling straight away.
 
-A DX lens may leave dark corners outside its image circle. Check the whole frame at both ends of the zoom range before relying on a larger area.
+**Retain full RAW image when cropped (Photo-only toggle, default Off).** A fourth row sits directly below Auto DX crop in **Photo shooting menu → Image area**; it does not appear in Movie Image area. When On, normal still RAW recording keeps the full FX sensor plane (RAW SubIFD 6064×4040) while JPEG/HEIF, live view, AF, previews and playback thumbnails stay cropped to the selected area. Standard Nikon tags describe the full FX active plane (`CropHiSpeed = (11,6064,4040,6064,4040,0,0)`, `CropArea = (8,4,6048,4032)`), and the selected crop is carried in non-authoritative XMP metadata inside IFD0 tag `0x02BC`: an Adobe `crs:` description (`HasCrop=True`, crop bounds normalized to 6048×4032) plus a `zfraw:SelectedArea` / `zfraw:CropRect` extension. The setting is stored as DSID `0x06001E7A` (default 0 = Off), is Photo-only, is a no-op for FX, and is bypassed for Pixel Shift and special raw paths. The RAW data getters (`PTR_RAW`/`PTR_WINDOW`/origin/crop border/`RAWOUT`) are overridden only for the RAW capture/NEF-strip callers; `T1`, JPEG/HEIF sizing, dev-crop and ISP/AF tables remain cropped. Full-frame RAW buffers and DCF estimates therefore grow to FX sizes. Editor compatibility is unverified: ACR relies on the Zf default-crop normalization assumption, NX Studio/LibRaw/darktable are untested, and camera playback shows the cropped embedded preview. The XMP crop is read from the effective area at NEF serialization; changing the image area between capture and save is an untested edge.
+
+**C15/C30 crop selection.** In SDR C15/C30, the image-area rule group and effective-area clamp are now opened for the selected area (custom slots 2/3/5/6 require the f16 crop tables to be present; a standalone `--only 17` build falls back safely for those custom slots). HLG keeps Nikon's stock clamp. The HSFC LV source reader's readout-8 mode uses derived half-height dimensions for non-FX areas and remains unverified on hardware. C15/C30 NEFs use Policy B metadata for all eight areas (full FX standard tags plus XMP selected crop); invalid areas fail closed. TDEC/ISP, buffers and actual 15/20/25/30 fps cadence still need physical validation.
 
 ## Tested so far
 
-Computer tests checked:
+Host/Unicorn tests checked:
 
 - The file sizes for all 8 areas, and their menu, Live View, and playback icons.
 - 87 framing checks covering the areas, their display scaling, and their on-screen guides.
 - All 8 Auto DX crop switches, including turning the setting back from Off to On.
+- The 12-byte `PTR_WINDOW` row and its zero third word, readout-mode-8 LCD sizes, isotropic K0/K1 scale words with centered offsets, and the Auto DX `0x2D7` redraw-only guard.
+- Every slot-5 AF grid: all 9 private single-set 4:3 records, all 77 private multi-set 4:3 records (70 populated, max 19 × 13), and simulated photo-vs-movie dispatch through the patched single/multi gates and the three AF class readers.
+- Retain-full-RAW toggle row/handlers/wrapper/localization/grey rules and DSID `0x06001E7A` reset registration; 309 Unicorn checks cover all areas, gates, caller chains, geometry, RAWOUT/T1, CropHiSpeed/CropArea/C7D5 CRC, XMP XML and off-state preservation.
+- CropHiSpeed policy with synthetic NEF MakerNotes read back by ExifTool for stock and custom areas, plus policy-B full-FX tags and selected-crop XMP round-trips.
+- Current live-mode vectors for cross-mode playback/EXIF/PTP (documenting the unresolved file-mode issue above).
 
 ## Still unknown
 
 - No NEF or JPEG files have yet been captured from the new areas on this build.
-- Movie-mode behaviour of APS-H, 2.39:1, and 65:24 is unverified.
-- Real LCD and EVF framing, playback rendering, thumbnails, and EXIF tags still need a physical Zf.
+- Movie-mode behaviour of APS-H, 2.39:1, and 65:24 is unverified; the alternate “fine” AF banks for Photo 4:3 remain stock and unverified.
+- Real LCD and EVF framing, playback rendering, thumbnails, AF coverage/corner brackets/point illumination, and EXIF tags still need a physical Zf.
+- Cross-mode playback (a 4:3 still reviewed in Movie mode or a Movie-DX clip reviewed in Photo mode) remains live-mode-keyed and unresolved; file metadata/playback tracing is needed before changing it.
+- CropHiSpeed custom-area code `11` is a deliberate policy, not a Nikon-defined 4:3/2.39:1/65:24 label; editor behaviour (NX Studio, Lightroom/ACR, C1) with these files is untested.
+- Full-frame RAW-open policy B (`crs:` XMP + `zfraw:` custom metadata, full-FX standard tags) is tested with synthetic NEF/XML/ExifTool checks only; ACR's default-crop normalization on Zf, NX Studio/LibRaw/darktable, Apple CIRAWFilter behavior, camera playback of full-frame RAW with cropped previews, DX-lens corners/calibration metadata, and buffer/burst/H+ write-time impact remain hardware/editor validation items. The Photo-only toggle currently has no optional help TID (0x60C4 unused), and its reset list reaches the exact `f31` frame limit of 26 keys with 16 bytes before saved LR.
 
 See also [known limits](../known-limits.md).

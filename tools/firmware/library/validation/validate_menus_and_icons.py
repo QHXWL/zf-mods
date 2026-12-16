@@ -149,7 +149,52 @@ def verify_png_wbits(png_bytes, label, errors, max_cinfo=3, allow_blank=False, r
     return True
 
 
-def validate(stock, cand):
+def validate_stock_series(stock, cand, trace, check):
+    """Pure-stock compositor layout. The older merged image uses a different ABI."""
+    if __package__:
+        from . import check_badge_art, check_catalogue, check_resources, verify_stock_trace
+    else:
+        import check_badge_art, check_catalogue, check_resources, verify_stock_trace
+    verify_stock_trace.verify(stock, cand, trace)
+    check({'10-video-core', '15-log', '16-image-area', '17-burst', '18-hplus-fps', '19-pixel-shift',
+           '23-log-nr', '26-shutter-sound', '29-focal-length', '32-runtime'} <= set(trace['features']),
+          'Pure-stock menu features present')
+    badges = check_badge_art.check(stock, cand)
+    resources = check_resources.check(stock, cand, trace)
+    check(len(badges) == resources['pngs'] == 107, '107 decoded icons, crop, C25, factory HUD and profile bindings')
+    check_catalogue.check(cand)
+    check(resources['shutter_rows'] == 4, 'Mechanical Shutter and effective RAW depth paths')
+
+    def menu(pid):
+        desc = u64(cand, PT_BASE + 96*pid + 80)
+        start, _, count = desc_info(cand, desc)
+        return [struct.unpack('<11I', get_bytes(cand, start+44*i, 44)) for i in range(count)]
+
+    photo, _, count = desc_info(cand, 0xA028CFB10)
+    rows = [struct.unpack('<11I', get_bytes(cand, photo+44*i, 44)) for i in (12,13)]
+    check(count == 52 and [(r[0], *r[4:8]) for r in rows] == [
+        (0x6030,0x101041,0xdb5,0x5b60,0x40004), (0x6199,0x101040,0xffff,0x5b70,0x40004)],
+        'Photo menu H+ and C15–C30 summaries')
+    burst = u64(cand, PT_BASE + 96*0x68d + 80)
+    check(u32(cand, burst) == 0x80001008 and u64(cand, burst+64) == 0x43caba28 and
+          [(r[0], *r[4:7]) for r in menu(0x68d)] == [(0x6017+i,0x101000,0xffff,0x5b71+i) for i in range(6)],
+          'Six text-only C15–C30 speed options')
+    check([r[6] for r in menu(0x61f)] == list(range(0x5b11,0x5b15)), 'Pixel Shift options')
+    check([r[6] for r in menu(0x10f)] == [0x3031,0x33ae,0x3032,0x33b3] and
+          [r[6] for r in menu(0x62b)] == list(range(0x6180,0x6185)), 'Video quality and H.265 bitrate')
+    setup = menu(0x2a0)
+    check(len(setup) == u16(stock, 0xa028cd3d0)+1 and setup[37][6] == 0x5b02, 'Setup focal length position')
+    check(len(menu(0x100)) == 45 and 0x3738 not in [r[6] for r in menu(0x100)] and
+          all(u32(cand,a) == u32(stock,a) for a in (0x43df7030,0x43ea7d5c)), 'Video orientation parity')
+    sounds = menu(0x2d1)
+    check(len(sounds) == 6 and sounds[5][6] == 0x5b30 and [r[6] for r in menu(0x59a)] == [0x5b31,0x5b32],
+          'Camera sounds and shutter trigger')
+    check(all([r[0] for r in menu(pid)] == [932,934,933,1397,2103,1622] and menu(pid)[3][5] == 0x17d8
+              for pid in (598,790)) and all(u32(cand,a) == u32(stock,a) for a in (0x40e977bc,0x40fa071c)),
+          'Recall shooting functions release choices and factory H+ badge')
+
+
+def validate(stock, cand, trace=None):
     errors = []
     checks = []
 
@@ -267,6 +312,13 @@ def validate(stock, cand):
           "My Menu Add-items CSM PT[0x3E9] == 100% stock (97 rows, .rodata un-shifted)")
     check(u32(cand, 0x42A20D2C) == 108 and get_bytes(cand, 0x42A20D58, 8) == get_bytes(stock, 0x42A20D58, 8),
           "My Menu cat[3] (CSM) == 100% stock (count=108)")
+
+    if trace is not None:
+        try:
+            validate_stock_series(stock, cand, trace, check)
+        except (ValueError, struct.error, IndexError, zlib.error) as exc:
+            errors.append(str(exc))
+        return checks, errors
 
     # 3. Regular Photo-style C15/C30 speeds (Photo[13], PT[0x68D], no d1 logo, no icons)
     pr, pe, pc = desc_info(cand, 0x0A028CFB10)
@@ -470,7 +522,12 @@ def main():
     ap.add_argument("--stock-eg", type=Path, required=True)
     ap.add_argument("--candidate-eg", type=Path, required=True)
     a = ap.parse_args()
-    checks, errors = validate(a.stock_eg.read_bytes(), a.candidate_eg.read_bytes())
+    import json
+    trace_path = a.candidate_eg.with_name('trace.json')
+    trace = None
+    if a.candidate_eg.name == 'development.eg.bin' and trace_path.is_file():
+        trace = json.loads(trace_path.read_bytes())
+    checks, errors = validate(a.stock_eg.read_bytes(), a.candidate_eg.read_bytes(), trace)
     for c in checks:
         print(f"  [PASS] {c}")
     for e in errors:

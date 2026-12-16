@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "55a68ef114a99e846bb37347bad05bcf54fffec00ebe3acbc70b0a6bd5822fc9",
+ "layout_sha256": "5133f3b3e8969806e7299944b6c8247dba4c332b6bbc9fc362e1f35402b0cf75",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "06b88a050cf21cf6cbbcdf29e1903ea4e5458437eb077ffa242b4b1ca206d1ee",
+ "reference_sha256": "2991b1d4f69f3731a51e7cbf3f047e8de90c0965b47cf541feee412a4ed52bcd",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -23,9 +23,9 @@
   {
    "id": "16-image-area",
    "title": "Photo image areas and Auto DX crop",
-   "records": 656,
-   "bytes": 17887,
-   "sha256": "35c5ee76f795938e3693e17fb50cc8e908428e3f65b845b599008d7df415d28f"
+   "records": 676,
+   "bytes": 24105,
+   "sha256": "e7dfb180879a26381ac03e681c7ef83b1e4abb71eb9e169ba26d9fd4e1885634"
   },
   {
    "id": "22-battery",
@@ -44,37 +44,37 @@
   {
    "id": "17-burst",
    "title": "High-speed capture and RAW pre-capture",
-   "records": 379,
-   "bytes": 60589,
-   "sha256": "13412377d8aeaa5dde88152c622a081a8cf8c0140458bb4b0cfa93cd33b0d5fe"
+   "records": 384,
+   "bytes": 64452,
+   "sha256": "cdea6484b636ed97aad8f714ab0cace3740b7a0e66088bc485f709da9de722bb"
   },
   {
    "id": "18-hplus-fps",
    "title": "Continuous H+ frame rate",
-   "records": 17,
-   "bytes": 3032,
-   "sha256": "851fe77f7fed5b98648bd5fd2c8be87791b5535ce5b6e3334c048b9208b05432"
+   "records": 18,
+   "bytes": 3270,
+   "sha256": "bc355e3e00326ecebe0c7b2c92d0d119ad0c5a91fedcd45bd8c082befcc3c574"
   },
   {
    "id": "19-pixel-shift",
    "title": "Pixel Shift merge",
    "records": 14,
-   "bytes": 51259,
-   "sha256": "4f6177f6d949292ce9107c4f0a54f57395fa78ce821f1fbaaede5e777b5ac1cc"
+   "bytes": 51490,
+   "sha256": "d9bc0d3e7fe6284b8b0336780c4d3af8669708c3c01a103315367b33c9efbca9"
   },
   {
    "id": "26-shutter-sound",
    "title": "Custom shutter sound",
-   "records": 20,
-   "bytes": 2054,
-   "sha256": "d8661417627f4a225c95890b7bb5dde9d3d12d843ba3454785a090afa6159cd6"
+   "records": 24,
+   "bytes": 2345,
+   "sha256": "d947b1f6c12104eeb6620be6c24e2c23750e4a70bf5370203ea418f9435e7b4c"
   },
   {
    "id": "27-sub1s-interval",
    "title": "Subsecond intervals",
-   "records": 12,
-   "bytes": 151,
-   "sha256": "23aa15a7a4b24d65ba8b32b04d38b10c52d1c67845c3904e5a80b3e18d664c9e"
+   "records": 9,
+   "bytes": 227,
+   "sha256": "1c8eb02d45d8c7497d434b4fcaf15b050c968ad594d395e8a7e6526c9c657bb2"
   },
   {
    "id": "10-video-core",
@@ -94,8 +94,8 @@
    "id": "12-open-gate",
    "title": "3:2 Open Gate and DX framing",
    "records": 69,
-   "bytes": 4933,
-   "sha256": "6b9b1768a3254872501cb3a0d5a3760b41f5b2c0a537c9491ead08a68f6fe5c6"
+   "bytes": 4998,
+   "sha256": "73613099122cb16750b99495018132ccbccf7c5d7ac1b5b227e27e2883309f18"
   },
   {
    "id": "13-prores",
@@ -136,22 +136,22 @@
    "id": "28-localization",
    "title": "Localized labels and language fallback",
    "records": 13,
-   "bytes": 3028,
-   "sha256": "c56607c7b33a2a6a9cf2b19a37cf505e73ed6149dea93085ebfbc40216b83eaf"
+   "bytes": 3224,
+   "sha256": "56c9d03322fe3fd659a9e6e9238b34952b54b59de72bfab2067a6d7c0348b047"
   },
   {
    "id": "30-menus",
    "title": "Native menus, icons and My Menu",
    "records": 47,
-   "bytes": 9834,
-   "sha256": "51dbf4d5d9e37a779611b9a263443b554d22d387297267be478283c994579c6d"
+   "bytes": 9890,
+   "sha256": "9fe7c644b5a1bd7e82c1f72fb6ee740577e8d930c4c86e7ce163f9456a308035"
   },
   {
    "id": "31-settings",
    "title": "Settings storage and reset",
    "records": 8,
-   "bytes": 63,
-   "sha256": "4307737b506c5f8308ac0f0e5dc913efaf0ba070f7542e80c6305f7eee93874b"
+   "bytes": 65,
+   "sha256": "dad7532871addbccbb4ebf2ff2e575969534a69866d0803cf18cbe86ce2c9375"
   },
   {
    "id": "32-runtime",
@@ -163,26 +163,26 @@
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "06b88a050cf21cf6cbbcdf29e1903ea4e5458437eb077ffa242b4b1ca206d1ee",
-   "package_sha256": "ba56f0535ffa67a7996f3d337580d4bf92eb3c25b58ddf2b22a1c0242b9a3f4e",
+   "eg_sha256": "2991b1d4f69f3731a51e7cbf3f047e8de90c0965b47cf541feee412a4ed52bcd",
+   "package_sha256": "93039afa485bad01de17f2032f8c94906335e6af893aee85ef150ce569886bcb",
    "fields": [
     [
      576,
-     "9eeca3fd8a79e4827c8798e589ddc7556a836390b8f8249d461e98fa3c247e9d"
+     "87641fa8268fc30e174fb68901ec1570959cc0ba5525d9d5bbae2b36f29cdc9f"
     ],
     [
      79726793,
-     "0244"
+     "c26f"
     ]
    ]
   },
   "03.01.01": {
-   "eg_sha256": "ecbb10b141d6cae30e81109b7a2dc9d65f34c021f13bb484355cc989d0a6f7de",
-   "package_sha256": "83cdf789a2242537af5c7311a033562997d634386ccdea743e4c6a976bd2efe3",
+   "eg_sha256": "75ff62adcaf9e9213bfb0c9b7811cf0d20598943fe7e608d0eebfd0902192326",
+   "package_sha256": "05fe1f7cbee1624e500227858253c88be419893f1266f3a2d1795baa7ffe5026",
    "fields": [
     [
      576,
-     "b04cb6ef2171e0c6eae5fa39068991b45a2f7721dbf70c3d335985256f88eed7"
+     "b2db8b6ae1c417e3807b2c684db4048e7f044975eaf951eec9331c9e79ca7836"
     ],
     [
      720,
@@ -202,7 +202,7 @@
     ],
     [
      79726793,
-     "f773"
+     "3758"
     ],
     [
      107820245,

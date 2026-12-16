@@ -21,8 +21,8 @@ class Release(unittest.TestCase):
         self.assertEqual(set(index['versions']), set(merge.VERSIONS))
         entries = index['features']
         self.assertEqual(len({row['id'] for row in entries}), 22)
-        self.assertEqual(sum(row['records'] for row in entries), 2177)
-        self.assertEqual(sum(row['bytes'] for row in entries), 490892)
+        self.assertEqual(sum(row['records'] for row in entries), 2204)
+        self.assertEqual(sum(row['bytes'] for row in entries), 502128)
         for row in entries:
             raw = (merge.LIB / 'features' / (row['id'] + '.json')).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), row['sha256'])

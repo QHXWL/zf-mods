@@ -2,7 +2,7 @@
 
 # Live focal length
 
-Status: 🟡 Static checks only, including checks that the three small changes are in the build. Never tested on a real camera in v0.2.0.
+Status: 🟡 Static checks only, including checks that the three small changes are in the build. Never tested on a real camera in v0.3.0.
 
 ## What it does
 
@@ -35,4 +35,4 @@ Your choice is saved with your other settings when you turn the camera off norma
 - How the reading renders in Photo Live View on the rear screen and in the viewfinder.
 - Whether it stays out of Movie mode, and whether the choice is still there after a cold start on real hardware.
 
-See [known limits](../known-limits.md) for the full v0.2.0 list.
+See [known limits](../known-limits.md) for the full v0.3.0 list.

@@ -86,7 +86,7 @@
   ],
   [
    1083078144,
-   1083078272,
+   1083078400,
    "16-image-area",
    "wide LCD and AF routines"
   ],
@@ -128,9 +128,9 @@
   ],
   [
    1083581632,
-   1083581648,
+   1083581664,
    "16-image-area",
-   "4:3 LV guide"
+   "4:3 LV guide and 12-byte PTR_WINDOW row"
   ],
   [
    1083581696,
@@ -163,6 +163,24 @@
    "playback and LV gates"
   ],
   [
+   1083596800,
+   1083598960,
+   "16-image-area",
+   "photo 4:3 primary multi AF column"
+  ],
+  [
+   1083598976,
+   1083599136,
+   "16-image-area",
+   "photo 4:3 AF class readers"
+  ],
+  [
+   1083599168,
+   1083599232,
+   "16-image-area",
+   "photo 4:3 primary multi AF gate"
+  ],
+  [
    1083844144,
    1083844192,
    "16-image-area",
@@ -179,6 +197,24 @@
    1083884448,
    "16-image-area",
    "Auto DX toggle and refresh"
+  ],
+  [
+   1083884480,
+   1083885504,
+   "16-image-area",
+   "Photo full-RAW menu records"
+  ],
+  [
+   1083885504,
+   1083889600,
+   "16-image-area",
+   "Retain full RAW data path hooks"
+  ],
+  [
+   1083889600,
+   1083893696,
+   "16-image-area",
+   "Retain full RAW XMP and geometry data"
   ],
   [
    1083269120,
@@ -254,19 +290,19 @@
   ],
   [
    1083015168,
-   1083034320,
+   1083037376,
    "17-burst",
    "HSFC .text"
   ],
   [
-   1083034320,
-   1083035600,
+   1083037376,
+   1083040080,
    "17-burst",
    "HSFC .rodata"
   ],
   [
    1083846656,
-   1083848096,
+   1083848112,
    "17-burst",
    "Photo page 0x68d"
   ],
@@ -284,7 +320,7 @@
   ],
   [
    1084064256,
-   1084064720,
+   1084064736,
    "17-burst",
    "RSF code"
   ],
@@ -428,19 +464,19 @@
   ],
   [
    1084075776,
-   1084077056,
+   1084077264,
    "18-hplus-fps",
    "H+ drive policy"
   ],
   [
-   1084077056,
-   1084077840,
+   1084078080,
+   1084078864,
    "18-hplus-fps",
    "H+ choice artwork"
   ],
   [
    1083011840,
-   1083013280,
+   1083013328,
    "18-hplus-fps",
    "Photo page 0x61b"
   ],
@@ -464,7 +500,7 @@
   ],
   [
    1083179008,
-   1083237376,
+   1083237648,
    "19-pixel-shift",
    "Source-built PSZF engine"
   ],
@@ -536,75 +572,75 @@
   ],
   [
    1083353344,
-   1083354848,
+   1083355168,
    "26-shutter-sound",
    "AudioApplicationService card WAV and Setup callbacks"
   ],
   [
-   1083354848,
-   1083355360,
+   1083355168,
+   1083355680,
    "26-shutter-sound",
    "Camera sounds Volume navigation to source"
   ],
   [
-   1083355360,
-   1083355632,
+   1083355680,
+   1083355952,
    "26-shutter-sound",
    "Camera sounds rows and source"
   ],
   [
-   1083355632,
-   1083355680,
+   1083355952,
+   1083356000,
    "26-shutter-sound",
    "Camera sounds events"
   ],
   [
-   1083355680,
-   1083356032,
+   1083356000,
+   1083356352,
    "26-shutter-sound",
    "Source picker title and controls"
   ],
   [
-   1083356032,
-   1083356544,
+   1083356352,
+   1083356864,
    "26-shutter-sound",
    "use_stock events"
   ],
   [
-   1083356544,
-   1083357056,
+   1083356864,
+   1083357376,
    "26-shutter-sound",
    "use_card events"
   ],
   [
-   1083357056,
-   1083357152,
+   1083357376,
+   1083357472,
    "26-shutter-sound",
    "Default and From card"
   ],
   [
-   1083357152,
-   1083357168,
+   1083357472,
+   1083357488,
    "26-shutter-sound",
    "Source choice events"
   ],
   [
-   1083357168,
-   1083357248,
+   1083357488,
+   1083357568,
    "26-shutter-sound",
    "Camera sounds source layout"
   ],
   [
-   1083357248,
-   1083357296,
+   1083357568,
+   1083357616,
    "26-shutter-sound",
    "Source picker callbacks"
   ],
   [
    1083392000,
-   1083392144,
+   1083392288,
    "27-sub1s-interval",
-   "Interval Timer scheduling"
+   "Interval Timer timing, catch-up and summary"
   ],
   [
    1117152768,
@@ -1688,7 +1724,7 @@
   ],
   [
    1083650048,
-   1083653712,
+   1083653776,
    "12-open-gate",
    "Movie geometry, display, AF and encoder"
   ],
@@ -1850,7 +1886,7 @@
   ],
   [
    1083103744,
-   1083104032,
+   1083104096,
    "30-menus",
    "Photo summary"
   ],
@@ -1952,7 +1988,7 @@
   ],
   [
    1083279360,
-   1083284128,
+   1083284448,
    "28-localization",
    "custom label dispatcher and strings"
   ],
@@ -2023,6 +2059,12 @@
    100671067,
    "21-desqueeze",
    "Anamorphic ratio, zero default"
+  ],
+  [
+   "DSID",
+   100671098,
+   "16-image-area",
+   "Retain full RAW image when cropped (0=off)"
   ],
   [
    "DSID",
@@ -2395,6 +2437,12 @@
    23424,
    "16-image-area",
    "Auto DX crop photo_wrap"
+  ],
+  [
+   "event",
+   23425,
+   "16-image-area",
+   "Retain full RAW image when cropped"
   ],
   [
    "event",
@@ -4018,6 +4066,12 @@
   ],
   [
    "string",
+   24626,
+   "18-hplus-fps",
+   "15 fps"
+  ],
+  [
+   "string",
    24627,
    "18-hplus-fps",
    "16 fps"
@@ -4026,7 +4080,7 @@
    "string",
    24628,
    "18-hplus-fps",
-   "Choose frame rate for H+ mode (Standard uses 14-bit RAW)."
+   "Choose frame rate for H+ mode. Standard uses stock 14-bit RAW. Some modes or flags can still use 12-bit."
   ],
   [
    "string",
@@ -4099,6 +4153,12 @@
    24770,
    "29-focal-length",
    "Show focal length in photo live view for all lenses."
+  ],
+  [
+   "string",
+   24771,
+   "16-image-area",
+   "Retain full RAW image when cropped"
   ],
   [
    "string",
@@ -4188,13 +4248,13 @@
    "string",
    24986,
    "17-burst",
-   "dynamic text at 0x408dc8e8"
+   "dynamic text at 0x408dd4d0"
   ],
   [
    "string",
    24987,
    "17-burst",
-   "dynamic text at 0x408dc8e8"
+   "dynamic text at 0x408dd4d0"
   ],
   [
    "string",
@@ -5090,6 +5150,10 @@
   "0x41030288",
   "0x40961600",
   "0x40f07eb0",
+  "0x40966940",
+  "0x40f07e4c",
+  "0x40966880",
+  "0x410c0cf4",
   "0x40962500",
   "0x4102c398",
   "0x4102c3b0",
@@ -5109,13 +5173,11 @@
   "0x4102c31c",
   "0x4102c424",
   "0x4102c440",
-  "0x4102c458",
   "0x4102c500",
   "0x4102c51c",
   "0x4102c5c4",
   "0x4102c670",
   "0x4102c68c",
-  "0x4100f440",
   "0x4100f468",
   "0x41028c70",
   "0x4102f7a0",
@@ -5170,9 +5232,9 @@
   "0x408e7640",
   "0x408e5d00",
   "0x408e5d80",
-  "0x408e7620",
+  "0x408e7680",
   "0x408e5e00",
-  "0x408e7660",
+  "0x408e76c0",
   "0x408e5500",
   "0x408e5520",
   "0x405e8730",
@@ -5224,6 +5286,15 @@
   "0x404f4a90",
   "0x404f5004",
   "0x404f5008",
+  "0x409ac7c0",
+  "0x4102c2e8",
+  "0x4102c40c",
+  "0x4102c470",
+  "0x4102c5e0",
+  "0x406e7010",
+  "0x410db464",
+  "0x4102c458",
+  "0x4100f440",
   "0x409ac240",
   "0x409a2630",
   "0x403ac25c",
@@ -5241,6 +5312,10 @@
   "0x409a34e0",
   "0x403adb30",
   "0x403adbcc",
+  "0x40e9f67c",
+  "0x41030238",
+  "0x410302cc",
+  "0x410302b0",
   "0x40e9fc6c",
   "0x40e9ef54",
   "0x40fd8a68",
@@ -5273,6 +5348,7 @@
   "0x4051e7c0",
   "0x4051fab4",
   "0x4051d768",
+  "0x4051d8cc",
   "0x4053e62c",
   "0x4053e630",
   "0x4053e638",
@@ -5318,6 +5394,7 @@
   "0x403adc18",
   "0x40eb41e8",
   "0x40eb4634",
+  "0x40f07958",
   "0x40e9a744",
   "0x408d77e0",
   "0x40900000",
@@ -5326,6 +5403,10 @@
   "0x40e2cd00",
   "0x40e2ce00",
   "0x40e2d240",
+  "0x40f73648",
+  "0x40f87308",
+  "0x40f96f08",
+  "0x40f63d88",
   "0x40f64620",
   "0x40e29d60",
   "0x40d64f34",
@@ -5333,10 +5414,6 @@
   "0x405f88f4",
   "0x405f8908",
   "0x40601f9c",
-  "0x40601fa0",
-  "0x40601fac",
-  "0x40601fb0",
-  "0x40601fb8",
   "0x40934000",
   "0x40f840f0",
   "0x40f84150",

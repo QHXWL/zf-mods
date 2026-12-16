@@ -2,7 +2,7 @@
 
 # C15/C30 speeds and RAW pre-capture
 
-Status: 🟢 Speed pairs, shooting badges, C25 icons, the MakerNote fix and decode queues verified in QEMU and host suites. Never run on a real camera in v0.2.0.
+Status: 🟡 Development build. Speed pairs, shooting badges, C25 icons, the MakerNote fix and decode queues are verified in earlier QEMU and v0.3.0 host/static suites only. Never flashed or run on a real camera; release checks remain open.
 
 ## What it does
 
@@ -19,16 +19,17 @@ You can assign two frame rates from 15, 20, 25 and 30 fps to the camera's C15 an
 
 The actual 20 and 25 fps cadences are 20000/1001 ≈ 19.98 fps and 25000/1001 ≈ 24.98 fps. Both **Recall shooting functions** families follow your active pair.
 
-RAW, RAW+JPEG and JPEG recording are unlocked in SDR C15/C30 high-speed frame capture and pre-release bursts. On the stock camera these bursts save JPEG only. HLG remains on Nikon's stock `.HIF` path.
+All six pairs and either slot use the same pre-release count calculation; C25 pre-release is not restricted to one pair. Pre-release capture works in both SDR and HLG. In HLG the speed pair, pre-release counts and badges still follow your active pair, while RAW recording and the RAW menu override stay SDR-only: HLG remains on Nikon's stock `.HIF` path. RAW, RAW+JPEG and JPEG recording are unlocked in SDR C15/C30 high-speed frame capture and pre-release bursts. On the stock camera these bursts save JPEG only.
 
 **Honest Lossless RAW limit:** Nikon's high-speed capture pipeline cannot produce genuine Lossless Compressed RAW. If your saved RAW recording setting is **Lossless**, C15/C30 shoots **High Efficiency★ (HE★)** instead, without overwriting your saved Lossless setting. Leaving C15/C30 restores Lossless automatically.
 
 ## How you use it
 
-- Choose your speed pair under **Photo shooting menu → C15/C30 speeds**. The default is `15/30 fps`.
-- Select C15 or C30 on the release-mode bar, which now has dedicated C25 icons and C20/C25 i-menu captions, and set **Image quality** to RAW, RAW+JPEG or JPEG as usual.
-- Pre-release capture uses Nikon's standard **d3 Pre-release capture** intervals (`Off`, `0.3 s`, `0.5 s`, `1.0 s`), scaled automatically to your active pair's frame rate.
+- Choose your speed pair under **Photo shooting menu → C15/C30 speeds** (below **H+ fps** when the H+ feature is present; otherwise at the same position in the Photo menu). The default is `15/30 fps`.
+- Select C15 or C30 on the release-mode bar, which now has dedicated C25 icons and C20/C25 i-menu captions, and set **Image quality** to RAW, RAW+JPEG or JPEG as usual. The six pairs map their first slot to C15/C20/C25 and their second slot to C20/C25/C30; for example C25 can be the first slot in `25/30` or the second slot in `15/25` or `20/25`.
+- Pre-release capture uses Nikon's standard **d3 Pre-release capture** intervals (`Off`, `0.3 s`, `0.5 s`, `1.0 s`), scaled automatically to the active slot's frame rate for every pair, including C25 in either slot.
 - While in C15/C30, the **RAW recording** menu shows **Lossless** greyed out and highlights **High Efficiency★** if Lossless was saved. Pressing OK on High Efficiency★ leaves your saved Lossless preference untouched. Explicitly choosing **High Efficiency** updates your saved preference.
+- Upgrading from an early two-byte preset build: distinguishable old forms `0x100` (15/25) and `0x101` (20/25) migrate to the matching pair, and other out-of-range values reset to `15/30`. Old value `0x1` (old C15=20/C30=30) cannot be distinguished from current ordinal 1 and reads as `15/25`; re-select your pair after upgrading.
 
 ## Design notes
 
@@ -36,18 +37,34 @@ Captures High Efficiency★ (5.0 bpp, ~15.3 MB per frame) or High Efficiency (3.
 
 The merged Nikon MakerNote directory is placed cleanly at TIFF+8, so external tools read RAW quality and white balance accurately. The shooting-screen quality badges match Single shooting (the shooting screen has no separate RAW compression glyph).
 
-Strict ownership checks keep high-speed RAW buffers isolated from [Pixel Shift shooting](pixelshift.md).
+Strict ownership checks keep high-speed RAW buffers isolated from [Pixel Shift shooting](pixelshift.md). For tracked RAW and RAW+JPEG frames, the L/M/S size class is snapshotted with grade and star at submit time and applied before Y allocation; the JPEG-only fallback reads the live size cells. In SDR C15/C30, image-area selection is enabled together with the still crop tables (custom slots 2/3/5/6 require f16; a standalone burst build fails closed for those slots, while stock 4/8 work); HLG retains Nikon's stock crop clamp. NEFs from all eight supported areas use Policy B: standard Nikon tags describe the full FX plane (RAW 6064×4040, `CropHiSpeed` `(11,6064,4040,6064,4040,0,0)`, `CropArea` `(8,4,6048,4032)`) and the selected crop is stored in XMP `crs:` plus `zfraw:SelectedArea`/`zfraw:CropRect`; invalid areas fail closed. The HSFC readout-8 path derives half-height LV dimensions for non-FX areas, which remain hardware-unverified.
 
-Persisted in Nikon's native settings store (reset by Reset all settings; not in NCSET).
+The six-pair C15/C30 order is persisted in Nikon's native settings store (reset by Reset all settings; not in NCSET). The **Recall shooting functions** release-mode row uses a versioned `0x100|row` save value; legacy reversed `0..2` values or invalid values are treated as Single frame (row 0) and re-encoded on the next save, so re-select a recalled release mode after upgrading from stock or an early build.
+
+### Pipeline and evidence corrections (2026-12-15 audit)
+
+- **Stock C15/C30 never writes NEF.** TENC/TDEC hard-codes rate index 2 (3.0 bpp); HE (3.0 bpp) and HE★ (5.0 bpp) are only the RAW-hook output choices. TENC cfg code 5 selects the 14-bit container while the ADC input is 12-bit (the ×4 scaling model was not freshly traced). True Lossless remains unreachable on the traced HSFC pipeline.
+- **Why stock C15/C30 is JPEG-only.** It comes from the Pred 2F Image-quality lock, the `M+0x294` 1/2→3 coercion, and the absence of a RAW/NEF stage writer, not from greying the RAW recording row. Rule group `0x20` (`{7,8,9}`) with stock handler `0x405E7FF8 = !FN_RULE(0x20)` is generic feature status (Focus Shift / interval / time-lapse); predicates 7/8/9 are not release/HSFC predicates.
+- **Stage-table naming.** The primary kind-3 table base is `0x0A02BE0138`; the secondary 5-slot tables are `0x0A02BD9D10` and `0x0A02BDBBD8`. `0x0A02BDA3D8` and `0x0A02BE0DF0` are step records, not base tables. The condition choosing secondary versus primary at `0x40E60FB0` remains open.
+- **Black-level citation.** The black-level table is read by `0x411370C0` from `0x0A02BBC868` / `0x0A02BBB9C0` plus the SNOR blob at `+0x10E8B6`, not from `0x0A02BB9A80`.
+- **Remaining open boundaries.** Ready-gate strict inequality and flag direction are documented above; HLG RAW refusal and playback remain open; the 2026-12-15 card files record neither release mode, shutter type nor flicker state; and the rebuilt firmware has not been camera-tested.
+
+### Known limitations
+
+- **NEF metadata / policy B:** the C15/C30 NEF builder now supports all eight areas. Standard Nikon tags always describe the full FX plane, and the selected crop is stored in XMP `crs:` plus a deterministic `zfraw:` extension; missing/malformed XMP or insufficient padding fails with `-5`, capacity overflow with `-4`, and invalid areas fail closed. External editor behavior (NX Studio/LibRaw/darktable, ACR's Zf default-crop normalization, Apple CIRAWFilter) remains unverified. Camera playback/embedded previews stay cropped.
+- **Crop selection in C15/C30:** only SDR C15/C30 unlocks the new crop areas (with f16 present for custom slots); HLG keeps the stock clamp. TDEC/ISP K descriptors, readout-8 derived half-height dimensions, buffers/DMA, AF/overlay geometry and actual 15/20/25/30 fps cadence with crop require physical Zf validation.
+- **Decoder overlap:** the high-speed RAW path uses one shared decoder queue. If two submissions overlap (late or missing completion, or cadence faster than the decode wait), the whole outstanding group is disqualified and tracked RAW/RAW+JPEG frames are rejected with an internal `-15` error until the queue drains and an isolated completion succeeds. A permanently missing callback can keep tracked RAW writes unavailable until restart. Host tests cover the queue state machine; real camera timing is unverified.
+- **Mechanical/cadence/card limits:** real release behaviour, achieved 15/20/25/30 fps cadence, card write throughput, DCF cleanup, dual-card behaviour and cold-boot persistence remain unverified on a physical Zf.
+- **Pre-release timing:** only Nikon's stock four d3 values (`Off`, `0.3 s`, `0.5 s`, `1.0 s`) are included; counts scale by `ceil(fps × duration / 10)`. No 0.1–1.0 s custom d3 page is part of this build.
 
 ## Tested so far
 
-In QEMU:
+In earlier QEMU runs (v0.2.0-lineage):
 
 - Shooting-screen quality badges: 39 crops matching Single across all grades.
 - C20/C25 captions on LCD/EVF, and Lossless → HE★ menu preservation.
 
-In host suites:
+In v0.3.0 host/static suites:
 
 - 172 linked icon lookups across all 6 pairs.
 - 81 reconstructed NEF headers reading as RAW (59 HE★, 22 HE).
@@ -58,5 +75,6 @@ In host suites:
 - Real mechanical/electronic release behaviour, and the actual achieved cadence at 20/25/30 fps.
 - Real card write throughput and buffer depth.
 - Full NEF and companion JPEG decode from real card files, DCF cleanup, dual-card behaviour and cold-boot persistence on a physical Zf.
+- HLG speed-pair cadence, pre-release depth, and recalled-release-mode restoration on a physical Zf.
 
 See [known limits](../known-limits.md).

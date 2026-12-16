@@ -2,7 +2,7 @@
 
 # Anamorphic desqueeze
 
-Status: 🟢 Menu layout, ratio picker, and display and file-tag maths checked in the emulator and computer tests. Never run on a real Nikon Zf in v0.2.0.
+Status: 🟢 Menu layout, ratio picker, and display and file-tag maths checked in the earlier emulator build and computer tests; v0.3.0 passed static/host replay. Never run on a real Nikon Zf.
 
 ## What it does
 

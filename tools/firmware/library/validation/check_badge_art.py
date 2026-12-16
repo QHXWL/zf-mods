@@ -127,7 +127,7 @@ def check(stock, image):
     rows, events, count = unpack_from('<QQH', image, filepos(desc, 40)+16)
     require(count == len(HPLUS), 'H+ row count')
     handlers = set()
-    for i, (tid, ident) in enumerate(zip((0x6036,0x6031,0x864,0x6033,0x6035), HPLUS)):
+    for i, (tid, ident) in enumerate(zip((0x6036,0x6031,0x6032,0x6033,0x6035), HPLUS)):
         row = unpack_from('<11I', image, filepos(rows+i*44, 44))
         require((row[0], *row[4:8]) == (tid, 0x101001, ident, 0x5b61+i, 0x50005), f'H+ row {i}')
         group, = unpack_from('<Q', image, filepos(events+i*8, 8))

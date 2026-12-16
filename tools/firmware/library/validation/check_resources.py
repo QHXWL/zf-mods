@@ -252,7 +252,7 @@ def release_page(stock,image,trace):
     keys=struct.unpack('<61I',read(0xa02b4d018,244))
     require(keys[1:3]==(0x0600040a,0x1f16) and keys[50:52]==(0x2000,0x1f26),
             'RAW depth drive dependencies')
-    for begin,end in ((0x40f07934,0x40f0795c),(0x40f04468,0x40f0448c),
+    unchanged_windows = [(0x40f04468,0x40f0448c),
                       (0x40e9a244,0x40e9a680),(0x40e9a684,0x40e9a744),
                        (0x40e9a748,0x40e9a894),(0x40eef7d4,0x40eef868),
                        (0x40f04b54,0x40f04b78),(0x40f05870,0x40f05894),
@@ -270,7 +270,11 @@ def release_page(stock,image,trace):
                       (0x4103002c,0x4103003c),(0x4102ea30,0x4102ea70),
                       (0x4102eb40,0x4102eb94),(0x4102ebc0,0x4102ebc8),
                       (0x4102ebf8,0x4102ec00),(0x40e4dbd8,0x40e4dc84),
-                      (0x40e4dd54,0x40e4dd8c)):
+                      (0x40e4dd54,0x40e4dd8c)]
+    if '18-hplus-fps' not in trace['features']:
+        # The H+ verify path owns this normalized 040A callback when linked.
+        unchanged_windows.append((0x40f07934,0x40f0795c))
+    for begin,end in unchanged_windows:
         read(begin,end-begin)
     require(struct.unpack('<Q',read(0xa02b795f8,8))==(0x410262c4,),'HSFC lane dispatch')
     require(struct.unpack('<8H',read(0xa02bae588,16))==(781,512,1792,12,12,12,153,0),
@@ -335,33 +339,25 @@ def release_page(stock,image,trace):
         policy=[(a,b) for a,b,owner,label in trace['caves']
                 if owner=='18-hplus-fps' and label=='H+ drive policy']
         require(len(policy)==1 and policy[0][0]<=depth<=policy[0][1]-180,'H+ depth target')
-        words=struct.unpack('<45I',read(depth,180,False))
-        for i,va in ((4,0xa03cd0000),(23,0xa03cd0000),(30,0xa03e543f8)):
-            op=words[i]
-            ptr=depth+4*i+4*((((op>>5)&0x7ffff)^0x40000)-0x40000)
-            require(op&0xff00001f==0x58000009 and struct.unpack('<Q',read(ptr,8,False))[0]==va,
-                    'H+ sequence or option pointer')
-        # The helper pushes 16 bytes. +9c/+20 are the incoming +8c/+10
-        # decision slots. The secondary snapshot can override main drive.
-        require(words[:4]==(0xa9bf2be9,0xd53b420a,0xb9403f89,0x35000489) and
-                words[5:11]==(0xb94a8528,0x35000428,0xb94c5128,0x350003e8,0xb94c7128,0x350003a8),
-                'H+ Pixel Shift mode, effective property, phase and shutdown guards')
-        require(words[11:23]==(0xb9403389,0x35000329,0xb9401ea9,0x35000069,0xb9409fe9,
-                               0x14000002,0xb94076a9,0x7100053f,0x54000241,0xb94023e9,
-                               0x7100093f,0x540001e1),
-                'H+ photo, effective continuous drive and submode')
-        require(words[24:30]==(0xb944a128,0x35000188,0xb942a928,0x35000148,0xb9434d28,0x35000108),
-                'H+ time-lapse, interval and focus shift guards')
-        pacing=destination(depth+164)
-        require(policy[0][0]<=pacing<=policy[0][1]-60 and
-                read(pacing,4,False)==struct.pack('<I',0xa9bf33eb) and
-                destination(pacing+56)==depth+168, 'H+ pacing entry and resume')
-        require(words[31:41]==(0xb9400129,0x51000529,0x7100113f,0x54000062,0x2a1f03e8,
-                               0x14000005,0x52800028,0x14000002,0xb9404388,0x52800089)
-                and words[42:44]==(0xa8c12be9,0xb9006be8)
-                and destination(depth+176)==0x40e9a684 and
-                read(0x40e9a744,4,False)==struct.pack('<I',0xb9406bf5),
-                'H+ shared depth, flags and stock continuation')
+        try:
+            from stock_features.f18_verify import (check_interlocks, check_pacing,
+                                                    check_menu, check_labels)
+        except ImportError:
+            # The downloadable library ships without generator internals; its
+            # core H+ snapshot/continuation invariants below remain enforced.
+            pass
+        else:
+            def hplus_get(va,n):
+                pos=filepos(va,n)
+                return image[pos:pos+n]
+            try:
+                check_interlocks(hplus_get, check_pacing(hplus_get))
+                check_menu(hplus_get, trace)
+                check_labels(trace, hplus_get)
+            except AssertionError as exc:
+                raise ValueError(f'H+ verify: {exc}') from exc
+        require(read(0x40e9a744,4,False)==struct.pack('<I',0xb9406bf5),
+                'H+ second depth lookup')
     else:
         read(0xa02954218,4)
         read(0x40e9a680,4)

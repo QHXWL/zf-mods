@@ -2,51 +2,63 @@
 
 # Continuous H+ frame rate
 
-Status: 🟢 Scheduler pacing (58 ms at 17 fps) and 14-bit exit restoration verified in QEMU and host suites. Real camera fps unmeasured in v0.2.0.
+Status: 🟡 Host/static and Unicorn checks only on v0.3.0; earlier QEMU pacing was request-level. Real camera cadence, 12-bit NEF realization and flicker timing are unmeasured. The 14-bit path is physically limited to roughly 10.8–11.6 fps; only the temporary 12-bit path can target 14–17 fps.
 
 ## What it does
 
 Adds a **H+ fps** selector in the Photo shooting menu, with five options:
 
-| Option | RAW depth | Target period |
+| Option | RAW depth requested / effective | Scheduler target period |
 | --- | --- | --- |
-| Standard (14-bit) | Stock 14-bit RAW | 71 ms mechanical, 71 ms EFCS, 66 ms electronic |
-| 14 fps | Temporary 12-bit RAW | 71 ms (mechanical / EFCS / electronic) |
-| 15 fps | Temporary 12-bit RAW | 66 ms |
-| 16 fps | Temporary 12-bit RAW | 62 ms |
-| 17 fps | Temporary 12-bit RAW | 58 ms |
+| Standard (14-bit) | Stock depth request, normally 14-bit; stock logic can still select 12-bit in some modes or flags | 71 ms mechanical, 71 ms EFCS, 66 ms electronic |
+| 14 fps | Temporary 12-bit effective depth | 71 ms (mechanical / EFCS / electronic) |
+| 15 fps | Temporary 12-bit effective depth | 66 ms |
+| 16 fps | Temporary 12-bit effective depth | 62 ms |
+| 17 fps | Temporary 12-bit effective depth | 58 ms |
 
-Note the asymmetry: the custom `14 fps` option sets the electronic shutter to 71 ms as well, whereas `Standard (14-bit)` keeps Nikon's stock 66 ms electronic period.
+These are **requested scheduler periods**, not guaranteed physical frame rates. The actual period cannot be shorter than sensor readout plus downstream pipeline time plus exposure. The custom `14 fps` option sets the electronic shutter to 71 ms too, whereas `Standard (14-bit)` keeps Nikon's stock 66 ms electronic period.
+
+### Physical floor (important)
+
+- **14-bit stills:** full-frame 14-bit sensor readout is 54.027 ms (4270 lines × HMAX 911 at 72 MHz). The downstream pipeline adds roughly 30.6 ms (HW-bounded sum; its internal split is unpartitioned), giving about **85.6 ms + Tv** (~11.5 fps at Tv = 1 ms, ~10.8 fps at 1/125 s). Stock 14-bit H+ already uses the 89 ms table entry; editing or requesting 71/66/62/58 ms cannot make the stock 14-bit pipeline faster.
+- **12-bit H+:** full-frame 12-bit readout is 27.874 ms; with the same ~30.6 ms downstream and exposure the floor is about **58.5 ms + Tv**. A real Zf measurement reached 59.47 ms (16.81 fps) at 1/1000 s and about 60.8–61.6 ms (16.2–16.5 fps) at 1/500 s. The 17 fps / 58 ms row sits at this floor; 14–16 fps targets (71/66/62 ms) are reachable only on the temporary 12-bit path.
+- Earlier card samples averaged ~72.3 ms (~13.8 fps) at 1/125 s with unrecorded settings and do not establish any option's physical rate. A 104.29 ms sample at 1/125 s labelled 14-bit Lossless also had unrecorded shutter/flicker/rate state and is only corroborative, not a controlled floor measurement.
+
+### RAW compression and evidence corrections (2026-12-15 audit)
+
+- **One encode stage, two dynamic paths.** `0x40E705DC` and `0x40E7064C` are both conditional wrappers around the same RAW encode stage `0x40E70328`, differing only in the stage bit0; Lossless versus TicoRAW is selected dynamically by `[Y+0x58] <= 2` versus `> 2`, not by two separate encoders.
+- **Depth tags and linearization.** 12-bit Lossless writes `BitsPerSample=12` with the 512-knee linearization table at `0x0A02BABBAC`; 14-bit Lossless writes `BitsPerSample=14` with the 2048-knee table at `0x0A02BABBDA`. TicoRAW HE/HE★ (including the HSFC lane) is always tagged `BitsPerSample=14`, even when the ADC input is 12-bit. Black level is 1008, TIFF Compression is 34713, and MakerNote `0x0093` carries 3/13/14.
+- **Black-level citation.** The black-level table is read by `0x411370C0` from `0x0A02BBC868` / `0x0A02BBB9C0` plus the SNOR blob at `+0x10E8B6`, not from `0x0A02BB9A80`.
+- **Timing/sample caveats.** 54.027 ms is the firmware 14-bit readout and is not interchangeable with the 52.1 ms Sony flyer value; the 104.29 ms card sample has unrecorded shutter/flicker/rate state; `0x40F1C3F4` and `0x41125850` are mid-function/conditional sites, not function entries or a “120 Hz LV VD” source; the 5108/4760 VMAX branch is not on the mechanical H+ path; the 152 versus 226 mechanical NEF count depends on unrecorded capture conditions.
+- **Open inferences.** The last-hop writer at `[0x0A03CC3578+0x38]`, the `0x40F53D80` caller mapping, the internal split of the ~30.6 ms downstream budget, the normal-still TicoRAW descriptor link `M+0x2A4` → `[Y+0x58] > 2`, and the fresh MakerNote `0x0093` emitter remain untraced.
 
 ## How you use it
 
 - Open **Photo shooting menu → H+ fps** and choose `Standard (14-bit)` or `14`–`17 fps`.
-- Your saved 14-bit RAW bit-depth setting is never overwritten. Switching away from H+ — to Single, CL, CH, movie mode, Pixel Shift, interval timer, focus shift or time-lapse — immediately restores 14-bit RAW and stock pacing. Returning to H+ re-applies your chosen target rate.
-- While an accelerated H+ rate (14–17 fps) is active, effective photo flicker reduction is temporarily suspended, without changing your saved flicker preference. It is restored when you leave H+.
+- **Saved settings and legacy migration:** Standard is stored as `0`; custom options store a tagged value (`0x00100000 + 0..3`) in the same setting (`0x06001E36`). Unmarked legacy values (`1=14-bit`, `2=12-bit`, `3=Auto`, `4=Sync` from older builds, and untagged development values) fail the tag check and are treated as **Standard** until you select an option again. This prevents a stored legacy `4` (Sync) from silently becoming 17 fps 12-bit. Reset all settings also returns the option to Standard. No additional DSID or reset slot is consumed.
+- The saved RAW-depth setting (`0x0600040A`) is never written by this feature. Outside custom H+ the effective depth is forced to 14-bit (including movie and the protected timer modes). If an earlier build persisted the dirty 12-bit value `0x0600040A = 0`, the loaded depth mirror is normalized to 14-bit and Pixel Shift also forces 14-bit effective depth; the stored cell itself remains `0` until **Reset all settings** restores its factory `1`.
+- While an accelerated H+ rate (14–17 fps) is active, photo flicker reduction is temporarily suspended, without changing your saved flicker preference. It is restored when you leave H+.
+- **Recall shooting functions:** recalled custom H+ pacing/depth is deliberately blocked until recall state propagation to the flicker callbacks is proven on hardware. When the recall override (`C+0x1c`) is active, depth, pacing and flicker restriction remain stock instead of applying a custom rate.
+- Switching away from H+ — to Single, CL, CH, movie mode, Pixel Shift, interval timer, focus shift or time-lapse — restores 14-bit effective depth and stock pacing. **Standard (14-bit)** requests the stock 14-bit depth, but downstream stock conditions (for example some mode or flag combinations) can still resolve the effective depth to 12-bit; the label/help and docs therefore describe it as a requested depth, not a guarantee.
 
 ## Design notes
 
-The effective 12-bit depth is computed on the stack, and the three pacing timers in memory are updated alongside the depth decision whenever H+ is active, including through Recall shooting functions, without writing to NVRAM — your saved settings stay as they are.
+The effective 12-bit depth is computed on the stack, and the three pacing cells in memory are updated with interrupts masked and an ordered store when H+ is active. The idle, already-active H+ pacing transition is reconciled synchronously in both directions (Standard ↔ custom); the dependent 040A/042F policies are also queued to Nikon's stock asynchronous arbiter refresh. The three-cell update is atomic against same-core interrupt/preemption readers; no global cross-core lock exists in the stock readers.
 
-During [Pixel Shift shooting](pixelshift.md), interval timer, focus shift and time-lapse sequences, the feature defers completely to Nikon's stock 14-bit depth, pacing and anti-flicker decisions.
+All five picker labels are registered as custom TIDs (including 15 fps), so the menu is consistently localized in English/Simplified Chinese/Traditional Chinese and falls back to English for other languages instead of mixing one 29-language stock TID with custom labels. The Photo summary binds the selected label TID through Nikon's stock cell reset/init/bind helpers rather than writing cell metadata directly.
 
-Persisted in Nikon's native settings store (reset by Reset all settings; not in NCSET).
+During [Pixel Shift shooting](pixelshift.md), interval timer, focus shift and time-lapse sequences, the feature defers to Nikon's stock 14-bit depth, pacing and anti-flicker decisions. Persisted in Nikon's native settings store (reset by Reset all settings; not in NCSET).
 
 ## Tested so far
 
-In QEMU:
-
-- Full-press checks returned the exact requested periods (89/71/66/62/58 ms across Standard → 17 fps).
-- Flicker-reduction restoration on exit from H+ was confirmed.
-
-In host suites:
-
-- 28,224 linked depth cases.
-- 164,640 drive transitions, 10,080 H+ exits restoring 14-bit, and 49,392 pacing inputs.
+- Static verifier (`python3 -B -m stock_features.f18_verify`): exact linked code, tagged DSID range/legacy fallback, recall-override guard, normalized RawAdBits load, order-masked pacing/sync stores, picker rows/strings, summary binding helpers, labels and artwork.
+- Host/Unicorn checks (when Unicorn is available): picker encode/decode with legacy values, commit setter failure preserving 0 and skipping refresh, summary cell binding, recall-override fallback, dirty RawAdBits/Pixel Shift depth, and sync-rate Standard/custom/mixed/flicker refusal cases.
+- Earlier QEMU/host suites covered scheduler depth decisions, flicker restoration on exit and picker navigation; those models are request-level only.
 
 ## Still unknown
 
-- These periods are scheduler requests, not measured physical sensor frame rates. Earlier card samples on Zf averaged ~72.3 ms (~13.8 fps) at 1/125 s and do not prove 17 fps.
 - The actual achieved fps across mechanical, EFCS, electronic and silent shutter at fast shutter speeds (for example 1/1000 s) must be measured on a real Zf.
+- Physical 12-bit NEF realization (`BitsPerSample=12` for Lossless; HE/HE★ remains 14-tagged), real flicker reduction timing, recall behavior on hardware, and persistence across cold boots / Reset All remain unverified.
+- The asynchronous 040A/042F refreshes depend on Nikon's arbiter worker scheduling; no hardware timing of that refresh is proven.
 
 See [known limits](../known-limits.md).

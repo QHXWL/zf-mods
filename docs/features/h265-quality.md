@@ -2,7 +2,7 @@
 
 # H.265 bitrate tiers
 
-Status: 🟢 Menu row, bitrate scaling and remaining-time hooks verified in QEMU and host suites. Never run on a real camera in v0.2.0.
+Status: 🟢 Menu row, bitrate scaling and remaining-time hooks verified in earlier QEMU and host suites; v0.3.0 passed static/host replay. Never run on a real camera.
 
 ## What it does
 

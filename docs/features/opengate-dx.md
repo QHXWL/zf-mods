@@ -2,7 +2,7 @@
 
 # 3:2 Open Gate and DX framing
 
-Status: 🟢 Menu selection, DX cold restore and playback classifier verified in QEMU and host suites. Never run on a real camera in v0.2.0.
+Status: 🟢 Menu selection, DX cold restore and playback classifier verified in earlier QEMU and host suites; v0.3.0 passed static/host replay. Never run on a real camera.
 
 ## What it does
 

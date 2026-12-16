@@ -5,7 +5,7 @@
 > [!NOTE]
 > 这是一个**独立的 Fenestra 存储卡模块**（`FENESTRA/zf-topscreen.wlm`），**不包含**在集成固件构建 `merge.py` 中。它由 [`modules/zf-topscreen/`](../../modules/zf-topscreen/) 中的源码用 WonderLantern/Fenestra（`v0.1.0-2-g67ca45f`，目标 `zf-c301`）单独构建，然后复制到存储卡的 `FENESTRA/zf-topscreen.wlm`。
 
-Status: 📦 独立 Fenestra 存储卡模块（不在集成固件构建中）。电量模式已在真实 Zf 上验证过；它与 v0.2.0 集成固件在真实机身上能否共存，尚未测试。
+Status: 📦 独立 Fenestra 存储卡模块（不在集成固件构建中）。电量模式已在真实 Zf 上验证过；它与 v0.3.0 集成固件在真实机身上能否共存，尚未测试。
 
 ## 功能说明
 
@@ -38,7 +38,7 @@ find "/Volumes/<card>/FENESTRA" -name '._*' -delete
 
 你的选择保存在 `FENESTRA/zfts.sel` 中，关机后仍会记住。要停用这个模块，把存储卡上的 `.wlm` 文件删除、改名为 `zf-topscreen.wlm.disabled`，或使用 Fenestra 的模块管理器。
 
-它可以与集成固件一起工作，因为 v0.2.0 包含 Fenestra 的 `link81` 运行时。但这个组合尚未在真实机身上测试，请把它当作在你的相机上未经验证的功能。
+它可以与集成固件一起工作，因为 v0.3.0 包含 Fenestra 的 `link81` 运行时。但这个组合尚未在真实机身上测试，请把它当作在你的相机上未经验证的功能。
 
 ## 设计说明
 
@@ -59,7 +59,7 @@ find "/Volumes/<card>/FENESTRA" -name '._*' -delete
 
 ## 仍未确定
 
-- 它与 v0.2.0 集成固件在真实机身上能否共存。集成构建包含该模块需要的 Fenestra 运行时，但这个组合没有在硬件上测试过。
+- 它与 v0.3.0 集成固件在真实机身上能否共存。集成构建包含该模块需要的 Fenestra 运行时，但这个组合没有在硬件上测试过。
 - 连拍速度显示与集成构建里更快的 H+ 选项在真实机身上一起工作时表现如何。
 - 在真实相机上经历多次开关机和模块重启后的长期表现；目前大部分证据来自模拟器和主机测试。
 

@@ -2,7 +2,7 @@
 
 # N-RAW 12-bit
 
-Status: 🟢 Menu rows, four quality tiers and rate/encoder tables verified in QEMU and host suites. Never run on a real camera in v0.2.0.
+Status: 🟢 Menu rows, four quality tiers and rate/encoder tables verified in earlier QEMU and host suites; v0.3.0 passed static/host replay. Never run on a real camera.
 
 ## What it does
 

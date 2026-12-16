@@ -3,7 +3,7 @@
 # 构建固件更新包
 
 > [!CAUTION]
-> **v0.2.0 尚未在实体尼康 Zf 上完成固件识别、刷写或实测。**
+> **v0.3.0 尚未在实体尼康 Zf 上完成固件识别、刷写或实测。**
 > 若固件更新在启动早期失败，相机可能无法在无尼康售后的情况下自行恢复。本页说明如何离线构建与校验更新文件。请妥善备份你的原厂尼康固件下载文件及存储卡数据。
 
 `merge.py` 是一个在本地运行的离线命令行工具。它读取你自备的未修改尼康官方 Zf C 3.01 更新文件（`Z_f_0301.bin`），应用 `tools/firmware/library/` 中的 22 组相对差异文件，核验结果后输出到全新目录。整个过程不会联网，也不会向任何地方上传数据。
@@ -35,8 +35,8 @@ python3 merge.py /path/to/Z_f_0301.bin --version 03.01.01 --out build/03.01.01
 构建成功后，`merge.py` 会打印四行状态信息，并在输出目录中生成两个文件：
 
 ```text
-Nikon Zf C3.01 | v0.2.0 | 03.01.01 | 22 features
-SHA-256 83cdf789a2242537af5c7311a033562997d634386ccdea743e4c6a976bd2efe3
+Nikon Zf C3.01 | v0.3.0 | 03.01.01 | 22 features
+SHA-256 05fe1f7cbee1624e500227858253c88be419893f1266f3a2d1795baa7ffe5026
 Verified build/03.01.01/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 ```
@@ -80,8 +80,8 @@ python3 merge.py Z_f_0301.bin --version 03.01.00
 | 文件 | SHA-256 |
 | --- | --- |
 | 原厂 `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.01/Z_f_0301.bin` | `83cdf789a2242537af5c7311a033562997d634386ccdea743e4c6a976bd2efe3` |
-| `build/03.01.00/Z_f_0301.bin` | `ba56f0535ffa67a7996f3d337580d4bf92eb3c25b58ddf2b22a1c0242b9a3f4e` |
+| `build/03.01.01/Z_f_0301.bin` | `05fe1f7cbee1624e500227858253c88be419893f1266f3a2d1795baa7ffe5026` |
+| `build/03.01.00/Z_f_0301.bin` | `93039afa485bad01de17f2032f8c94906335e6af893aee85ef150ce569886bcb` |
 
 手动核对单个文件：
 
@@ -106,7 +106,7 @@ ZF_STOCK_PACKAGE=/path/to/Z_f_0301.bin python3 -B tools/firmware/library/tests/t
 
 若相机运行 `03.01.01` 构建，尼康官方未修改的 `Z_f_0301.bin`（`03.01.00`）因版本号不同，设计上可通过**设定菜单 → 固件版本**直接装回。若相机运行修改版 `03.01.00`，请先交替更新至 `03.01.01`，再装回原厂 `03.01.00`。
 
-v0.2.0 的退回原厂流程尚未在实体 Zf 上实测。
+v0.3.0 的退回原厂流程尚未在实体 Zf 上实测。
 
 ## 常见报错排查
 
