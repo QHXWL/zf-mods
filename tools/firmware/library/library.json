@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "5133f3b3e8969806e7299944b6c8247dba4c332b6bbc9fc362e1f35402b0cf75",
+ "layout_sha256": "36b5773099dcd8fd86c97e2304131543165c91e01bd934fe34085162a38e0e70",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "2991b1d4f69f3731a51e7cbf3f047e8de90c0965b47cf541feee412a4ed52bcd",
+ "reference_sha256": "74dfb83b63eddfb30b27619f4c2573c329e9ad0029a8512cafeeb8e991587674",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -23,9 +23,9 @@
   {
    "id": "16-image-area",
    "title": "Photo image areas and Auto DX crop",
-   "records": 676,
-   "bytes": 24105,
-   "sha256": "e7dfb180879a26381ac03e681c7ef83b1e4abb71eb9e169ba26d9fd4e1885634"
+   "records": 669,
+   "bytes": 24412,
+   "sha256": "fbec09ebf4e57d03f2785e728e1142e92dbbfc4a39fd700cc9111db50b1a1afc"
   },
   {
    "id": "22-battery",
@@ -45,8 +45,8 @@
    "id": "17-burst",
    "title": "High-speed capture and RAW pre-capture",
    "records": 384,
-   "bytes": 64452,
-   "sha256": "cdea6484b636ed97aad8f714ab0cace3740b7a0e66088bc485f709da9de722bb"
+   "bytes": 64625,
+   "sha256": "0507f15428ea4ad93930933c1218045d330e511f6dd3199074a7c79bd6bd1179"
   },
   {
    "id": "18-hplus-fps",
@@ -59,15 +59,15 @@
    "id": "19-pixel-shift",
    "title": "Pixel Shift merge",
    "records": 14,
-   "bytes": 51490,
-   "sha256": "d9bc0d3e7fe6284b8b0336780c4d3af8669708c3c01a103315367b33c9efbca9"
+   "bytes": 51531,
+   "sha256": "974c5b1ad461c71d71706184c5decc622b2723f0e3178a2ea720e27b0c4fedca"
   },
   {
    "id": "26-shutter-sound",
    "title": "Custom shutter sound",
-   "records": 24,
-   "bytes": 2345,
-   "sha256": "d947b1f6c12104eeb6620be6c24e2c23750e4a70bf5370203ea418f9435e7b4c"
+   "records": 20,
+   "bytes": 2499,
+   "sha256": "9ea91c361a390d3ec6d93aaef94b3b6e5bd8537e448f5d393fcb0ae52951f3d3"
   },
   {
    "id": "27-sub1s-interval",
@@ -114,9 +114,9 @@
   {
    "id": "15-log",
    "title": "S-Log3 and Log3G10",
-   "records": 60,
-   "bytes": 10107,
-   "sha256": "813db9b059446ddf4a49b499213bfabf1a22f3b846a74d9cef3823a911b9e903"
+   "records": 67,
+   "bytes": 10496,
+   "sha256": "d9f77af08628cfaf713c8a7883d35d26b885e694ad3b05b51eef21939e176486"
   },
   {
    "id": "23-log-nr",
@@ -136,15 +136,15 @@
    "id": "28-localization",
    "title": "Localized labels and language fallback",
    "records": 13,
-   "bytes": 3224,
-   "sha256": "56c9d03322fe3fd659a9e6e9238b34952b54b59de72bfab2067a6d7c0348b047"
+   "bytes": 3228,
+   "sha256": "8c937fe67e98a76a8498437ce4aed61948dd9c525b7c48c46800d1268280c99b"
   },
   {
    "id": "30-menus",
    "title": "Native menus, icons and My Menu",
    "records": 47,
-   "bytes": 9890,
-   "sha256": "9fe7c644b5a1bd7e82c1f72fb6ee740577e8d930c4c86e7ce163f9456a308035"
+   "bytes": 9961,
+   "sha256": "c2f6252099f544954d0b38471531a6ab3120772c3ad2f8da0044315d03d0895c"
   },
   {
    "id": "31-settings",
@@ -163,26 +163,26 @@
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "2991b1d4f69f3731a51e7cbf3f047e8de90c0965b47cf541feee412a4ed52bcd",
-   "package_sha256": "93039afa485bad01de17f2032f8c94906335e6af893aee85ef150ce569886bcb",
+   "eg_sha256": "74dfb83b63eddfb30b27619f4c2573c329e9ad0029a8512cafeeb8e991587674",
+   "package_sha256": "98b93507e930619f23cdda8447e7f7e838a4be6704f9dbdff7ed24eee9847e6a",
    "fields": [
     [
      576,
-     "87641fa8268fc30e174fb68901ec1570959cc0ba5525d9d5bbae2b36f29cdc9f"
+     "27c750a59936d2c4ab9ed8adfd6df80dc6f9a440ea8b65f49febc34054494514"
     ],
     [
      79726793,
-     "c26f"
+     "8d76"
     ]
    ]
   },
   "03.01.01": {
-   "eg_sha256": "75ff62adcaf9e9213bfb0c9b7811cf0d20598943fe7e608d0eebfd0902192326",
-   "package_sha256": "05fe1f7cbee1624e500227858253c88be419893f1266f3a2d1795baa7ffe5026",
+   "eg_sha256": "4f48c6cec43cd534867d165eea316c6565a15ef29f3086a638e841d918200234",
+   "package_sha256": "3e37decdafa091b5184e9f0ccfb5757317024b7ab36412c07685302dc14f0424",
    "fields": [
     [
      576,
-     "b2db8b6ae1c417e3807b2c684db4048e7f044975eaf951eec9331c9e79ca7836"
+     "ae5d9294ed5d5361079b656f5e640144ecfa4cbb005563de559035299259ccf9"
     ],
     [
      720,
@@ -202,7 +202,7 @@
     ],
     [
      79726793,
-     "3758"
+     "7841"
     ],
     [
      107820245,

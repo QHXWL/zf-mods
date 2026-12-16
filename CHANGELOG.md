@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.3.1 · December 16, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+### Offline stock-only merger
+
+- Refreshed [merge.py](merge.py) and the 22 stock-relative feature files (`2,200` records, `503,267` changed bytes, `392` direct hook targets, `library.json` SHA-256 `bd2518ed…1a6f`) from fresh `03.01.01` and `03.01.00` source builds. Single command remains `python3 merge.py Z_f_0301.bin` (`--version 03.01.00` to alternate).
+
+### Major bug fixes & re-architecture
+
+- **Retain full RAW image when cropped (re-architected, default On):** Replaced v0.3.0's descriptor-only overrides (which caused RAW stride corruption on cropped captures) with a clean 4-hook snapshot architecture. When the Photo → Image area toggle (`DSID 0x06001E7A`, `0 = On`, `1 = Off`, default On & Reset All = On) is On and RAW is enabled (`RAW-only` or `RAW+JPEG`/`RAW+HEIF`), normal still capture forces `[M+0x26C] = 0` (FX) at the per-shot snapshot (`0x40E8E648`) so the entire still pipeline (DMA, ISP `K0/S0`, `RAWOUT`/`T1` pools, RAW encoder, develop, companion JPEG/HEIF, embedded preview, SubIFD1, `0x001B`, `0x0045`, Playback) runs 100% factory-stock FX `6064×4040`, while Live View, framing bars, blackout, AF, AE, Auto DX and HUD stay cropped. A 16-entry M-keyed RAM table carries the per-shot crop area race-free into the XMP serializer (`0x4101E690`/`0x4101E75C`/`0x410DB464`) to append Policy-B `crs:` + `zfraw:SelectedArea`/`zfraw:CropRect` metadata. **JPEG/HEIF-only** (`ft == 3`) stays stock-style cropped with no `crs:` XMP.
+- **Pixel Shift shutter audio loop & shutdown hang fixes (`f26`, `f17a`, `f19`):** Removed the three re-entrant `STOP_HOOKS` (`0x40F73648`/`0x40F87308`/`0x40F96F08`) and queue-corrupting `QUEUE` hook (`0x40E29D60`); added a `[cache+16]` request-owner latch in `f26` enforcing 100% stock pass-through whenever shutter sound source is Default or any of the four canonical Pixel Shift cells (`CD0C50`/`CD0A84`/`CD0C70`/`CA5B0C`) is active; gated `f17a` (`raw_mod_on()` plus `size_pub`/`size_eval`/`hsfc_lv_lookup`) off during Pixel Shift even when the release dial is on C15/C20/C25/C30; restored conditional `power_held` release in `f19` `drop_stale_heap`.
+- **Log playback View Assist fix (`f15`):** Fixed all three playback mappers (`0x40D8BD98`, `0x40D8A99C`, `0x40D8C290`), populated View Assist donor pointers in indices `2..3`, and hooked View Assist getter join/bypass sites so all Log formats and modes receive proper View Assist in playback.
+- **Menu OK-button (`0x2D7`) & custom crop fixes (`f16`):** Fixed physical OK button presses on Auto DX (Photo & Movie) and Retain full RAW toggles, removed the non-stock `0x2A8` enter guard, restored stock `CropHiSpeed` jump-table codes (`3/4/7/13`) for cropped capture, and fixed slot-2/6 LCD helper miss-path stores.
+- **Outer Photo menu icons & C25/C30 icon cache fixes (`f18`, `f17a`, `f17b`):** Restored dual-bind (`[[widget+0x118]]` + `bind_value 0x40400458`) so H+ and C15/C30 outer menu icons render properly; added `*id_io` writeback in `f17a` `.Llookup` to eliminate blitter cache poisoning on C25/C30; added boot-time `preset()` migration; restored legacy plain Recall rows `3..5` in `f17b`.
+
+### Validation
+
+- Both `03.01.00` and `03.01.01` builds passed `run_all_validations.py` (**47/47**), `verify.py`, `test_merge.py` (**4/4**), `test_library.py` (**6/6**), `check_all_causal_regressions.py` (**33/33**), and individual feature Unicorn/host suites (including **626 Unicorn checks** in `f16_test.py` and **96 stock-matched Pixel Shift audio schedules** in `test_pixel_audio.py`).
+- **Not yet QEMU-booted or tested on physical Nikon Zf hardware.**
+
 ## v0.3.0 · December 15, 2026
 
 [English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)

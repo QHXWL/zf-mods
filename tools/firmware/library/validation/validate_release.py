@@ -49,7 +49,7 @@ def recover(stock, image, library):
 def validate(stock, image, library, deep=False):
     trace = recover(stock, image, library)
     report = verify(stock, image, trace)
-    require(report['direct_hook_targets'] == 390, 'incomplete hook inventory')
+    require(report['direct_hook_targets'] == 392, 'incomplete hook inventory')
     catalogue = check_catalogue.check(image)
     require(catalogue['menu_rows'] == 82 and catalogue['file_types'] == 6, 'movie menu matrix')
     checks = [f'Stock replay {report}', f'Movie menu {catalogue}']

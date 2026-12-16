@@ -153,17 +153,33 @@ def check_fcbd(stock, image):
     op,=struct.unpack('<I',data(pc,4))
     guard=pc+4*(((op&0x3ffffff)^0x2000000)-0x2000000)
     require(op>>26==5 and 0x4092a900<=guard<0x4092c000,'CapSnd drain branch')
-    # The shared drain must replay Nikon's displaced load for each stage
-    # of Pixel Shift, even if a preceding custom request left a stale latch.
+    # The shared drain first reads and clears the request owner latch at
+    # cache+16, replays Nikon's displaced load for every Pixel Shift stage,
+    # and routes Default-source / native-owned requests to stock_drain while
+    # keeping the FCBD-armed guard only for custom-owned requests.
     entry=guard
-    guard+=48
+    owner_ldr,owner_rd,owner_clr=struct.unpack('<3I',data(entry,12))
+    owner_ptr=entry+4*((((owner_ldr>>5)&0x7ffff)^0x40000)-0x40000)
+    require(owner_ldr&0xff00001f==0x58000008 and data(owner_ptr,8)==struct.pack('<Q',0xa02815e00)
+            and (owner_rd,owner_clr)==(0xb940110a,0xb900111f),
+            'CapSnd drain owner latch read+clear')
+    guard=entry+108
+    stock_drain=guard+60
     for i,addr in enumerate((0xa03cd0c50,0xa03cd0a84,0xa03cd0c70,0xa03ca5b0c)):
-        at=entry+12*i
+        at=entry+12+12*i
         load,acquire,jump=struct.unpack('<3I',data(at,12))
         ptr=at+4*((((load>>5)&0x7ffff)^0x40000)-0x40000)
         require(load&0xff00001f==0x58000008 and data(ptr,8)==struct.pack('<Q',addr)
-                and acquire==0x88dffd08 and jump==0x35000008|(((guard+60-at-8)//4)<<5),
+                and acquire==0x88dffd08 and jump==0x35000008|(((stock_drain-at-8)//4)<<5),
                 f'Pixel Shift native drain guard {addr:#x}')
+    src_at=entry+60
+    src_words=struct.unpack('<12I',data(src_at,48))
+    src_ptr=src_at+4*((((src_words[0]>>5)&0x7ffff)^0x40000)-0x40000)
+    require(src_words[0]&0xff00001f==0x58000008 and data(src_ptr,8)==struct.pack('<Q',0xa03e5438c)
+            and src_words[1:]==(0x88dffd09,0x12001d29,0x7100053f,0x54000080,
+                                0x7100055f,0x540002a1,0x14000005,
+                                0x7100095f,0x54000240,0x7100055f,0x54000201),
+            'CapSnd drain source/owner gate')
     words=struct.unpack('<17I',data(guard,68))
     literal=guard+4*((((words[0]>>5)&0x7ffff)^0x40000)-0x40000)
     require(words[0]&0xff00001f==0x58000008 and data(literal,8)==struct.pack('<Q',0xa02815e00),
