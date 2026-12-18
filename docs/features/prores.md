@@ -29,7 +29,7 @@ The Zf records ProRes 422 in HQ only. Four grades are offered under **Video qual
 2. Open **Video quality** and choose HQ, 422, LT or PRXY. The main menu shows the short name of the grade you picked. Proxy here is the grade of the main recording, not an extra editing copy.
 3. Choose the frame size in **Frame size/frame rate**.
 
-For the 3840×2560 Open Gate rows, electronic VR must be off, and FX or DX follows the **Image area** setting (including Auto DX). See [3:2 Open Gate and DX framing](opengate-dx.md). For 12-bit ProRes, see [ProRes RAW](prores-raw.md).
+The 3840×2560 Open Gate rows are FX 3:2 only. Electronic VR and the image area are greyed on them, and a DX lens falls back to Nikon's DX 4K. See [3:2 Open Gate and DX framing](opengate-dx.md). For 12-bit ProRes, see [ProRes RAW](prores-raw.md).
 
 <img src="../images/v020-video-file-types.png" alt="Video file type list showing ProRes 422 10-bit (MOV) and the H.265 choices">
 

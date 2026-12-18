@@ -6,7 +6,7 @@
 
 **Pro video and stills features for the Nikon Zf, built into the firmware.**
 
-6K N-RAW · 3:2 open gate · ProRes 422 grades · ProRes RAW · H.265 bitrate tiers · S-Log3 and Log3G10 · anamorphic desqueeze · custom image areas · RAW bursts at C15/C30 · Pixel Shift merge · optimized subject detection
+6K N-RAW · 3:2 open gate · ProRes 422 grades · ProRes RAW · H.265 bitrate tiers · S-Log3 and Log3G10 · anamorphic desqueeze · custom image areas · RAW bursts at C15/C30 · Pixel Shift merge · optimized subject detection (Z8 weights)
 
 ![Experimental](https://img.shields.io/badge/status-experimental-orange)
 ![Tested on the author's camera](https://img.shields.io/badge/hardware-author's%20camera%20only-yellow)
@@ -60,13 +60,35 @@ There is one build, and it contains every feature below. Controls sit in Nikon's
 | 🟢 | **[S-Log3 and Log3G10](docs/features/log.md)** | Two more Log types next to N-Log. Each is a curve with its own colour space. View Assist for each. S-Log3 clips in ProRes and H.265 carry the S-Log3 colour tag | The colour tag is confirmed in files from a camera, and View Assist looks right on it. Colour accuracy is not yet measured |
 | 🟡 | **[Anamorphic desqueeze](docs/features/anamorphic.md)** | Live-view desqueeze from 1.25x to 2.00x, also with open gate. On the rear screen, touch focus, the focus box and the zoom frame follow the desqueezed picture. The ratio is written into the file | Touch and focus, and clean playback of new clips, are new in v0.4.0 and not yet tested on a camera |
 
+#### New video modes and their exact sizes
+
+Every row records at 30p, 25p and 24p (29.97p, 25p and 23.976p) unless noted. "Menu" is the size Nikon's Frame size/frame rate list shows. "File" is the frame size in clips from a camera, where one has been recorded.
+
+| Format | Menu | File | Frame rates |
+| --- | --- | --- | --- |
+| N-RAW 12-bit | `[FX] 6048×3402` (6K 16:9) | 6060×3410 | 30p, 25p, 24p |
+| N-RAW 12-bit | `[FX 3:2] 6048×4032` (6K open gate) | 6060×4040 | 30p, 25p, 24p |
+| N-RAW 12-bit | `[FX] 4032×2268` (4K 16:9) | not yet recorded | 30p, 25p, 24p |
+| N-RAW 12-bit | `[FX 3:2] 4032×2688` (4K open gate) | 4040×2692 | 30p, 25p, 24p |
+| N-RAW 12-bit | `[DX] 3984×2240` (4K 16:9) | not yet recorded | 60p, 50p, 30p, 25p, 24p |
+| N-RAW 12-bit | `[DX 3:2] 3984×2656` (DX open gate) | not yet recorded | 30p, 25p, 24p |
+| ProRes RAW 12-bit | `[FX] 4032×2268` (4K 16:9) | not yet recorded | 30p, 25p, 24p |
+| ProRes RAW 12-bit | `[DX] 3984×2240` (4K 16:9) | not yet recorded | 30p, 25p, 24p |
+| ProRes RAW 12-bit | `[FX 3:2] 4032×2688` (4K open gate) | 4040×2692 | 30p, 25p, 24p |
+| ProRes RAW 12-bit | `[DX 3:2] 3984×2656` (DX open gate) | 3996×2664 | 30p, 25p, 24p |
+| ProRes 422 10-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
+| H.265 10-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
+| H.265 8-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
+
+ProRes 422 also gets its LT and Proxy grades at Nikon's existing 3840×2160 and 1920×1080 sizes, and H.265 its bitrate tiers at every existing size.
+
 ### Stills
 
 | | Feature | What you get | Status |
 | :---: | --- | --- | --- |
 | 🟢 | **[Image areas and full RAW](docs/features/crop.md)** | Four new image areas: HX, 4:3, 2.39:1 and 65:24. With **Retain full RAW in crop** on, the RAW keeps every pixel and carries the crop as an instruction, while JPEG and HEIF are cropped. Lens correction uses the exact circle for each crop | Files from a camera check out: RAW, JPEG, HEIF, previews and lens data. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced and corrected. Whether it is gone needs more camera testing (⚠️) |
 | 🟡 | **[Auto DX crop](docs/features/auto-dx-crop.md)** | One setting, off by default. With it off, a DX lens keeps the full frame, with dark corners, in photo and video | Built and checked in simulation. Not yet tested on a camera |
-| 🟡 | **[Optimized subject detection](docs/features/subject-models.md)** | YCX81's optimized models for people, animals, birds, vehicles (cars, motorcycles, trains) and airplanes, and the two Auto-mode detectors, built into the firmware. The menus stay Nikon's | The same weights ran smoothly on a camera as the zf-afmodels card module. Built into the firmware they are checked in simulation only |
+| 🟡 | **[Optimized subject detection (Z8 / EXPEED 7 weights)](docs/features/subject-models.md)** | YCX81's optimized EXPEED 7 models, as used in Z8 mods, for people, animals, birds, vehicles (cars, motorcycles, trains) and airplanes, and the two Auto-mode detectors, built into the firmware. The menus stay Nikon's | The same weights ran smoothly on a camera as the zf-afmodels card module. Built into the firmware they are checked in simulation only |
 | 🟢 | **[RAW bursts at C15 and C30](docs/features/burst.md)** | RAW, RAW+JPEG or JPEG in C15 and C30, with six speed pairs. Burst RAW files carry Nikon's Flexible Color profile data, so they open in Lightroom like single shots | Confirmed on a camera: 305 burst RAW files carry the Flexible Color data. The i menu and Fn bar grey out every area except FX and DX (🟡) |
 | 🟡 | **[Continuous H+ speed](docs/features/hplus-fps.md)** | H+ at 14, 15, 16 or 17 fps with 12-bit RAW. Photo flicker reduction is greyed while it applies | H+ files are 12-bit on a camera. The achieved speed is not yet measured |
 | 🟡 | **[Pixel Shift merge](docs/features/pixelshift.md)** | Merge Pixel Shift sets in the camera into `.NEFX` files on an exFAT card. The camera no longer goes to sleep during a merge | Merging and staying awake are not yet tested on a camera. The shutter click fix that came with it is confirmed (see Shutter sound fixes) |

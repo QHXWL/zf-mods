@@ -29,7 +29,7 @@
 2. 打开**视频品质**，选择 HQ、422、LT 或 PRXY。主菜单会显示所选档位的缩写。这里的 Proxy 是主录文件的品质档位，不会额外生成一份剪辑副本。
 3. 在**画面尺寸/帧频**中选择画面尺寸。
 
-3840×2560 Open Gate 条目要求关闭电子减震，FX 或 DX 由**图像区域**设置决定（包括 Auto DX）。见[3:2 Open Gate 与 DX 取景](opengate-dx.zh-CN.md)。12 位 ProRes 见[ProRes RAW](prores-raw.zh-CN.md)。
+3840×2560 Open Gate 条目只有 FX 3:2。电子减震与图像区域在这些条目上为灰色，装 DX 镜头时回落到尼康的 DX 4K。见[3:2 Open Gate 与 DX 取景](opengate-dx.zh-CN.md)。12 位 ProRes 见[ProRes RAW](prores-raw.zh-CN.md)。
 
 <img src="../images/v020-video-file-types.png" alt="视频文件类型列表，显示 ProRes 422 10-bit (MOV) 和 H.265 选项">
 
