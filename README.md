@@ -6,7 +6,7 @@
 
 **Pro video and stills features for the Nikon Zf, built into the firmware.**
 
-6K N-RAW · 3:2 open gate · ProRes 422 grades · ProRes RAW · H.265 bitrate tiers · S-Log3 and Log3G10 · anamorphic desqueeze · custom image areas · RAW bursts at C15/C30 · Pixel Shift merge
+6K N-RAW · 3:2 open gate · ProRes 422 grades · ProRes RAW · H.265 bitrate tiers · S-Log3 and Log3G10 · anamorphic desqueeze · custom image areas · RAW bursts at C15/C30 · Pixel Shift merge · optimized subject detection
 
 ![Experimental](https://img.shields.io/badge/status-experimental-orange)
 ![Tested on the author's camera](https://img.shields.io/badge/hardware-author's%20camera%20only-yellow)
@@ -38,7 +38,9 @@
 
 The Zf shares its processor (EXPEED 7) and much of its firmware with Nikon's higher-end cameras. Several features of those cameras are missing from the Zf. This project adds them, and adds some features no Nikon camera has.
 
-The changes go into the camera's own firmware. The new options appear in Nikon's menus, work with My Menu where Nikon allows it, and are saved like any other setting. You build the update file yourself from Nikon's official Zf C 3.01 download. This repository contains no Nikon firmware.
+The changes go into the camera's own firmware. The new options appear in Nikon's menus, work with My Menu where Nikon allows it, and are saved like any other setting. One command, `python3 merge.py Z_f_0301.bin`, turns Nikon's official Zf C 3.01 download into the update file on your own computer, and checks every byte against the release. This repository contains no Nikon firmware.
+
+The current release, v0.4.1, is one build that covers video formats, open gate and Log, new image areas and RAW bursts for stills, Pixel Shift merge, recall shooting functions, menu and display fixes, and YCX81's optimized subject-detection models. Three separate card modules (top display, focus spoof, thermal control) can be added on top.
 
 ## Features
 
