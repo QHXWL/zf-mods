@@ -100,7 +100,6 @@ Smaller changes in this release:
 **Not in this release:**
 
 - **R3D NE** recording. N-RAW records standard `.NEV` files.
-- **Z8 subject detection for trains.** Nikon's own airplane detection is already in the Zf.
 - **Time-lapse with C15 or C30.** Nikon does not allow the combination, so it is not added.
 
 ### Under investigation
