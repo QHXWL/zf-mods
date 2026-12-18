@@ -49,3 +49,4 @@ These are the known limits for v0.4.0. Each [feature page](features/) also lists
 - ⚠️ **Settings are saved at a normal power-off.** Sudden power loss can discard recent changes. Nikon's save and load menu settings does not include them. Reset all settings does reset them.
 - ⚠️ **Older card modules that duplicate built-in features must be removed from the card.** See [Card modules not to use with this firmware](../README.md#card-modules-not-to-use-with-this-firmware).
 - ⚠️ **The optimized subject-detection models have no on/off switch.** To get Nikon's models back, install a build without them or Nikon's own file.
+- ⚠️ **Choosing a `[FX 3:2] 3840×2560` row after a photo/video lever round trip can squeeze the live view.** The 3:2 picture is shown squashed into the 16:9 area. Live view zoom (or reselecting the row) restores it. Being traced.

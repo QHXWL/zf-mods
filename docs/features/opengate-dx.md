@@ -37,7 +37,7 @@ Open gate combines with [anamorphic desqueeze](anamorphic.md). For H.265, see th
 
 Open gate uses the sensor's full-height readout. For FX the active full-height frame is 6048×4032, read from the 6064×4040 sensor area. DX 3:2 is a crop taken from that full-height readout down to 3984×2656, so DX Open Gate and FX Open Gate come from the same taller readout.
 
-Playback decides how to show a clip from the clip's own recorded dimensions, not from the shooting setting you happen to have selected later. Open gate clips show their 3:2 picture in the playback box and on the paused page. Proxy playback is scaled to fit the LCD and EVF. Your choice is saved with Nikon's normal settings and written when the camera is switched off in the usual way.
+Playback decides how to show a clip from the clip's own recorded dimensions, not from the shooting setting you happen to have selected later. In in-camera playback, open gate clips use Nikon's own movie playback: the picture is shown sharp inside a 16:9 box, like every Nikon movie (v0.4.4). A full-screen 3:2 view is planned. Proxy playback is scaled to fit the LCD and EVF. Your choice is saved with Nikon's normal settings and written when the camera is switched off in the usual way.
 
 ## Tested so far
 

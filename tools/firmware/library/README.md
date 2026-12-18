@@ -18,7 +18,7 @@ This page is for people who want to inspect the stock-relative patch library, ru
 | `tests/` | `test_merge.py` (public merger integrity, tamper and package tests) and `test_library.py` (maintainer library and decoded-EG tests). |
 | `validation/` | Disassembly, hook-frame, artwork, catalogue and release validators (`run_all_validations.py` and helpers). |
 
-The 23 feature files contain **2,402 common records** changing **6,137,495 bytes** before version strings and CRCs (`03.01.02` adds three version-string edits, header label and updated checksums). Every feature is anchored directly to stock C 3.01; the complete set is required because features share menus, tables and handlers.
+The 23 feature files contain **2,397 common records** changing **6,137,391 bytes** before version strings and CRCs (`03.01.02` adds three version-string edits, header label and updated checksums). Every feature is anchored directly to stock C 3.01; the complete set is required because features share menus, tables and handlers.
 
 ## Running the tests
 

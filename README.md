@@ -29,7 +29,7 @@
 
 ## Current status
 
-- v0.4.3 is one build with every feature in the table below. It comes in two update targets, `03.01.00` and `03.01.02`.
+- v0.4.4 is one build with every feature in the table below. It comes in two update targets, `03.01.00` and `03.01.02`.
 - The author installs and uses these builds on a real Zf. Each feature below says what has been confirmed on that camera and what has not.
 - Everything else was checked in simulation: a full-system emulator of the Zf, and automatic checks on the firmware code. A fresh build passes 34 firmware regression checks and 40 release validations on both targets, and `merge.py` rebuilds both packages byte for byte from Nikon's file.
 - No other camera has run this firmware. If an update fails to start, there is no known way to recover the camera without Nikon service.
@@ -40,7 +40,7 @@ The Zf shares its processor (EXPEED 7) and much of its firmware with Nikon's hig
 
 The changes go into the camera's own firmware. The new options appear in Nikon's menus, work with My Menu where Nikon allows it, and are saved like any other setting. One command, `python3 merge.py Z_f_0301.bin`, turns Nikon's official Zf C 3.01 download into the update file on your own computer, and checks every byte against the release. This repository contains no Nikon firmware.
 
-The current release, v0.4.3, is one build that covers video formats, open gate and Log, new image areas and RAW bursts for stills, Pixel Shift merge, recall shooting functions, menu and display fixes, and YCX81's optimized subject-detection models. Three separate card modules (top display, focus spoof, thermal control) can be added on top.
+The current release, v0.4.4, is one build that covers video formats, open gate and Log, new image areas and RAW bursts for stills, Pixel Shift merge, recall shooting functions, menu and display fixes, and YCX81's optimized subject-detection models. Three separate card modules (top display, focus spoof, thermal control) can be added on top.
 
 ## Features
 
@@ -53,7 +53,7 @@ There is one build, and it contains every feature below. Controls sit in Nikon's
 | | Feature | What you get | Status |
 | :---: | --- | --- | --- |
 | 🟢 | **[N-RAW 12-bit](docs/features/nraw.md)** | N-RAW in `.NEV` files at 6K and 4K, in FX and DX, 16:9 and 3:2, with four quality tiers: High, Fine, Normal and Basic | N-RAW clips, including 3:2 open gate, recorded on a camera. The four quality tiers are checked in simulation only |
-| 🟢 | **[3:2 open gate](docs/features/opengate-dx.md)** | Full-height 3:2 video at 30p, 25p and 24p in N-RAW, ProRes RAW, ProRes 422 and H.265. The new `[FX 3:2]` rows are named like Nikon's own, with new 3.8K open gate icons | Recording confirmed on a camera. Row names, greyed e-VR and image area, the DX lens fallback and paused playback are new in v0.4.0 and still need a camera test (🟡) |
+| 🟢 | **[3:2 open gate](docs/features/opengate-dx.md)** | Full-height 3:2 video at 30p, 25p and 24p in N-RAW, ProRes RAW, ProRes 422 and H.265. The new `[FX 3:2]` rows are named like Nikon's own, with new 3.8K open gate icons | Recording confirmed on a camera. Row names, greyed e-VR and image area, the DX lens fallback is new in v0.4.0 and still needs a camera test (🟡). In-camera playback shows open gate clips in a 16:9 box (v0.4.4) |
 | 🟡 | **[H.265 bitrate tiers](docs/features/h265-quality.md)** | 100%, 80%, 60%, 40% and 20% of the stock bitrate for H.265 8-bit and 10-bit | H.265 clips recorded on a camera. The bitrate steps are not yet measured on a camera |
 | 🟡 | **[ProRes 422](docs/features/prores.md)** | ProRes 422 10-bit (MOV), which the Zf does not have, at 4K, Full HD and 3:2 open gate, in four grades: HQ, 422, LT and Proxy | A ProRes 422 HQ clip recorded on a camera. The other grades are not yet tried |
 | 🟡 | **[ProRes RAW](docs/features/prores-raw.md)** | ProRes RAW HQ and Standard at FX and DX, 16:9 and 3:2 | ProRes RAW clips recorded on a camera. HQ and Standard are not yet compared |

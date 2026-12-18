@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "ea6d4161b29c6ccd9414d10e90f247f3ddd3f0d48429f07bdb68900f43a8adc2",
+ "layout_sha256": "1c0e0ec6cbe6026337f79b384de19b26c18dd60778d01d555bfd427e371ce2e6",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "3bb08c7032892174921b51494ae373ff2462121d42bd33f48c6327ade752e65b",
+ "reference_sha256": "917a2c08c91973f161cb78b3d4c231977f0575a7e716d08bbd4954422eeb3220",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -93,9 +93,9 @@
   {
    "id": "12-open-gate",
    "title": "3:2 Open Gate and DX framing",
-   "records": 79,
-   "bytes": 5345,
-   "sha256": "9632380f75deb62fda08279906507037ea0c2a6da477b4ede4c5eba4cd4af26a"
+   "records": 74,
+   "bytes": 5241,
+   "sha256": "c736fa8dd713be30683ebce5a3cb9eea888a87708c9c767d9d1658c80a0f20b8"
   },
   {
    "id": "13-prores",
@@ -170,26 +170,26 @@
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "3bb08c7032892174921b51494ae373ff2462121d42bd33f48c6327ade752e65b",
-   "package_sha256": "6479db396e8a0d7888d884fd503c9c233067ecb8920c417057575190be63ab82",
+   "eg_sha256": "917a2c08c91973f161cb78b3d4c231977f0575a7e716d08bbd4954422eeb3220",
+   "package_sha256": "335a7225f760d850d20dfa5b3d42092af4987a52239a3679e54e715ce8625175",
    "fields": [
     [
      576,
-     "526af8624cf5695cfbf3096e5ffcbde9d038d09dfbe774c2a9988e105fec5e2e"
+     "2fda249416be75a02170de5959e481f2bf410d972e542ea3c7413ca61c3e0cae"
     ],
     [
      79726793,
-     "d596"
+     "daff"
     ]
    ]
   },
   "03.01.02": {
-   "eg_sha256": "ae946bbcdffc0bbe120ecd9e13b597875242896713c61bc312cfdbd04794fe49",
-   "package_sha256": "45a3a0250c4478302684d66d7241a8cdda102148c44e5e762407ff8f2a6794a1",
+   "eg_sha256": "dbe366063bfafc9575aed6b6a6e5384537431db2274f770c60a879eacef0db19",
+   "package_sha256": "24880e8d101318ce432264054045f7bfc2265b15f3e54ebc6fc6959f7c48528e",
    "fields": [
     [
      576,
-     "5222f23fe2c3321f4a0827efb5e01beae5d6e651fbe774c2a9988e105fec5e2e"
+     "0690d02f6c1378ec33a43c388d1ede8cdecd75058d362968c231ac6a4ec6aeaf"
     ],
     [
      720,
@@ -209,7 +209,7 @@
     ],
     [
      79726793,
-     "2fd9"
+     "20b0"
     ],
     [
      107820245,
@@ -218,6 +218,6 @@
    ]
   }
  },
- "hook_targets": 474,
+ "hook_targets": 471,
  "pngs": 131
 }

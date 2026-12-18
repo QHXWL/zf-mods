@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.4.4 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.3 with an open gate playback fix. Same two update targets, `03.01.00` and `03.01.02`.
+
+### Video
+
+- 🟡 **Open gate clips play back sharp again:** open gate clips looked very blurry in in-camera playback, with bars at the top and bottom. The mod told Nikon's playback a 3:2 picture size (1620×1080 / 640×424) that the clips do not store (they store 1920×1080 and 640×360, like every Nikon movie), so the camera fell back to the small thumbnail. Nikon's own sizes are back. Open gate clips now play in a 16:9 box, as Nikon plays every movie; a full-screen 3:2 view is planned separately. Checked in simulation; not yet tested on a camera.
+
+### Offline stock-only merger
+
+- 23 feature files, `2,397` records, `6,137,391` changed bytes before version strings and CRCs (`03.01.02`: `2,400` and `6,137,394`).
+- Package SHA-256: `03.01.00` `335a7225…5175`, `03.01.02` `24880e8d…528e`. `merge.py` rebuilds both byte for byte from Nikon's file.
+
+### Validation
+
+- 34 firmware regression checks and 40 release validations pass on both targets.
+
+### Known issue
+
+- Choosing a `[FX 3:2] 3840×2560` row after a photo/video lever round trip can show the 3:2 live view squeezed into the 16:9 area; live view zoom restores it. Being traced.
+
 ## v0.4.3 · December 18, 2026
 
 [English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
