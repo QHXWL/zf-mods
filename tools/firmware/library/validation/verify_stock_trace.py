@@ -38,7 +38,7 @@ def direct_branch(va, word):
 def verify(stock, candidate, trace):
     require(len(stock) == len(candidate) == 79144343, 'EG length')
     require(sha256(stock).hexdigest() == trace['stock'] == STOCK, 'stock SHA-256')
-    require(trace['version'] in ('03.01.00', '03.01.01'), 'EG slot')
+    require(trace['version'] in ('03.01.00', '03.01.01', '03.01.02'), 'EG slot')
     claims = set()
     for ns, key, owner, why in trace['claims']:
         require((ns,key) not in claims and owner and why, f'duplicate or empty {ns} claim')

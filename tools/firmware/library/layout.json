@@ -40,7 +40,7 @@
    1083071232,
    1083071456,
    "16-image-area",
-   "APS-H and 2.39 LV plans"
+   "HX and 2.39 LV plans"
   ],
   [
    1083071488,
@@ -158,9 +158,15 @@
   ],
   [
    1083592704,
-   1083593376,
+   1083593760,
    "16-image-area",
    "playback and LV gates"
+  ],
+  [
+   1083893920,
+   1083894784,
+   "16-image-area",
+   "Playback sizes by the file itself"
   ],
   [
    1083596800,
@@ -194,7 +200,7 @@
   ],
   [
    1083884096,
-   1083884448,
+   1083884288,
    "16-image-area",
    "Auto DX toggle and refresh"
   ],
@@ -209,6 +215,78 @@
    1083891648,
    "16-image-area",
    "Retain full RAW XMP lengths and blocks"
+  ],
+  [
+   1083891712,
+   1083892768,
+   "16-image-area",
+   "Per-picture still crop parser and badge"
+  ],
+  [
+   1083912192,
+   1083913216,
+   "16-image-area",
+   "Photo gate: photo 4:3 or Movie DX, time-lapse video"
+  ],
+  [
+   1083894784,
+   1083896576,
+   "16-image-area",
+   "Applied custom still XMP blocks"
+  ],
+  [
+   1083901952,
+   1083904000,
+   "16-image-area",
+   "Focus fixes for photo crops 2, 5, 6"
+  ],
+  [
+   1083913216,
+   1083913472,
+   "16-image-area",
+   "Metering mode and lens shading pitch of the photo crops"
+  ],
+  [
+   1083896576,
+   1083896832,
+   "16-image-area",
+   "Release preview pairs"
+  ],
+  [
+   1083896832,
+   1083897600,
+   "16-image-area",
+   "Retained crop slot and tag rows"
+  ],
+  [
+   1083897600,
+   1083899648,
+   "16-image-area",
+   "Main still encoder windows"
+  ],
+  [
+   1083899648,
+   1083899760,
+   "16-image-area",
+   "Encoded dimensions"
+  ],
+  [
+   1083909120,
+   1083912192,
+   "16-image-area",
+   "Image size texts, shots remaining, interval timer"
+  ],
+  [
+   1083577744,
+   1083577808,
+   "16-image-area",
+   "Pixel Shift is on"
+  ],
+  [
+   1083904000,
+   1083908096,
+   "16-image-area",
+   "Cropped previews and crop tags"
   ],
   [
    1083269120,
@@ -284,15 +362,21 @@
   ],
   [
    1083015168,
-   1083037552,
+   1083037168,
    "17-burst",
    "HSFC .text"
   ],
   [
-   1083037552,
-   1083040256,
+   1083037168,
+   1083039760,
    "17-burst",
    "HSFC .rodata"
+  ],
+  [
+   1083795200,
+   1083799712,
+   "17-burst",
+   "C15/C30 pair icon descriptors and PNGs"
   ],
   [
    1083846656,
@@ -458,7 +542,7 @@
   ],
   [
    1084075776,
-   1084077264,
+   1084077344,
    "18-hplus-fps",
    "H+ drive policy"
   ],
@@ -566,67 +650,67 @@
   ],
   [
    1083353344,
-   1083355408,
+   1083355472,
    "26-shutter-sound",
    "AudioApplicationService card WAV and Setup callbacks"
   ],
   [
-   1083355408,
-   1083355920,
+   1083355472,
+   1083355984,
    "26-shutter-sound",
    "Camera sounds Volume navigation to source"
   ],
   [
-   1083355920,
-   1083356192,
+   1083355984,
+   1083356256,
    "26-shutter-sound",
    "Camera sounds rows and source"
   ],
   [
-   1083356192,
-   1083356240,
+   1083356256,
+   1083356304,
    "26-shutter-sound",
    "Camera sounds events"
   ],
   [
-   1083356240,
-   1083356592,
+   1083356304,
+   1083356656,
    "26-shutter-sound",
    "Source picker title and controls"
   ],
   [
-   1083356592,
-   1083357104,
+   1083356656,
+   1083357168,
    "26-shutter-sound",
    "use_stock events"
   ],
   [
-   1083357104,
-   1083357616,
+   1083357168,
+   1083357680,
    "26-shutter-sound",
    "use_card events"
   ],
   [
-   1083357616,
-   1083357712,
+   1083357680,
+   1083357776,
    "26-shutter-sound",
    "Default and From card"
   ],
   [
-   1083357712,
-   1083357728,
+   1083357776,
+   1083357792,
    "26-shutter-sound",
    "Source choice events"
   ],
   [
-   1083357728,
-   1083357808,
+   1083357792,
+   1083357872,
    "26-shutter-sound",
    "Camera sounds source layout"
   ],
   [
-   1083357808,
-   1083357856,
+   1083357872,
+   1083357920,
    "26-shutter-sound",
    "Source picker callbacks"
   ],
@@ -1681,8 +1765,116 @@
    "4K P 50p star=True (72, 36)"
   ],
   [
+   1083760992,
+   1083761744,
+   "10-video-core",
+   "2560 OG 30p star=False (64, 32)"
+  ],
+  [
+   1083761744,
+   1083762608,
+   "10-video-core",
+   "2560 OG 30p star=False (68, 36)"
+  ],
+  [
+   1083762608,
+   1083763440,
+   "10-video-core",
+   "2560 OG 30p star=False (72, 36)"
+  ],
+  [
+   1083763440,
+   1083764224,
+   "10-video-core",
+   "2560 OG 30p star=True (64, 32)"
+  ],
+  [
+   1083764224,
+   1083765136,
+   "10-video-core",
+   "2560 OG 30p star=True (68, 36)"
+  ],
+  [
+   1083765136,
+   1083766016,
+   "10-video-core",
+   "2560 OG 30p star=True (72, 36)"
+  ],
+  [
+   1083766016,
+   1083766752,
+   "10-video-core",
+   "2560 OG 25p star=False (64, 32)"
+  ],
+  [
+   1083766752,
+   1083767616,
+   "10-video-core",
+   "2560 OG 25p star=False (68, 36)"
+  ],
+  [
+   1083767616,
+   1083768416,
+   "10-video-core",
+   "2560 OG 25p star=False (72, 36)"
+  ],
+  [
+   1083768416,
+   1083769184,
+   "10-video-core",
+   "2560 OG 25p star=True (64, 32)"
+  ],
+  [
+   1083769184,
+   1083770096,
+   "10-video-core",
+   "2560 OG 25p star=True (68, 36)"
+  ],
+  [
+   1083770096,
+   1083770944,
+   "10-video-core",
+   "2560 OG 25p star=True (72, 36)"
+  ],
+  [
+   1083770944,
+   1083771648,
+   "10-video-core",
+   "2560 OG 24p star=False (64, 32)"
+  ],
+  [
+   1083771648,
+   1083772496,
+   "10-video-core",
+   "2560 OG 24p star=False (68, 36)"
+  ],
+  [
+   1083772496,
+   1083773280,
+   "10-video-core",
+   "2560 OG 24p star=False (72, 36)"
+  ],
+  [
+   1083773280,
+   1083774016,
+   "10-video-core",
+   "2560 OG 24p star=True (64, 32)"
+  ],
+  [
+   1083774016,
+   1083774912,
+   "10-video-core",
+   "2560 OG 24p star=True (68, 36)"
+  ],
+  [
+   1083774912,
+   1083775744,
+   "10-video-core",
+   "2560 OG 24p star=True (72, 36)"
+  ],
+  [
    1083540384,
-   1083541728,
+   1083542016,
    "10-video-core",
    "Frame size icon descriptors"
   ],
@@ -1693,14 +1885,14 @@
    "Frame popup E65 rollback snapshot"
   ],
   [
-   1083541728,
-   1083541776,
+   1083542016,
+   1083542064,
    "10-video-core",
    "PT10E per-format badge bounds"
   ],
   [
    1083568128,
-   1083569648,
+   1083569696,
    "10-video-core",
    "Video UI and selection handlers"
   ],
@@ -1718,7 +1910,7 @@
   ],
   [
    1083650048,
-   1083653776,
+   1083653760,
    "12-open-gate",
    "Movie geometry, display, AF and encoder"
   ],
@@ -1736,7 +1928,7 @@
   ],
   [
    1083457536,
-   1083461792,
+   1083461776,
    "13-prores",
    "ProRes recording paths, Open Gate budgets and MOV templates"
   ],
@@ -1762,7 +1954,7 @@
    42991706688,
    42991706704,
    "15-log",
-   "View Assist dirty byte and playback classification"
+   "View Assist dirty byte, playback classification and clip-close Log latch"
   ],
   [
    1075417088,
@@ -1772,7 +1964,7 @@
   ],
   [
    1075412992,
-   1075416192,
+   1075417024,
    "15-log",
    "Log mode selectors, playback and container"
   ],
@@ -1880,13 +2072,13 @@
   ],
   [
    1083103744,
-   1083104176,
+   1083104192,
    "30-menus",
    "Photo summary"
   ],
   [
    1083077760,
-   1083077824,
+   1083077840,
    "30-menus",
    "shared icon ranges"
   ],
@@ -1975,6 +2167,12 @@
    "Photo My Menu records, stock indices first"
   ],
   [
+   1084199424,
+   1084202928,
+   "28-localization",
+   "Localized video file types"
+  ],
+  [
    1084198912,
    1084199216,
    "28-localization",
@@ -1982,7 +2180,7 @@
   ],
   [
    1083279360,
-   1083284448,
+   1083284944,
    "28-localization",
    "custom label dispatcher and strings"
   ],
@@ -2194,6 +2392,12 @@
   ],
   [
    "RAM",
+   43030946816,
+   "16-image-area",
+   "Retain full RAW M-keyed table, segment A: 480 x 8 bytes"
+  ],
+  [
+   "RAM",
    43030950656,
    "16-image-area",
    "crop picker scratch 0x80 bytes"
@@ -2202,7 +2406,7 @@
    "RAM",
    43030950784,
    "16-image-area",
-   "Retain full RAW M-keyed table 0x100 bytes + XMP slot/RR"
+   "Retain full RAW M-keyed table, segment B: 140 x 8 bytes, XMP slot and ring index"
   ],
   [
    "RAM",
@@ -2830,6 +3034,42 @@
   ],
   [
    "icon",
+   29520,
+   "17-burst",
+   "C15/C30 pair 15/30"
+  ],
+  [
+   "icon",
+   29521,
+   "17-burst",
+   "C15/C30 pair 15/25"
+  ],
+  [
+   "icon",
+   29522,
+   "17-burst",
+   "C15/C30 pair 15/20"
+  ],
+  [
+   "icon",
+   29523,
+   "17-burst",
+   "C15/C30 pair 20/30"
+  ],
+  [
+   "icon",
+   29524,
+   "17-burst",
+   "C15/C30 pair 20/25"
+  ],
+  [
+   "icon",
+   29525,
+   "17-burst",
+   "C15/C30 pair 25/30"
+  ],
+  [
+   "icon",
    29528,
    "15-log",
    "Log3G10 wordmark"
@@ -3355,6 +3595,114 @@
    29779,
    "10-video-core",
    "4K P 50p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29780,
+   "10-video-core",
+   "2560 OG 30p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29781,
+   "10-video-core",
+   "2560 OG 30p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29782,
+   "10-video-core",
+   "2560 OG 30p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29783,
+   "10-video-core",
+   "2560 OG 30p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29784,
+   "10-video-core",
+   "2560 OG 30p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29785,
+   "10-video-core",
+   "2560 OG 30p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29786,
+   "10-video-core",
+   "2560 OG 25p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29787,
+   "10-video-core",
+   "2560 OG 25p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29788,
+   "10-video-core",
+   "2560 OG 25p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29789,
+   "10-video-core",
+   "2560 OG 25p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29790,
+   "10-video-core",
+   "2560 OG 25p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29791,
+   "10-video-core",
+   "2560 OG 25p star=True (72, 36)"
+  ],
+  [
+   "icon",
+   29792,
+   "10-video-core",
+   "2560 OG 24p star=False (64, 32)"
+  ],
+  [
+   "icon",
+   29793,
+   "10-video-core",
+   "2560 OG 24p star=False (68, 36)"
+  ],
+  [
+   "icon",
+   29794,
+   "10-video-core",
+   "2560 OG 24p star=False (72, 36)"
+  ],
+  [
+   "icon",
+   29795,
+   "10-video-core",
+   "2560 OG 24p star=True (64, 32)"
+  ],
+  [
+   "icon",
+   29796,
+   "10-video-core",
+   "2560 OG 24p star=True (68, 36)"
+  ],
+  [
+   "icon",
+   29797,
+   "10-video-core",
+   "2560 OG 24p star=True (72, 36)"
   ],
   [
    "mymenu",
@@ -4248,13 +4596,13 @@
    "string",
    24986,
    "17-burst",
-   "dynamic text at 0x408dd580"
+   "dynamic text at 0x408dd408"
   ],
   [
    "string",
    24987,
    "17-burst",
-   "dynamic text at 0x408dd580"
+   "dynamic text at 0x408dd408"
   ],
   [
    "string",
@@ -5064,7 +5412,7 @@
    "string",
    37120,
    "16-image-area",
-   "APS-H"
+   "HX (28\u00d718)"
   ],
   [
    "string",
@@ -5083,6 +5431,78 @@
    37123,
    "16-image-area",
    "4:3 (32\u00d724)"
+  ],
+  [
+   "string",
+   37136,
+   "16-image-area",
+   "image size menu slot 3 size 0"
+  ],
+  [
+   "string",
+   37137,
+   "16-image-area",
+   "image size menu slot 3 size 1"
+  ],
+  [
+   "string",
+   37138,
+   "16-image-area",
+   "image size menu slot 3 size 2"
+  ],
+  [
+   "string",
+   37139,
+   "16-image-area",
+   "image size menu slot 5 size 0"
+  ],
+  [
+   "string",
+   37140,
+   "16-image-area",
+   "image size menu slot 5 size 1"
+  ],
+  [
+   "string",
+   37141,
+   "16-image-area",
+   "image size menu slot 5 size 2"
+  ],
+  [
+   "string",
+   37142,
+   "16-image-area",
+   "image size menu slot 2 size 0"
+  ],
+  [
+   "string",
+   37143,
+   "16-image-area",
+   "image size menu slot 2 size 1"
+  ],
+  [
+   "string",
+   37144,
+   "16-image-area",
+   "image size menu slot 2 size 2"
+  ],
+  [
+   "string",
+   37145,
+   "16-image-area",
+   "image size menu slot 6 size 0"
+  ],
+  [
+   "string",
+   37146,
+   "16-image-area",
+   "image size menu slot 6 size 1"
+  ],
+  [
+   "string",
+   37147,
+   "16-image-area",
+   "image size menu slot 6 size 2"
   ]
  ],
  "code": [
@@ -5106,12 +5526,8 @@
   "0x40fe9224",
   "0x40fe9324",
   "0x410abf20",
-  "0x40eefda4",
-  "0x40ef7c7c",
-  "0x40ef30dc",
-  "0x40ef77b0",
-  "0x40ef78dc",
-  "0x40ef861c",
+  "0x409b3000",
+  "0x40e71e38",
   "0x406c0d88",
   "0x406c0d8c",
   "0x406c0ef4",
@@ -5121,10 +5537,6 @@
   "0x40961000",
   "0x40961040",
   "0x40961080",
-  "0x409610c0",
-  "0x40961100",
-  "0x40961140",
-  "0x40961180",
   "0x409611c0",
   "0x40961280",
   "0x409612c0",
@@ -5133,6 +5545,7 @@
   "0x40961400",
   "0x40961420",
   "0x40961440",
+  "0x40961590",
   "0x40961480",
   "0x40961580",
   "0x40f03240",
@@ -5187,7 +5600,6 @@
   "0x4102fb68",
   "0x4102fc08",
   "0x40e7d2ac",
-  "0x406e076c",
   "0x41027db4",
   "0x41027f70",
   "0x404265f4",
@@ -5199,15 +5611,19 @@
   "0x40ef9ca0",
   "0x40ef48ec",
   "0x40f63694",
+  "0x40dfcf4c",
+  "0x40dfdc98",
   "0x410245ac",
   "0x410301e0",
   "0x41098dd8",
   "0x41098dfc",
-  "0x407ac728",
+  "0x407b5e54",
+  "0x4054b788",
+  "0x4069a488",
   "0x40965000",
   "0x41030290",
-  "0x407a7c38",
-  "0x407a7c80",
+  "0x407a7ce4",
+  "0x407a7dd8",
   "0x407dc260",
   "0x407dcb00",
   "0x407ddb40",
@@ -5219,6 +5635,7 @@
   "0x41027d84",
   "0x408e8028",
   "0x41027ee0",
+  "0x408e8068",
   "0x408e8050",
   "0x40dfcf54",
   "0x408e8070",
@@ -5296,6 +5713,78 @@
   "0x4101e690",
   "0x4101e75c",
   "0x410db464",
+  "0x40f53d58",
+  "0x409aec20",
+  "0x4102c730",
+  "0x409ae000",
+  "0x406e3940",
+  "0x409ae200",
+  "0x409af300",
+  "0x4101ab04",
+  "0x4101abd4",
+  "0x409af400",
+  "0x406e49ec",
+  "0x409af700",
+  "0x40e73644",
+  "0x40e73b74",
+  "0x409afd00",
+  "0x40e418f0",
+  "0x4101de80",
+  "0x4101e2c0",
+  "0x410f9048",
+  "0x410e2bb0",
+  "0x406d6588",
+  "0x406c6b0c",
+  "0x406c15ac",
+  "0x406c0e24",
+  "0x407cc75c",
+  "0x407cc784",
+  "0x4065b924",
+  "0x40f53d9c",
+  "0x409b1000",
+  "0x40e6fdf4",
+  "0x40e72a14",
+  "0x40e73214",
+  "0x40e62bec",
+  "0x406cc2d4",
+  "0x406cc2f8",
+  "0x40e73fd4",
+  "0x406e6fc8",
+  "0x406e84dc",
+  "0x406c0e28",
+  "0x40e73218",
+  "0x409ae8a0",
+  "0x407e38d0",
+  "0x407e3b48",
+  "0x407e3bd8",
+  "0x407e3c3c",
+  "0x407e3888",
+  "0x407e582c",
+  "0x407e5a44",
+  "0x407e5898",
+  "0x407e8350",
+  "0x407ba2e8",
+  "0x407eb064",
+  "0x4064bf88",
+  "0x409b2400",
+  "0x405e7d94",
+  "0x405f2834",
+  "0x405f28d4",
+  "0x405f2974",
+  "0x40f5f14c",
+  "0x40f790f0",
+  "0x409b3400",
+  "0x41004de4",
+  "0x40da40a4",
+  "0x409b0800",
+  "0x40eefda4",
+  "0x40ef7c7c",
+  "0x40eefd84",
+  "0x40eefd30",
+  "0x403860c8",
+  "0x411478e4",
+  "0x4038d25c",
+  "0x4065e5cc",
   "0x40916000",
   "0x4042d314",
   "0x4042d3f8",
@@ -5310,10 +5799,6 @@
   "0x409a34e0",
   "0x403adb30",
   "0x403adbcc",
-  "0x40e9f67c",
-  "0x41030238",
-  "0x410302cc",
-  "0x410302b0",
   "0x40e9fc6c",
   "0x40e9ef54",
   "0x40fd8a68",
@@ -5385,6 +5870,7 @@
   "0x40520370",
   "0x40520378",
   "0x40520390",
+  "0x40e9a8d8",
   "0x40e9a910",
   "0x40e9a918",
   "0x409daf00",
@@ -5393,6 +5879,7 @@
   "0x40eb41e8",
   "0x40eb4634",
   "0x40f07958",
+  "0x40f76774",
   "0x40e9a744",
   "0x408d77e0",
   "0x40900000",
@@ -5403,6 +5890,7 @@
   "0x40e2d240",
   "0x40f63d88",
   "0x40f64620",
+  "0x40d6f01c",
   "0x40d64f34",
   "0x405f85d8",
   "0x405f88f4",
@@ -5589,6 +6077,7 @@
   "0x404defb4",
   "0x406a9530",
   "0x404659cc",
+  "0x4067ea80",
   "0x40576800",
   "0x40d6f1ec",
   "0x40974000",
@@ -5713,7 +6202,7 @@
   "0x4101095c",
   "0x40728eac",
   "0x40728edc",
-  "0x40d21588",
+  "0x40728e28",
   "0x40d21560",
   "0x40d2156c",
   "0x40d21efc",
@@ -5742,10 +6231,8 @@
   "0x410df9b4",
   "0x410e34cc",
   "0x410e77e8",
-  "0x402d9f28",
-  "0x402d9ef0",
-  "0x402da0d0",
-  "0x402da050",
+  "0x402d9fe4",
+  "0x402da23c",
   "0x402d66c8",
   "0x402d672c",
   "0x402dea68",
@@ -5755,6 +6242,7 @@
   "0x40577b00",
   "0x4057782c",
   "0x4065ab58",
+  "0x406cf074",
   "0x40d8c06c",
   "0x40d8c1b4",
   "0x40d8ad18",
@@ -5765,6 +6253,7 @@
   "0x40ea94c0",
   "0x40d0c0ac",
   "0x40d1c8f4",
+  "0x4072092c",
   "0x40eed7d0",
   "0x409b4000",
   "0x40ef7a64",
@@ -5857,6 +6346,7 @@
   "0x4058d740",
   "0x4058d74c",
   "0x401a0000",
+  "0x409f9200",
   "0x409f9000",
   "0x40918800",
   "0x40338ee8",

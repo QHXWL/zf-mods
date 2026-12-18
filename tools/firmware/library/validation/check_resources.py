@@ -163,16 +163,16 @@ def check_fcbd(stock, image):
     require(owner_ldr&0xff00001f==0x58000008 and data(owner_ptr,8)==struct.pack('<Q',0xa02815e00)
             and (owner_rd,owner_clr)==(0xb940110a,0xb900111f),
             'CapSnd drain owner latch read+clear')
-    guard=entry+108
+    guard=entry+96
     stock_drain=guard+60
-    for i,addr in enumerate((0xa03cd0c50,0xa03cd0a84,0xa03cd0c70,0xa03ca5b0c)):
+    for i,addr in enumerate((0xa03cd0c50,0xa03cd0a84,0xa03ca5b0c)):
         at=entry+12+12*i
         load,acquire,jump=struct.unpack('<3I',data(at,12))
         ptr=at+4*((((load>>5)&0x7ffff)^0x40000)-0x40000)
         require(load&0xff00001f==0x58000008 and data(ptr,8)==struct.pack('<Q',addr)
                 and acquire==0x88dffd08 and jump==0x35000008|(((stock_drain-at-8)//4)<<5),
                 f'Pixel Shift native drain guard {addr:#x}')
-    src_at=entry+60
+    src_at=entry+48
     src_words=struct.unpack('<12I',data(src_at,48))
     src_ptr=src_at+4*((((src_words[0]>>5)&0x7ffff)^0x40000)-0x40000)
     require(src_words[0]&0xff00001f==0x58000008 and data(src_ptr,8)==struct.pack('<Q',0xa03e5438c)
@@ -326,8 +326,10 @@ def release_page(stock,image,trace):
                 (0x7100195f,0x54000122,0x14000003),'recall drive bounds')
         require(struct.unpack('<6I',read(0xa02b40cd0,24,False))==(0,1,1,1,1,1),'recalled drive flags')
         hook=destination(0x40e9ab00)
-        require(struct.unpack('<5I',read(hook,20,False))==
-                (0x510004ad,0x710015bf,0x54000082,0x100000a1,0x386d4821),'recall submode bounds')
+        # sub w13,w5,#1; uxtb w13,w13: values 0x101 to 0x105 of older versions mean rows 1 to 5.
+        require(struct.unpack('<6I',read(hook,24,False))==
+                (0x510004ad,0x53001dad,0x710015bf,0x54000082,0x100000a1,0x386d4821),'recall submode bounds')
+        hook+=4
         require(destination(hook+20)==destination(hook+28)==0x40e9ab28,'recall continuation')
         require(read(hook+24,4,False)==struct.pack('<I',0x2a0003e1),'Single retains live submode')
         require(list(read(hook+32,5,False))==modes,'recall and native drive disagree')
@@ -403,18 +405,22 @@ def check_af_masks(stock, image, active):
     """Lock effective AF membership independently of the emitted trace."""
     sites = ((0x40eefda4,1), (0x40ef7c7c,1), (0x40ef30dc,0),
              (0x40ef77b0,0), (0x40ef78dc,0), (0x40ef861c,0))
+    targets=set()
     for pc,bias in sites:
         pos=filepos(pc,4)
-        original=int.from_bytes(stock[pos:pos+4],'little')
         current=int.from_bytes(image[pos:pos+4],'little')
-        mask=(current>>5)&0xffff
-        slots={i+bias for i in range(16) if mask & (1<<i)}
-        expected={1,3,5,6,7}
-        if active:
-            expected.add(2)
-        require(slots==expected and (current^original)&~(0xffff<<5)==0,
-                f'AF slot dispatch at {pc:#x} selects {sorted(slots)}')
+        if active and bias:
+            # bl window_mask (stock_features/f16_focus.S): the stock mask in movie, 0x45 in photo
+            require(current>>26==0x25, f'AF slot dispatch at {pc:#x} is not the window mask call')
+            targets.add(pc+4*(((current&0x3ffffff)^0x2000000)-0x2000000))
+        else:
+            require(stock[pos:pos+4]==image[pos:pos+4], f'AF slot dispatch at {pc:#x} is not stock')
         require(stock[pos+4:pos+16]==image[pos+4:pos+16], f'AF mask consumer at {pc:#x}')
+    for va in targets:
+        pos=filepos(va,28)
+        words=struct.unpack_from('<7I',image,pos)
+        require(len(targets)==1 and words[3:]==(0x528008aa,0xd65f03c0,0x52800eaa,0xd65f03c0),
+                f'AF window mask routine at {va:#x}')
     for va,size in ((0xa02b63d70,8),(0x40ef30f8,12),(0x40efcc28,48),
                     (0x40c7c824,4),(0x40c7c87c,4)):
         pos=filepos(va,size)

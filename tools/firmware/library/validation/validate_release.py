@@ -49,14 +49,14 @@ def recover(stock, image, library):
 def validate(stock, image, library, deep=False):
     trace = recover(stock, image, library)
     report = verify(stock, image, trace)
-    require(report['direct_hook_targets'] == 392, 'incomplete hook inventory')
+    require(report['direct_hook_targets'] == 451, 'incomplete hook inventory')
     catalogue = check_catalogue.check(image)
     require(catalogue['menu_rows'] == 82 and catalogue['file_types'] == 6, 'movie menu matrix')
     checks = [f'Stock replay {report}', f'Movie menu {catalogue}']
     if deep:
         from library.validation import check_badge_art, check_flow, check_hook_frames, check_resources
         resources = check_resources.check(stock, image, trace)
-        require(resources['pngs'] == len(check_badge_art.check(stock, image)) == 107, 'badge coverage')
+        require(resources['pngs'] == len(check_badge_art.check(stock, image)) == 131, 'badge coverage')
         checks.append(f'Menu, icon, capture and ISP checks {resources}')
         checks.append(f'Control flow {check_flow.check(image, trace)}')
         checks.append(f'Stack frames {check_hook_frames.check(stock, image, trace)}')

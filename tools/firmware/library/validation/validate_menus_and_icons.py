@@ -161,7 +161,13 @@ def validate_stock_series(stock, cand, trace, check):
           'Pure-stock menu features present')
     badges = check_badge_art.check(stock, cand)
     resources = check_resources.check(stock, cand, trace)
-    check(len(badges) == resources['pngs'] == 107, '107 decoded icons, crop, C25, factory HUD and profile bindings')
+    pair_ids = set(range(0x7350, 0x7356))
+    pair_claims = {iid for ns, iid, *_ in trace['claims'] if ns == 'icon' and iid in pair_ids}
+    paired = pair_claims == pair_ids
+    check(not pair_claims or paired, 'C15/C30 pair icon claims complete or absent')
+    expected_icons = 113 if paired else 107
+    check(len(badges) == resources['pngs'] == expected_icons,
+          f'{expected_icons} decoded icons, crop, C25, factory HUD and profile bindings')
     check_catalogue.check(cand)
     check(resources['shutter_rows'] == 4, 'Mechanical Shutter and effective RAW depth paths')
 
@@ -172,8 +178,10 @@ def validate_stock_series(stock, cand, trace, check):
 
     photo, _, count = desc_info(cand, 0xA028CFB10)
     rows = [struct.unpack('<11I', get_bytes(cand, photo+44*i, 44)) for i in (12,13)]
+    outer = ((0x6199,0x101041,0x7350,0x5b70,0x40004) if paired
+             else (0x6199,0x101040,0xffff,0x5b70,0x40004))
     check(count == 52 and [(r[0], *r[4:8]) for r in rows] == [
-        (0x6030,0x101041,0xdb5,0x5b60,0x40004), (0x6199,0x101040,0xffff,0x5b70,0x40004)],
+        (0x6030,0x101041,0xdb5,0x5b60,0x40004), outer],
         'Photo menu H+ and C15–C30 summaries')
     burst = u64(cand, PT_BASE + 96*0x68d + 80)
     check(u32(cand, burst) == 0x80001008 and u64(cand, burst+64) == 0x43caba28 and

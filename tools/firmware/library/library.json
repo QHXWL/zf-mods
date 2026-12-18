@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "36b5773099dcd8fd86c97e2304131543165c91e01bd934fe34085162a38e0e70",
+ "layout_sha256": "912a4c50106ff5c90e13e12ac4f8e01b60d3688dbc3ee36ec8920d9af59b0fef",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "74dfb83b63eddfb30b27619f4c2573c329e9ad0029a8512cafeeb8e991587674",
+ "reference_sha256": "0e2358222c97ecca2c11611fa23c15f97db44df9d0b20658ae03395a2f69d1f4",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -23,9 +23,9 @@
   {
    "id": "16-image-area",
    "title": "Photo image areas and Auto DX crop",
-   "records": 669,
-   "bytes": 24412,
-   "sha256": "fbec09ebf4e57d03f2785e728e1142e92dbbfc4a39fd700cc9111db50b1a1afc"
+   "records": 763,
+   "bytes": 29551,
+   "sha256": "bfbe61700779985fb9b8c3653ab60a8124611472dbed8b7ffe5eb38b2a076b4f"
   },
   {
    "id": "22-battery",
@@ -44,16 +44,16 @@
   {
    "id": "17-burst",
    "title": "High-speed capture and RAW pre-capture",
-   "records": 384,
-   "bytes": 64625,
-   "sha256": "0507f15428ea4ad93930933c1218045d330e511f6dd3199074a7c79bd6bd1179"
+   "records": 383,
+   "bytes": 68514,
+   "sha256": "0ade3f3c6bcd059a39f66a6a430bed849c0e548ce1c89dfe117e8d72111a9758"
   },
   {
    "id": "18-hplus-fps",
    "title": "Continuous H+ frame rate",
-   "records": 18,
-   "bytes": 3270,
-   "sha256": "bc355e3e00326ecebe0c7b2c92d0d119ad0c5a91fedcd45bd8c082befcc3c574"
+   "records": 19,
+   "bytes": 3339,
+   "sha256": "9089218732cf5d972641085e5bb700e89b11b1b8f1520068755a63ffc37e9db0"
   },
   {
    "id": "19-pixel-shift",
@@ -65,23 +65,23 @@
   {
    "id": "26-shutter-sound",
    "title": "Custom shutter sound",
-   "records": 20,
-   "bytes": 2499,
-   "sha256": "9ea91c361a390d3ec6d93aaef94b3b6e5bd8537e448f5d393fcb0ae52951f3d3"
+   "records": 21,
+   "bytes": 2572,
+   "sha256": "6929f4a65138bab40fc600f15f84d5dca553243b19a2e4d17298c00bdcf1fcec"
   },
   {
    "id": "27-sub1s-interval",
    "title": "Subsecond intervals",
    "records": 9,
-   "bytes": 227,
-   "sha256": "1c8eb02d45d8c7497d434b4fcaf15b050c968ad594d395e8a7e6526c9c657bb2"
+   "bytes": 232,
+   "sha256": "528a18faaf39f4e3a42617f6c0c94983827b5293dbbd989a8c53c596675779a3"
   },
   {
    "id": "10-video-core",
    "title": "Movie file types, sizes and frame rates",
-   "records": 569,
-   "bytes": 64842,
-   "sha256": "4d6fd43680e42d054703b96d5d3fb830273bf03129ff2d670b3948e9d8a6555a"
+   "records": 588,
+   "bytes": 79160,
+   "sha256": "a1bbf106f2ef4193412434f2bb552bc14a84c1b839df17c6142ec29ef936ca34"
   },
   {
    "id": "11-nraw",
@@ -94,15 +94,15 @@
    "id": "12-open-gate",
    "title": "3:2 Open Gate and DX framing",
    "records": 69,
-   "bytes": 4998,
-   "sha256": "73613099122cb16750b99495018132ccbccf7c5d7ac1b5b227e27e2883309f18"
+   "bytes": 4973,
+   "sha256": "1e55e8db0d0e27f3d376ef860b76f749d32c20868d7474c5b8a8706ab5fe89f0"
   },
   {
    "id": "13-prores",
    "title": "ProRes 422 and ProRes RAW",
    "records": 67,
-   "bytes": 5140,
-   "sha256": "a1734702a6abaa34fb901c552e5049bc871b23167b15efd61ab09fe025ee2737"
+   "bytes": 5133,
+   "sha256": "43fd0b2fc021fff4314e8a9b9d96d1b0eb5414238464dd89ff38f399a9c4bc5a"
   },
   {
    "id": "14-video-quality",
@@ -115,8 +115,8 @@
    "id": "15-log",
    "title": "S-Log3 and Log3G10",
    "records": 67,
-   "bytes": 10496,
-   "sha256": "d9f77af08628cfaf713c8a7883d35d26b885e694ad3b05b51eef21939e176486"
+   "bytes": 11229,
+   "sha256": "b130098bb6504f9b7b817e4c42863e27e2c13d8b6a68384a164504eed00cbba8"
   },
   {
    "id": "23-log-nr",
@@ -135,16 +135,16 @@
   {
    "id": "28-localization",
    "title": "Localized labels and language fallback",
-   "records": 13,
-   "bytes": 3228,
-   "sha256": "8c937fe67e98a76a8498437ce4aed61948dd9c525b7c48c46800d1268280c99b"
+   "records": 15,
+   "bytes": 5371,
+   "sha256": "c7ec67b1d7721492e7e2dd4a5a13220d4aeed2d4d5a4b3a5ed0067a7d4dae53c"
   },
   {
    "id": "30-menus",
    "title": "Native menus, icons and My Menu",
    "records": 47,
-   "bytes": 9961,
-   "sha256": "c2f6252099f544954d0b38471531a6ab3120772c3ad2f8da0044315d03d0895c"
+   "bytes": 9990,
+   "sha256": "7cb5dadde763cb790a8e18e50b5aefef70b1209e848fd0e255cf0febce5df55d"
   },
   {
    "id": "31-settings",
@@ -158,31 +158,31 @@
    "title": "Shared runtime fixes",
    "records": 4,
    "bytes": 1006,
-   "sha256": "ced5f6033eb98a9ffeb2a66f15f085defff6c999ac3c67af6b9102eef881eed7"
+   "sha256": "912fb55d9e7b0613ea8f77ad3188070e0064f177e05791cf4ef3a2527438d8f1"
   }
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "74dfb83b63eddfb30b27619f4c2573c329e9ad0029a8512cafeeb8e991587674",
-   "package_sha256": "98b93507e930619f23cdda8447e7f7e838a4be6704f9dbdff7ed24eee9847e6a",
+   "eg_sha256": "0e2358222c97ecca2c11611fa23c15f97db44df9d0b20658ae03395a2f69d1f4",
+   "package_sha256": "868a692692ed4a2e357a02cc34d762e225fe953aceac98d352e2efb6c50bd09f",
    "fields": [
     [
      576,
-     "27c750a59936d2c4ab9ed8adfd6df80dc6f9a440ea8b65f49febc34054494514"
+     "22d446d148c8326830df81b74820650e8db1bf7923f068a0fe430d737364705b"
     ],
     [
      79726793,
-     "8d76"
+     "d7de"
     ]
    ]
   },
   "03.01.01": {
-   "eg_sha256": "4f48c6cec43cd534867d165eea316c6565a15ef29f3086a638e841d918200234",
-   "package_sha256": "3e37decdafa091b5184e9f0ccfb5757317024b7ab36412c07685302dc14f0424",
+   "eg_sha256": "3cda71304fc8232ceef29cfaa170646937ee141cac0401080bbef21b806c99ef",
+   "package_sha256": "da6a7cab91ea3b498350e8832d1d46fa934aefefa29ebc6010f50faa9851b5b9",
    "fields": [
     [
      576,
-     "ae5d9294ed5d5361079b656f5e640144ecfa4cbb005563de559035299259ccf9"
+     "b81a2a2f3950c5b02f0f2f36e1c8716f3e535ef41fb0d5e86437e10ad780b169"
     ],
     [
      720,
@@ -202,7 +202,7 @@
     ],
     [
      79726793,
-     "7841"
+     "22e9"
     ],
     [
      107820245,

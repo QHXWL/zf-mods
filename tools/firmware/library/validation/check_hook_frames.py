@@ -56,6 +56,9 @@ def check(stock,image,trace):
         require(mem.base==ARM64_REG_SP, f'writeback base at {i.address:#x}')
         return mem.disp or i.operands[-1].imm
 
+    local_calls=set()
+    gate=next(((c[0],c[1]) for c in trace['caves'] if str(c[-1]).startswith('Photo gate')),(0,0))
+
     @lru_cache(None)
     def decode(pc):
         i=next(decoder.disasm(raw(image,pc),pc))
@@ -64,6 +67,19 @@ def check(stock,image,trace):
             paths=[]
         elif op=='b':
             paths=[i.operands[-1].imm]
+            # `adr x17, next; b helper; next:` is a local call. The helper is
+            # walked on its own from depth 0 and must return with `br x17`.
+            before=next(decoder.disasm(raw(image,pc-4),pc-4),None)
+            if (before and before.mnemonic=='adr' and before.op_str.startswith('x17,')
+                    and before.operands[1].imm==pc+4 and paths[0] in code):
+                local_calls.add(paths[0])
+                paths=[pc+4]
+            # Photo gate (f16_gate.S): `adr xN, next; b gate_xN; next: b miss; photo:`.
+            # The gate returns with `br xN` to next or to next+4, with its own frame closed.
+            elif (before and before.mnemonic=='adr' and before.operands[1].imm==pc+4
+                    and gate[0]<=paths[0]<gate[1]):
+                local_calls.add(paths[0])
+                paths=[pc+4,pc+8]
         elif op.startswith('b.') or op in ('cbz','cbnz','tbz','tbnz'):
             paths=[pc+4,i.operands[-1].imm]
         else:
@@ -88,6 +104,16 @@ def check(stock,image,trace):
                     raw(image,0x40d21874,12)==bytes.fromhex('f37b41a9ff830091c0035fd6'),
                     'N-RAW rate-copy frame replay')
             return 'shared rate-copy prologue'
+        # ProRes stop (f13 .Lnative_drain): a write error calls Nikon's own
+        # drain 0x40D26644, whose entry is hooked. The helper replays the one
+        # displaced prologue instruction and continues at 0x40D26648, so
+        # Nikon's epilogue returns to the caller of the helper.
+        if (pc,op,depth)==(0x40d26648,'tail',-16):
+            require(raw(image,entry)==raw(stock,pc-4)==bytes.fromhex('fe0f1ff8') and
+                    decode(entry+4)[0].mnemonic=='b' and decode(entry+4)[2]==[pc] and
+                    raw(image,pc,0x40)==raw(stock,pc,0x40),
+                    'ProRes native drain prologue replay')
+            return 'indirect prologue replay'
         if op=='br' and pc in (0x401dcad4,0x401de8ac):
             resume,=unpack_from('<Q',raw(image,pc+4,8))
             require(resume=={0x401dcad4:0x40d64e8c,0x401de8ac:0x403b8034}[pc] and
@@ -134,6 +160,9 @@ def check(stock,image,trace):
             visited.add(pc)
             seen[pc]=depth
             i,change,paths=decode(pc)
+            for target in local_calls-roots:
+                pending.add(target)
+                roots.add(target)
             depth+=change
             require(depth%16==0,f'unaligned stack at {pc:#x}')
             if i.mnemonic=='bl':

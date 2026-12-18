@@ -14,7 +14,7 @@ import package
 import zflib
 
 RELEASE = 'v0.3.1'
-INDEX_SHA256 = 'bd2518ede699be14bfb67d85e631b9a9d72036483b3e74412ddb533b40c31a6f'
+INDEX_SHA256 = 'dfe303a8984bf01b49a9446998140dcbbd12bd7bf9cee669555e0aadf732ca52'
 VERSIONS = ('03.01.01', '03.01.00')
 FILENAME = 'Z_f_0301.bin'
 EG_START = package.BODY_OFFSET + package.EG_AT

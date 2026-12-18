@@ -45,8 +45,18 @@ STILL_ART = {
 }
 DONOR.update({i: v[2] for i, v in STILL_ART.items()})
 HPLUS = (0xdb5, 0x10bf, 0x1493, 0x735b, 0x735c)
-RANGES = ((0x7021, 1), (0x7023, 1), (0x7025, 1), (0x7110, 12),
-          (0x734a, 4), (0x7358, 2), (0x735b, 2), (0x7400, 84))
+# Six C15/C30 pair icons in f17a PAIRS order; hashes match causal_stage2.ART.
+PAIR_ART = {
+    0x7350: (72, 36, '7d36b0267cbe2cb9e17f4e86ddf578feef4fcd9a2b830dfa21bdda1227d1a855'),
+    0x7351: (72, 36, 'dc36eed8025e44537375430036d268c4220884903ac77b1a688c1c185b3e6612'),
+    0x7352: (72, 36, '84574e9a9f89e535fadb481cc64cff8ba8440077cb4f065b1a5ce709be6142e2'),
+    0x7353: (72, 36, '6d825d39b9cb13b80eb7302cf50a4f472bf7b2f192e836089bea59699ebf17af'),
+    0x7354: (72, 36, 'bbad887db39cd8830f0f96c534a54b5bc474deb2dfa0a799186a276dbf67bea8'),
+    0x7355: (72, 36, '1a0f373cdebd3c885fbc383071a33246e5602becef8257f32b526e80dec57f9e'),
+}
+STOCK_RANGES = ((0x7021, 1), (0x7023, 1), (0x7025, 1), (0x7110, 12),
+                (0x734a, 4), (0x7358, 2), (0x735b, 2), (0x7400, 102))
+RANGES = STOCK_RANGES[:5] + ((0x7350, len(PAIR_ART)),) + STOCK_RANGES[5:]
 CATALOGUE = 0x4311b9b0
 
 
@@ -54,7 +64,7 @@ def icon_table(image):
     """Follow both real accessors and their ADRs. No generated cave or ELF inputs."""
     md = Cs(CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN)
     md.detail = True
-    tables = []
+    tables, counts = [], []
     for site in (0x40338a1c, 0x40338aec):
         off = filepos(site, 4)
         hook = next(md.disasm(image[off:off+4], site), None)
@@ -67,13 +77,16 @@ def icon_table(image):
         require(len(pairs) == 1, f'icon range lookup at {site:#x}')
         adr, count = pairs[0]
         require(count.mnemonic == 'mov' and count.op_str.startswith('w12,') and
-                count.operands[1].type == CS_OP_IMM and count.operands[1].imm == len(RANGES),
-                f'icon range count at {site:#x}')
+                count.operands[1].type == CS_OP_IMM, f'icon range count at {site:#x}')
         tables.append(adr.operands[1].imm)
-    require(tables[0] == tables[1], 'icon ABI tables disagree')
-    table = filepos(tables[0], len(RANGES)*8)
+        counts.append(count.operands[1].imm)
+    require(tables[0] == tables[1] and counts[0] == counts[1],
+            'icon ABI tables or counts disagree')
+    require(counts[0] in (len(STOCK_RANGES), len(RANGES)), 'icon range count')
+    ranges = RANGES if counts[0] == len(RANGES) else STOCK_RANGES
+    table = filepos(tables[0], len(ranges)*8)
     records = {}
-    for index, expected in enumerate(RANGES):
+    for index, expected in enumerate(ranges):
         first, count, start = unpack_from('<HHI', image, table+index*8)
         require((first, count) == expected and start % 8 == 0, f'icon range {index}')
         pos = filepos(start, count*16)
@@ -105,6 +118,8 @@ def check(stock, image):
         require(end == offset+size and bits <= 11, f'icon {ident:#x} payload size or window')
         if ident >= 0x7400:
             shape = ((64, 32), (68, 36), (72, 36))[(ident-0x7400) % 3]
+        elif ident in PAIR_ART:
+            shape = PAIR_ART[ident][:2]
         elif ident in STILL_ART:
             shape = STILL_ART[ident][:2]
         elif ident < 0x7358:
@@ -120,7 +135,14 @@ def check(stock, image):
             require(all(pixels[y*72+x] == 0 for x in (0,71) for y in (0,35)),
                     f'icon {ident:#x} background')
     require(all(hashes[k] == v for k, v in DONOR.items()), 'artwork differs from verified source')
-    require(len({h for k,h in hashes.items() if k < 0x7400}) == len(DONOR), 'duplicate still, curve or H+ glyphs')
+    paired = all(ident in records for ident in PAIR_ART)
+    require(paired == any(ident in records for ident in PAIR_ART), 'partial pair icon range')
+    if paired:
+        require(all(hashes[ident] == pixels[2] for ident, pixels in PAIR_ART.items()),
+                'pair artwork differs from verified source')
+    distinct = len(DONOR) + (len(PAIR_ART) if paired else 0)
+    require(len({h for k,h in hashes.items() if k < 0x7400}) == distinct,
+            'duplicate still, curve, pair or H+ glyphs')
     # Follow the actual page descriptor so a stale generated table cannot pass.
     page = filepos(0xa028f9458+96*0x61b, 96)
     desc, = unpack_from('<Q', image, page+80)

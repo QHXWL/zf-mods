@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased
+
+Not released and not tagged. Source-library update for the next build; the pinned `merge.py` still reports v0.3.1 until a release is cut. Nothing here has been installed on a real Nikon Zf yet except where a line says it was checked on a camera.
+
+### Offline stock-only merger
+
+- Regenerated all 22 stock-relative feature files from the new `03.01.00` and `03.01.01` builds (`2,316` records, `529,633` changed bytes before version strings and CRCs, `451` direct hook targets, `library.json` SHA-256 `dfe303a8...ca52`). `python3 merge.py Z_f_0301.bin` rebuilds both packages byte for byte from Nikon's unmodified file.
+
+### Changes
+
+- **ProRes S-Log3 colour tag:** ProRes 422 and ProRes RAW clips recorded in S-Log3 carry the S-Log3 colour tag. Nikon's own ISO and white balance entries are kept. Tested in the emulator only.
+- **ProRes and N-RAW recording stops:** after a recording fault, ProRes and N-RAW no longer stay blocked until restart. A late frame, a timer or a full buffer ends the clip the way Nikon's firmware does, and a card write error drains cleanly. Tested in the emulator only.
+- **Pixel Shift and C15/C30 shutter sound:** the click no longer runs on at shutter speeds of 1/50 s and faster, C15/C30 bursts play evenly instead of alternating loud and quiet, and sleep or power-off after a Pixel Shift set works. Checked on a camera with the same sound-list fix.
+- **Playback Back button:** the Back button in movie playback has a larger touch area.
+- **Exact RAW vignette for 2.39:1, 4:3 and 65:24:** with Retain full RAW image off, vignette and lateral lens correction use the exact circle for each of these crops.
+- **18 new 2560p Open Gate icons:** 30p, 25p and 24p, in both the OG and O-star forms, in the menu, Live View and tile sizes (icon IDs `0x7454` to `0x7465`). Nikon's own icons are not replaced.
+- **Cropped previews and tags always on:** with Retain full RAW image on, JPEG/HEIF previews follow the selected crop, and the RAW crop is carried in tag `0x0045` and the XMP while `0x001B` stays FX.
+- **Focus-line crash:** corrected the likely cause of the lock-up after a shot in 2.39:1, 4:3 and 65:24 (focus window mask). The shot passes in the emulator, but the old build passed there too, so only a camera test can confirm it.
+
+### Validation
+
+- `merge.py` output for `03.01.00` and `03.01.01` equals the freshly built packages (SHA-256 `868a6926...bd09f` and `da6a7cab...b5b9`).
+- `test_merge.py` (4/4), `test_library.py`, `verify.py` on both images and `run_all_validations.py` (39/39) pass.
+
 ## v0.3.1 · December 16, 2026
 
 [English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
