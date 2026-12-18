@@ -29,7 +29,7 @@
 
 ## Current status
 
-- v0.4.2 is one build with every feature in the table below. It comes in two update targets, `03.01.00` and `03.01.02`.
+- v0.4.3 is one build with every feature in the table below. It comes in two update targets, `03.01.00` and `03.01.02`.
 - The author installs and uses these builds on a real Zf. Each feature below says what has been confirmed on that camera and what has not.
 - Everything else was checked in simulation: a full-system emulator of the Zf, and automatic checks on the firmware code. A fresh build passes 34 firmware regression checks and 40 release validations on both targets, and `merge.py` rebuilds both packages byte for byte from Nikon's file.
 - No other camera has run this firmware. If an update fails to start, there is no known way to recover the camera without Nikon service.
@@ -40,7 +40,7 @@ The Zf shares its processor (EXPEED 7) and much of its firmware with Nikon's hig
 
 The changes go into the camera's own firmware. The new options appear in Nikon's menus, work with My Menu where Nikon allows it, and are saved like any other setting. One command, `python3 merge.py Z_f_0301.bin`, turns Nikon's official Zf C 3.01 download into the update file on your own computer, and checks every byte against the release. This repository contains no Nikon firmware.
 
-The current release, v0.4.2, is one build that covers video formats, open gate and Log, new image areas and RAW bursts for stills, Pixel Shift merge, recall shooting functions, menu and display fixes, and YCX81's optimized subject-detection models. Three separate card modules (top display, focus spoof, thermal control) can be added on top.
+The current release, v0.4.3, is one build that covers video formats, open gate and Log, new image areas and RAW bursts for stills, Pixel Shift merge, recall shooting functions, menu and display fixes, and YCX81's optimized subject-detection models. Three separate card modules (top display, focus spoof, thermal control) can be added on top.
 
 ## Features
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.4.3 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.2 with one open gate fix. Same two update targets, `03.01.00` and `03.01.02`.
+
+### Video
+
+- 🟡 **In-camera editing with an open gate row selected:** while a `[FX 3:2] 3840×2560` H.265 or ProRes 422 row was selected, saving a frame from a normal 4K clip, or trimming it, used the 3840×2560 size instead of the clip's own. Those two editing size lookups now return the clip's real size. Recording, live view and RAW open gate rows are unchanged. Checked in simulation (a new test fails on v0.4.2 and passes now; 1,296 other cases unchanged); not yet tested on a camera. The size written into the edited clip's metadata is not changed yet.
+
+### Offline stock-only merger
+
+- 23 feature files, `2,402` records, `6,137,495` changed bytes before version strings and CRCs (`03.01.02`: `2,405` and `6,137,498`).
+- Package SHA-256: `03.01.00` `6479db39…ab82`, `03.01.02` `45a3a025…94a1`. `merge.py` rebuilds both byte for byte from Nikon's file.
+
+### Validation
+
+- 34 firmware regression checks and 40 release validations pass on both targets.
+
 ## v0.4.2 · December 18, 2026
 
 [English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)

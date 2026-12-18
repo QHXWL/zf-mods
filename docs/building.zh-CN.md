@@ -35,8 +35,8 @@ python3 merge.py /path/to/Z_f_0301.bin --version 03.01.02 --out build/03.01.02
 构建成功时，`merge.py` 会打印四行并写出两个文件：
 
 ```text
-Nikon Zf C3.01 | v0.4.2 | 03.01.02 | 23 features
-SHA-256 e0fe3da084bc5e51707693a1efa084ed30f28143f5047a33cb05a34d097d3873
+Nikon Zf C3.01 | v0.4.3 | 03.01.02 | 23 features
+SHA-256 45a3a0250c4478302684d66d7241a8cdda102148c44e5e762407ff8f2a6794a1
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 ```
@@ -71,7 +71,7 @@ python3 merge.py Z_f_0301.bin --version 03.01.00
 6. **结果。** 内存中完成的文件必须具有该目标预期的确切大小与 SHA-256。这项检查在创建输出文件夹之前进行。
 7. **读回。** 写入后，`merge.py` 会从磁盘读回文件并再次核对哈希，然后才写出 `receipt.json`。
 
-本版本包含 2,402 条改动记录、共 6,137,465 字节，分布在 23 个功能文件中。对每条记录的更深入检查在开发者工具中，说明见 [tools/firmware/library/README.md](../tools/firmware/library/README.md)，发布构建的两个目标都通过了 34 项固件回归检查和 39 项发布校验。
+本版本包含 2,402 条改动记录、共 6,137,495 字节，分布在 23 个功能文件中。对每条记录的更深入检查在开发者工具中，说明见 [tools/firmware/library/README.md](../tools/firmware/library/README.md)，发布构建的两个目标都通过了 34 项固件回归检查和 39 项发布校验。
 
 ## 核对结果
 
@@ -80,8 +80,8 @@ python3 merge.py Z_f_0301.bin --version 03.01.00
 | 文件 | SHA-256 |
 | --- | --- |
 | 尼康的 `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `f12cbb90ce86ac0b2158852501e1547d5448cf45e1c84cafa3089e9287800de1` |
-| `build/03.01.02/Z_f_0301.bin` | `e0fe3da084bc5e51707693a1efa084ed30f28143f5047a33cb05a34d097d3873` |
+| `build/03.01.00/Z_f_0301.bin` | `6479db396e8a0d7888d884fd503c9c233067ecb8920c417057575190be63ab82` |
+| `build/03.01.02/Z_f_0301.bin` | `45a3a0250c4478302684d66d7241a8cdda102148c44e5e762407ff8f2a6794a1` |
 
 核对单个文件：
 

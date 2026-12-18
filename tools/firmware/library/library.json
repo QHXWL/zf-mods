@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "311f621d261351cca01c7af43105b79ee18c8933cfe2e5e6467850c3613e09b8",
+ "layout_sha256": "ea6d4161b29c6ccd9414d10e90f247f3ddd3f0d48429f07bdb68900f43a8adc2",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "5eee15b86a5f7261c3dfcb7cdf7714c8e86bf7cd309e288d33f3a01aaacd1aa3",
+ "reference_sha256": "3bb08c7032892174921b51494ae373ff2462121d42bd33f48c6327ade752e65b",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -88,14 +88,14 @@
    "title": "N-RAW recording and playback",
    "records": 150,
    "bytes": 6872,
-   "sha256": "e9b1992ffadb6a63b5d4438fb081e5c45a1284d2224729244b652df104e4e0aa"
+   "sha256": "be8af94d3de0e6739dc78b76f7b7a578586ce52c5cedae5e306dd6342531051e"
   },
   {
    "id": "12-open-gate",
    "title": "3:2 Open Gate and DX framing",
    "records": 79,
-   "bytes": 5315,
-   "sha256": "88373714493c9f14350d8224b180b8bdc8816968d750cc27b42071ab417bf773"
+   "bytes": 5345,
+   "sha256": "9632380f75deb62fda08279906507037ea0c2a6da477b4ede4c5eba4cd4af26a"
   },
   {
    "id": "13-prores",
@@ -170,26 +170,26 @@
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "5eee15b86a5f7261c3dfcb7cdf7714c8e86bf7cd309e288d33f3a01aaacd1aa3",
-   "package_sha256": "f12cbb90ce86ac0b2158852501e1547d5448cf45e1c84cafa3089e9287800de1",
+   "eg_sha256": "3bb08c7032892174921b51494ae373ff2462121d42bd33f48c6327ade752e65b",
+   "package_sha256": "6479db396e8a0d7888d884fd503c9c233067ecb8920c417057575190be63ab82",
    "fields": [
     [
      576,
-     "309864481ea763cba822707d420fabfba7518c61987fb66eb03dcbfd90137174"
+     "526af8624cf5695cfbf3096e5ffcbde9d038d09dfbe774c2a9988e105fec5e2e"
     ],
     [
      79726793,
-     "555b"
+     "d596"
     ]
    ]
   },
   "03.01.02": {
-   "eg_sha256": "63e0bbd9ad309ede3fb446aa9f86b0f9f032d9ac51ded0e494b4e1f87792a0f7",
-   "package_sha256": "e0fe3da084bc5e51707693a1efa084ed30f28143f5047a33cb05a34d097d3873",
+   "eg_sha256": "ae946bbcdffc0bbe120ecd9e13b597875242896713c61bc312cfdbd04794fe49",
+   "package_sha256": "45a3a0250c4478302684d66d7241a8cdda102148c44e5e762407ff8f2a6794a1",
    "fields": [
     [
      576,
-     "ddd9fa4c0d115b6cc31b8bcb2f363bdc1e36a43711a172a76740e0f995ffe1f2"
+     "5222f23fe2c3321f4a0827efb5e01beae5d6e651fbe774c2a9988e105fec5e2e"
     ],
     [
      720,
@@ -209,7 +209,7 @@
     ],
     [
      79726793,
-     "af14"
+     "2fd9"
     ],
     [
      107820245,
