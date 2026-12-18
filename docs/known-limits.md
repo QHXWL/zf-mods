@@ -17,7 +17,7 @@ These are the known limits for v0.4.0. Each [feature page](features/) also lists
 
 - ⚠️ **3:2 open gate in H.265 and ProRes 422 is FX only.** Electronic VR and the image area are greyed on those rows. With a DX lens and Auto DX crop on, the camera records Nikon's DX 4K instead. 🟡
 - ⚠️ **Open gate is 30p, 25p and 24p only.** There is no 50p or 60p open gate and no H.264 open gate. DX 3:2 at 60p does not fit the sensor readout.
-- ⚠️ **5.4K video and ProRes at 5760×3240 are not in this release.** They are in development.
+- ⚠️ **5.4K video (H.265 and ProRes, 5376×3024) is not in this release.** It is in development.
 - ⚠️ **R3D NE is not included.** N-RAW records standard `.NEV` files.
 - ⚠️ **N-RAW 6K 3:2 at High quality is limited to 2.5 bits per pixel** instead of 3.0, to fit Nikon's frame buffer.
 - 🟡 **ProRes and N-RAW after a recording fault.** They no longer stay blocked until restart. This is checked in simulation only. Pulling the card during a ProRes recording has not been tried on a camera.

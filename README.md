@@ -108,7 +108,7 @@ Smaller changes in this release:
 These are in development and not in this release. There is no promise they will work.
 
 - 5.4K video
-- ProRes at 5760×3240
+- ProRes at 5376×3024
 
 ## How it works
 
