@@ -29,9 +29,9 @@
 
 ## Current status
 
-- v0.4.0 is one build with every feature in the table below. It comes in two update targets, `03.01.00` and `03.01.02`.
+- v0.4.1 is one build with every feature in the table below. It comes in two update targets, `03.01.00` and `03.01.02`.
 - The author installs and uses these builds on a real Zf. Each feature below says what has been confirmed on that camera and what has not.
-- Everything else was checked in simulation: a full-system emulator of the Zf, and automatic checks on the firmware code. A fresh build passes 34 firmware regression checks and 39 release validations on both targets, and `merge.py` rebuilds both packages byte for byte from Nikon's file.
+- Everything else was checked in simulation: a full-system emulator of the Zf, and automatic checks on the firmware code. A fresh build passes 34 firmware regression checks and 40 release validations on both targets, and `merge.py` rebuilds both packages byte for byte from Nikon's file.
 - No other camera has run this firmware. If an update fails to start, there is no known way to recover the camera without Nikon service.
 
 ## What this is
@@ -64,6 +64,7 @@ There is one build, and it contains every feature below. Controls sit in Nikon's
 | :---: | --- | --- | --- |
 | 🟢 | **[Image areas and full RAW](docs/features/crop.md)** | Four new image areas: HX, 4:3, 2.39:1 and 65:24. With **Retain full RAW in crop** on, the RAW keeps every pixel and carries the crop as an instruction, while JPEG and HEIF are cropped. Lens correction uses the exact circle for each crop | Files from a camera check out: RAW, JPEG, HEIF, previews and lens data. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced and corrected. Whether it is gone needs more camera testing (⚠️) |
 | 🟡 | **[Auto DX crop](docs/features/auto-dx-crop.md)** | One setting, off by default. With it off, a DX lens keeps the full frame, with dark corners, in photo and video | Built and checked in simulation. Not yet tested on a camera |
+| 🟡 | **[Optimized subject detection](docs/features/subject-models.md)** | YCX81's optimized models for people, animals, birds, vehicles (cars, motorcycles, trains) and airplanes, and the two Auto-mode detectors, built into the firmware. The menus stay Nikon's | The same weights ran smoothly on a camera as the zf-afmodels card module. Built into the firmware they are checked in simulation only |
 | 🟢 | **[RAW bursts at C15 and C30](docs/features/burst.md)** | RAW, RAW+JPEG or JPEG in C15 and C30, with six speed pairs. Burst RAW files carry Nikon's Flexible Color profile data, so they open in Lightroom like single shots | Confirmed on a camera: 305 burst RAW files carry the Flexible Color data. The i menu and Fn bar grey out every area except FX and DX (🟡) |
 | 🟡 | **[Continuous H+ speed](docs/features/hplus-fps.md)** | H+ at 14, 15, 16 or 17 fps with 12-bit RAW. Photo flicker reduction is greyed while it applies | H+ files are 12-bit on a camera. The achieved speed is not yet measured |
 | 🟡 | **[Pixel Shift merge](docs/features/pixelshift.md)** | Merge Pixel Shift sets in the camera into `.NEFX` files on an exFAT card. The camera no longer goes to sleep during a merge | Merging and staying awake are not yet tested on a camera. The shutter click fix that came with it is confirmed (see Shutter sound fixes) |
@@ -88,6 +89,24 @@ These are Fenestra modules you copy to the card. They are not part of the firmwa
 | 📦 | **[Top display](docs/features/topscreen.md)** | Battery, burst counter or remaining shots on the small top screen | Battery mode has been seen on a camera |
 | 📦 | **[Focus spoof](docs/features/focus-spoof.md)** | Keeps photo live view at 60 Hz when idle | Checked in simulation only |
 | 📦 | **[Thermal control](docs/features/overheat.md)** | Raises the thermal warning thresholds to 80 °C | Checked in simulation only |
+
+#### Card modules not to use with this firmware
+
+These older card modules do the same job as features now built into the firmware. Loading them as well would change the same camera code or data twice. Remove them from the card's `FENESTRA/` folder before you install this firmware.
+
+| Module file | Built in as |
+| --- | --- |
+| `zf-afmodels.wlm` | Optimized subject detection |
+| `zf-battery.wlm` | Battery percentage |
+| `zf-anamorphic.wlm` | Anamorphic desqueeze |
+| `zf-crop.wlm` | Image areas and full RAW |
+| `zf-burst.wlm` | RAW bursts at C15 and C30 |
+| `zf-nraw.wlm` | N-RAW 12-bit |
+| `zf-prores.wlm` | ProRes 422 grades |
+| `zf-prores-raw.wlm` | ProRes RAW |
+| `zf-log.wlm` | S-Log3 and Log3G10 |
+
+The three modules in the table above (top display, focus spoof, thermal control) are meant to be used with this firmware.
 
 Click a feature for how it works and what is still unknown.
 
@@ -195,6 +214,7 @@ None of this removes the main risk. If a firmware fails to start before the came
 ## Credits and legal
 
 - Built by QHXWL, with research and ideas informed by [RdWing/z63patch](https://github.com/RdWing/z63patch), [WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra), [WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu) and [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch). [NOTICE.md](NOTICE.md) lists exact revisions, scope and upstream terms.
+- The optimized subject-detection weights (people, animal, bird, vehicle and airplane models, and the two Auto-mode detectors) come from [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) by **YCX81**. Thanks to YCX81 for the model work and the benchmarks behind it. They reach the firmware through the same model set as the card module [QHXWL/zf-afmodels](https://github.com/QHXWL/zf-afmodels).
 - Copyright (C) 2026 QHXWL. Licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE) (`CC BY-NC-SA 4.0`) with the [commercial photography permission](EXCEPTIONS.md). The licence grants no rights to Nikon firmware, trademarks or other third-party material.
 - Developer notes are in [tools/firmware/library/README.md](tools/firmware/library/README.md). Release history is in [CHANGELOG.md](CHANGELOG.md).
 - Not affiliated with or endorsed by Nikon Corporation or the Fenestra and WonderLantern authors. Nikon, Zf, N-RAW and N-Log are trademarks of Nikon Corporation. ProRes is a trademark of Apple Inc. S-Log3 and S-Gamut3.Cine are trademarks of Sony Group Corporation. Log3G10 and REDWideGamutRGB are trademarks of RED Digital Cinema. Lightroom is a trademark of Adobe Inc.

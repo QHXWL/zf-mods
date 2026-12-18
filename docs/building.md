@@ -35,8 +35,8 @@ python3 merge.py /path/to/Z_f_0301.bin --version 03.01.02 --out build/03.01.02
 When the build works, `merge.py` prints four lines and writes two files:
 
 ```text
-Nikon Zf C3.01 | v0.4.0 | 03.01.02 | 22 features
-SHA-256 09adbdab35a2e3b6f23773f2eb8fcd543c0ade1715631f1f0ca3f9a33c60a4fd
+Nikon Zf C3.01 | v0.4.1 | 03.01.02 | 23 features
+SHA-256 d13840d79638e4ff1b5f7d1e67d27b401a9c6e43f9577b25c51dd7679f0a22e9
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 ```
@@ -71,7 +71,7 @@ Every build has the same file name, `Z_f_0301.bin`. Keep Nikon's original, the `
 6. **Result.** The finished file in memory must have the exact size and SHA-256 expected for the target. This check runs before the output folder is created.
 7. **Readback.** After writing, `merge.py` reads the file back from disk and checks its hash again before it writes `receipt.json`.
 
-The release has 2,361 changed records and 532,387 changed bytes, in 22 feature files. Deeper checks of each record are in the developer tools. They are described in [tools/firmware/library/README.md](../tools/firmware/library/README.md), and the release build passes 34 firmware regression checks and 39 release validations on both targets.
+The release has 2,402 changed records and 6,137,841 changed bytes, in 23 feature files. Deeper checks of each record are in the developer tools. They are described in [tools/firmware/library/README.md](../tools/firmware/library/README.md), and the release build passes 34 firmware regression checks and 39 release validations on both targets.
 
 ## Check your result
 
@@ -80,8 +80,8 @@ The same input always gives the same output, on any computer. From Nikon's origi
 | File | SHA-256 |
 | --- | --- |
 | Nikon's `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `8fdeb7d78076c0a3d3d0eac7b4286b00b920553c312a2cf635b422f4d0665490` |
-| `build/03.01.02/Z_f_0301.bin` | `09adbdab35a2e3b6f23773f2eb8fcd543c0ade1715631f1f0ca3f9a33c60a4fd` |
+| `build/03.01.00/Z_f_0301.bin` | `3a2c5dceaabaa09e9dd3b15710c6e2ee3df040142723784d9a57e342d8957e92` |
+| `build/03.01.02/Z_f_0301.bin` | `d13840d79638e4ff1b5f7d1e67d27b401a9c6e43f9577b25c51dd7679f0a22e9` |
 
 To check one file:
 
@@ -116,6 +116,8 @@ find /Volumes/YOURCARD -name '._*' -delete
 Replace `YOURCARD` with the name of your card. On Windows and Linux, a plain copy is enough. The file must be called `Z_f_0301.bin`, and it goes in the top folder of the card.
 
 In the camera, open **Setup, Firmware version** and start the update from there.
+
+Before you install, remove the older card modules that duplicate built-in features (`zf-afmodels.wlm`, `zf-battery.wlm`, `zf-anamorphic.wlm`, `zf-crop.wlm`, `zf-burst.wlm`, `zf-nraw.wlm`, `zf-prores.wlm`, `zf-prores-raw.wlm`, `zf-log.wlm`) from the card's `FENESTRA/` folder. The full list is in the [README](../README.md#card-modules-not-to-use-with-this-firmware).
 
 ## Go back to stock
 

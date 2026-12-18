@@ -20,7 +20,7 @@ class Release(unittest.TestCase):
         self.assertEqual(index['stock_package_sha256'], merge.package.PACKAGE_SHA)
         self.assertEqual(set(index['versions']), set(merge.VERSIONS))
         entries = index['features']
-        self.assertEqual(len({row['id'] for row in entries}), 22)
+        self.assertEqual(len({row['id'] for row in entries}), len(entries))
         for row in entries:
             raw = (merge.LIB / 'features' / (row['id'] + '.json')).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), row['sha256'])

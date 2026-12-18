@@ -8,6 +8,7 @@ Project material is licensed under [Creative Commons Attribution-NonCommercial-S
 
 - [WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra/tree/67ca45f4a6d49a095ddf7ddb1dccd5954a56c780) supplies the Zf link81 platform and SDK design. Its CC BY-NC-SA 4.0 terms and additional permission apply to its material. The integrated build adapts card polling, menu dispatch, the Setup layout and firmware version comparison. The SDK headers used by the separate module sources remain upstream.
 - [WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu) supplies the experimental Zf machine model. The historical v0.2.0 menu screenshots are guest display captures from local emulation. They show Nikon's interface with the project's added controls.
+- [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) by YCX81 supplies the optimized EXPEED 7 subject-detection weights (PCNNP 700, 740, 744 V4, 750 and 754, and the Auto-mode QDATA animal and vehicle V2 detectors) built into the firmware as feature `33-afmodels`. The same set is used by the card module [QHXWL/zf-afmodels](https://github.com/QHXWL/zf-afmodels). The upstream repository has no licence file; no independent ownership or relicensing of these weights is claimed.
 - [RdWing/z63patch](https://github.com/RdWing/z63patch) and [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) informed EXPEED video, RAW and Log research, feature concepts and documentation.
 
 ## What the release distributes

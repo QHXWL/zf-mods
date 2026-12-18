@@ -8,8 +8,8 @@ This page is for people who want to inspect the stock-relative patch library, ru
 
 | Path | What it holds |
 | --- | --- |
-| `merge.py` (repo root) | Offline single-command builder (`python3 merge.py Z_f_0301.bin`). Pins `library.json`'s SHA-256 and applies all 22 feature files plus version-specific package fields directly to Nikon's unmodified update file. |
-| `library.json` | Schema `zf-mod-library/v2`: SHA-256 hashes of Nikon's stock package and main firmware (EG), all 22 feature files, `layout.json`, and both expected targets (`03.01.00` and `03.01.02`) with their version-specific XOR masks. |
+| `merge.py` (repo root) | Offline single-command builder (`python3 merge.py Z_f_0301.bin`). Pins `library.json`'s SHA-256 and applies all 23 feature files plus version-specific package fields directly to Nikon's unmodified update file. |
+| `library.json` | Schema `zf-mod-library/v2`: SHA-256 hashes of Nikon's stock package and main firmware (EG), all 23 feature files, `layout.json`, and both expected targets (`03.01.00` and `03.01.02`) with their version-specific XOR masks. |
 | `features/*.json` | 22 stock-relative feature files. Each record has `[virtual_address, byte_count, preimage_hash_prefix, operations]`, where `x` applies a bytewise XOR difference mask against Nikon's unmodified C 3.01 image. |
 | `layout.json` | Executable record addresses, reserved ranges, feature owners and resource IDs for structural validation. |
 | `package.py` · `zflib.py` | Shared Nikon package offsets, stock hashes and record-application helpers. |
@@ -18,7 +18,7 @@ This page is for people who want to inspect the stock-relative patch library, ru
 | `tests/` | `test_merge.py` (public merger integrity, tamper and package tests) and `test_library.py` (maintainer library and decoded-EG tests). |
 | `validation/` | Disassembly, hook-frame, artwork, catalogue and release validators (`run_all_validations.py` and helpers). |
 
-The 22 feature files contain **2,361 common records** changing **532,387 bytes** before version strings and CRCs (`03.01.02` adds three version-string edits, header label and updated checksums). Every feature is anchored directly to stock C 3.01; the complete set is required because features share menus, tables and handlers.
+The 23 feature files contain **2,402 common records** changing **6,137,841 bytes** before version strings and CRCs (`03.01.02` adds three version-string edits, header label and updated checksums). Every feature is anchored directly to stock C 3.01; the complete set is required because features share menus, tables and handlers.
 
 ## Running the tests
 

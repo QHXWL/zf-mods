@@ -29,9 +29,9 @@
 
 ## 当前状态
 
-- v0.4.0 是一个包含下表全部功能的单一构建，提供两个更新目标：`03.01.00` 与 `03.01.02`。
+- v0.4.1 是一个包含下表全部功能的单一构建，提供两个更新目标：`03.01.00` 与 `03.01.02`。
 - 作者在自己的真实 Zf 上安装并使用这些构建。下表每项功能都会写明哪些已在这台相机上确认，哪些尚未确认。
-- 其余内容都在模拟中检查：包括 Zf 的全系统模拟器，以及对固件代码的自动检查。全新构建的两个目标都通过了 34 项固件回归检查和 39 项发布校验，且 `merge.py` 能从尼康文件逐字节重建两个包。
+- 其余内容都在模拟中检查：包括 Zf 的全系统模拟器，以及对固件代码的自动检查。全新构建的两个目标都通过了 34 项固件回归检查和 40 项发布校验，且 `merge.py` 能从尼康文件逐字节重建两个包。
 - 没有其他相机运行过这套固件。如果更新后无法启动，目前没有已知的办法在不联系尼康售后的情况下恢复相机。
 
 ## 项目简介
@@ -64,6 +64,7 @@ Zf 与尼康的高端机型共用处理器（EXPEED 7）和大量固件。那些
 | :---: | --- | --- | --- |
 | 🟢 | **[影像区域与完整 RAW](docs/features/crop.zh-CN.md)** | 四个新影像区域：HX、4:3、2.39:1 与 65:24。开启**裁切时保留完整 RAW**后，RAW 保留全部像素并把裁切作为指令携带，JPEG 与 HEIF 则被裁切。镜头校正对每种裁切使用精确的圆 | 相机拍出的文件检查通过：RAW、JPEG、HEIF、预览与镜头数据。2.39:1、4:3、65:24 拍摄后死机的问题已找到原因并修正，是否彻底消失还需更多相机测试（⚠️） |
 | 🟡 | **[自动 DX 裁切](docs/features/auto-dx-crop.zh-CN.md)** | 只有一个设置，默认关闭。关闭时，DX 镜头在照片与视频中保持全画幅，四角偏暗 | 已构建并在模拟中检查，尚未在相机上测试 |
+| 🟡 | **[优化的主体识别](docs/features/subject-models.zh-CN.md)** | YCX81 优化的人物、动物、鸟类、车辆（汽车、摩托车、火车）与飞机模型，以及两个自动模式检测器，直接写入固件。菜单仍是尼康原有菜单 | 同一组权重作为 zf-afmodels 卡模块已在相机上流畅运行。写入固件后只在模拟中检查 |
 | 🟢 | **[C15 与 C30 的 RAW 连拍](docs/features/burst.zh-CN.md)** | C15 与 C30 可存 RAW、RAW+JPEG 或 JPEG，提供六组速度搭配。连拍 RAW 带有尼康的 Flexible Color 配置数据，在 Lightroom 中的表现与单拍一致 | 已在相机上确认：305 个连拍 RAW 文件带有 Flexible Color 数据。i 菜单与 Fn 栏会灰显除 FX 与 DX 之外的所有区域（🟡） |
 | 🟡 | **[连拍 H+ 速度](docs/features/hplus-fps.zh-CN.md)** | H+ 可设为 14、15、16 或 17 fps，使用 12 位 RAW。此时照片闪烁抑制会灰显 | 相机上的 H+ 文件为 12 位。实际速度尚未测量 |
 | 🟡 | **[像素位移合并](docs/features/pixelshift.zh-CN.md)** | 在相机内把像素位移序列合并为 exFAT 卡上的 `.NEFX` 文件，合并期间相机不再进入休眠 | 合并与保持唤醒尚未在相机上测试。随之而来的快门声修复已确认（见“快门声修复”） |
@@ -88,6 +89,24 @@ Zf 与尼康的高端机型共用处理器（EXPEED 7）和大量固件。那些
 | 📦 | **[机顶屏显示](docs/features/topscreen.zh-CN.md)** | 在机顶小屏上显示电量、连拍计数或剩余张数 | 电量模式已在相机上见到 |
 | 📦 | **[对焦伪装](docs/features/focus-spoof.zh-CN.md)** | 空闲时让照片实时取景保持 60 Hz | 仅在模拟中检查 |
 | 📦 | **[温度控制](docs/features/overheat.zh-CN.md)** | 把温度警告阈值提高到 80 °C | 仅在模拟中检查 |
+
+#### 不要与本固件同用的存储卡模块
+
+下列旧的存储卡模块与现已写入固件的功能作用相同，同时加载会重复改动相同的相机代码或数据。安装本固件前，请从存储卡的 `FENESTRA/` 文件夹删除它们。
+
+| 模块文件 | 对应的内置功能 |
+| --- | --- |
+| `zf-afmodels.wlm` | 优化的主体识别 |
+| `zf-battery.wlm` | 电量百分比 |
+| `zf-anamorphic.wlm` | 变形镜头反挤压 |
+| `zf-crop.wlm` | 影像区域与完整 RAW |
+| `zf-burst.wlm` | C15 与 C30 的 RAW 连拍 |
+| `zf-nraw.wlm` | N-RAW 12 位 |
+| `zf-prores.wlm` | ProRes 422 画质档 |
+| `zf-prores-raw.wlm` | ProRes RAW |
+| `zf-log.wlm` | S-Log3 与 Log3G10 |
+
+上表中的三个模块（机顶屏显示、对焦伪装、温度控制）可与本固件一起使用。
 
 点击功能名称可查看原理与仍未确认的内容。
 
@@ -195,6 +214,7 @@ python3 merge.py Z_f_0301.bin
 ## 致谢与许可
 
 - 由 QHXWL 构建，研究与思路参考了 [RdWing/z63patch](https://github.com/RdWing/z63patch)、[WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra)、[WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu) 与 [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch)。[NOTICE.md](NOTICE.md) 列出确切的版本、范围和上游条款。
+- 优化后的主体识别权重（人物、动物、鸟类、车辆与飞机模型，以及两个自动模式检测器）来自 **YCX81** 的 [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models)。感谢 YCX81 的模型工作及其背后的测试。固件中使用的模型组合与卡模块 [QHXWL/zf-afmodels](https://github.com/QHXWL/zf-afmodels) 相同。
 - Copyright (C) 2026 QHXWL。采用 [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE)（`CC BY-NC-SA 4.0`）许可，并附带[商业摄影例外许可](EXCEPTIONS.md)。该许可不授予任何对尼康固件、商标或其他第三方材料的权利。
 - 开发者说明见 [tools/firmware/library/README.md](tools/firmware/library/README.md)，版本历史见 [CHANGELOG.md](CHANGELOG.md)。
 - 本项目与尼康公司及 Fenestra、WonderLantern 作者无任何关联，亦未获得其认可。Nikon、Zf、N-RAW 与 N-Log 为尼康公司商标；ProRes 为 Apple Inc. 商标；S-Log3 与 S-Gamut3.Cine 为 Sony Group Corporation 商标；Log3G10 与 REDWideGamutRGB 为 RED Digital Cinema 商标；Lightroom 为 Adobe Inc. 商标。

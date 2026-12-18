@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.4.1 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.0 plus YCX81's optimized subject-detection models built into the firmware. Same two update targets, `03.01.00` and `03.01.02`.
+
+### Photo and video
+
+- 🟡 **Optimized subject detection:** the People, Animal, Bird (V4), Vehicle and Airplane detectors and the two Auto-mode detectors (V2) are replaced by the optimized models from [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models), the same set as the camera-tested card module [zf-afmodels](https://github.com/QHXWL/zf-afmodels). Trains are covered by Vehicle detection and Auto. Each model is written over Nikon's at the same place and size; in the Auto-mode detectors only the weight areas change. No on/off switch: to return to Nikon's models, install a build without this feature or Nikon's own file. Built into the firmware, this is checked in simulation only.
+- ⚠️ **Remove duplicate card modules:** older card modules that do the same job as built-in features must not be loaded with this firmware: `zf-afmodels.wlm`, `zf-battery.wlm`, `zf-anamorphic.wlm`, `zf-crop.wlm`, `zf-burst.wlm`, `zf-nraw.wlm`, `zf-prores.wlm`, `zf-prores-raw.wlm`, `zf-log.wlm`.
+
+### Offline stock-only merger
+
+- 23 feature files, `2,402` records, `6,137,841` changed bytes before version strings and CRCs (`03.01.02`: `2,405` and `6,137,844`), `474` direct hook targets, `131` icons.
+- Package SHA-256: `03.01.00` `3a2c5dce…7e92`, `03.01.02` `d13840d7…22e9`. `merge.py` rebuilds both byte for byte from Nikon's file.
+
+### Validation
+
+- 34 firmware regression checks and 40 release validations pass on both targets. The models differ from a build without them only inside the 39 model areas.
+
+### Credits
+
+- The optimized weights and their benchmarks are by **YCX81**.
+
 ## v0.4.0 · December 18, 2026
 
 [English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)

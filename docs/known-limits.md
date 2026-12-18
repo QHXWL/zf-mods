@@ -47,4 +47,5 @@ These are the known limits for v0.4.0. Each [feature page](features/) also lists
 - ⚠️ **Battery percentage** shows bare digits with no `%` sign. Its switch inside Battery info cannot be added to My Menu alone.
 - ⚠️ **Custom shutter sound** must be `SHUTTER.WAV` in the card's top folder: 48 kHz, 16-bit, stereo, at most about 0.34 seconds, with a plain 44-byte header. Sound from the real speaker is not verified (🟡).
 - ⚠️ **Settings are saved at a normal power-off.** Sudden power loss can discard recent changes. Nikon's save and load menu settings does not include them. Reset all settings does reset them.
-- ⚠️ **Do not load the old single-feature card modules** alongside this firmware.
+- ⚠️ **Older card modules that duplicate built-in features must be removed from the card.** See [Card modules not to use with this firmware](../README.md#card-modules-not-to-use-with-this-firmware).
+- ⚠️ **The optimized subject-detection models have no on/off switch.** To get Nikon's models back, install a build without them or Nikon's own file.

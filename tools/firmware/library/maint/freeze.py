@@ -39,6 +39,7 @@ TITLES = {
     '30-menus': 'Native menus, icons and My Menu',
     '31-settings': 'Settings storage and reset',
     '32-runtime': 'Shared runtime fixes',
+    '33-afmodels': 'Optimized subject detection models',
 }
 BASE = package.BODY_OFFSET + package.EG_AT
 

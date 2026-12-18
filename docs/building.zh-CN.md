@@ -35,8 +35,8 @@ python3 merge.py /path/to/Z_f_0301.bin --version 03.01.02 --out build/03.01.02
 构建成功时，`merge.py` 会打印四行并写出两个文件：
 
 ```text
-Nikon Zf C3.01 | v0.4.0 | 03.01.02 | 22 features
-SHA-256 09adbdab35a2e3b6f23773f2eb8fcd543c0ade1715631f1f0ca3f9a33c60a4fd
+Nikon Zf C3.01 | v0.4.1 | 03.01.02 | 23 features
+SHA-256 d13840d79638e4ff1b5f7d1e67d27b401a9c6e43f9577b25c51dd7679f0a22e9
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 ```
@@ -71,7 +71,7 @@ python3 merge.py Z_f_0301.bin --version 03.01.00
 6. **结果。** 内存中完成的文件必须具有该目标预期的确切大小与 SHA-256。这项检查在创建输出文件夹之前进行。
 7. **读回。** 写入后，`merge.py` 会从磁盘读回文件并再次核对哈希，然后才写出 `receipt.json`。
 
-本版本包含 2,361 条改动记录、共 532,387 字节，分布在 22 个功能文件中。对每条记录的更深入检查在开发者工具中，说明见 [tools/firmware/library/README.md](../tools/firmware/library/README.md)，发布构建的两个目标都通过了 34 项固件回归检查和 39 项发布校验。
+本版本包含 2,402 条改动记录、共 6,137,841 字节，分布在 23 个功能文件中。对每条记录的更深入检查在开发者工具中，说明见 [tools/firmware/library/README.md](../tools/firmware/library/README.md)，发布构建的两个目标都通过了 34 项固件回归检查和 39 项发布校验。
 
 ## 核对结果
 
@@ -80,8 +80,8 @@ python3 merge.py Z_f_0301.bin --version 03.01.00
 | 文件 | SHA-256 |
 | --- | --- |
 | 尼康的 `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `8fdeb7d78076c0a3d3d0eac7b4286b00b920553c312a2cf635b422f4d0665490` |
-| `build/03.01.02/Z_f_0301.bin` | `09adbdab35a2e3b6f23773f2eb8fcd543c0ade1715631f1f0ca3f9a33c60a4fd` |
+| `build/03.01.00/Z_f_0301.bin` | `3a2c5dceaabaa09e9dd3b15710c6e2ee3df040142723784d9a57e342d8957e92` |
+| `build/03.01.02/Z_f_0301.bin` | `d13840d79638e4ff1b5f7d1e67d27b401a9c6e43f9577b25c51dd7679f0a22e9` |
 
 核对单个文件：
 
@@ -116,6 +116,8 @@ find /Volumes/YOURCARD -name '._*' -delete
 请把 `YOURCARD` 换成你的存储卡名称。在 Windows 和 Linux 上，直接复制即可。文件必须命名为 `Z_f_0301.bin`，放在存储卡的根目录。
 
 在相机中打开 **设定、固件版本**，从那里开始更新。
+
+安装前，请从存储卡的 `FENESTRA/` 文件夹删除与内置功能重复的旧存储卡模块（`zf-afmodels.wlm`、`zf-battery.wlm`、`zf-anamorphic.wlm`、`zf-crop.wlm`、`zf-burst.wlm`、`zf-nraw.wlm`、`zf-prores.wlm`、`zf-prores-raw.wlm`、`zf-log.wlm`）。完整列表见 [README](../README.zh-CN.md#不要与本固件同用的存储卡模块)。
 
 ## 退回原厂
 

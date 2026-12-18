@@ -3,7 +3,7 @@
  "layout_sha256": "373ee7a75624df91fdb8af58c7b8cbb9a65342ed18bf07ad81862faf6c3a2fe8",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "ec11cb2090e5b1ae9dcaba549b058c7c26536f43cadbcc5f94e35c9c051898a2",
+ "reference_sha256": "5dd230ede683874cbd37f5e67493aecdafc06f07562a1b6e45b770b33050ce55",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -159,30 +159,37 @@
    "records": 4,
    "bytes": 971,
    "sha256": "9067b766e3d865b0fd96cbc5e23c2486c20c2d37cf815b1530401c0b9c613654"
+  },
+  {
+   "id": "33-afmodels",
+   "title": "Optimized subject detection models",
+   "records": 39,
+   "bytes": 5605454,
+   "sha256": "2cfa41fbd48e9ac5b33e9649b9ecec43cf96a65c25f95eec4356aa71462f8eb7"
   }
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "ec11cb2090e5b1ae9dcaba549b058c7c26536f43cadbcc5f94e35c9c051898a2",
-   "package_sha256": "8fdeb7d78076c0a3d3d0eac7b4286b00b920553c312a2cf635b422f4d0665490",
+   "eg_sha256": "5dd230ede683874cbd37f5e67493aecdafc06f07562a1b6e45b770b33050ce55",
+   "package_sha256": "3a2c5dceaabaa09e9dd3b15710c6e2ee3df040142723784d9a57e342d8957e92",
    "fields": [
     [
      576,
-     "6e77c61c5a296a90da96246be2ef677b66941fcce111d8608bc616d6d09d90c9"
+     "f92bd07fb6a8870380c116d7c6bcfbddce516873846bb1fc12d241c29e9aabae"
     ],
     [
      79726793,
-     "f4cd"
+     "9f5c"
     ]
    ]
   },
   "03.01.02": {
-   "eg_sha256": "84c19dd45f1e5deb20122f76855f6fa7eaf99315f7615a0ad6d2ed97637b9b7b",
-   "package_sha256": "09adbdab35a2e3b6f23773f2eb8fcd543c0ade1715631f1f0ca3f9a33c60a4fd",
+   "eg_sha256": "beb5c4df5b5331af63abed75c482ebd835c25187c5f9e1f7921655505f3126af",
+   "package_sha256": "d13840d79638e4ff1b5f7d1e67d27b401a9c6e43f9577b25c51dd7679f0a22e9",
    "fields": [
     [
      576,
-     "3040cbfeee05ae587f5d615e37624837e9eae318987fb66eb03dcbfd90137174"
+     "aa3bd4bce20e6c5e2a4f517ead7388073028c98ea6318823a14520b8b6d5b0bc"
     ],
     [
      720,
@@ -202,7 +209,7 @@
     ],
     [
      79726793,
-     "0e82"
+     "6513"
     ],
     [
      107820245,
