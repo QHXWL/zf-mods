@@ -25,7 +25,7 @@ H.265 and ProRes 422 have FX 3:2 rows only. For RAW, FX and DX are listed as sep
 Start with **Video recording menu → Video file type**, then choose the frame size:
 
 - **N-RAW and ProRes RAW:** choose the `[FX 3:2]` or `[DX 3:2]` entry directly in **Frame size/frame rate**.
-- **H.265 8-bit, H.265 10-bit and ProRes 422:** choose the `[FX 3:2] 3840×2560` entry in **Frame size/frame rate**. These rows have their own 2560p icons, in two forms (OG and O★) at 30p, 25p and 24p, in the menu, live view and tile sizes.
+- **H.265 8-bit, H.265 10-bit and ProRes 422:** choose the `[FX 3:2] 3840×2560` entry in **Frame size/frame rate**. These rows have their own 3.8K open gate icons, in two forms (OG and O★) at 30p, 25p and 24p, in the menu, live view and tile sizes.
 
 **Electronic VR and image area are greyed on the 3:2 H.265 and ProRes 422 rows.** A 3:2 row records 3840×2560 with electronic VR off, even if electronic VR was stored as On, and a stored DX image area records FX. Switching between the 16:9 and 3:2 rows with electronic VR on changes the settings at once. RAW open gate does not have this electronic VR rule. Not yet tested on a camera.
 
@@ -48,7 +48,7 @@ All in the emulator or on the host-machine test suites:
 
 ## Still unknown
 
-- Every open gate row at every frame rate on a camera, and the new 2560p row names and icons on every screen that draws them.
+- Every open gate row at every frame rate on a camera, and the new 3.8K row names and icons on every screen that draws them.
 - Real-camera playback, including seek, pause and exit.
 - EVF and LCD framing and touch-AF alignment at 3:2.
 - Full dial cycling across DX/FX Open Gate transitions on hardware. Earlier emulator dial tests saw missed rows, and a reset when crossing from DX 24p to FX 3:2 30p under the codec model, so this needs careful checking on a real body.

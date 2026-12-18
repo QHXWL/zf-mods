@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "373ee7a75624df91fdb8af58c7b8cbb9a65342ed18bf07ad81862faf6c3a2fe8",
+ "layout_sha256": "311f621d261351cca01c7af43105b79ee18c8933cfe2e5e6467850c3613e09b8",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "5dd230ede683874cbd37f5e67493aecdafc06f07562a1b6e45b770b33050ce55",
+ "reference_sha256": "5eee15b86a5f7261c3dfcb7cdf7714c8e86bf7cd309e288d33f3a01aaacd1aa3",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -80,8 +80,8 @@
    "id": "10-video-core",
    "title": "Movie file types, sizes and frame rates",
    "records": 593,
-   "bytes": 79147,
-   "sha256": "db231e1af0a30f61251e35485c78c55345ddeb758faeff557056bafc60921634"
+   "bytes": 78771,
+   "sha256": "25c735d06aa3a035a47cb029c0eba7c3ee333da71d8962e876c4993608a9643c"
   },
   {
    "id": "11-nraw",
@@ -170,26 +170,26 @@
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "5dd230ede683874cbd37f5e67493aecdafc06f07562a1b6e45b770b33050ce55",
-   "package_sha256": "3a2c5dceaabaa09e9dd3b15710c6e2ee3df040142723784d9a57e342d8957e92",
+   "eg_sha256": "5eee15b86a5f7261c3dfcb7cdf7714c8e86bf7cd309e288d33f3a01aaacd1aa3",
+   "package_sha256": "f12cbb90ce86ac0b2158852501e1547d5448cf45e1c84cafa3089e9287800de1",
    "fields": [
     [
      576,
-     "f92bd07fb6a8870380c116d7c6bcfbddce516873846bb1fc12d241c29e9aabae"
+     "309864481ea763cba822707d420fabfba7518c61987fb66eb03dcbfd90137174"
     ],
     [
      79726793,
-     "9f5c"
+     "555b"
     ]
    ]
   },
   "03.01.02": {
-   "eg_sha256": "beb5c4df5b5331af63abed75c482ebd835c25187c5f9e1f7921655505f3126af",
-   "package_sha256": "d13840d79638e4ff1b5f7d1e67d27b401a9c6e43f9577b25c51dd7679f0a22e9",
+   "eg_sha256": "63e0bbd9ad309ede3fb446aa9f86b0f9f032d9ac51ded0e494b4e1f87792a0f7",
+   "package_sha256": "e0fe3da084bc5e51707693a1efa084ed30f28143f5047a33cb05a34d097d3873",
    "fields": [
     [
      576,
-     "aa3bd4bce20e6c5e2a4f517ead7388073028c98ea6318823a14520b8b6d5b0bc"
+     "ddd9fa4c0d115b6cc31b8bcb2f363bdc1e36a43711a172a76740e0f995ffe1f2"
     ],
     [
      720,
@@ -209,7 +209,7 @@
     ],
     [
      79726793,
-     "6513"
+     "af14"
     ],
     [
      107820245,

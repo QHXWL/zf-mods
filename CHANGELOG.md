@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.4.2 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.1 with new badges for the 3840×2560 open gate rows. Same two update targets, `03.01.00` and `03.01.02`.
+
+### Video
+
+- 🟡 **3.8K open gate badges:** the 18 badges of the `[FX 3:2] 3840×2560` rows (30p, 25p and 24p; OG and O★; menu, live view and tile sizes) now read **3.8K** instead of 2560. The "3.8K" lettering is copied pixel for pixel from Nikon's own Zf 3.8K badges, on Nikon's 4.0K OG / O★ badge, so the frame-rate digits now match Nikon's too. Same icon IDs (`0x7454` to `0x7465`); no other change.
+
+### Offline stock-only merger
+
+- 23 feature files, `2,402` records, `6,137,465` changed bytes before version strings and CRCs (`03.01.02`: `2,405` and `6,137,468`).
+- Package SHA-256: `03.01.00` `f12cbb90…0de1`, `03.01.02` `e0fe3da0…3873`. `merge.py` rebuilds both byte for byte from Nikon's file.
+
+### Validation
+
+- 34 firmware regression checks and 40 release validations pass on both targets. Against v0.4.1 the firmware differs only in the 18 badge images, their size records and the checksums.
+
 ## v0.4.1 · December 18, 2026
 
 [English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
