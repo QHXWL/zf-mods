@@ -2,7 +2,7 @@
 
 # How the firmware behaves
 
-This page describes how the v0.4.0 build behaves on a Nikon Zf running C 3.01. The author installs and uses these builds on his own Zf. The [README](../README.md#features) says, feature by feature, what is confirmed on that camera and what is only checked in simulation.
+This page describes how the v0.4.0 build behaves on a Nikon Zf running C 3.01. The author installs and uses these builds on their own Zf. The [README](../README.md#features) says, feature by feature, what is confirmed on that camera and what is only checked in simulation.
 
 ## One build, no switch
 

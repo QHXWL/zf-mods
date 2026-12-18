@@ -4,7 +4,7 @@
 
 [English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
 
-One build with all features, for two update targets, `03.01.00` and `03.01.02` (`03.01.01` is dropped). The author installs and uses these builds on his own Zf. Status marks: 🟢 confirmed on a camera, 🟡 built and checked in simulation with a camera test pending, ⚠️ known limit. 5.4K video and ProRes at 5760×3240 are in development and are not in this release.
+One build with all features, for two update targets, `03.01.00` and `03.01.02` (`03.01.01` is dropped). The author installs and uses these builds on their own Zf. Status marks: 🟢 confirmed on a camera, 🟡 built and checked in simulation with a camera test pending, ⚠️ known limit. 5.4K video and ProRes at 5760×3240 are in development and are not in this release.
 
 ### Offline stock-only merger
 
