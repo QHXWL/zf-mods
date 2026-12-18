@@ -6,7 +6,7 @@
 
 **Pro video and stills features for the Nikon Zf, built into the firmware.**
 
-6K N-RAW · 3:2 open gate · ProRes 422 grades · ProRes RAW · H.265 bitrate tiers · S-Log3 and Log3G10 · anamorphic desqueeze · custom image areas · RAW bursts at C15/C30 · Pixel Shift merge · optimized subject detection (Z8 weights)
+6K N-RAW · 3:2 open gate · ProRes 422 · ProRes RAW · H.265 bitrate tiers · S-Log3 and Log3G10 · anamorphic desqueeze · custom image areas · RAW bursts at C15/C30 · Pixel Shift merge · optimized subject detection (Z8 weights)
 
 ![Experimental](https://img.shields.io/badge/status-experimental-orange)
 ![Tested on the author's camera](https://img.shields.io/badge/hardware-author's%20camera%20only-yellow)
@@ -55,7 +55,7 @@ There is one build, and it contains every feature below. Controls sit in Nikon's
 | 🟢 | **[N-RAW 12-bit](docs/features/nraw.md)** | N-RAW in `.NEV` files at 6K and 4K, in FX and DX, 16:9 and 3:2, with four quality tiers: High, Fine, Normal and Basic | N-RAW clips, including 3:2 open gate, recorded on a camera. The four quality tiers are checked in simulation only |
 | 🟢 | **[3:2 open gate](docs/features/opengate-dx.md)** | Full-height 3:2 video at 30p, 25p and 24p in N-RAW, ProRes RAW, ProRes 422 and H.265. The new `[FX 3:2]` rows are named like Nikon's own, with new 2560p icons | Recording confirmed on a camera. Row names, greyed e-VR and image area, the DX lens fallback and paused playback are new in v0.4.0 and still need a camera test (🟡) |
 | 🟡 | **[H.265 bitrate tiers](docs/features/h265-quality.md)** | 100%, 80%, 60%, 40% and 20% of the stock bitrate for H.265 8-bit and 10-bit | H.265 clips recorded on a camera. The bitrate steps are not yet measured on a camera |
-| 🟡 | **[ProRes 422 grades](docs/features/prores.md)** | HQ, 422, LT and Proxy instead of HQ only | A ProRes 422 HQ clip recorded on a camera. The other grades are not yet tried |
+| 🟡 | **[ProRes 422](docs/features/prores.md)** | ProRes 422 10-bit (MOV), which the Zf does not have, at 4K, Full HD and 3:2 open gate, in four grades: HQ, 422, LT and Proxy | A ProRes 422 HQ clip recorded on a camera. The other grades are not yet tried |
 | 🟡 | **[ProRes RAW](docs/features/prores-raw.md)** | ProRes RAW HQ and Standard at FX and DX, 16:9 and 3:2 | ProRes RAW clips recorded on a camera. HQ and Standard are not yet compared |
 | 🟢 | **[S-Log3 and Log3G10](docs/features/log.md)** | Two more Log types next to N-Log. Each is a curve with its own colour space. View Assist for each. S-Log3 clips in ProRes and H.265 carry the S-Log3 colour tag | The colour tag is confirmed in files from a camera, and View Assist looks right on it. Colour accuracy is not yet measured |
 | 🟡 | **[Anamorphic desqueeze](docs/features/anamorphic.md)** | Live-view desqueeze from 1.25x to 2.00x, also with open gate. On the rear screen, touch focus, the focus box and the zoom frame follow the desqueezed picture. The ratio is written into the file | Touch and focus, and clean playback of new clips, are new in v0.4.0 and not yet tested on a camera |
@@ -76,11 +76,13 @@ Every row records at 30p, 25p and 24p (29.97p, 25p and 23.976p) unless noted. "M
 | ProRes RAW 12-bit | `[DX] 3984×2240` (4K 16:9) | not yet recorded | 30p, 25p, 24p |
 | ProRes RAW 12-bit | `[FX 3:2] 4032×2688` (4K open gate) | 4040×2692 | 30p, 25p, 24p |
 | ProRes RAW 12-bit | `[DX 3:2] 3984×2656` (DX open gate) | 3996×2664 | 30p, 25p, 24p |
+| ProRes 422 10-bit | `3840×2160` (4K 16:9) | not yet recorded | 60p, 50p, 30p, 25p, 24p |
+| ProRes 422 10-bit | `1920×1080` (Full HD) | not yet recorded | 120p, 100p, 60p, 50p |
 | ProRes 422 10-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
 | H.265 10-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
 | H.265 8-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
 
-ProRes 422 also gets its LT and Proxy grades at Nikon's existing 3840×2160 and 1920×1080 sizes, and H.265 its bitrate tiers at every existing size.
+The Zf has no ProRes of its own, so every ProRes row is new. H.265 keeps Nikon's sizes and gains bitrate tiers at all of them.
 
 ### Stills
 
@@ -126,7 +128,7 @@ These older card modules do the same job as features now built into the firmware
 | `zf-crop.wlm` | Image areas and full RAW |
 | `zf-burst.wlm` | RAW bursts at C15 and C30 |
 | `zf-nraw.wlm` | N-RAW 12-bit |
-| `zf-prores.wlm` | ProRes 422 grades |
+| `zf-prores.wlm` | ProRes 422 |
 | `zf-prores-raw.wlm` | ProRes RAW |
 | `zf-log.wlm` | S-Log3 and Log3G10 |
 

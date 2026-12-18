@@ -1,21 +1,21 @@
 <p align="right"><b>English</b> | <a href="prores.zh-CN.md">简体中文</a></p>
 
-# ProRes 422 grades
+# ProRes 422
 
 Status: 🟡 A ProRes 422 HQ clip, with the S-Log3 colour tag, has been recorded on a camera. The other grades are not yet tried on a camera. Menus, grade scaling and stop handling are checked in simulation; the emulator cannot record ProRes. After a recording fault, ProRes no longer stays blocked until restart (simulation only).
 
 ## What it does
 
-The Zf records ProRes 422 in HQ only. Four grades are offered under **Video quality**, so you can trade data rate for file size:
+The Zf has no ProRes of its own. This adds **ProRes 422 10-bit (MOV)** as a video file type, with four grades under **Video quality**, so you can trade data rate for file size:
 
 | Grade | Short name | Use |
 | --- | --- | --- |
-| ProRes 422 HQ | HQ | Stock. Highest quality |
+| ProRes 422 HQ | HQ | Highest quality |
 | ProRes 422 | 422 | Most grading work, smaller files |
 | ProRes 422 LT | LT | Long takes and lighter editing |
 | ProRes 422 Proxy | PRXY | Offline editing and review |
 
-12 frame sizes and rates are available. The first nine are the stock 16:9 choices; the last three are the new 3:2 Open Gate choices. Note that there is no 1080p at 30p, 25p or 24p:
+12 frame sizes and rates are available, all new: nine 16:9 choices and three 3:2 Open Gate choices. There is no 1080p at 30p, 25p or 24p:
 
 | Frame size | Frame rates |
 | --- | --- |

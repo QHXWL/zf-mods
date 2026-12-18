@@ -6,7 +6,7 @@
 
 **为尼康 Zf 在固件层面内置专业视频与静态摄影功能。**
 
-6K N-RAW · 3:2 片门全开 · ProRes 422 档位 · ProRes RAW · H.265 码率档位 · S-Log3 与 Log3G10 · 变形镜头反挤压 · 自定义影像区域 · C15/C30 RAW 连拍 · 像素位移合并 · 优化的主体识别（Z8 权重）
+6K N-RAW · 3:2 片门全开 · ProRes 422 · ProRes RAW · H.265 码率档位 · S-Log3 与 Log3G10 · 变形镜头反挤压 · 自定义影像区域 · C15/C30 RAW 连拍 · 像素位移合并 · 优化的主体识别（Z8 权重）
 
 ![实验性版本](https://img.shields.io/badge/status-experimental-orange)
 ![仅作者相机实测](https://img.shields.io/badge/hardware-author's%20camera%20only-yellow)
@@ -55,7 +55,7 @@ Zf 与尼康的高端机型共用处理器（EXPEED 7）和大量固件。那些
 | 🟢 | **[N-RAW 12 位](docs/features/nraw.zh-CN.md)** | `.NEV` 格式的 N-RAW，6K 与 4K，FX 与 DX，16:9 与 3:2，分高、精细、标准、基础四档品质 | 已在相机上录出 N-RAW 片段，含 3:2 片门全开。四档品质仅在模拟中检查 |
 | 🟢 | **[3:2 片门全开](docs/features/opengate-dx.zh-CN.md)** | N-RAW、ProRes RAW、ProRes 422 与 H.265 的 30p、25p、24p 全高 3:2 视频。新的 `[FX 3:2]` 行名称与尼康原生一致，并配有新的 2560p 图标 | 录制已在相机上确认。行名称、灰显的电子减震与影像区域、DX 镜头回退和暂停回放是 v0.4.0 的新内容，仍需相机测试（🟡） |
 | 🟡 | **[H.265 码率档位](docs/features/h265-quality.zh-CN.md)** | H.265 8 位与 10 位可选原厂码率的 100%、80%、60%、40%、20% | 已在相机上录出 H.265 片段。码率各档尚未在相机上测量 |
-| 🟡 | **[ProRes 422 档位](docs/features/prores.zh-CN.md)** | 除原有的 HQ 外，增加 422、LT 与 Proxy | 已在相机上录出 ProRes 422 HQ 片段。其他档位尚未试用 |
+| 🟡 | **[ProRes 422](docs/features/prores.zh-CN.md)** | Zf 原本没有的 ProRes 422 10 位（MOV），支持 4K、全高清与 3:2 片门全开，共四档：HQ、422、LT 与 Proxy | 已在相机上录出 ProRes 422 HQ 片段。其他档位尚未试用 |
 | 🟡 | **[ProRes RAW](docs/features/prores-raw.zh-CN.md)** | FX 与 DX、16:9 与 3:2 的 ProRes RAW HQ 与标准 | 已在相机上录出 ProRes RAW 片段。HQ 与标准尚未对比 |
 | 🟢 | **[S-Log3 与 Log3G10](docs/features/log.zh-CN.md)** | N-Log 之外再增两种 Log，每种都是曲线加上自己的色彩空间，并带视图辅助。ProRes 与 H.265 的 S-Log3 片段写入 S-Log3 色彩标签 | 色彩标签已在相机拍出的文件中确认，视图辅助显示正常。色彩准确度尚未测量 |
 | 🟡 | **[变形镜头反挤压](docs/features/anamorphic.zh-CN.md)** | 实时取景 1.25x 至 2.00x 反挤压，可与片门全开同用。在背屏上，触控对焦、对焦框与放大导航框跟随反挤压后的画面。比例会写入文件 | 触控与对焦、新片段的干净回放是 v0.4.0 的新内容，尚未在相机上测试 |
@@ -76,11 +76,13 @@ Zf 与尼康的高端机型共用处理器（EXPEED 7）和大量固件。那些
 | ProRes RAW 12 位 | `[DX] 3984×2240`（4K 16:9） | 尚未录制 | 30p、25p、24p |
 | ProRes RAW 12 位 | `[FX 3:2] 4032×2688`（4K 片门全开） | 4040×2692 | 30p、25p、24p |
 | ProRes RAW 12 位 | `[DX 3:2] 3984×2656`（DX 片门全开） | 3996×2664 | 30p、25p、24p |
+| ProRes 422 10 位 | `3840×2160`（4K 16:9） | 尚未录制 | 60p、50p、30p、25p、24p |
+| ProRes 422 10 位 | `1920×1080`（全高清） | 尚未录制 | 120p、100p、60p、50p |
 | ProRes 422 10 位 | `[FX 3:2] 3840×2560`（片门全开） | 3840×2560 | 30p、25p、24p |
 | H.265 10 位 | `[FX 3:2] 3840×2560`（片门全开） | 3840×2560 | 30p、25p、24p |
 | H.265 8 位 | `[FX 3:2] 3840×2560`（片门全开） | 3840×2560 | 30p、25p、24p |
 
-ProRes 422 另在尼康原有的 3840×2160 与 1920×1080 尺寸上增加 LT 与 Proxy 档位，H.265 在所有原有尺寸上增加码率档位。
+Zf 原本没有 ProRes，因此所有 ProRes 条目都是新增的。H.265 保留尼康原有尺寸，并在所有尺寸上增加码率档位。
 
 ### 静态摄影
 
@@ -126,7 +128,7 @@ ProRes 422 另在尼康原有的 3840×2160 与 1920×1080 尺寸上增加 LT �
 | `zf-crop.wlm` | 影像区域与完整 RAW |
 | `zf-burst.wlm` | C15 与 C30 的 RAW 连拍 |
 | `zf-nraw.wlm` | N-RAW 12 位 |
-| `zf-prores.wlm` | ProRes 422 画质档 |
+| `zf-prores.wlm` | ProRes 422 |
 | `zf-prores-raw.wlm` | ProRes RAW |
 | `zf-log.wlm` | S-Log3 与 Log3G10 |
 
