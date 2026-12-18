@@ -28,7 +28,7 @@ Open Gate 的标称预算（30p / 25p / 24p）约为：FX 3:2 HQ 为 2,647 / 2,2
 2. 用**画面尺寸/帧频**选择 FX 或 DX 尺寸，可选 16:9 或 3:2 Open Gate。`[FX 3:2]` 和 `[DX 3:2]` 条目直接列在画面尺寸列表中。
 3. 用**视频品质**选择 ProRes RAW HQ（`HQ`）或 ProRes RAW Standard（`STD`）。Standard 要求的码率较低；HQ 对存储卡的负担更大。
 
-Open Gate 条目在不同格式中的用法见[3:2 Open Gate 与 DX 取景](opengate-dx.zh-CN.md)，非 RAW 的 ProRes 档位见[ProRes 422 档位](prores.zh-CN.md)，6K 或 DX 16:9、50p/60p 见[N-RAW 12 位](nraw.zh-CN.md)。
+Open Gate 条目在不同格式中的用法见[3:2 Open Gate 与 DX 取景](opengate-dx.zh-CN.md)，ProRes 422 见[ProRes 422](prores.zh-CN.md)，6K 或 DX 16:9、50p/60p 见[N-RAW 12 位](nraw.zh-CN.md)。
 
 ## 设计说明
 

@@ -28,7 +28,7 @@ Nominal Open Gate budgets (30p / 25p / 24p) are about 2,647 / 2,209 / 2,127 Mbps
 2. Use **Frame size/frame rate** to choose an FX or DX size, in 16:9 or 3:2 Open Gate. The `[FX 3:2]` and `[DX 3:2]` entries are listed directly in the frame list.
 3. Use **Video quality** to choose ProRes RAW HQ (`HQ`) or ProRes RAW Standard (`STD`). Standard asks for a lower data rate; HQ puts more load on the card.
 
-See [3:2 Open Gate and DX framing](opengate-dx.md) for how the Open Gate rows work across formats, [ProRes 422 grades](prores.md) for the non-RAW ProRes grades, and [N-RAW 12-bit](nraw.md) for 6K or DX 16:9 at 50p/60p.
+See [3:2 Open Gate and DX framing](opengate-dx.md) for how the Open Gate rows work across formats, [ProRes 422](prores.md) for ProRes 422, and [N-RAW 12-bit](nraw.md) for 6K or DX 16:9 at 50p/60p.
 
 ## Design notes
 

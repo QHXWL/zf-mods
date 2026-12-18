@@ -62,22 +62,22 @@ There is one build, and it contains every feature below. Controls sit in Nikon's
 
 #### New video modes and their exact sizes
 
-Every row records at 30p, 25p and 24p (29.97p, 25p and 23.976p) unless noted. "Menu" is the size Nikon's Frame size/frame rate list shows. "File" is the frame size in clips from a camera, where one has been recorded.
+Every row records at 30p, 25p and 24p (29.97p, 25p and 23.976p) unless noted. "Menu" is the size Nikon's Frame size/frame rate list shows. "File" is the frame size written to the clip, from the firmware's encoder tables. It matches every clip recorded on a camera so far; rows marked † have not been recorded yet.
 
 | Format | Menu | File | Frame rates |
 | --- | --- | --- | --- |
 | N-RAW 12-bit | `[FX] 6048×3402` (6K 16:9) | 6060×3410 | 30p, 25p, 24p |
 | N-RAW 12-bit | `[FX 3:2] 6048×4032` (6K open gate) | 6060×4040 | 30p, 25p, 24p |
-| N-RAW 12-bit | `[FX] 4032×2268` (4K 16:9) | not yet recorded | 30p, 25p, 24p |
+| N-RAW 12-bit | `[FX] 4032×2268` (4K 16:9) | 4040×2276 † | 30p, 25p, 24p |
 | N-RAW 12-bit | `[FX 3:2] 4032×2688` (4K open gate) | 4040×2692 | 30p, 25p, 24p |
-| N-RAW 12-bit | `[DX] 3984×2240` (4K 16:9) | not yet recorded | 60p, 50p, 30p, 25p, 24p |
-| N-RAW 12-bit | `[DX 3:2] 3984×2656` (DX open gate) | not yet recorded | 30p, 25p, 24p |
-| ProRes RAW 12-bit | `[FX] 4032×2268` (4K 16:9) | not yet recorded | 30p, 25p, 24p |
-| ProRes RAW 12-bit | `[DX] 3984×2240` (4K 16:9) | not yet recorded | 30p, 25p, 24p |
+| N-RAW 12-bit | `[DX] 3984×2240` (4K 16:9) | 3996×2248 † | 60p, 50p, 30p, 25p, 24p |
+| N-RAW 12-bit | `[DX 3:2] 3984×2656` (DX open gate) | 3996×2664 † | 30p, 25p, 24p |
+| ProRes RAW 12-bit | `[FX] 4032×2268` (4K 16:9) | 4040×2276 † | 30p, 25p, 24p |
+| ProRes RAW 12-bit | `[DX] 3984×2240` (4K 16:9) | 3996×2248 † | 30p, 25p, 24p |
 | ProRes RAW 12-bit | `[FX 3:2] 4032×2688` (4K open gate) | 4040×2692 | 30p, 25p, 24p |
 | ProRes RAW 12-bit | `[DX 3:2] 3984×2656` (DX open gate) | 3996×2664 | 30p, 25p, 24p |
-| ProRes 422 10-bit | `3840×2160` (4K 16:9) | not yet recorded | 60p, 50p, 30p, 25p, 24p |
-| ProRes 422 10-bit | `1920×1080` (Full HD) | not yet recorded | 120p, 100p, 60p, 50p |
+| ProRes 422 10-bit | `3840×2160` (4K 16:9) | 3840×2160 | 60p, 50p, 30p, 25p, 24p |
+| ProRes 422 10-bit | `1920×1080` (Full HD) | 1920×1080 † | 120p, 100p, 60p, 50p |
 | ProRes 422 10-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
 | H.265 10-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
 | H.265 8-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
