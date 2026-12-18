@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Freeze two verified builds into a single stock-relative release library.
 
-Input directories contain development.eg.bin, trace.json and Z_f_0301.bin.
-Only the release library belongs in version control. Keep all inputs private.
+Each build is a pair: a source directory holding development.eg.bin and trace.json, and the
+Z_f_0301.bin packaged from it. The first build must be 03.01.00; the other versions come from
+the build traces. Only the release library belongs in version control. Keep all inputs private.
 """
 import argparse
 import hashlib
@@ -11,6 +12,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import package
 import zflib
 
@@ -45,9 +47,9 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def save(path, value):
+def save(path, value, mode='xb'):
     data = (json.dumps(value, indent=1) + '\n').encode('ascii')
-    with path.open('xb') as f:
+    with path.open(mode) as f:
         f.write(data)
     return sha(data)
 
@@ -55,8 +57,8 @@ def save(path, value):
 def freeze(stock, eg, builds, out):
     check = zflib.require
     check(sha(stock) == package.PACKAGE_SHA and sha(eg) == zflib.STOCK_EG_SHA, 'stock identity')
-    trace = json.loads((builds[0] / 'trace.json').read_bytes())
-    app = (builds[0] / 'development.eg.bin').read_bytes()
+    trace = json.loads((builds[0][0] / 'trace.json').read_bytes())
+    app = (builds[0][0] / 'development.eg.bin').read_bytes()
     check(trace['version'] == '03.01.00' and trace['sha256'] == sha(app), 'base version')
     check(set(trace['features']) == set(TITLES) and len(trace['features']) == len(TITLES), 'feature set')
     features = []
@@ -83,9 +85,11 @@ def freeze(stock, eg, builds, out):
     fields = [(0x240, 32), (package.BODY_OFFSET + package.LABEL_OFFSET, 16),
               *((BASE + o, 12) for o in zflib.VERSION_OFFSETS),
               (BASE + len(eg) - 2, 2), (len(stock) - 16, 2)]
-    for version, folder in zip(('03.01.00', '03.01.01'), builds):
+    for folder, package_file in builds:
+        version = json.loads((folder / 'trace.json').read_bytes())['version']
+        check(version not in versions, 'duplicate version')
         image = (folder / 'development.eg.bin').read_bytes()
-        data = (folder / 'Z_f_0301.bin').read_bytes()
+        data = package_file.read_bytes()
         ref = bytearray(app)
         zflib.set_version(eg, ref, version)
         zflib.seal(ref)
@@ -105,14 +109,22 @@ def freeze(stock, eg, builds, out):
     layout = dict(caves=trace['caves'], claims=claims,
                   code=[row['va'] for row in trace['rows'] if row['kind'] == 'code'])
     layout_hash = save(out / 'layout.json', layout)
-    return save(out / 'library.json', dict(schema='zf-mod-library/v2', layout_sha256=layout_hash, stock_eg_sha256=sha(eg),
-                stock_package_sha256=sha(stock), reference_sha256=sha(app), reference_version='03.01.00',
-                features=features, versions=versions))
+    index = dict(schema='zf-mod-library/v2', layout_sha256=layout_hash, stock_eg_sha256=sha(eg),
+                 stock_package_sha256=sha(stock), reference_sha256=sha(app), reference_version='03.01.00',
+                 features=features, versions=versions)
+    # Count what the structural validators see in the base image and record it, so they compare with the library.
+    save(out / 'library.json', index)
+    from library.validation import check_badge_art, validate_release
+    report = validate_release.verify(eg, app, validate_release.recover(eg, app, out))
+    index.update(hook_targets=report['direct_hook_targets'], pngs=len(check_badge_art.check(eg, app)))
+    return save(out / 'library.json', index, 'wb')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    for option in ('stock', 'eg', 'build00', 'build01', 'out'):
+    for option in ('stock', 'eg', 'out'):
         parser.add_argument('--' + option, required=True, type=Path)
+    parser.add_argument('--build', nargs=2, action='append', required=True, metavar=('SRC_DIR', 'PACKAGE'), type=Path,
+                        help='source directory and its Z_f_0301.bin; the first one must be 03.01.00')
     args = parser.parse_args()
-    print(freeze(args.stock.read_bytes(), args.eg.read_bytes(), [args.build00, args.build01], args.out))
+    print(freeze(args.stock.read_bytes(), args.eg.read_bytes(), args.build, args.out))

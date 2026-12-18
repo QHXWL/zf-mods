@@ -2,7 +2,7 @@
 
 # Battery percentage
 
-Status: 🟢 Earlier QEMU and host tests verified the menu switch, the 100% clearance fix and the shooting display logic; v0.3.0 passed static/host replay. Never run on a real camera.
+Status: 🟡 The menu switch, the 100% clearance fix and the display logic are built and checked in simulation. Not yet tested on a camera.
 
 ## What it does
 
@@ -16,7 +16,7 @@ Turn it on or off under **Setup menu → Battery info → Battery percentage**.
 
 The **Battery percentage** switch sits inside the **Battery info** page, so you cannot add the switch on its own to **My Menu**. You can add **Battery info** itself instead, then open it from there.
 
-This is built into the firmware. It replaces the old standalone `zf-battery.wlm` card module, so do not load `zf-battery.wlm` alongside v0.3.0.
+This is built into the firmware. It replaces the old standalone `zf-battery.wlm` card module, so do not load `zf-battery.wlm` alongside v0.4.0.
 
 ## Design notes
 
@@ -35,4 +35,4 @@ Your choice is saved with your other settings when you turn the camera off norma
 - How the digits actually look on the rear screen, in the viewfinder and over HDMI, in every DISP mode and at every charge level.
 - Whether the choice is still there after a cold start on real hardware.
 
-See [known limits](../known-limits.md) for the full v0.3.0 list.
+See [known limits](../known-limits.md) for the full list.

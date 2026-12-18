@@ -4,12 +4,12 @@
 
 # zf-mods
 
-**Pro video and stills features for the Nikon Zf, unlocked in firmware.**
+**Pro video and stills features for the Nikon Zf, built into the firmware.**
 
-6K N-RAW · 3:2 open gate · ProRes 422 & ProRes RAW · H.265 bitrate tiers · S-Log3 & Log3G10 · anamorphic desqueeze · RAW pre-capture · Pixel Shift merge
+6K N-RAW · 3:2 open gate · ProRes 422 grades · ProRes RAW · H.265 bitrate tiers · S-Log3 and Log3G10 · anamorphic desqueeze · custom image areas · RAW bursts at C15/C30 · Pixel Shift merge
 
 ![Experimental](https://img.shields.io/badge/status-experimental-orange)
-![Hardware unverified](https://img.shields.io/badge/hardware-unverified-red)
+![Tested on the author's camera](https://img.shields.io/badge/hardware-author's%20camera%20only-yellow)
 ![Firmware Zf C 3.01](https://img.shields.io/badge/firmware-Zf%20C%203.01-informational)
 ![License CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-blue)
 
@@ -17,128 +17,137 @@
 
 <img src="docs/images/v020-paired.png" width="640" alt="Video recording menu showing N-RAW, 4.0K 30p, Video quality set to FINE, and Anamorphic desqueeze set to 1.33x">
 
-<sub>The Nikon Zf's own Video recording menu in the emulator (<code>03.01.01</code>). N-RAW, the four-tier Video quality control and Anamorphic desqueeze live directly inside Nikon's menus.</sub>
+<sub>The Zf's own Video recording menu, in the emulator, from the v0.2.0 build. N-RAW, the four-tier Video quality row and Anamorphic desqueeze sit inside Nikon's menus.</sub>
 
 </div>
 
 ---
 
 > [!CAUTION]
-> **v0.3.1 has not been admitted, flashed or tested on a physical Nikon Zf.**
-> Both build targets (`03.01.01` and `03.01.00`) passed offline package verification and static/host validation; earlier v0.2.0-lineage artifacts booted in the `zf-qemu` emulator, but v0.3.1 itself has not been QEMU-booted or camera-tested. A failed firmware update or early startup crash can leave a camera that cannot be recovered without Nikon service, and experimental recording modes can lose data. Read [Known limits](docs/known-limits.md) before putting any file on a memory card.
+> **This is experimental firmware. Only the author's own Zf has run it.**
+> A failed update or a crash early in startup can leave a camera that cannot be recovered without Nikon service. Experimental recording modes can lose data. Read [Known limits](docs/known-limits.md) and [Safety and responsibility](#safety-and-responsibility) before you put any file on a memory card.
 
 ## Current status
 
-- All 22 integrated feature groups build offline from Nikon's official Zf C 3.01 update file (`Z_f_0301.bin`) into a single update image (`03.01.01` or `03.01.00`).
-- The fresh v0.3.1 source rebuild passed stock-trace replay, static and host A64/Unicorn validation (`33/33` causal regressions, `47/47` release validations), and byte-exact package checks for both targets. QEMU menu captures and hardware results in these guides belong to the named earlier artifacts unless a section says otherwise.
-- **No build in v0.3.1 has been installed or shot on a real Nikon Zf yet.** Update menu acceptance, flashing, real sensor readout, sustained card throughput, playback, EVF rendering, audio output and returning to stock on a real body all remain unverified.
-
-## What’s new in v0.3.1
-
-- **Retain full RAW image when cropped (re-architected, default On).** A photo-only Image area toggle (`0 = On`, `1 = Off`, default On) forces normal RAW / RAW+JPEG / RAW+HEIF captures onto the clean factory-stock FX `6064×4040` pipeline at the per-shot snapshot (`[M+0x26C]=0`) and appends race-free per-shot Policy-B XMP (`crs:` soft crop + exact-pixel `zfraw:CropRect`), while Live View, framing bars, AF, AE and HUD stay cropped. JPEG/HEIF-only captures remain stock-style cropped with no `crs:` XMP.
-- **Pixel Shift audio & shutdown isolation.** Removed re-entrant shutter-sound stop hooks and queue corruption, added a request-owner latch keeping Default source and Pixel Shift 100% on Nikon's stock audio path, gated `f17a` burst/HSFC hooks off whenever Pixel Shift is active, and fixed `f19` keep-alive release.
-- **Log playback View Assist fix.** Fixed all three playback mappers (`0x40D8BD98`/`A99C`/`C290`), View Assist donor indices `2..3`, and getter join/bypass hooks so all Log formats get proper playback View Assist.
-- **Menu OK-button, outer icon & C25/C30 icon cache fixes.** Fixed physical OK (`0x2D7`) presses on custom toggles, restored outer H+ and C15/C30 menu icons, fixed C25/C30 blitter icon cache poisoning, restored legacy Recall rows `3..5`, and restored stock `CropHiSpeed` codes for cropped capture.
+- v0.4.0 is one build with every feature in the table below. It comes in two update targets, `03.01.00` and `03.01.02`.
+- The author installs and uses these builds on a real Zf. Each feature below says what has been confirmed on that camera and what has not.
+- Everything else was checked in simulation: a full-system emulator of the Zf, and automatic checks on the firmware code. A fresh build passes 34 firmware regression checks and 39 release validations on both targets, and `merge.py` rebuilds both packages byte for byte from Nikon's file.
+- No other camera has run this firmware. If an update fails to start, there is no known way to recover the camera without Nikon service.
 
 ## What this is
 
-The Nikon Zf runs EXPEED 7 and shares much of its firmware architecture with higher-tier Nikon cameras. Many video and stills capabilities that are absent from stock Zf C 3.01—such as 6K N-RAW, 3:2 open gate, ProRes 422 grades, ProRes RAW, H.265 bitrate tiers, S-Log3 and Log3G10, RAW pre-release capture, faster Continuous H+ pacing, extra photo crops and in-camera Pixel Shift merging—can be integrated directly into the camera's own firmware.
+The Zf shares its processor (EXPEED 7) and much of its firmware with Nikon's higher-end cameras. Several features of those cameras are missing from the Zf. This project adds them, and adds some features no Nikon camera has.
 
-Because the changes live in the main firmware image, the new options appear in Nikon's own menus, work with My Menu where supported, and save through Nikon's normal settings store on power-off. No memory-card plugins are needed for the integrated features. Verification uses static analysis, host A64 execution suites and `zf-qemu` running the Zf's own C 3.01 firmware.
+The changes go into the camera's own firmware. The new options appear in Nikon's menus, work with My Menu where Nikon allows it, and are saved like any other setting. You build the update file yourself from Nikon's official Zf C 3.01 download. This repository contains no Nikon firmware.
 
 ## Features
 
-There is one integrated build, and it includes all 22 feature groups. Controls live directly in Nikon's Photo, Video and Setup menus.
+There is one build, and it contains every feature below. Controls sit in Nikon's Photo shooting, Video recording and Setup menus.
+
+🟢 confirmed on a camera · 🟡 built and checked in simulation, camera test pending · ⚠️ known limit
 
 ### Video
 
-| | Feature | What you get | Current verification |
+| | Feature | What you get | Status |
 | :---: | --- | --- | --- |
-| 🟢 | **[N-RAW 12-bit](docs/features/nraw.md)** | 20 size and rate choices in `.NEV`, including FX 6K (16:9 and 3:2), FX 4K (16:9 and 3:2) and DX 4K (up to 60p in 16:9, up to 30p in 3:2). Four quality tiers: High★ (3.0 bpp, capped at 2.5 bpp in 6K 3:2), Fine★ (2.0), Normal (1.5) and Basic (1.0) | Menu rows, all four quality tiers and rate/encoder tables verified in earlier QEMU menus and host suites; v0.3.0 stock-trace/host replay; no physical recording yet |
-| 🟢 | **[3:2 Open Gate & DX framing](docs/features/opengate-dx.md)** | 3:2 full-height framing at 30p, 25p and 24p across N-RAW, ProRes RAW, ProRes 422 and H.265 8-bit/10-bit (FX 6K/4K and DX 3:2; `3840×2560` in YUV codecs with electronic VR off) | Menu selection, DX cold restore and playback classifier verified in earlier QEMU and host suites; real sensor readout and playback unverified |
-| 🟢 | **[H.265 bitrate tiers](docs/features/h265-quality.md)** | Five bitrate tiers for 8-bit and 10-bit H.265: 100%, 80%, 60%, 40% and 20% of stock, with remaining-time estimates scaled to match | Menu row (`Video bitrate (H.265)`), scaling arithmetic and persistence hooks verified in earlier QEMU and host suites; actual bitrates unverified |
-| 🟡 | **[ProRes 422 grades](docs/features/prores.md)** | Four grades—ProRes 422 HQ, ProRes 422, ProRes 422 LT and ProRes 422 Proxy—plus `3840×2560` 3:2 Open Gate at 30/25/24p (electronic VR off) | Menus, scaling, container headers and sealed-drain stop logic verified in host suites; emulator cannot record ProRes |
-| 🟡 | **[ProRes RAW](docs/features/prores-raw.md)** | ProRes RAW HQ and Standard across 12 geometries and rates: FX/DX 16:9 and FX/DX 3:2 Open Gate at 30p, 25p and 24p | All 12 menu selections swept cleanly in earlier QEMU; sensor tables and sealed-drain stop verified in host suites; no real recording yet |
-| 🟢 | **[Log curves, colour spaces & Log NR](docs/features/log.md)** | S-Log3 (S-Gamut3.Cine) and Log3G10 (REDWideGamutRGB) alongside N-Log, selectable per recording format inside Nikon's Tone mode page, with View Assist hooks and unlocked stock High ISO NR for Log in H.265 10-bit and ProRes 422 | Tone page, badges, metadata hooks and NR unlock verified in host suites; colour accuracy, View Assist and NLE handling unverified |
-| 🟢 | **[Anamorphic desqueeze](docs/features/anamorphic.md)** | Live-view vertical desqueeze on LCD and EVF at 1.25×, 1.30×, 1.33×, 1.50×, 1.60×, 1.80× and 2.00× (including Open Gate), plus display-aspect metadata in MOV/ProRes/H.265 | Paired Video menu row, picker and panel/metadata math verified in earlier QEMU and host suites; AF/touch, HDMI and playback are not remapped |
+| 🟢 | **[N-RAW 12-bit](docs/features/nraw.md)** | N-RAW in `.NEV` files at 6K and 4K, in FX and DX, 16:9 and 3:2, with four quality tiers: High, Fine, Normal and Basic | N-RAW clips, including 3:2 open gate, recorded on a camera. The four quality tiers are checked in simulation only |
+| 🟢 | **[3:2 open gate](docs/features/opengate-dx.md)** | Full-height 3:2 video at 30p, 25p and 24p in N-RAW, ProRes RAW, ProRes 422 and H.265. The new `[FX 3:2]` rows are named like Nikon's own, with new 2560p icons | Recording confirmed on a camera. Row names, greyed e-VR and image area, the DX lens fallback and paused playback are new in v0.4.0 and still need a camera test (🟡) |
+| 🟡 | **[H.265 bitrate tiers](docs/features/h265-quality.md)** | 100%, 80%, 60%, 40% and 20% of the stock bitrate for H.265 8-bit and 10-bit | H.265 clips recorded on a camera. The bitrate steps are not yet measured on a camera |
+| 🟡 | **[ProRes 422 grades](docs/features/prores.md)** | HQ, 422, LT and Proxy instead of HQ only | A ProRes 422 HQ clip recorded on a camera. The other grades are not yet tried |
+| 🟡 | **[ProRes RAW](docs/features/prores-raw.md)** | ProRes RAW HQ and Standard at FX and DX, 16:9 and 3:2 | ProRes RAW clips recorded on a camera. HQ and Standard are not yet compared |
+| 🟢 | **[S-Log3 and Log3G10](docs/features/log.md)** | Two more Log types next to N-Log. Each is a curve with its own colour space. View Assist for each. S-Log3 clips in ProRes and H.265 carry the S-Log3 colour tag | The colour tag is confirmed in files from a camera, and View Assist looks right on it. Colour accuracy is not yet measured |
+| 🟡 | **[Anamorphic desqueeze](docs/features/anamorphic.md)** | Live-view desqueeze from 1.25x to 2.00x, also with open gate. On the rear screen, touch focus, the focus box and the zoom frame follow the desqueezed picture. The ratio is written into the file | Touch and focus, and clean playback of new clips, are new in v0.4.0 and not yet tested on a camera |
 
 ### Stills
 
-| | Feature | What you get | Current verification |
+| | Feature | What you get | Status |
 | :---: | --- | --- | --- |
-| 🟢 | **[Image area & Auto DX crop](docs/features/crop.md)** | Four new photo crops—APS-H (3:2), 4:3 (32×24, photo-only), 2.39:1 (36×15) and 65:24 (36×13)—Auto DX crop in Photo/Video, and a Photo-only **Retain full RAW image when cropped** toggle (default On: full FX RAW + companion JPEG + race-free XMP `crs:`/`zfraw:` crop metadata when RAW is active; Live View/AF/framing and JPEG-only captures stay cropped) | 8-area picker, ISP/LV/EVF/playback tables, slot-5 AF, artwork, Auto DX OK-toggle gates and 626 full-RAW snapshot/XMP Unicorn checks verified in host suites; no physical camera captures yet |
-| 🟢 | **[C15/C30 speeds & RAW pre-capture](docs/features/burst.md)** | Six speed pairs (`15/30`, `15/25`, `15/20`, `20/30`, `20/25`, `25/30` fps) with Recall shooting functions support; SDR C15/C30 unlocks crop areas with f16 and Policy B NEF metadata; RAW/RAW+JPEG/JPEG capture (saved Lossless falls back to HE★ honestly); stock d3 pre-release times only | Menu pairs, badges, C25 art, MakerNote TIFF+8, ownership/decode queues, policy-B NEF/XMP and crop hooks verified in earlier QEMU and v0.3.0 host/static suites; no physical burst capture yet |
-| 🟢 | **[Continuous H+ frame rate](docs/features/hplus-fps.md)** | Choose `Standard (14-bit)` or target 14, 15, 16 or 17 fps with temporary 12-bit RAW; only temporary 12-bit can reach 14–17 fps (the 14-bit floor is about 85.6 ms + Tv, ~10.8–11.6 fps). Legacy untagged settings fall back to Standard, recalled custom H+ is blocked, and dirty saved `RawAdBits=0` is normalized to 14-bit effective depth | v0.3.0 static verifier and host/Unicorn checks; earlier QEMU scheduler pacing (58 ms at 17 fps) is request-level evidence only; real sensor fps unmeasured |
-| 🟢 | **[Pixel Shift merge](docs/features/pixelshift.md)** | In-camera merging of eligible Pixel Shift sets into `.NEFX` on exFAT cards, with sleep keep-alive, capture-time feature deferral (`f17a`/`f18`/`f26` isolated), zero-shift lattice handling and stock-passthrough shutter audio | End-to-end 16-frame exFAT merge and FAT32 fast-fail verified in earlier QEMU; v0.3.1 merge worker, lattice policy, 96 audio schedules and HSFC isolation checked statically/host-only; no physical camera merge yet |
-| 🟡 | **[Sub-second interval timer](docs/features/interval.md)** | Intervals from 0.1 s to 0.9 s in 0.1 s steps directly inside Nikon's Interval timer editor | Static write verification and exhaustive 100–900 ms arithmetic checks only; no timed emulator or camera run |
+| 🟢 | **[Image areas and full RAW](docs/features/crop.md)** | Four new image areas: HX, 4:3, 2.39:1 and 65:24. With **Retain full RAW in crop** on, the RAW keeps every pixel and carries the crop as an instruction, while JPEG and HEIF are cropped. Lens correction uses the exact circle for each crop | Files from a camera check out: RAW, JPEG, HEIF, previews and lens data. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced and corrected. Whether it is gone needs more camera testing (⚠️) |
+| 🟡 | **[Auto DX crop](docs/features/auto-dx-crop.md)** | One setting, off by default. With it off, a DX lens keeps the full frame, with dark corners, in photo and video | Built and checked in simulation. Not yet tested on a camera |
+| 🟢 | **[RAW bursts at C15 and C30](docs/features/burst.md)** | RAW, RAW+JPEG or JPEG in C15 and C30, with six speed pairs. Burst RAW files carry Nikon's Flexible Color profile data, so they open in Lightroom like single shots | Confirmed on a camera: 305 burst RAW files carry the Flexible Color data. The i menu and Fn bar grey out every area except FX and DX (🟡) |
+| 🟡 | **[Continuous H+ speed](docs/features/hplus-fps.md)** | H+ at 14, 15, 16 or 17 fps with 12-bit RAW. Photo flicker reduction is greyed while it applies | H+ files are 12-bit on a camera. The achieved speed is not yet measured |
+| 🟡 | **[Pixel Shift merge](docs/features/pixelshift.md)** | Merge Pixel Shift sets in the camera into `.NEFX` files on an exFAT card. The camera no longer goes to sleep during a merge | Merging and staying awake are not yet tested on a camera. The shutter click fix that came with it is confirmed (see Shutter sound fixes) |
+| 🟡 | **[Recall shooting functions](docs/features/recall-shooting.md)** | Fn, AE-L/AF-L and record buttons can recall a saved release mode, shutter speed, ISO and more. The settings page shows its own title. It also works with manual lenses | Built and checked in simulation. Not yet tested on a camera |
+| 🟡 | **[Sub-second interval timer](docs/features/interval.md)** | Intervals from 0.1 s to 0.9 s in 0.1 s steps | Built and checked in simulation. Not yet tested on a camera |
 
-### Displays, audio and system
+### Display, sound and system
 
-| | Feature | What you get | Current verification |
+| | Feature | What you get | Status |
 | :---: | --- | --- | --- |
-| 🟢 | **[Battery percentage](docs/features/battery.md)** | Numeric battery readout (turning red at ≤ 20%) on LCD, EVF and HDMI, toggled in Setup → Battery info | Earlier QEMU menu toggle and host suites; 100% clearance fix and HUD logic; real-body HUD pixels unverified |
-| 🟡 | **[Live focal length](docs/features/focal-length.md)** | Live focal length in Photo Live View for CPU/Z lenses (and stock registered non-CPU lenses), toggled in Setup → Focal length display | Static and linked hook checks only; real zoom, prime and manual lenses unverified |
-| 🟡 | **[Custom shutter sound](docs/features/shutter-sound.md)** | Load a custom 48 kHz 16-bit stereo `SHUTTER.WAV` from the card root via Setup → Camera sounds → Shutter sound source; Pixel Shift stays on Nikon's native sound path | Static and host audio schedule checks (including Pixel Shift isolation) passed; physical speaker playback unverified |
-| 🟢 | **[Languages & localization](docs/features/localization.md)** | Unlocks all 29 UI languages in Setup → Language, with English, Simplified Chinese and Traditional Chinese custom labels and glyph-checked English fallback everywhere else | Language list rendered in QEMU; font glyph coverage verified statically across all 29 pools |
+| 🟢 | **[Shutter sound fixes and custom sound](docs/features/shutter-sound.md)** | The click no longer runs on after a Pixel Shift set at 1/50 s and faster, C15 and C30 bursts sound even, and sleep and power-off work after a set. You can also load your own `SHUTTER.WAV` | The fixes are confirmed on a camera. The custom sound file is not yet tested on a camera (🟡) |
+| 🟡 | **[Battery percentage](docs/features/battery.md)** | Battery charge as digits next to the battery icon | Built and checked in simulation. Not yet tested on a camera |
+| 🟡 | **[Focal length display](docs/features/focal-length.md)** | Focal length in live view, in photo and in video standby | Built and checked in simulation. Not yet tested on a camera |
+| 🟡 | **[Languages](docs/features/localization.md)** | All 29 interface languages in Setup, and image area names in each language with Nikon's spacing | Built and checked in simulation. Not yet tested on a camera |
 
-### Separate standalone card modules (not in the integrated build)
+### Separate card modules
 
-These live as separate Fenestra module sources under `modules/` and are **not** part of the integrated firmware merge:
+These are Fenestra modules you copy to the card. They are not part of the firmware build.
 
 | | Module | What it does | Status |
 | :---: | --- | --- | --- |
-| 📦 | **[Top LCD display](docs/features/topscreen.md)** | Shows battery percentage, burst counter or remaining shots on the Zf's small top LCD | Separate `zf-topscreen` Fenestra card module source |
-| 📦 | **[Focus spoof](docs/features/focus-spoof.md)** | Keeps Photo Live View at 60 Hz when idle | Separate `zf-focus-spoof` Fenestra card module source |
-| 📦 | **[Thermal control](docs/features/overheat.md)** | Raises uniform thermal warning thresholds to 80 °C | Separate `zf-overheat` Fenestra card module source |
+| 📦 | **[Top display](docs/features/topscreen.md)** | Battery, burst counter or remaining shots on the small top screen | Battery mode has been seen on a camera |
+| 📦 | **[Focus spoof](docs/features/focus-spoof.md)** | Keeps photo live view at 60 Hz when idle | Checked in simulation only |
+| 📦 | **[Thermal control](docs/features/overheat.md)** | Raises the thermal warning thresholds to 80 °C | Checked in simulation only |
 
-🟢 verified in earlier QEMU menus and/or host A64 suites · 🟡 static or partial emulation only · 📦 separate Fenestra card module, not merged. Unless stated, QEMU evidence is from the earlier v0.2.0 lineage; v0.3.0 passed static, host, Unicorn and package checks.
+Click a feature for how it works and what is still unknown.
 
-Click any feature above for how it works, what was tested and what is still unknown.
+Smaller changes in this release:
 
-**Not in the integrated build:**
+- The Back button in movie playback has a larger touch area. It is not yet tested on a camera.
+- Tone and file type pages in the Video menu have no help text and show their full list.
+- The Setup language list, the image area names and the menu text were checked for characters the camera cannot draw.
 
-- **R3D NE** is excluded. N-RAW records standard `.NEV` files.
-- **Z8 AF subject models (Trains)** are not included (`Airplanes` is already in stock Zf C 3.01).
-- **Historical standalone modules** (`zf-battery`, `zf-burst`, `zf-crop`, `zf-nraw`, `zf-prores`, `zf-prores-raw`, `zf-log`, `zf-anamorphic`) are superseded by the integrated firmware. Do not load duplicate card modules alongside this build.
+**Not in this release:**
+
+- **R3D NE** recording. N-RAW records standard `.NEV` files.
+- **Z8 subject detection for trains.** Nikon's own airplane detection is already in the Zf.
+- **Time-lapse with C15 or C30.** Nikon does not allow the combination, so it is not added.
+
+### Under investigation
+
+These are in development and not in this release. There is no promise they will work.
+
+- 5.4K video
+- ProRes at 5760×3240
 
 ## How it works
 
 The full description is in [How it works](docs/how-it-works.md). In short:
 
-- **Built straight into Nikon's menus.** There is no separate card-arm switch for the integrated features; once installed, they appear in Nikon's Photo, Video and Setup menus and save with your other camera settings on normal power-off.
-- **One build, two version targets.** Nikon's updater only accepts a firmware version that differs from the one installed. `merge.py` builds `03.01.01` by default for cameras on stock `03.01.00`. If your camera already runs `03.01.01`, build `--version 03.01.00` to alternate—or install Nikon's official `03.01.00` file to return to stock.
-- **Fenestra runtime included.** The integrated build includes the Fenestra `link81` platform (`Setup menu → Fenestra / WonderLantern`) so compatible standalone card modules such as the top-screen display can still be loaded from a card.
-- **Offline, stock-only patcher.** `merge.py` takes only your unmodified Nikon `Z_f_0301.bin` and the stock-relative patch records in this repository. It needs no external key files, no decrypted firmware and no third-party Python packages.
+- **Built into Nikon's menus.** There is no arm file on the card. After the update, the features are in the Photo shooting, Video recording and Setup menus. Settings are saved with your other settings when you switch the camera off.
+- **One build, two update targets.** Both targets have identical features and differ only in the version number. `03.01.02` is the normal choice. `03.01.00` exists for installing over a camera that is already on `03.01.02` (the author's camera accepted an older version number).
+- **The runtime for card modules is included.** The build contains Fenestra, so separate card modules, such as the top display, still load. They appear in Setup under Fenestra.
+- **You build it yourself, offline.** `merge.py` takes your own unmodified Nikon file and the changes in this repository. It needs only Python.
 
 ## Known limits
 
 The full list is in [Known limits](docs/known-limits.md). The main ones:
 
-- **Unverified on real hardware.** Update admission, flashing, recording, playback, EVF alignment and returning to stock have not been confirmed on a physical Zf running v0.3.0.
-- **Electronic VR disables YUV Open Gate.** `3840×2560` 3:2 Open Gate in H.265 and ProRes 422 requires electronic VR off. With electronic VR on, the menu choice can still look selected while Open Gate is inactive.
-- **Anamorphic desqueeze is panel-only.** LCD and EVF video frames are squeezed vertically, but AF boxes, touch focus, HDMI output and playback are not remapped. When active, H.265 writes both `tkhd` display width and VUI SAR tags, so verify how your editor interprets them.
-- **No Lossless RAW in C15/C30 bursts.** Nikon's HSFC pipeline does not support Lossless Compressed RAW. If Lossless is saved, C15/C30 shoots High Efficiency★ without overwriting your saved Lossless setting. Burst NEFs use Policy B full-FX standard tags plus XMP `crs:`/`zfraw:` selected-crop metadata; overlapping decoder requests reject tracked RAW frames with `-15`.
-- **H+ 14-bit floor.** Only the temporary 12-bit path can target 14–17 fps; full-frame 14-bit readout plus pipeline time is about 85.6 ms + Tv (~10.8–11.6 fps). Standard (14-bit) is a requested depth, old untagged H+ settings are treated as Standard, recalled custom H+ is blocked, and a dirty saved 12-bit value is normalized to 14-bit effective depth.
-- **Image areas and full RAW.** Cross-mode playback/EXIF/PTP still follows the live camera mode rather than the file's capture mode; custom crop areas use CropHiSpeed code `11` with actual window geometry preserved. The Photo-only Retain full RAW toggle writes full FX standard tags with selected crop in XMP `crs:`/`zfraw:`; external editor behavior (ACR/NX Studio/LibRaw/darktable), camera playback, DX-lens corners and buffer/write-time impact are unverified, and changing the image area between capture and save is an untested edge. SDR C15/C30 crop support requires the f16 tables and HSFC readout-8 non-FX dimensions are derived.
-- **Pixel Shift merge requires exFAT and still needs hardware confirmation.** Output uses long `.NEFX` filenames; FAT32 cards fail fast at the filename probe without modifying source NEFs. The shutter-audio stop/re-arm fixes are statically checked only, so electronic shutter sound and power-off freeze behavior on a real camera remain unverified.
-- **Settings export.** **Reset all settings** resets the custom settings back to defaults, but Nikon's **Save/load menu settings (NCSET)** does not export or import them.
+- **Most new features are not yet tested on a camera.** The table above says which ones are.
+- **C15 and C30 offer only the FX and DX image areas.** The i menu and Fn bar grey out the others. C15 and C30 cannot save Lossless RAW. They save High Efficiency★ instead and keep your Lossless setting.
+- **H+ has a speed limit at 14-bit.** Only 12-bit RAW can reach 14 to 17 fps. At 14-bit the camera cannot go much faster than about 11 fps.
+- **3:2 open gate in H.265 and ProRes 422 is FX only.** Electronic VR and the image area are greyed on those rows. With a DX lens and Auto DX crop on, the camera records Nikon's DX 4K instead.
+- **Touch focus, the focus box and the zoom frame follow the desqueeze on the rear screen only.** HDMI output and in-camera playback stay as Nikon made them.
+- **Pixel Shift merge needs an exFAT card.** A FAT32 card stops the merge before it starts and leaves your files alone.
+- **In-camera NEF processing of a cropped RAW gives the full frame.** This is a known limit of Retain full RAW in crop.
+- **Settings are not part of Nikon's save and load menu settings.** Reset all settings does reset them.
 
 ## Screenshots
 
-The screenshots below are historical captures from the earlier `03.01.01` v0.2.0 build running in `zf-qemu`; they illustrate the integrated menus and are not new-capture evidence for v0.3.0.
+These screenshots are from the v0.2.0 build, running in the emulator. They show Nikon's interface with the project's added controls. Menu text has changed in some places since then.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/v020-video-file-types.png" alt="Video file type menu listing ProRes RAW, ProRes 422, H.265 10-bit N-Log, H.265 8-bit and H.264 8-bit"><br><sub><b>Video file types</b>: six native formats including N-RAW (NEV), ProRes RAW and ProRes 422</sub></td>
-    <td width="50%"><img src="docs/images/v020-nraw-frame-sizes.png" alt="Frame size/frame rate page for N-RAW 12-bit (NEV) showing FX and DX 4K rows and the top of FX 3:2"><br><sub><b>N-RAW frame sizes</b>: FX and DX 16:9 alongside 3:2 Open Gate choices</sub></td>
+    <td width="50%"><img src="docs/images/v020-video-file-types.png" alt="Video file type menu listing ProRes RAW, ProRes 422, H.265 10-bit N-Log, H.265 8-bit and H.264 8-bit"><br><sub><b>Video file types</b>: six native formats, including N-RAW, ProRes RAW and ProRes 422 (v0.2.0)</sub></td>
+    <td width="50%"><img src="docs/images/v020-nraw-frame-sizes.png" alt="Frame size and frame rate page for N-RAW showing FX and DX 4K rows and the top of FX 3:2"><br><sub><b>N-RAW frame sizes</b>: FX and DX 16:9 next to 3:2 open gate (v0.2.0)</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/images/v020-savedgrade.png" alt="Video quality page for N-RAW with High★, Fine★ highlighted, Normal and Basic"><br><sub><b>N-RAW quality</b>: High★, Fine★, Normal and Basic</sub></td>
-    <td><img src="docs/images/v020-desqueeze-ratios.png" alt="Anamorphic desqueeze page listing Off through 1.80x and 2.00x"><br><sub><b>Anamorphic desqueeze</b>: Off plus seven ratios from 1.25× to 2.00×</sub></td>
+    <td><img src="docs/images/v020-savedgrade.png" alt="Video quality page for N-RAW with High, Fine, Normal and Basic"><br><sub><b>N-RAW quality</b>: High, Fine, Normal and Basic (v0.2.0)</sub></td>
+    <td><img src="docs/images/v020-desqueeze-ratios.png" alt="Anamorphic desqueeze page listing Off through 1.80x and 2.00x"><br><sub><b>Anamorphic desqueeze</b>: Off, then ratios from 1.25x to 2.00x (v0.2.0)</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/images/v020-h265-bitrate.png" alt="Video recording menu with H.265 10-bit N-Log selected and Video bitrate (H.265) set to 100%"><br><sub><b>H.265 bitrate</b>: the quality row switches to Video bitrate (H.265) for H.265</sub></td>
-    <td><img src="docs/images/v020-languages.png" alt="Language menu showing Ukrainian, Arabic, Simplified Chinese, Traditional Chinese, Hindi, Japanese and Korean"><br><sub><b>All 29 languages</b>: unlocked in Setup → Language</sub></td>
+    <td><img src="docs/images/v020-h265-bitrate.png" alt="Video recording menu with H.265 10-bit N-Log selected and Video bitrate (H.265) set to 100%"><br><sub><b>H.265 bitrate</b>: the quality row becomes Video bitrate (H.265) (v0.2.0)</sub></td>
+    <td><img src="docs/images/v020-languages.png" alt="Language menu showing Ukrainian, Arabic, Simplified Chinese, Traditional Chinese, Hindi, Japanese and Korean"><br><sub><b>All 29 languages</b>: unlocked in Setup, Language (v0.2.0)</sub></td>
   </tr>
 </table>
 
@@ -147,11 +156,12 @@ The screenshots below are historical captures from the earlier `03.01.01` v0.2.0
 - **A Nikon Zf on firmware C 3.01.**
 - **Nikon's official C 3.01 update file**, `Z_f_0301.bin`, unmodified, as Nikon distributes it (107,820,261 bytes).
 - **Python 3.9 or newer.** `merge.py` uses only the Python standard library.
-- **An exFAT-formatted memory card** if you plan to run in-camera Pixel Shift merging (long `.NEFX` filenames require exFAT).
+- **A memory card** to carry the update file to the camera.
+- **An exFAT card** if you want in-camera Pixel Shift merging.
 
 ## Building the update
 
-The project is distributed as a source-only offline merger. It reads your own unmodified copy of Nikon's `Z_f_0301.bin`, applies the verified stock-relative changes, checks the resulting file and writes a new update package into a fresh output folder. This repository contains no Nikon firmware and no key material.
+You build the update file on your own computer from your own copy of Nikon's file. The repository contains no Nikon firmware and no key material.
 
 Put your unmodified `Z_f_0301.bin` beside [merge.py](merge.py) and run:
 
@@ -159,34 +169,34 @@ Put your unmodified `Z_f_0301.bin` beside [merge.py](merge.py) and run:
 python3 merge.py Z_f_0301.bin
 ```
 
-That writes `build/03.01.01/Z_f_0301.bin` and `build/03.01.01/receipt.json` without changing your original file, and never writes to an SD card or camera automatically.
+This writes the update file and a `receipt.json` into a new folder under `build/`. It does not change your original file. It never writes to a card or a camera.
 
-[Building the update](docs/building.md) explains target selection (`03.01.01` vs `03.01.00`), what `merge.py` checks and refuses, verifying hashes against [RELEASE-HASHES.txt](RELEASE-HASHES.txt), returning to stock and troubleshooting.
+[Building the update](docs/building.md) explains the two targets, what `merge.py` checks, how to verify the result, how to put the file on a card and how to go back to stock.
 
 ## Safety and responsibility
 
-Installing modified firmware can permanently disable a camera. This project comes with no warranty of any kind, and modifying camera firmware will probably void Nikon's warranty. If you ever choose to install a build, you do so entirely at your own risk.
+Installing modified firmware can permanently disable a camera. This project comes with no warranty of any kind, and modifying your camera's firmware will probably void Nikon's warranty. If you install it, you do so at your own risk.
 
-What the merger does to reduce risk:
+What the merger does to reduce the risk:
 
-- **Exact input check.** `merge.py` verifies the exact byte length and SHA-256 hash of Nikon's unmodified Zf C 3.01 package before making any change, and refuses any other model, version or modified file.
-- **Pinned patch library.** `merge.py` pins the SHA-256 hash of `library.json` and every one of the 22 feature files, rejects overlapping write ranges, and refuses to write into an existing output directory.
-- **Exact output and readback check.** Only the main application component (EG) and its directory metadata/checksums change; the other four components of Nikon's update file stay byte-for-byte identical. After writing, `merge.py` reads the file back from disk and verifies the final SHA-256 against the expected target hash.
-- **Unequal-version return path.** The platform check accepts any version that differs from the installed one, so installing Nikon's official `03.01.00` update over `03.01.01` is designed to work through Nikon's normal update menu—though this has not been tested on a real Zf with v0.3.0.
+- **Checks your input.** It accepts only Nikon's unmodified Zf C 3.01 file, by size and SHA-256. It refuses any other model, version or modified file.
+- **Checks its own data.** The change library is pinned by hash, and the changes must not overlap.
+- **Checks the output.** Only the main application part of Nikon's update file changes. The other parts stay byte for byte the same. After writing, `merge.py` reads the file back and checks its hash.
+- **Never overwrites.** It writes only into a new folder.
 
-None of this removes the core risk: if a patched firmware fails to start before reaching Nikon's Setup menu, **<ins>there is no known way for an owner to recover the camera without Nikon service</ins>**.
+None of this removes the main risk. If a firmware fails to start before the camera reaches its Setup menu, **<ins>there is no known way to recover it without Nikon service</ins>**. Going back to stock through the update menu has not been tested on a camera.
 
 ## Related projects
 
-- [WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra): the runtime and SDK that loads independent modules from a memory card on supported Nikon cameras (Zf `link81` platform).
-- [WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu): the experimental full-system emulator for the Nikon Zf used for earlier menu evidence and reference.
-- [RdWing/z63patch](https://github.com/RdWing/z63patch): Nikon Z6III C 2.01 firmware patcher whose EXPEED video, RAW, Log research and documentation style directly informed this project.
+- [WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra): the runtime and SDK that loads independent modules from a memory card on supported Nikon cameras.
+- [WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu): the experimental full-system emulator for the Nikon Zf, used for the menu simulation here.
+- [RdWing/z63patch](https://github.com/RdWing/z63patch): firmware patcher for the Nikon Z6III. Its video, RAW and Log research and its documentation style informed this project.
 - [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch): upstream EXPEED firmware patching and Log curve research.
 
 ## Credits and legal
 
-- Built by QHXWL with research and concepts informed by [RdWing/z63patch](https://github.com/RdWing/z63patch), [WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra), [WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu) and [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch). See [NOTICE.md](NOTICE.md) for exact revisions, scope and upstream terms.
-- Copyright (C) 2026 QHXWL. Licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE) (`CC BY-NC-SA 4.0`) with the [commercial photography permission](EXCEPTIONS.md). See [NOTICE.md](NOTICE.md) for upstream credits and third-party terms.
-- Developer reference and verification suite instructions live in [tools/firmware/library/README.md](tools/firmware/library/README.md); release history is in [CHANGELOG.md](CHANGELOG.md).
-- Not affiliated with, authorised or endorsed by Nikon Corporation or the Fenestra / WonderLantern authors. Nikon, Zf, N-RAW and N-Log are trademarks of Nikon Corporation. ProRes is a trademark of Apple Inc. S-Log3 and S-Gamut3.Cine are trademarks of Sony Group Corporation. Log3G10 and REDWideGamutRGB are trademarks of RED Digital Cinema.
+- Built by QHXWL, with research and ideas informed by [RdWing/z63patch](https://github.com/RdWing/z63patch), [WonderLantern/Fenestra](https://github.com/WonderLantern/Fenestra), [WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu) and [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch). [NOTICE.md](NOTICE.md) lists exact revisions, scope and upstream terms.
+- Copyright (C) 2026 QHXWL. Licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE) (`CC BY-NC-SA 4.0`) with the [commercial photography permission](EXCEPTIONS.md). The licence grants no rights to Nikon firmware, trademarks or other third-party material.
+- Developer notes are in [tools/firmware/library/README.md](tools/firmware/library/README.md). Release history is in [CHANGELOG.md](CHANGELOG.md).
+- Not affiliated with or endorsed by Nikon Corporation or the Fenestra and WonderLantern authors. Nikon, Zf, N-RAW and N-Log are trademarks of Nikon Corporation. ProRes is a trademark of Apple Inc. S-Log3 and S-Gamut3.Cine are trademarks of Sony Group Corporation. Log3G10 and REDWideGamutRGB are trademarks of RED Digital Cinema. Lightroom is a trademark of Adobe Inc.
 - This repository contains no Nikon firmware, no decrypted or modified firmware images and no key material. Modifying camera firmware can void your warranty, damage data or make the camera malfunction. The software is provided **as is, without warranty of any kind**.

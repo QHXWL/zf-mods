@@ -15,8 +15,8 @@ else:
 # Hash the unfiltered pixels so the comparison is independent of PNG encoding.
 # S-Log3 from the two profile assets, Log3G10 from ZR entries 1B69/1B6A/1B68.
 DONOR = {
-    0x734a: 'b83320b22d1d2a81bfe76d9d14e31cc7fbf798021c09a00444b7f7fcf30231df',
-    0x734b: '4d5266693208f2a3be49396326fc5d2db449243771bcadfdf317070d03feb7f8',
+    0x734a: '24eda29f701dd1f12f2c0ec7338cece05e096d6a84453595fdc5c3968a1585ab',
+    0x734b: 'db7e09f7ae400356c981280ee031b191135da00c8e217445b2d5a158f0622e06',
     0x734c: '332fa94a832bcb96971a669a60812161def7e46b854bbbcefae118386c71b59e',
     0x734d: 'ae9bf71004339b165dc0d0d0ea7132fb6e9fb865f0e62517505bf9f5fd9cf91e',
     0x7358: '0dbb66bb061024b7f79cd485addccf5151f1fdbfcb4c9072cb60253ab630c935',
@@ -27,9 +27,9 @@ DONOR = {
 }
 # Decoded pixel fingerprints from the burst PNG header and HWFIX5 crop artwork.
 STILL_ART = {
-    0x7021: (72, 36, 'caeddb09990c369683efdd72676fe436875d381b7447e536eb33b02c8675a27b'),
-    0x7023: (64, 32, 'c5f428d6187199d3580f11d3ed37f2badf2af7952d0192b12eb46bd5b0ceaceb'),
-    0x7025: (68, 36, '9a43c7003ea2061dbce1e259793870cfee2fb7259703d18c08646297b2073efc'),
+    0x7021: (72, 36, '5390af4a8910ee90ea558137ff760c87b2f5294466778bd7ac4c2915436d59ad'),
+    0x7023: (64, 32, '76d1a97496b7f36a127ab8bd30b8b4191381684c8909c4db04645ee0410c7f36'),
+    0x7025: (68, 36, '4101e0b85aaae87a599dba6c622d031e6b8ffe492a83b2bbea754ea33c68cc6f'),
     0x7110: (36, 36, 'f3cc04a930c5a535236ef6fca50a75c32d299281d9309f8f85e7d4d5373f881f'),
     0x7111: (36, 36, 'f259196d4081876d41dadfdb4dc694d045ee7e9220723071ef5dac61fdb21bfd'),
     0x7112: (36, 36, '4e75d39fcb37b999490ec389e18e1648d2f3846b4e440bcd8093fa5b9e55ef99'),
@@ -162,17 +162,22 @@ def check(stock, image):
             handlers.add(handler)
     require(len(handlers) == 1, 'inconsistent H+ commit handlers')
     commit, = handlers
-    start = filepos(commit, 128)
     md = Cs(CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN)
     md.detail = True
+    # The row handler is a two-instruction trampoline: adr x16, <row record>; b <shared commit>.
+    head = list(md.disasm(image[filepos(commit, 8):filepos(commit, 8)+8], commit))
+    require([i.mnemonic for i in head] == ['adr', 'b'] and head[0].op_str.startswith('x16,'),
+            'H+ commit trampoline')
+    record, shared = head[0].operands[1].imm, head[1].operands[0].imm
+    start = filepos(shared, 128)
     calls = []
-    for insn in md.disasm(image[start:start+128], commit):
+    for insn in md.disasm(image[start:start+128], shared):
         if insn.mnemonic == 'ret':
             break
         if insn.mnemonic == 'bl':
             calls.append(insn.operands[0].imm)
-    require(len(calls) == 2 and calls[0] == 0x403f611c and calls[1] != calls[0],
-            'H+ commit requires the native setter and a refresh')
+    require(calls == [0x403f611c], 'H+ commit requires the native setter')
+    require(unpack_from('<Q', image, filepos(record + 16, 8))[0] != 0, 'H+ commit requires a refresh callback')
     page = filepos(0xa028f9458+96*0x10d, 96)
     desc, = unpack_from('<Q', image, page+80)
     rows, events, count = unpack_from('<QQH', image, filepos(desc, 40)+16)
@@ -183,8 +188,8 @@ def check(stock, image):
     groups = unpack_from('<11Q', image, filepos(events, 8*count))
     require(groups[:9] == unpack_from('<9Q',stock,filepos(0x439e2ed8,72)) and
             groups[9:] == (groups[1],)*2, 'tone events')
-    for i, ident in enumerate((0x7359, 0x7358)):
+    for i, want in enumerate(((0x7a01, 0x101000, 0xffff, 0x20002), (0x7a03, 0x101001, 0x7358, 0x50005))):
         row = unpack_from('<11I', image, start+44*(9+i))
-        require((row[0], *row[4:8]) == (0x7a03, 0x101001, ident, 0x5ba1+i, 0x50005),
-                f'tone wordmark {ident:#x}')
+        require((row[0], *row[4:8]) == (want[0], want[1], want[2], 0x5ba1+i, want[3]),
+                f'tone row {i + 1}')
     return records

@@ -3,118 +3,135 @@
 # Building the update
 
 > [!CAUTION]
-> **v0.3.0 has not been admitted, installed or tested on a real Nikon Zf.**
-> A firmware update that fails early in startup can disable a camera with no known recovery path outside Nikon service. This page explains how to build and verify the update file offline. Keep backups of your original Nikon download and memory card contents.
+> **This is experimental firmware. Only the author's own Zf has run it.**
+> A firmware update that fails early in startup can disable a camera, and there is no known way to recover it without Nikon service. Keep a copy of Nikon's original download and of everything on your memory card.
 
-`merge.py` is an offline command-line tool that runs on your computer. It reads your unmodified copy of Nikon's official Zf C 3.01 update file (`Z_f_0301.bin`), applies the 22 stock-relative feature files from `tools/firmware/library/`, verifies the result and writes a new update file into a fresh folder. Nothing is downloaded and nothing is sent anywhere.
+`merge.py` runs on your computer. It reads your unmodified copy of Nikon's official Zf C 3.01 update file, applies the changes in `tools/firmware/library/`, checks the result and writes a new update file into a new folder. It downloads nothing and sends nothing.
 
 ## What you need
 
-- **Nikon's official C 3.01 firmware file for the Zf**, `Z_f_0301.bin`, unmodified as Nikon distributes it (`107,820,261` bytes, SHA-256 `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6`).
-- **Python 3.9 or newer.** `merge.py` uses only the Python standard library—no `venv`, `pip`, compiler or external key file is needed.
-- About 250 MB of free disk space for each built variant.
+- **Nikon's official C 3.01 update file for the Zf**, `Z_f_0301.bin`, unmodified, as Nikon distributes it. It is `107,820,261` bytes and its SHA-256 is `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6`.
+- **Python 3.9 or newer.** `merge.py` uses only the Python standard library. You need no virtual environment, compiler or key file.
+- About 250 MB of free disk space for each target you build.
 
 ## Build the update file
 
-From the repository root (or the extracted release directory), place your unmodified `Z_f_0301.bin` beside `merge.py` and run:
+Put your unmodified `Z_f_0301.bin` beside `merge.py` and run:
 
 ```sh
 python3 merge.py Z_f_0301.bin
 ```
 
-You can also pass a path anywhere on disk, choose the alternate version target, or name a custom output folder:
+You can also give a path, pick the target, or name the output folder:
 
 ```sh
-python3 merge.py /path/to/Z_f_0301.bin --version 03.01.01 --out build/03.01.01
+python3 merge.py /path/to/Z_f_0301.bin --version 03.01.02 --out build/03.01.02
 ```
 
-- `stock` (positional, optional; defaults to `Z_f_0301.bin` in the current directory): your unmodified Nikon file. It is never modified.
-- `--version` (`03.01.01` or `03.01.00`; defaults to `03.01.01`): the internal EG version written into the update package.
-- `--out` (optional; defaults to `build/<version>`): a new directory for the output. `merge.py` refuses to write into a directory that already exists.
+- `stock` (optional): your unmodified Nikon file. It defaults to `Z_f_0301.bin` in the current folder. It is never changed.
+- `--version`: the update target, `03.01.00` or `03.01.02`. The default is `03.01.02`.
+- `--out` (optional): a new folder for the output. It defaults to `build/<version>`. `merge.py` refuses to write into a folder that already exists.
 
-When the build succeeds, `merge.py` prints four lines and writes two files into the output folder:
+When the build works, `merge.py` prints four lines and writes two files:
 
 ```text
-Nikon Zf C3.01 | v0.3.0 | 03.01.01 | 22 features
-SHA-256 05fe1f7cbee1624e500227858253c88be419893f1266f3a2d1795baa7ffe5026
-Verified build/03.01.01/Z_f_0301.bin
+Nikon Zf C3.01 | v0.4.0 | 03.01.02 | 22 features
+SHA-256 09adbdab35a2e3b6f23773f2eb8fcd543c0ade1715631f1f0ca3f9a33c60a4fd
+Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 ```
 
 | File | What it is |
 | --- | --- |
-| `Z_f_0301.bin` | The built update file (`107,820,261` bytes) |
-| `receipt.json` | Build metadata: `release`, `version`, `stock_sha256`, `package_sha256`, `bytes`, the 22 `features` IDs, and `"camera_tested": false` |
+| `Z_f_0301.bin` | The update file, `107,820,261` bytes |
+| `receipt.json` | Build details: release, version, the SHA-256 of the input and of the output, the size and the feature list |
 
-## Choosing `03.01.01` vs `03.01.00`
+## Choose the target
 
-Both targets contain the exact same 22 features. Nikon's update menu only accepts a package whose version differs from the version currently on the camera:
+Both targets have identical features and differ only in the version number. `03.01.02` is the normal choice. `03.01.00` exists for installing over a camera that is already on `03.01.02` (the author's camera accepted an older version number). Nothing here claims how Nikon's update menu treats a file with the same version number as the one on the camera; that is unproven.
 
-- **Camera on stock C 3.01 (`03.01.00`):** build the default **`03.01.01`**.
-- **Camera already on a `03.01.01` modified build:** build **`03.01.00`**:
+- **Camera on Nikon's stock `03.01.00`:** build `03.01.02`.
+- **Camera already on a `03.01.02` build:** build `03.01.00`, to install over it.
 
 ```sh
 python3 merge.py Z_f_0301.bin --version 03.01.00
 ```
 
-Keep your original stock `Z_f_0301.bin` in a separate folder from `build/03.01.01/Z_f_0301.bin` and `build/03.01.00/Z_f_0301.bin`, because all three share the same filename.
+Every build has the same file name, `Z_f_0301.bin`. Keep Nikon's original, the `03.01.00` build and the `03.01.02` build in separate folders.
 
-## What `merge.py` checks and refuses
+## What `merge.py` checks
 
-`merge.py` exits with an error and writes nothing if any of these checks fails:
+`merge.py` stops with an error and writes nothing if any of these checks fails:
 
-1. **Existing output folder.** The `--out` path must not exist or be a symlink.
-2. **Input file size and SHA-256.** The input must be exactly `107,820,261` bytes and match Nikon's unmodified Zf C 3.01 SHA-256. Any other camera, version or modified file is refused.
-3. **Pinned library index.** `tools/firmware/library/library.json` must match the SHA-256 pinned inside `merge.py`.
-4. **Every feature file.** All 22 `tools/firmware/library/features/*.json` files must match their pinned SHA-256, feature ID, record count and valid operation bounds.
-5. **Non-overlapping extents.** All feature records and version-specific package fields must cover disjoint byte ranges inside the update file.
-6. **Expected output SHA-256.** The in-memory result must match the exact expected size and SHA-256 for the selected target (`03.01.01` or `03.01.00`) before the output directory is even created.
-7. **Disk readback.** After writing `Z_f_0301.bin`, `merge.py` reads the file back from disk and confirms its SHA-256 matches before writing `receipt.json`.
+1. **Output folder.** The `--out` path must not exist and must not be a link.
+2. **Input.** The file must be exactly `107,820,261` bytes and match Nikon's SHA-256. Any other model, version or modified file is refused.
+3. **Change library.** `tools/firmware/library/library.json` must match the hash stored in `merge.py`.
+4. **Every feature file.** Each file in `tools/firmware/library/features/` must match its stored hash, its feature name, its record count and its limits.
+5. **No overlap.** All changes, and the version fields, must touch separate byte ranges.
+6. **Result.** The finished file in memory must have the exact size and SHA-256 expected for the target. This check runs before the output folder is created.
+7. **Readback.** After writing, `merge.py` reads the file back from disk and checks its hash again before it writes `receipt.json`.
 
-Note: `merge.py` verifies the exact input file hash, pinned patch library hashes and exact final output hash; per-record preimage verification and deeper structural checks live in the maintainer tools (`build.py`, `verify.py` and `run_all_validations.py`), documented in [tools/firmware/library/README.md](../tools/firmware/library/README.md).
+The release has 2,361 changed records and 532,387 changed bytes, in 22 feature files. Deeper checks of each record are in the developer tools. They are described in [tools/firmware/library/README.md](../tools/firmware/library/README.md), and the release build passes 34 firmware regression checks and 39 release validations on both targets.
 
 ## Check your result
 
-The same unmodified stock file always produces the exact same output bytes on any machine. Built from Nikon's official Zf C 3.01 download, the SHA-256 hashes are:
+The same input always gives the same output, on any computer. From Nikon's original file the SHA-256 values are:
 
 | File | SHA-256 |
 | --- | --- |
-| Stock `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.01/Z_f_0301.bin` | `05fe1f7cbee1624e500227858253c88be419893f1266f3a2d1795baa7ffe5026` |
-| `build/03.01.00/Z_f_0301.bin` | `93039afa485bad01de17f2032f8c94906335e6af893aee85ef150ce569886bcb` |
+| Nikon's `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
+| `build/03.01.00/Z_f_0301.bin` | `8fdeb7d78076c0a3d3d0eac7b4286b00b920553c312a2cf635b422f4d0665490` |
+| `build/03.01.02/Z_f_0301.bin` | `09adbdab35a2e3b6f23773f2eb8fcd543c0ade1715631f1f0ca3f9a33c60a4fd` |
 
-To verify a single file yourself:
+To check one file:
 
 ```sh
-shasum -a 256 build/03.01.01/Z_f_0301.bin      # macOS
-sha256sum build/03.01.01/Z_f_0301.bin          # Linux
+shasum -a 256 build/03.01.02/Z_f_0301.bin      # macOS
+sha256sum build/03.01.02/Z_f_0301.bin          # Linux
 ```
 
-If you have built **both** targets (`03.01.01` and `03.01.00`) and have your stock `Z_f_0301.bin` in the repository root, you can verify all three at once with [RELEASE-HASHES.txt](../RELEASE-HASHES.txt):
+If you built both targets and Nikon's file is in the repository folder, one command checks all three with [RELEASE-HASHES.txt](../RELEASE-HASHES.txt):
 
 ```sh
 shasum -a 256 -c RELEASE-HASHES.txt
 ```
 
-To verify the merger's own unit tests (including bad input, tamper rejection and both targets):
+To run the tests of the merger itself, including bad input and both targets:
 
 ```sh
 ZF_STOCK_PACKAGE=/path/to/Z_f_0301.bin python3 -B tools/firmware/library/tests/test_merge.py -v
 ```
 
-## Going back to stock
+## Put the file on a memory card
 
-If a camera is running the `03.01.01` build, Nikon's unmodified `Z_f_0301.bin` (`03.01.00`) has a different version number and is designed to be accepted through Nikon's normal **Setup → Firmware version** menu. If a camera is running the `03.01.00` build, alternate to `03.01.01` first, then install stock `03.01.00`.
+`merge.py` never writes to a card. Copy the file yourself, then update the camera through its own menu as Nikon describes for official updates.
 
-Returning to stock has **not** been tested on a physical Zf running v0.3.0.
+On macOS, copy without extra metadata, then remove any `._` files. Those files belong to macOS, and they can confuse the camera.
+
+```sh
+cp -X build/03.01.02/Z_f_0301.bin /Volumes/YOURCARD/
+find /Volumes/YOURCARD -name '._*' -delete
+```
+
+Replace `YOURCARD` with the name of your card. On Windows and Linux, a plain copy is enough. The file must be called `Z_f_0301.bin`, and it goes in the top folder of the card.
+
+In the camera, open **Setup, Firmware version** and start the update from there.
+
+## Go back to stock
+
+Install Nikon's unmodified `Z_f_0301.bin` (`03.01.00`) from a card the same way.
+
+Try Nikon's stock file first. If the camera does not take it, install the other target of this firmware first, then Nikon's stock file.
+
+Going back this way has not been tested on a camera.
 
 ## Troubleshooting
 
 | Message | What it means |
 | --- | --- |
-| `<out> already exists, use --out with a new directory` | `merge.py` never overwrites an existing output folder. Remove the old folder yourself or pass a new path with `--out`. |
-| `expected the original 107,820,261-byte Nikon Zf C3.01 file at ...` | The path is wrong, the file is incomplete, or it is not Nikon's Zf C 3.01 update file. |
-| `expected the original Nikon Zf C3.01 package, SHA-256 bfc1ef4e...` | The file size matched, but its contents differ from Nikon's unmodified C 3.01 download (for example, a previously modified update file). |
-| `release index changed, download a fresh copy` or `<feature> changed, download a fresh copy` | A file inside `tools/firmware/library/` was modified or corrupted. Extract a clean copy of the release. |
-| `file readback failed, discard this output` | The written file did not match when read back from disk (storage or I/O error). Delete the output folder and check your disk. |
-| `overlapping patch ranges` or `update hash mismatch` | Internal integrity check failed. Do not use any output; re-extract a clean release copy and open an issue if it persists. |
+| `<out> already exists, use --out with a new directory` | `merge.py` never overwrites. Remove the old folder or give `--out` a new path. |
+| `expected the original 107,820,261-byte Nikon Zf C3.01 file at ...` | The path is wrong, the file is incomplete, or it is not Nikon's Zf C 3.01 file. |
+| `expected the original Nikon Zf C3.01 package, SHA-256 bfc1ef4e...` | The size is right but the content is not Nikon's unmodified download. Download it again. |
+| `release index changed, download a fresh copy` or `<feature> changed, download a fresh copy` | A file in `tools/firmware/library/` was changed or damaged. Extract a clean copy of the release. |
+| `file readback failed, discard this output` | The written file did not match when read back. Delete the output folder and check your disk. |
+| `overlapping patch ranges` or `update hash mismatch` | An internal check failed. Do not use the output. Extract a clean copy of the release, and open an issue if it happens again. |

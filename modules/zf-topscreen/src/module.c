@@ -1,7 +1,10 @@
 /* zf-topscreen.wlm -- battery, burst speed or shots left on the Nikon Zf top display (C3.01).
  *
- * Built against WonderLantern/Fenestra v0.1.0-2-g67ca45f, target zf-c301. Needs a C3.01 EG whose
- * top-display code is unchanged; tools/generate_payload.py --eg checks an EG image.
+ * Built against WonderLantern/Fenestra v0.1.0-2-g67ca45f, target zf-c301, and the Fenestra v2
+ * C3.01 runtime.  Needs a C3.01 EG whose top-display code is unchanged; tools/generate_payload.py
+ * --eg checks an EG image.  It runs unchanged on stock C3.01, on Fenestra-v2, and on the native
+ * burst candidate: every optional setting is read only after core.translation maps it, and a
+ * missing/invalid value falls back to the documented stock/neutral display.
  *
  * The top display is two segment digits driven by the body MCU. The EXPEED sends what it shows
  * as MCU message family 8 / route 2 / kind 5; every send of it goes through one serializer
@@ -13,25 +16,55 @@
  *   B  0x408851E8 top-display updater result: re-send kind 5 while the last-sent characters
  *      differ from the wanted ones, so a new battery value (or the return to the aperture)
  *      reaches the display within one update tick (~0.4 s) in every mode.
- * The module samples BatteryCheckService.percent (0x0A03C96F44) twice a second and writes the
- * 8-byte mailbox (one FX_MACHINE_WRITE). 100 -> "FL", 10..99 two digits, 0..9 blank + digit,
- * no valid reading -> "--". Nothing is drawn on the LCD / EVF / HDMI.
+ * The module samples BatteryCheckService.percent (0x0A03C96F44, the HUD percent source)
+ * twice a second and writes the 8-byte mailbox (one FX_MACHINE_WRITE). 100 -> "FL",
+ * 10..99 two digits, 0..9 blank + digit, no valid reading -> "--".  The final firmware's
+ * battery HUD toggle carrier (0x06000E1C @ RAM 0x0A03E4E110) gates the firmware HUD, not
+ * this module: the Battery % top-display mode is an independent choice, so it reads the
+ * percent source whether or not that HUD toggle is on (and on stock firmware, where the
+ * toggle carrier is not a topscreen input at all).  Nothing is drawn on the LCD / EVF / HDMI.
  *
  * Coexists with other modules: uses only its own cave page and two hook words; the battery
  * address and the Data Store words below are only read.
- * Menu "Top display": Aperture (stock) / Battery % / Burst speed / Shots left (K).
+ * Menu "Top display": Aperture (stock) / Battery % / Burst speed / Shots left (K) / RAW depth.
  *
  * Burst speed: the frame rate the current settings give, from the Zf reference manual
  * (fixed combinations, fps; below 10 shown as x.y with the decimal point, 7.8 / 6.5; CL and 10+ whole): CL = d1 setting (1..7); CH NEF 7.0 / EFCS 8.2 / electronic 6.5,
  * JPEG-HEIF 7.8 / 9.4 / 10; CH extended NEF 11 / 11 / 8.3, JPEG-HEIF 14 / 14 / 15 (HLG: CH
- * rates); C15 15; C30 30. S shows "--". Self-timer: the c2 delay (2 / 5 / 10 / 20), flashing.
- * CH / CH extended follow the camera's own frame-interval table (.data 0x0A02B71FD0) and NEF bit depth (RawAdBits #156): NEF
- * shot at 12 bit (zf-burst in H+) shows the JPEG rate, and an interval changed by zf-burst (66 / 62 ms) shows 15 / 16.
+ * rates); C15 15/20/25 and C30 30/25/20 from the speed carrier (below). S shows "--". Self-timer: the c2 delay
+ * (2 / 5 / 10 / 20), flashing.
+ * CH / CH extended follow the camera's own frame-interval table (.data 0x0A02B71FD0) and NEF
+ * bit depth: 12-bit H shows 14 fps, 12-bit H+ shows 16 fps when the native 71/62 ms table is
+ * present; zf-burst's 66 / 62 / 58 ms intervals show 15 / 16 / 17. 14-bit and all fallback
+ * paths show the stock manual values.  When effective Photo flicker reduction (#2445, 0x1F6E)
+ * is on in mechanical / EFCS H+, rates above 15 fps are capped to 15 (AC brightness-peak sync
+ * quantizes 62 / 58 ms to 8 x 8.33 ms = 66.7 ms at 60 Hz mains, or slower at 50 Hz).
  * Inputs are C3.01 Data Store u32 items (static descriptors 0x43DC37C8 + index * 0x18, same
  * index and RAM address in stock and the Fenestra cores): release mode #88, self-timer #89,
  * continuous sub-mode #2373 (0 CL, 1 CH, 2 CH+, 3 C30, 6 C15), CL speed #913 (fps - 1),
  * shutter in use #2565 (0 mechanical, 1 EFCS, 2 electronic), RAW recorded #2357,
- * tone mode #322 (1 HLG), self-timer delay #906 (0..3 = 2 / 5 / 10 / 20 s), RAW bit depth #156 (0x0A03E4AB2C).
+ * tone mode #322 (1 HLG), self-timer delay #906 (0..3 = 2 / 5 / 10 / 20 s), RAW bit depth #156
+ * (0x0A03E4AB2C), effective Photo flicker reduction #2445 (0x0A03E5C378, 1 = on), plus the
+ * optional items: the speed carrier 0x06001E57 @ RAM 0x0A03E5447C (byte0 = C15 speed
+ * 0/1/2 = 15/20/25 fps, byte1 = C30 speed 0/1/2 = 30/25/20 fps, byte > 2 = stock; there are
+ * no C20/C25 release modes, 0x06000205 stays stock 6 = C15 / 3 = C30) and the final
+ * H/H+ depth carrier 0x06000412 @ RAM 0x0A03E4AB4C (1 14-bit, 2 12-bit, 3 Auto, 4 Sync).
+ * Sync never writes or reads a stale depth: it mirrors the stock RAW recording
+ * compression property 0x06000409 @ RAM 0x0A03E4AB28 (1 lossless = 14-bit, 3 HE* /
+ * 4 HE = 12-bit), exactly as the firmware parent summary does; an unread or invalid
+ * compression word makes the depth unknown ("--" / stock burst fallback), never a
+ * guess.  A carrier value of 0 or an unread carrier means "not present" and falls
+ * back to the legacy #156 item.  The native d3 item 0x02001945 and the twelve
+ * frame-interval words at 0x0A02B71FD0 are unchanged and are not topscreen inputs
+ * beyond the interval table it already reads.
+ *
+ * Capability/safety: before each optional read the module calls core.translation and accepts
+ * the PAR only if it is not a fault, maps into the C3.01 DRAM window and keeps 4-byte
+ * alignment.  No pointer is ever dereferenced.  Every table word must be 20..2000 ms; an
+ * out-of-range or missing word makes the whole table unusable.  The fallback is always a
+ * documented stock/neutral display ("--" or the stock 14-bit manual value), never a guessed
+ * 12-bit/14-bit or C15/C30 carrier-speed number.  The module reads no NVRAM/NOR/serial/key data and writes only
+ * its own cave mailbox/SEL word.
  *
  * Shots left: remaining shots in thousands, "x.y" with the decimal point always on (x = 1000s,
  * y = 100s, rounded down: 1234 -> 1.2; 1..199 -> 0.1, never 0.0 while a shot is left; 0 ->
@@ -60,6 +93,17 @@
 #include "fenestra_resources.h"
 #include "zf_topbatt_payload.h"
 
+/* GCC's -O2/-Oz "inline functions called once" pass inlines the whole setup
+ * state machine into fenestra_module_entry.  On the Fenestra v2 C3.01 runtime
+ * that build runs past the 1000 ms CALL SETUP budget and panics before the
+ * first service reply (ESR/ELR/FAR = 0, RETURN = NO RETURN).  Keep the helpers
+ * as real calls: the entry then submits at most one request per invocation and
+ * returns well inside the deadline on stock, native 12-bit and combined EGs.
+ * This is a source-level build requirement, not a runtime workaround. */
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize ("no-inline-functions-called-once")
+#endif
+
 enum { UI_PAGE_ID = 1u, UI_MODE_ID = 2u, UI_STATUS_ID = 3u };
 
 #define POLL_MS         500u
@@ -82,7 +126,7 @@ static const uint32_t rm_check_val[2] = { 0xf81e0ff4u, 0x941799b8u };   /* str x
 #define FLASH_MS        500u                       /* self-timer flash: on / off half period */
 #define POLL_SHOTS_MS   200u                       /* shots left: follow the half-press quickly */
 
-enum { DISP_APERTURE = 0u, DISP_BATTERY = 1u, DISP_BURST = 2u, DISP_SHOTS = 3u, DISP_COUNT = 4u };
+enum { DISP_APERTURE = 0u, DISP_BATTERY = 1u, DISP_BURST = 2u, DISP_SHOTS = 3u, DISP_DEPTH = 4u, DISP_COUNT = 5u };
 
 /* Shots-left inputs (u32 reads; the half-press flag is the top byte of the word at 0x...C9EC). */
 enum { SH_REMAIN = 0u, SH_BUFFER, SH_HALF, SH_COUNT };
@@ -92,14 +136,64 @@ static const uint64_t shots_addr[SH_COUNT] = {
 #define SHOTS_NONE      0xffffffffu                /* "--" */
 #define SHOTS_BUFFER    0x80000000u                /* | buffer count (half-press) */
 
-/* Burst inputs: C3.01 Data Store u32 items (see the header comment). */
-/* BR_ADBITS: eDSID_Setting_RawAdBits (#156, 1 = 14-bit RAW, 0 = 12-bit; zf-burst sets 0 in H+). BR_IV: the live CH / CH
- * extended frame interval (ms) the camera uses for these settings, read last; its address depends on the reads before it. */
-enum { BR_REL = 0u, BR_TIMER, BR_SUB, BR_CL, BR_SHUT, BR_RAW, BR_TONE, BR_DELAY, BR_ADBITS, BR_IV, BR_COUNT };
-static const uint64_t burst_addr[BR_COUNT] = {
+/* Burst inputs: C3.01 Data Store u32 items (see the header comment).
+ *
+ * Every address below is optional.  The module never dereferences a firmware pointer: before
+ * each read it asks core.translation to map the virtual address and checks the returned PAR
+ * (translation fault bit, DRAM range, 4-byte alignment).  A failed or implausible result is
+ * recorded as UINT32_MAX and the display falls back to the documented stock/neutral value.
+ *
+ * Final-firmware carriers (compose/runtime lane):
+ *   depth carrier   0x06000412 @ RAM 0x0A03E4AB4C (was 0x0600040B @ 0x0A03E4AB30, a
+ *                   stock-owned slot; the module must not read the old slot)
+ *   speed carrier   0x06001E57 @ RAM 0x0A03E5447C (byte0 = C15 speed 0/1/2 = 15/20/25 fps,
+ *                   byte1 = C30 speed 0/1/2 = 30/25/20 fps; byte > 2 clamps to stock)
+ *   RAW compression 0x06000409 @ RAM 0x0A03E4AB28 (Sync source; 1 = 14-bit, 3/4 = 12-bit)
+ *   battery toggle  0x06000E1C @ RAM 0x0A03E4E110 (firmware HUD gate only; topscreen
+ *                   reads the percent source 0x0A03C96F44 in zf_topbatt_payload.h)
+ *   d3 pre-release  0x02001945 (unchanged; not a topscreen input)
+ *
+ * BR_ADBITS: legacy eDSID_Setting_RawAdBits (#156, 1 = 14-bit RAW, 0 = 12-bit; zf-burst sets 0 in H+).
+ * BR_FLICKER: derived effective Photo flicker reduction (#2445, 0x1F6E, 1 = on for mechanical / EFCS).
+ * BR_PHOTO_MOVIE: live photo/movie state 0x0A03CD9170, 1 = movie.  Burst speed is a photo
+ *                 value; in movie mode the display is "--" rather than a stale photo rate.
+ * BR_CRATE: REL3 speed carrier 0x06001E57 (RAM 0x0A03E5447C), byte0 = C15 speed
+ *           (0 = 15, 1 = 20, 2 = 25 fps), byte1 = C30 speed (0 = 30, 1 = 25, 2 = 20 fps);
+ *           byte > 2 (incl. unread 0xFF) clamps to the stock fps.  No C20/C25 release modes:
+ *           0x06000205 stays stock 6 (C15) / 3 (C30), the carrier byte picks the fps.
+ * BR_CARRIER: native H/H+ RAW-depth carrier 0x06000412 (RAM 0x0A03E4AB4C), 1 = 14-bit,
+ *             2 = 12-bit, 3 = Auto, 4 = Sync with RAW recording.  Zero / unmapped
+ *             means "no selector", not 12-bit.
+ * BR_RAWCOMP: stock RAW compression 0x06000409 (RAM 0x0A03E4AB28), read only to
+ *             resolve Sync (carrier 4): 1 = lossless/14-bit, 3 = HE* / 4 = HE
+ *             (both 12-bit).  Any other value (incl. unread) makes Sync unknown.
+ * BR_IV0..BR_IV11: the twelve u32 words of the CH / CH extended interval table at 0x0A02B71FD0,
+ *                  three shutter rows x {CH 12, CH 14, CH+ 12, CH+ 14}.  Stock values and the
+ *                  native 12-bit shadow values are both accepted; every word must be 20..2000 ms
+ *                  or the table is ignored.
+ */
+#define ZF_DEPTH_CARRIER_DSID   UINT32_C(0x06000412)
+#define ZF_DEPTH_CARRIER_RAM    UINT64_C(0x0a03e4ab4c)
+#define ZF_RAW_COMP_DSID        UINT32_C(0x06000409)
+#define ZF_RAW_COMP_RAM         UINT64_C(0x0a03e4ab28)
+/* REL3 speed carrier 0x06001E57: byte0 = C15 speed (0/1/2 = 15/20/25 fps), byte1 = C30 speed
+ * (0/1/2 = 30/25/20 fps); byte > 2 clamps to stock.  No C20/C25 release modes (0x06000205 stays 6/3). */
+#define ZF_CRATE_DSID           UINT32_C(0x06001e57)
+#define ZF_CRATE_RAM            UINT64_C(0x0a03e5447c)
+#define ZF_BATT_TOGGLE_DSID     UINT32_C(0x06000e1c)
+#define ZF_BATT_TOGGLE_RAM      UINT64_C(0x0a03e4e110)
+#define ZF_D3_DS                UINT32_C(0x02001945)  /* native d3 item; unchanged, not read here */
+#define IV_TABLE_VA     UINT64_C(0x0a02b71fd0)
+enum { BR_REL = 0u, BR_TIMER, BR_SUB, BR_CL, BR_SHUT, BR_RAW, BR_TONE, BR_DELAY, BR_ADBITS, BR_FLICKER,
+       BR_PHOTO_MOVIE, BR_CRATE, BR_CARRIER, BR_RAWCOMP, BR_IV0, BR_IV1, BR_IV2, BR_IV3, BR_IV4, BR_IV5,
+       BR_IV6, BR_IV7, BR_IV8, BR_IV9, BR_IV10, BR_IV11, BR_COUNT };
+#define BR_IV_COUNT     12u
+_Static_assert(BR_IV0 == 14u && BR_COUNT == BR_IV0 + BR_IV_COUNT, "burst probe list changed");
+static const uint64_t burst_addr[BR_IV0] = {
     UINT64_C(0x0a03e4a87c), UINT64_C(0x0a03e4a880), UINT64_C(0x0a03e5c250), UINT64_C(0x0a03e4e814),
     UINT64_C(0x0a03e5c568), UINT64_C(0x0a03e5c204), UINT64_C(0x0a03e4af48), UINT64_C(0x0a03e4e7f8),
-    UINT64_C(0x0a03e4ab2c), 0u
+    UINT64_C(0x0a03e4ab2c), UINT64_C(0x0a03e5c378), UINT64_C(0x0a03cd9170), ZF_CRATE_RAM,
+    ZF_DEPTH_CARRIER_RAM, ZF_RAW_COMP_RAM
 };
 /* CH / CH extended, fps x 10: [extended][column: 0 = 12-bit (JPEG/HEIF, or 12-bit NEF), 1 = 14-bit NEF][shutter]. */
 static const uint16_t ch_fps10[2][2][3] = {
@@ -107,9 +201,8 @@ static const uint16_t ch_fps10[2][2][3] = {
     { { 140u, 140u, 150u }, { 110u, 110u, 83u } }
 };
 /* The firmware's CH / CH* frame-interval table (RW .data 0x0A02B71FD0, u32 ms, row = shutter: {CH 12, CH 14, CH* 12, CH* 14});
- * stock values, same index order as ch_fps10.  A stock value shows the manual rate above; any other value (zf-burst's 15 / 16 fps
- * options) shows 10000 / ms, rounded down. */
-#define IV_TABLE_VA     UINT64_C(0x0a02b71fd0)
+ * stock values, same index order as ch_fps10.  A stock value shows the manual rate above; any other value (zf-burst's 15 / 16 / 17 fps
+ * options, or the native 14 / 16 fps table) shows 10000 / ms, rounded down. */
 static const uint16_t ch_stock_ms[2][2][3] = {
     { { 128u, 106u, 100u }, { 144u, 121u, 152u } },
     { { 71u, 71u, 66u }, { 89u, 89u, 120u } }
@@ -117,6 +210,8 @@ static const uint16_t ch_stock_ms[2][2][3] = {
 #define BURST_NONE      0u                         /* "--" (S, or settings not recognised) */
 #define BURST_WHOLE     0x10000u                   /* | fps x 10: an exact whole number (CL); status text */
 #define BURST_TIMER     0x20000u                   /* | seconds */
+#define BURST_IV_MIN_MS 20u
+#define BURST_IV_MAX_MS 2000u
 _Static_assert(ZF_TOPBATT_PAYLOAD_BYTES <= SELRAM_OFF && SELRAM_OFF + 8u <= 0x1000u, "SEL RAM word outside the stub");
 
 /* MCU top-display font codes (ExMCU table 0x08050670 -> 7-segment font 0x0805076A). */
@@ -128,15 +223,15 @@ _Static_assert(ZF_TOPBATT_PAYLOAD_BYTES <= SELRAM_OFF && SELRAM_OFF + 8u <= 0x10
 enum {
     ST_OPEN_TRANS = 0u, ST_OPEN_MACH,
     ST_PROBE_CAVE, ST_PROBE_CAVE_W, ST_PROBE_HOOK, ST_PROBE_HOOK_W, ST_READ_HOOK,
-    ST_READ_SELRAM, ST_OPEN_FILES, ST_RM_CHECK, ST_OPEN_MEM, ST_ALLOC, ST_PATH_MAIN, ST_DECL_RM, ST_OPEN_RM,
+    ST_READ_SELRAM, ST_OPEN_FILES, ST_RM_PROBE, ST_RM_CHECK, ST_OPEN_MEM, ST_ALLOC, ST_PATH_MAIN, ST_DECL_RM, ST_OPEN_RM,
     ST_MAIN_OPEN, ST_MAIN_READ, ST_MAIN_CLOSE, ST_SEL_PROBE, ST_SEL_PROBE_CLOSE, ST_SEL_READ_OPEN, ST_SEL_READ,
     ST_SEL_READ_CLOSE, ST_SAVE_RM, ST_SAVE_OPEN, ST_SAVE_WRITE, ST_SAVE_CLOSE, ST_LEG_PATH, ST_LEG_RM,
     ST_WRITE_SELRAM, ST_STOP_CLOSE_FILE,
     ST_DECL_CAVE, ST_OPEN_CAVE, ST_UPLOAD_CAVE, ST_CLEAN_CAVE, ST_SYNC_CAVE,
     ST_WRITE_HOOK, ST_CLEAN_HOOK, ST_SYNC_HOOK,
     ST_UI_QUERY, ST_UI_PAGE, ST_UI_MODE, ST_UI_STATUS,
-    ST_IDLE, ST_EVENTS, ST_SAMPLE_1, ST_SAMPLE_2, ST_BURST_READ, ST_WRITE_MBOX, ST_SYNC_STATUS,
-    ST_STOP_READ_BODY, ST_STOP_READ_SRC,
+    ST_IDLE, ST_EVENTS, ST_SAMPLE_PROBE, ST_SAMPLE_1, ST_SAMPLE_2, ST_BURST_PROBE, ST_BURST_READ, ST_WRITE_MBOX, ST_SYNC_STATUS,
+    ST_STOP_PROBE_BODY, ST_STOP_READ_BODY, ST_STOP_PROBE_SRC, ST_STOP_READ_SRC,
     ST_DISABLED
 };
 
@@ -148,6 +243,7 @@ static uint64_t hook_pas[ZF_TOPBATT_HOOK_COUNT];
 static uint32_t hook_cur[ZF_TOPBATT_HOOK_COUNT];
 static uint32_t want_word;
 static uint32_t disp_mode = DISP_BATTERY;
+static uint32_t menu_focus;                         /* Fenestra menu page focus; display behavior is identical */
 static uint32_t burst_rd[BR_COUNT], burst_idx, burst_code = BURST_NONE, flash_off, shots_code = SHOTS_NONE;
 static uint64_t flash_ms;
 static uint32_t sample_a, battery_pct = BATT_UNKNOWN;
@@ -247,43 +343,177 @@ static uint64_t mailbox_show(uint32_t pct) {
     return (uint64_t)ZF_TOPBATT_MAGIC_SHOW | ((uint64_t)l << 32) | ((uint64_t)r << 40);
 }
 
+/* A read-only snapshot of the optional burst inputs.  Nothing in this struct is a pointer:
+ * every field is a plain u32 read from a translated, DRAM-bounded address. */
+typedef struct {
+    uint32_t rel, timer, sub, cl, shut, raw, tone, delay, adbits, flicker, photo_movie, crate, carrier, rawcomp;
+    uint32_t iv[2][2][3];   /* [extended][14-bit][shutter]; UINT32_MAX = absent/invalid */
+    uint32_t table_ok;      /* all twelve words present and in range */
+} ZfBurstView;
+
+#define ZF_IV_INDEX(shutter, ext, col) (4u * (shutter) + 2u * (ext) + (col))
+
+static uint64_t burst_va(uint32_t i) {
+    if (i >= BR_IV0 && i < BR_COUNT) return IV_TABLE_VA + 4u * (uint64_t)(i - BR_IV0);
+    return i < BR_IV0 ? burst_addr[i] : 0u;
+}
+static int burst_va_in_bounds(uint64_t va) {
+    return va >= ZF_DRAM_MIN && va < ZF_DRAM_MAX - 4u && (va & 3u) == 0u;
+}
+/* Accept a PAR_EL1 only when it is not a fault, maps into DRAM and keeps the 4-byte alignment.
+ * This is the single gate before every optional machine read. */
+static int burst_probe_accept(uint32_t i, uint64_t par, uint64_t *pa) {
+    if (i >= BR_COUNT || !burst_va_in_bounds(burst_va(i))) return 0;
+    if (!valid_dram_pa(par, burst_va(i), pa)) return 0;
+    return (*pa & 3u) == 0u;
+}
+
+static int battery_probe_accept(uint64_t par, uint64_t *pa) {
+    const uint64_t va = ZF_TOPBATT_BATTERY_ADDR;
+    if (!burst_va_in_bounds(va) || !valid_dram_pa(par, va, pa)) return 0;
+    return (*pa & 3u) == 0u;
+}
+static int shots_probe_accept(uint32_t i, uint64_t par, uint64_t *pa) {
+    if (i >= SH_COUNT) return 0;
+    const uint64_t va = shots_addr[i];
+    if (!burst_va_in_bounds(va) || !valid_dram_pa(par, va, pa)) return 0;
+    return (*pa & 3u) == 0u;
+}
+
+static int read8_probe_accept(uint64_t va, uint64_t par, uint64_t *pa) {
+    if (va < ZF_DRAM_MIN || va >= ZF_DRAM_MAX - 8u || (va & 3u) != 0u || (va & 0xfffu) > 0xff8u) return 0;
+    if (!valid_dram_pa(par, va, pa)) return 0;
+    return (*pa & 3u) == 0u;
+}
+
+static void burst_view(ZfBurstView *v) {
+    v->rel = burst_rd[BR_REL]; v->timer = burst_rd[BR_TIMER]; v->sub = burst_rd[BR_SUB];
+    v->cl = burst_rd[BR_CL]; v->shut = burst_rd[BR_SHUT]; v->raw = burst_rd[BR_RAW];
+    v->tone = burst_rd[BR_TONE]; v->delay = burst_rd[BR_DELAY]; v->adbits = burst_rd[BR_ADBITS];
+    v->flicker = burst_rd[BR_FLICKER]; v->photo_movie = burst_rd[BR_PHOTO_MOVIE];
+    v->crate = burst_rd[BR_CRATE]; v->carrier = burst_rd[BR_CARRIER];
+    v->rawcomp = burst_rd[BR_RAWCOMP];
+    v->table_ok = 1u;
+    for (uint32_t e = 0u; e < 2u; ++e)
+        for (uint32_t c = 0u; c < 2u; ++c)
+            for (uint32_t w = 0u; w < 3u; ++w) {
+                const uint32_t ms = burst_rd[BR_IV0 + ZF_IV_INDEX(w, e, c)];
+                v->iv[e][c][w] = ms;
+                if (ms < BURST_IV_MIN_MS || ms > BURST_IV_MAX_MS) v->table_ok = 0u;
+            }
+}
+
+/* Effective RAW depth for the live mode.  12 = 12-bit, 14 = 14-bit, 0 = unknown.  The native
+ * carrier (final 0x06000412) wins; without it the legacy RawAdBits item is used.  Non-RAW
+ * output has no RAW depth.  Sync (carrier 4) mirrors the stock RAW recording compression
+ * word read in this same poll, so a compression change is shown at once and a stale
+ * legacy depth is never substituted for an unread Sync source. */
+static uint32_t burst_depth_from(const ZfBurstView *v) {
+    if (v->photo_movie == 1u || v->raw != 1u) return 0u;         /* no still RAW depth in movie mode */
+    if (v->carrier >= 1u && v->carrier <= 4u) {
+        if (v->carrier == 1u) return 14u;
+        if (v->carrier == 2u) return 12u;
+        if (v->carrier == 4u) {                                 /* Sync with RAW recording */
+            if (v->rawcomp == 1u) return 14u;                   /* lossless */
+            if (v->rawcomp == 3u || v->rawcomp == 4u) return 12u; /* HE* / HE */
+            return 0u;                                          /* unread/invalid: neutral, not stale */
+        }
+        switch (v->sub) {                                       /* Auto: 12-bit in H/H+/C */
+        case 1u: case 2u: case 3u: case 6u: return 12u;
+        case 0u: return 14u;                                    /* CL stays stock */
+        default: return 0u;                                     /* mode unknown: do not guess */
+        }
+    }
+    if (v->adbits == 1u) return 14u;
+    if (v->adbits == 0u) return 12u;
+    return 0u;
+}
+static uint32_t burst_depth(void) {
+    ZfBurstView v;
+    burst_view(&v);
+    return burst_depth_from(&v);
+}
+
 /* CH / CH extended: which table cell the camera uses for the current reads. 0 = not CH / CH extended or unknown. */
-static int burst_cell(uint32_t *ext, uint32_t *col, uint32_t *row) {
-    const uint32_t *r = burst_rd;
-    if ((r[BR_SUB] != 1u && r[BR_SUB] != 2u) || r[BR_SHUT] > 2u || r[BR_RAW] > 1u) return 0;
-    *ext = r[BR_SUB] == 2u && r[BR_TONE] != 1u;                     /* HLG: CH extended runs at the CH rates */
-    *col = r[BR_RAW] == 1u && r[BR_ADBITS] != 0u;                   /* 14-bit only for NEF at the stock bit depth */
-    *row = r[BR_SHUT];
+static int burst_cell_view(const ZfBurstView *v, uint32_t *ext, uint32_t *col, uint32_t *row) {
+    if ((v->sub != 1u && v->sub != 2u) || v->shut > 2u || v->raw > 1u) return 0;
+    if (v->sub == 2u && v->tone > 1u) return 0;                     /* tone unknown: never guess HLG */
+    *ext = v->sub == 2u && v->tone != 1u;                           /* HLG: CH extended runs at the CH rates */
+    *row = v->shut;
+    if (v->raw == 1u) {
+        const uint32_t d = burst_depth_from(v);
+        if (d == 0u) return 0;                                      /* depth unknown: stock fallback, not a cell */
+        *col = d == 14u ? 1u : 0u;
+    } else {
+        *col = 0u;                                                  /* JPEG / HEIF uses the 12-bit column */
+    }
     return 1;
 }
+/* Kept for host tests and earlier module revisions: the same view-derived cell and address. */
+static int burst_cell(uint32_t *ext, uint32_t *col, uint32_t *row) __attribute__((unused));
+static int burst_cell(uint32_t *ext, uint32_t *col, uint32_t *row) {
+    ZfBurstView v;
+    burst_view(&v);
+    return burst_cell_view(&v, ext, col, row);
+}
+static uint64_t burst_iv_addr(void) __attribute__((unused));
 static uint64_t burst_iv_addr(void) {
     uint32_t e = 0u, c = 0u, w = 0u;
-    if (!burst_cell(&e, &c, &w)) return IV_TABLE_VA;                /* any table word; not used */
-    return IV_TABLE_VA + 16u * w + 8u * e + 4u * c;
+    ZfBurstView v;
+    burst_view(&v);
+    if (!burst_cell_view(&v, &e, &c, &w)) return IV_TABLE_VA;
+    return IV_TABLE_VA + 4u * (uint64_t)ZF_IV_INDEX(w, e, c);
 }
 
 /* Burst inputs -> BURST_NONE, BURST_WHOLE | fps x 10, fps x 10 (one decimal below 10), or
- * BURST_TIMER | seconds. Any unread or unknown value gives BURST_NONE. */
-static uint32_t burst_from_reads(void) {
-    const uint32_t *r = burst_rd;
-    if (r[BR_TIMER] == 1u) {
+ * BURST_TIMER | seconds.  Missing / out-of-range / inconsistent inputs never produce a guessed
+ * number: H/H+ falls back to the stock 14-bit manual value (or the documented 12-bit 14/16 fps
+ * when a valid depth says 12-bit and the table is unusable). */
+static uint32_t burst_from_view(ZfBurstView *v) {
+    if (v->photo_movie == 1u) return BURST_NONE;                    /* photo burst rate only */
+    if (v->timer == 1u) {
         static const uint8_t secs[4] = { 2u, 5u, 10u, 20u };
-        return r[BR_DELAY] < 4u ? BURST_TIMER | secs[r[BR_DELAY]] : BURST_NONE;
+        return v->delay < 4u ? BURST_TIMER | secs[v->delay] : BURST_NONE;
     }
-    if (r[BR_TIMER] != 0u || r[BR_REL] != 1u) return BURST_NONE;     /* S (0) or unknown */
-    switch (r[BR_SUB]) {
-    case 0u: return r[BR_CL] < 7u ? BURST_WHOLE | ((r[BR_CL] + 1u) * 10u) : BURST_NONE;
+    if (v->timer != 0u || v->rel != 1u) return BURST_NONE;          /* S (0) or unknown */
+    switch (v->sub) {
+    case 0u: return v->cl < 7u ? BURST_WHOLE | ((v->cl + 1u) * 10u) : BURST_NONE;
     case 1u: case 2u: {
-        uint32_t e, c, w;
-        if (!burst_cell(&e, &c, &w)) return BURST_NONE;
-        const uint32_t ms = r[BR_IV];
-        if (ms == ch_stock_ms[e][c][w] || ms < 20u || ms > 2000u) return ch_fps10[e][c][w];   /* stock or unreadable */
-        return 10000u / ms;                                          /* changed (zf-burst): 62 ms -> 16, 66 ms -> 15 */
+        uint32_t e = 0u, c = 0u, w = 0u;
+        if (!burst_cell_view(v, &e, &c, &w)) {
+            /* Only an unknown NEF depth uses the stock 14-bit manual rate.  An unknown tone,
+             * shutter or RAW/JPEG state shows "--" rather than a possibly wrong stock row. */
+            if (v->sub == 2u && v->tone > 1u) return BURST_NONE;
+            if (v->shut > 2u || v->raw > 1u) return BURST_NONE;
+            return ch_fps10[e ? 1u : 0u][1u][v->shut];
+        }
+        const uint32_t d = v->raw == 1u ? burst_depth_from(v) : 0u;
+        uint32_t fps10;
+        if (v->table_ok) {
+            const uint32_t ms = v->iv[e][c][w];
+            fps10 = (ms == ch_stock_ms[e][c][w]) ? ch_fps10[e][c][w] : 10000u / ms;
+        } else if (v->raw == 1u && d == 12u) {
+            fps10 = e ? 160u : 140u;                                /* documented native 12-bit */
+        } else {
+            fps10 = ch_fps10[e][v->raw == 0u ? 0u : 1u][w];          /* stock JPEG or 14-bit */
+        }
+        if (fps10 < 10u || fps10 >= 1000u) return BURST_NONE;        /* bounded display */
+        /* Effective Photo flicker reduction (#2445, 0x1F6E = 1) syncs mechanical / EFCS releases to AC peaks
+         * (120 Hz at 60 Hz mains = 8.33 ms -> 8 x 8.33 = 66.7 ms = 15 fps ceiling). */
+        if (e == 1u && w < 2u && v->flicker == 1u && fps10 > 150u) fps10 = 150u;
+        return fps10;
     }
-    case 6u: return 150u;
-    case 3u: return 300u;
+    case 6u: { uint32_t b = v->crate & 0xffu;                        /* C15 speed byte0: 0=15, 1=20, 2=25, >2 stock */
+               return (b == 1u) ? 200u : (b == 2u) ? 250u : 150u; }
+    case 3u: { uint32_t b = (v->crate >> 8) & 0xffu;                 /* C30 speed byte1: 0=30, 1=25, 2=20, >2 stock */
+               return (b == 1u) ? 250u : (b == 2u) ? 200u : 300u; }
     default: return BURST_NONE;
     }
+}
+static uint32_t burst_from_reads(void) {
+    ZfBurstView v;
+    burst_view(&v);
+    return burst_from_view(&v);
 }
 
 static uint64_t mailbox_chars(uint32_t l, uint32_t r, uint32_t dot) {
@@ -302,6 +532,12 @@ static uint64_t mailbox_burst(uint32_t code) {
     if (f >= 100u) return mailbox_chars(f / 100u, (f / 10u) % 10u, 0u);       /* 10..99 fps: "14" */
     if (code & BURST_WHOLE) return mailbox_chars(CH_BLANK, f / 10u, 0u);    /* CL: " 5" */
     return mailbox_chars(f / 10u, f % 10u, 1u);                              /* "7.8": dot lit */
+}
+
+static uint64_t mailbox_depth(void) {
+    const uint32_t d = burst_depth();
+    if (d != 12u && d != 14u) return mailbox_chars(CH_DASH, CH_DASH, 0u);
+    return mailbox_chars(d / 10u, d % 10u, 0u);
 }
 
 static uint32_t shots_from_reads(void) {
@@ -339,7 +575,28 @@ static uint64_t mailbox_wanted(void) {
     if (disp_mode == DISP_BATTERY) return mailbox_show(battery_pct);
     if (disp_mode == DISP_BURST) return mailbox_burst(burst_code);
     if (disp_mode == DISP_SHOTS) return mailbox_shots(shots_code);
+    if (disp_mode == DISP_DEPTH) return mailbox_depth();
     return (uint64_t)ZF_TOPBATT_MAGIC_RESTORE;
+}
+
+/* Called after the last optional input (or a failed translation).  The burst and depth
+ * modes use the same read set; shots-left keeps its own three-word set. */
+static void burst_inputs_done(void) {
+    uint32_t old;
+    if (disp_mode == DISP_SHOTS) {
+        old = shots_code;
+        shots_code = shots_from_reads();
+        old = old != shots_code;
+        if (!shots_should_flash(shots_code)) flash_off = 0u;
+    } else {
+        old = burst_code;
+        burst_code = burst_from_reads();
+        old = old != burst_code;
+        if (!(burst_code & BURST_TIMER)) flash_off = 0u;
+    }
+    mbox_want = mailbox_wanted();
+    if (mbox_want != mbox_cur) stage = ST_WRITE_MBOX;
+    else stage = old ? ST_SYNC_STATUS : ST_IDLE;
 }
 
 static uint32_t hooks_live(void) {
@@ -383,6 +640,12 @@ static void status_text(char *out, uint32_t cap) {
             p = append(out, p, cap, n);
             p = append(out, p, cap, " fps ");
         }
+    } else if (disp_mode == DISP_DEPTH) {
+        const uint32_t d = burst_depth();
+        p = append(out, p, cap, "RAW depth ");
+        if (d == 12u) p = append(out, p, cap, "12-bit ");
+        else if (d == 14u) p = append(out, p, cap, "14-bit ");
+        else p = append(out, p, cap, "-- ");
     } else {
         p = append(out, p, cap, disp_mode == DISP_BATTERY ? "Battery " : "Aperture ");
     }
@@ -396,6 +659,7 @@ static void status_text(char *out, uint32_t cap) {
         p = append(out, p, cap, "% ");
     }
     p = append(out, p, cap, hooks_live() == ZF_TOPBATT_HOOK_COUNT ? "- hooks live" : "- hooks off");
+    if (menu_focus) p = append(out, p, cap, " - menu");
     if (save_err) append(out, p, cap, " - not saved");
 }
 
@@ -406,17 +670,18 @@ static FxResult submit_ui(const FxServiceModule *api, uint32_t st) {
         c.id = UI_PAGE_ID; c.kind = FX_UI_PAGE;
         if (ui_caps & FX_UI_CAP_ROOT) c.flags |= FX_UI_ROOT;
         copy_str(c.label, sizeof(c.label), "Top screen");
-        copy_str(c.text, sizeof(c.text), "Battery, burst, shots left");
+        copy_str(c.text, sizeof(c.text), "Battery, burst, depth, shots");
     } else if (st == ST_UI_MODE) {
         c.id = UI_MODE_ID; c.parent = UI_PAGE_ID; c.kind = FX_UI_CHOICE;
         c.option_count = DISP_COUNT; c.value = disp_mode;
         if (preflight_err) c.flags &= ~(uint32_t)FX_UI_ENABLED;
         copy_str(c.label, sizeof(c.label), "Top display");
-        copy_str(c.text, sizeof(c.text), "FL: 100%, burst in fps");
+        copy_str(c.text, sizeof(c.text), "FL: 100%; C20/C25; 12/14-bit");
         copy_str(c.options[0], sizeof(c.options[0]), "Aperture (stock)");
         copy_str(c.options[1], sizeof(c.options[1]), "Battery %");
         copy_str(c.options[2], sizeof(c.options[2]), "Burst speed");
         copy_str(c.options[3], sizeof(c.options[3]), "Shots left (K)");
+        copy_str(c.options[4], sizeof(c.options[4]), "RAW depth (12/14)");
     } else {
         c.id = UI_STATUS_ID; c.parent = UI_PAGE_ID; c.kind = FX_UI_ACTION;
         copy_str(c.label, sizeof(c.label), "Status");
@@ -462,7 +727,7 @@ static void stop_continue(uint64_t now) {
     if (next_hook_change(&sub_idx, &want_word)) { stage = ST_WRITE_HOOK; return; }
     if (hook_cur[1] == zf_topbatt_hook_new[1]) {
         if (!stop_deadline) stop_deadline = now + STOP_WAIT_MS;
-        if (now < stop_deadline && body_chars != UINT64_MAX) { stage = ST_STOP_READ_BODY; return; }
+        if (now < stop_deadline && body_chars != UINT64_MAX) { stage = ST_STOP_PROBE_BODY; return; }
         sub_idx = 1u; want_word = zf_topbatt_hook_orig[1]; stage = ST_WRITE_HOOK; return;
     }
     if (mbox_cur) { mbox_want = 0u; stage = ST_WRITE_MBOX; return; }
@@ -559,12 +824,18 @@ int fenestra_module_entry(const FxModuleServices *base) {
             break;
         case ST_OPEN_FILES:
             sel_k = sel_phase = sel_last1 = sel_first_missing = 0u;
-            if (ok && reply.value[0]) { files_handle = reply.value[0]; rm_i = 0u; stage = ST_RM_CHECK; }
+            if (ok && reply.value[0]) { files_handle = reply.value[0]; rm_i = 0u; stage = ST_RM_PROBE; }
             else sel_scan_done();                       /* no card.files: run without memory */
             break;
+        case ST_RM_PROBE: {
+            uint64_t pa = 0u;
+            if (ok && valid_dram_pa(reply.value[0], rm_check_va[rm_i], &pa)) stage = ST_RM_CHECK;
+            else stage = ST_MAIN_OPEN;                  /* unreadable: run without card remove */
+            break;
+        }
         case ST_RM_CHECK:                               /* the remove wrapper must be the C 3.01 code */
             if (!ok || (uint32_t)reply.value[0] != rm_check_val[rm_i]) stage = ST_MAIN_OPEN;
-            else if (++rm_i >= 2u) stage = ST_OPEN_MEM;
+            else { ++rm_i; stage = rm_i >= 2u ? ST_OPEN_MEM : ST_RM_PROBE; }
             break;
         case ST_OPEN_MEM:
             if (ok && reply.value[0]) { mem_handle = reply.value[0]; stage = ST_ALLOC; } else stage = ST_MAIN_OPEN;
@@ -643,7 +914,11 @@ int fenestra_module_entry(const FxModuleServices *base) {
             else preflight_fail();
             break;
         case ST_UPLOAD_CAVE:
-            if (ok) { mbox_cur = 0u; stage = ST_CLEAN_CAVE; } else preflight_fail();
+            if (ok) {
+                mbox_cur = 0u;
+                for (uint32_t i = 0u; i < BR_COUNT; ++i) burst_rd[i] = UINT32_MAX;  /* start absent */
+                stage = ST_CLEAN_CAVE;
+            } else preflight_fail();
             break;
         case ST_CLEAN_CAVE:
             if (ok) stage = ST_SYNC_CAVE; else preflight_fail();
@@ -690,9 +965,20 @@ int fenestra_module_entry(const FxModuleServices *base) {
                     next_poll_ms = 0u;                  /* apply at once */
                 } else if (ev.event == FX_INPUT_ACTIVATE && ev.control == UI_STATUS_ID) {
                     stage = ST_SYNC_STATUS;
+                } else if (ev.event == FX_INPUT_FOCUS) {
+                    menu_focus = 1u;
+                } else if (ev.event == FX_INPUT_BLUR) {
+                    menu_focus = 0u;
                 }
             }
             break;
+        case ST_SAMPLE_PROBE: {
+            uint64_t pa = 0u;
+            if (ok && battery_probe_accept(reply.value[0], &pa)) { stage = ST_SAMPLE_1; break; }
+            mbox_want = mailbox_wanted();                     /* keep the last valid %, or -- */
+            stage = mbox_want != mbox_cur ? ST_WRITE_MBOX : ST_IDLE;
+            break;
+        }
         case ST_SAMPLE_1:
             sample_a = ok ? (uint32_t)reply.value[0] : BATT_UNKNOWN;
             stage = ST_SAMPLE_2;
@@ -706,35 +992,50 @@ int fenestra_module_entry(const FxModuleServices *base) {
             else stage = (old != battery_pct) ? ST_SYNC_STATUS : ST_IDLE;
             break;
         }
-        case ST_BURST_READ: {
-            burst_rd[burst_idx] = ok ? (uint32_t)reply.value[0] : UINT32_MAX;
-            if (++burst_idx < (disp_mode == DISP_SHOTS ? SH_COUNT : BR_COUNT)) break;   /* next input */
-            uint32_t old;
+        case ST_BURST_PROBE: {
+            uint64_t pa = 0u;
+            const int mapped = disp_mode == DISP_SHOTS
+                ? shots_probe_accept(burst_idx, reply.value[0], &pa)
+                : burst_probe_accept(burst_idx, reply.value[0], &pa);
+            if (ok && mapped) { stage = ST_BURST_READ; break; }
             if (disp_mode == DISP_SHOTS) {
-                old = shots_code;
-                shots_code = shots_from_reads();
-                old = old != shots_code;
-                if (!shots_should_flash(shots_code)) flash_off = 0u;
+                burst_rd[burst_idx] = UINT32_MAX;
+                if (++burst_idx < SH_COUNT) stage = ST_BURST_PROBE;
+                else burst_inputs_done();
             } else {
-                old = burst_code;
-                burst_code = burst_from_reads();
-                old = old != burst_code;
-                if (!(burst_code & BURST_TIMER)) flash_off = 0u;
+                burst_rd[burst_idx] = UINT32_MAX;             /* absent: never touch the address */
+                if (++burst_idx < BR_COUNT) stage = ST_BURST_PROBE;
+                else burst_inputs_done();
             }
-            mbox_want = mailbox_wanted();
-            if (mbox_want != mbox_cur) stage = ST_WRITE_MBOX;
-            else stage = old ? ST_SYNC_STATUS : ST_IDLE;
             break;
         }
+        case ST_BURST_READ:
+            burst_rd[burst_idx] = ok ? (uint32_t)reply.value[0] : UINT32_MAX;
+            if (++burst_idx < (disp_mode == DISP_SHOTS ? SH_COUNT : BR_COUNT))
+                stage = ST_BURST_PROBE;
+            else burst_inputs_done();
+            break;
         case ST_WRITE_MBOX:
             if (ok) mbox_cur = mbox_want;
             if (stopping) { if (ok) stop_continue(now); else stage = ST_DISABLED; }
             else stage = ST_SYNC_STATUS;
             break;
+        case ST_STOP_PROBE_BODY: {
+            uint64_t pa = 0u;
+            if (ok && read8_probe_accept(ZF_TOPBATT_BODY_CHARS, reply.value[0], &pa)) stage = ST_STOP_READ_BODY;
+            else { body_chars = UINT64_MAX; stage = ST_STOP_PROBE_SRC; }
+            break;
+        }
         case ST_STOP_READ_BODY:
             body_chars = ok ? (reply.value[0] & UINT64_C(0x00ff00ff)) : UINT64_MAX;   /* +0x24, +0x26 */
-            stage = ST_STOP_READ_SRC;
+            stage = ST_STOP_PROBE_SRC;
             break;
+        case ST_STOP_PROBE_SRC: {
+            uint64_t pa = 0u;
+            if (ok && read8_probe_accept(SOURCE_WORD, reply.value[0], &pa)) stage = ST_STOP_READ_SRC;
+            else { stop_deadline = 1u; stop_continue(now); }
+            break;
+        }
         case ST_STOP_READ_SRC:
             if (ok && ((reply.value[0] >> 32) & UINT64_C(0x00ff00ff)) == body_chars) stop_deadline = 1u;  /* restored */
             stop_continue(now);
@@ -751,13 +1052,14 @@ int fenestra_module_entry(const FxModuleServices *base) {
     if (stage == ST_IDLE) {
         if (!preflight_err && hooks_live() == ZF_TOPBATT_HOOK_COUNT && now >= next_poll_ms) {
             next_poll_ms = now + (disp_mode == DISP_SHOTS ? POLL_SHOTS_MS : POLL_MS);
-            if (disp_mode == DISP_BURST || disp_mode == DISP_SHOTS) {
-                const int flashing = disp_mode == DISP_BURST ? (burst_code & BURST_TIMER) != 0u : shots_should_flash(shots_code);
+            if (disp_mode == DISP_BURST || disp_mode == DISP_SHOTS || disp_mode == DISP_DEPTH) {
+                const int flashing = disp_mode == DISP_BURST ? (burst_code & BURST_TIMER) != 0u
+                                   : disp_mode == DISP_SHOTS ? shots_should_flash(shots_code) : 0;
                 if (flashing && now >= flash_ms) { flash_ms = now + FLASH_MS; flash_off ^= 1u; }
                 burst_idx = 0u;
-                stage = ST_BURST_READ;
+                stage = ST_BURST_PROBE;
             } else {
-                stage = ST_SAMPLE_1;
+                stage = ST_SAMPLE_PROBE;
             }
         } else if (selram_pending && pa_cave) {
             stage = ST_WRITE_SELRAM;
@@ -787,6 +1089,7 @@ int fenestra_module_entry(const FxModuleServices *base) {
                       (uint64_t)SELRAM_MAGIC | ((uint64_t)disp_mode << 32), 8u);
         break;
     case ST_OPEN_FILES:   (void)fx_sdk_open(&client, api, "card.files", 1u); break;
+    case ST_RM_PROBE:     (void)translate(api, rm_check_va[rm_i], FX_TRANSLATE_EL1_READ); break;
     case ST_RM_CHECK:     (void)machine(api, FX_MACHINE_READ, rm_check_va[rm_i], 0u, 4u); break;
     case ST_OPEN_MEM:     (void)fx_sdk_open(&client, api, "core.memory", 1u); break;
     case ST_ALLOC:        (void)fx_sdk_memory_allocate(&client, api, mem_handle, MEM_BYTES, 1u); break;
@@ -858,15 +1161,22 @@ int fenestra_module_entry(const FxModuleServices *base) {
         break;
     case ST_SYNC_STATUS:  (void)submit_ui(api, ST_UI_STATUS); break;
     case ST_EVENTS:       (void)fx_sdk_events(&client, api); break;
+    case ST_SAMPLE_PROBE: (void)translate(api, ZF_TOPBATT_BATTERY_ADDR, FX_TRANSLATE_EL1_READ); break;
     case ST_SAMPLE_1:
     case ST_SAMPLE_2:     (void)machine(api, FX_MACHINE_READ, ZF_TOPBATT_BATTERY_ADDR, 0u, 4u); break;
+    case ST_BURST_PROBE:
+        (void)translate(api, disp_mode == DISP_SHOTS ? shots_addr[burst_idx] : burst_va(burst_idx),
+                        FX_TRANSLATE_EL1_READ);
+        break;
     case ST_BURST_READ:
         (void)machine(api, FX_MACHINE_READ, disp_mode == DISP_SHOTS ? shots_addr[burst_idx]
-                      : burst_idx == BR_IV ? burst_iv_addr() : burst_addr[burst_idx], 0u, 4u);
+                      : burst_va(burst_idx), 0u, 4u);
         break;
     case ST_WRITE_MBOX:   (void)machine(api, FX_MACHINE_WRITE, pa_cave + ZF_TOPBATT_MBOX_OFF, mbox_want, 8u); break;
-    case ST_STOP_READ_BODY: (void)machine(api, FX_MACHINE_READ, ZF_TOPBATT_BODY_CHARS, 0u, 8u); break;
-    case ST_STOP_READ_SRC:  (void)machine(api, FX_MACHINE_READ, SOURCE_WORD, 0u, 8u); break;
+    case ST_STOP_PROBE_BODY: (void)translate(api, ZF_TOPBATT_BODY_CHARS, FX_TRANSLATE_EL1_READ); break;
+    case ST_STOP_READ_BODY:  (void)machine(api, FX_MACHINE_READ, ZF_TOPBATT_BODY_CHARS, 0u, 8u); break;
+    case ST_STOP_PROBE_SRC:  (void)translate(api, SOURCE_WORD, FX_TRANSLATE_EL1_READ); break;
+    case ST_STOP_READ_SRC:   (void)machine(api, FX_MACHINE_READ, SOURCE_WORD, 0u, 8u); break;
     default: break;
     }
     return 0;

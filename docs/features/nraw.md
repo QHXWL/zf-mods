@@ -2,7 +2,7 @@
 
 # N-RAW 12-bit
 
-Status: 🟢 Menu rows, four quality tiers and rate/encoder tables verified in earlier QEMU and host suites; v0.3.0 passed static/host replay. Never run on a real camera.
+Status: 🟢 N-RAW clips, including 3:2 open gate, are recorded on a camera. The four quality tiers and the rate and encoder tables are checked in simulation only. After a recording fault, N-RAW no longer stays blocked until restart (simulation only).
 
 ## What it does
 

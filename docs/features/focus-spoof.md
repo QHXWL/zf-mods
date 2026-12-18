@@ -42,12 +42,12 @@ Before changing anything, the module checks that the camera firmware is the one 
 ## Tested so far
 
 - **Host tests** (no camera needed): the menu choices, the saved-choice file, and the checks that keep the stock behaviour when the firmware does not match.
-- **Not yet on a camera**: no run on a real Zf is claimed for this module, and it has not been tested alongside the v0.3.0 integrated firmware on a real body.
+- **Not yet on a camera**: no run on a real Zf is claimed for this module, and it has not been tested alongside the v0.4.0 integrated firmware on a real body.
 
 ## Still unknown
 
 - How it feels and behaves on a real Zf: how much smoother the transition back to framing is, and how much extra battery the 60 Hz idle lock uses in real shooting.
-- Whether it works alongside the v0.3.0 integrated firmware on a real body. The integrated build includes the Fenestra runtime the module needs, but the combination has not been tested on hardware.
+- Whether it works alongside the v0.4.0 integrated firmware on a real body. The integrated build includes the Fenestra runtime the module needs, but the combination has not been tested on hardware.
 - Any interaction with the camera's own power-saving settings over long idle periods.
 
 See [Known limits](../known-limits.md) and [How the patch behaves](../how-it-works.md).

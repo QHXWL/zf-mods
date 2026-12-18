@@ -1,28 +1,58 @@
 # Changelog
 
-## Unreleased
+## v0.4.0 · December 18, 2026
 
-Not released and not tagged. Source-library update for the next build; the pinned `merge.py` still reports v0.3.1 until a release is cut. Nothing here has been installed on a real Nikon Zf yet except where a line says it was checked on a camera.
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+One build with all features, for two update targets, `03.01.00` and `03.01.02` (`03.01.01` is dropped). The author installs and uses these builds on his own Zf. Status marks: 🟢 confirmed on a camera, 🟡 built and checked in simulation with a camera test pending, ⚠️ known limit. 5.4K video and ProRes at 5760×3240 are in development and are not in this release.
 
 ### Offline stock-only merger
 
-- Regenerated all 22 stock-relative feature files from the new `03.01.00` and `03.01.01` builds (`2,316` records, `529,633` changed bytes before version strings and CRCs, `451` direct hook targets, `library.json` SHA-256 `dfe303a8...ca52`). `python3 merge.py Z_f_0301.bin` rebuilds both packages byte for byte from Nikon's unmodified file.
+- Regenerated all 22 stock-relative feature files from fresh builds (`2,361` records, `532,387` changed bytes before version strings and CRCs, `474` direct hook targets, `131` icons, `library.json` SHA-256 `70c64d37…0bd8`). The `03.01.02` target has `2,364` records and `532,390` bytes, because three records hold version strings.
+- `python3 merge.py Z_f_0301.bin` builds `03.01.02` by default. `--version 03.01.00` builds the other target. Both packages are rebuilt byte for byte from Nikon's unmodified file.
+- Package SHA-256: `03.01.00` `8fdeb7d7…5490`, `03.01.02` `09adbdab…a4fd`.
 
-### Changes
+### Photo
 
-- **ProRes S-Log3 colour tag:** ProRes 422 and ProRes RAW clips recorded in S-Log3 carry the S-Log3 colour tag. Nikon's own ISO and white balance entries are kept. Tested in the emulator only.
-- **ProRes and N-RAW recording stops:** after a recording fault, ProRes and N-RAW no longer stay blocked until restart. A late frame, a timer or a full buffer ends the clip the way Nikon's firmware does, and a card write error drains cleanly. Tested in the emulator only.
-- **Pixel Shift and C15/C30 shutter sound:** the click no longer runs on at shutter speeds of 1/50 s and faster, C15/C30 bursts play evenly instead of alternating loud and quiet, and sleep or power-off after a Pixel Shift set works. Checked on a camera with the same sound-list fix.
-- **Playback Back button:** the Back button in movie playback has a larger touch area.
-- **Exact RAW vignette for 2.39:1, 4:3 and 65:24:** with Retain full RAW image off, vignette and lateral lens correction use the exact circle for each of these crops.
-- **18 new 2560p Open Gate icons:** 30p, 25p and 24p, in both the OG and O-star forms, in the menu, Live View and tile sizes (icon IDs `0x7454` to `0x7465`). Nikon's own icons are not replaced.
-- **Cropped previews and tags always on:** with Retain full RAW image on, JPEG/HEIF previews follow the selected crop, and the RAW crop is carried in tag `0x0045` and the XMP while `0x001B` stays FX.
-- **Focus-line crash:** corrected the likely cause of the lock-up after a shot in 2.39:1, 4:3 and 65:24 (focus window mask). The shot passes in the emulator, but the old build passed there too, so only a camera test can confirm it.
+- 🟢 **Burst RAW carries Flexible Color:** C15/C30 burst RAW files now carry Nikon's Flexible Color / Lightroom profile data. Lightroom opens them with the profile "Camera Flexible Color", and noise reduction follows each frame's ISO. Confirmed on a camera in 305 files (174 and 131), including DX bursts and pre-capture.
+- 🟡 **C15/C30 i menu and Fn bar:** only FX and DX stay active, and the other image areas are greyed. A greyed box may still be selected by touch or OK, and the camera records FX.
+- 🟢 **Image areas with full RAW:** files from a camera check out: with Retain on, the RAW is 6064×4040 with the crop in the tags and XMP, and JPEG, HEIF and their previews are cropped. With Retain off the RAW is the crop size.
+- 🟢 **Exact RAW vignette for 2.39:1, 4:3 and 65:24:** with Retain off, vignette and lateral lens correction use the exact circle for each crop. Confirmed in files from a camera.
+- 🟡 **Retain row renamed:** the row is now "Retain full RAW in crop", in English and in Chinese. HX is written in capitals, and the area names follow Nikon's spacing and text in each language.
+- 🟡 **4:3 image sizes:** 4:3 uses the FX L, M and S rows, and its icon no longer blinks.
+- 🟡 **Auto DX crop:** one shared setting for photo and video, off by default. Reset all settings puts it back to off. With Auto DX on and a DX lens, RAW open gate rows record DX 3:2.
+- 🟡 **Recall shooting functions:** the bar above the rows reads "Recall shooting functions" (or the hold version), with Nikon's Z8 text, instead of "Disable". It works with manual lenses and recalls the H+ speed. Saved release modes are read correctly again.
+- 🟡 **Photo flicker reduction** is greyed while H+ at 14–17 fps applies.
+- 🟡 **Pixel Shift merge keeps the camera awake:** the camera no longer powers off during a merge when the menu power off delay runs out.
+- ⚠️ **Focus-line crash:** corrected the likely cause of the lock-up after a shot in 2.39:1, 4:3 and 65:24. The old build passed the same simulation, so only more camera use can confirm it.
+- 🟢 **Shutter click:** the click no longer runs on after a Pixel Shift set at 1/50 s and faster, C15/C30 bursts sound even instead of loud and quiet in turn, and sleep and power-off work after a set. Confirmed on a camera with the identical sound-list fix.
+
+### Video
+
+- 🟡 **3:2 open gate rows:** the H.265 and ProRes 422 rows are named `[FX 3:2] 3840×2560`, and electronic VR and the image area are greyed on them. A 3:2 row records with electronic VR off, and a stored DX area records FX. With a DX lens and Auto DX on, these rows record Nikon's DX 4K. Open gate recording itself is confirmed on a camera (🟢).
+- 🟡 **RAW open gate DX fallback:** with a DX lens, RAW open gate rows record DX 3:2. RAW DX 3:2 live view and recording work on a camera (🟢).
+- 🟡 **Open gate lens, focus and metering:** lens correction follows the recorded size, the focus area allows the largest FX custom area (21×13), and metering covers the full frame.
+- 🟡 **Open gate playback:** RAW open gate clips show their 3:2 picture in the playback box and on the paused page.
+- 🟡 **Live view fixes:** the 3:2 live view no longer squeezes to 16:9 when the lever switches between photo and video, and switching between the UHD and 3:2 rows with electronic VR on takes the settings along at once.
+- 🟡 **Anamorphic:** tap focus, the focus box and the zoom frame follow the desqueeze on the rear screen. New clips play back in the camera without artifacts. Clips recorded before v0.4.0 may still show artifacts.
+- 🟡 **Focal length in video standby:** shown, and hidden while recording.
+- 🟢 **S-Log3 colour tag:** ProRes 422, ProRes RAW and H.265 clips recorded in S-Log3 carry the S-Log3 colour tag, and Nikon's own ISO and white balance entries are kept. Confirmed in ProRes 422 and H.265 files from a camera. ProRes RAW is not yet checked, and N-RAW has no tag. View Assist for the new Log types looks right on a camera.
+- 🟡 **S-Log3 badge, tone and file type pages:** S-Log3 has a dot badge like N-Log and a text row on the tone page. The tone and file type pages have no help text and show their full list. Log playback badges follow each clip.
+- 🟡 **ProRes and N-RAW recording stops:** after a recording fault they no longer stay blocked until restart. Tested in simulation only.
+- 🟡 **18 new 2560p open gate icons:** 30p, 25p and 24p, in the OG and O★ forms, in the menu, live view and tile sizes. Nikon's own icons are not replaced.
+- 🟡 **Playback Back button:** the Back button in movie playback has a larger touch area.
+
+### Build and release tooling
+
+- One developer-side build entry point, `zf-build`, runs the whole build from Nikon's file. It is not part of this public repository.
+- The release targets are `03.01.00` and `03.01.02`. `03.01.01` is dropped.
+- `merge.py` reports v0.4.0 and the targets above.
+- Parts of the build moved to simplify it. This includes moving the video encoder tables out of the area Nikon's encoder microcode overlaps, and smaller shared hooks.
 
 ### Validation
 
-- `merge.py` output for `03.01.00` and `03.01.01` equals the freshly built packages (SHA-256 `868a6926...bd09f` and `da6a7cab...b5b9`).
-- `test_merge.py` (4/4), `test_library.py`, `verify.py` on both images and `run_all_validations.py` (39/39) pass.
+- 34 firmware regression checks and 39 release validations pass on both targets. `merge.py` output for both targets equals the freshly built packages.
+- Camera status is as marked above. Everything marked 🟡 has been checked in simulation only.
 
 ## v0.3.1 · December 16, 2026
 

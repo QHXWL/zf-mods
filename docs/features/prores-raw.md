@@ -2,7 +2,7 @@
 
 # ProRes RAW
 
-Status: 🟡 All 12 menu selections swept in earlier QEMU; sensor tables and sealed-drain stop verified in host suites; v0.3.0 passed static/host replay. Never run on a real camera.
+Status: 🟡 ProRes RAW clips have been recorded on a camera. HQ and Standard have not been compared yet. The 12 menu choices were swept in the emulator, and the sensor tables and stop handling are checked in simulation. After a recording fault, ProRes RAW no longer stays blocked until restart (simulation only).
 
 ## What it does
 

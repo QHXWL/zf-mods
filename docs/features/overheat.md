@@ -46,11 +46,11 @@ Turning the mode off, or stopping the module, writes the saved factory values ba
 ## Tested so far
 
 - **Host tests** (no camera needed): the mode logic, the saved-choice file, saving and restoring the factory values, and the checks that keep the stock limits when the firmware does not match.
-- **Not yet on a camera**: no run on a real Zf is claimed for this module, and it has not been tested alongside the v0.3.0 integrated firmware on a real body. There is therefore no real-world evidence yet about how much longer recordings run, or how hot the camera actually gets.
+- **Not yet on a camera**: no run on a real Zf is claimed for this module, and it has not been tested alongside the v0.4.0 integrated firmware on a real body. There is therefore no real-world evidence yet about how much longer recordings run, or how hot the camera actually gets.
 
 ## Still unknown
 
-- Whether it works alongside the v0.3.0 integrated firmware on a real body. The integrated build includes the Fenestra runtime the module needs, but the combination has not been tested on hardware.
+- Whether it works alongside the v0.4.0 integrated firmware on a real body. The integrated build includes the Fenestra runtime the module needs, but the combination has not been tested on hardware.
 - How hot the camera really gets at the 80 °C limit during long recordings, and whether any part of the camera is damaged or degraded by sustained use at these temperatures.
 - How the raised limits interact with the camera's own temperature warnings and shutdown behaviour over a full recording session.
 

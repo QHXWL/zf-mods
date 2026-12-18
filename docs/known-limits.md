@@ -2,48 +2,49 @@
 
 # Known limits
 
-These are the known limits and open questions for v0.3.0. Each feature page also lists what has been tested and what remains unknown for that feature.
+These are the known limits for v0.4.0. Each [feature page](features/) also lists what is tested and what is still unknown.
 
-## Physical camera verification
+🟢 confirmed on a camera · 🟡 built and checked in simulation, camera test pending · ⚠️ known limit
 
-- **No v0.3.0 build has been installed on a real Nikon Zf.** The fresh v0.3.0 source build passed stock-trace replay, static, host A64 and Unicorn suites and byte-exact package verification for both targets. QEMU menu boots and menu screenshots belong to earlier v0.2.0-lineage artifacts; v0.3.0 itself has not been booted in QEMU. Update menu admission, flashing, real sensor readout, sustained card throughput, audio output, EVF rendering, heat, battery life and returning to stock have not been tested on physical hardware.
-- **No real video or stills files were produced in QEMU.** The emulator stands in for the sensor and encoders (standard RAW previews render black in QEMU), so real picture quality, colour accuracy, achieved bitrates and file closure must be checked on a real camera.
+## Camera testing
 
-## Video recording
+- ⚠️ **Only the author's own Zf has run this firmware.** Most new features are not yet tested on a camera. The [README](../README.md#features) says which are.
+- ⚠️ **Going back to stock through the update menu has not been tested** on a camera.
+- ⚠️ **The emulator cannot judge pictures.** It stands in for the sensor and the encoders, so picture quality, colour accuracy, real bitrates and file closing must be checked on a camera.
+- ⚠️ **Lock-up after a shot in 2.39:1, 4:3 and 65:24.** The likely cause was found and corrected. The old build passed the same simulation, so only more camera use can show that it is gone.
 
-- **Electronic VR disables YUV Open Gate.** `3840×2560` 3:2 Open Gate in H.265 8-bit, H.265 10-bit and ProRes 422 requires **electronic VR off**. With electronic VR on, the saved Open Gate menu choice can still appear selected even though Open Gate is inactive.
-- **No Open Gate above 30p and no H.264 Open Gate.** All 27 new Open Gate rows are 30p, 25p and 24p only. DX 3:2 has no 50p/60p choice, and H.264 stays stock 1080p only.
-- **i-menu and dial cycling in QEMU.** While all 12 ProRes RAW menu rows swept cleanly in the final Video menu QEMU run, earlier i-menu and dial cycling runs hit missed rows and a reset when crossing from DX Open Gate 24p to FX 3:2 30p under the codec model. Full dial cycling across all frame sizes should be checked carefully on a real body.
-- **ProRes stop/drain behaviour.** ProRes 422 and ProRes RAW use a shared sealed-drain shutdown that waits for the storage worker to retire cleanly. If a storage worker stalls silently, the firmware intentionally retains ownership rather than forcing a corrupt release, which can block the next recording; buffer-full conditions may also drop partial audio.
-- **N-RAW 6K 3:2 High buffer cap.** 6K 3:2 High is capped at 2.5 bits per pixel (instead of 3.0 bpp) to fit inside Nikon's existing frame buffer slot. Remaining-time estimates update from the nominal rate table and have not been measured against real files.
-- **Playback.** Open Gate playback classification uses clip dimensions rather than the shooting menu latch, and proxy playback framing is configured for LCD/EVF, but real on-camera decode, seek, pause and exit have not been tested on v0.3.0.
-- **R3D NE is not included.** N-RAW records standard `.NEV` files.
+## Video
 
-## Log curves and colour spaces
+- ⚠️ **3:2 open gate in H.265 and ProRes 422 is FX only.** Electronic VR and the image area are greyed on those rows. With a DX lens and Auto DX crop on, the camera records Nikon's DX 4K instead. 🟡
+- ⚠️ **Open gate is 30p, 25p and 24p only.** There is no 50p or 60p open gate and no H.264 open gate. DX 3:2 at 60p does not fit the sensor readout.
+- ⚠️ **5.4K video and ProRes at 5760×3240 are not in this release.** They are in development.
+- ⚠️ **R3D NE is not included.** N-RAW records standard `.NEV` files.
+- ⚠️ **N-RAW 6K 3:2 at High quality is limited to 2.5 bits per pixel** instead of 3.0, to fit Nikon's frame buffer.
+- 🟡 **ProRes and N-RAW after a recording fault.** They no longer stay blocked until restart. This is checked in simulation only. Pulling the card during a ProRes recording has not been tried on a camera.
+- ⚠️ **Anamorphic desqueeze.** Tap focus, the focus box and the zoom frame follow the desqueeze on the rear screen only (🟡). HDMI output and in-camera playback are not desqueezed. Clips recorded before v0.4.0 may still show artifacts in camera playback. Check how your editor reads the H.265 aspect tag.
 
-- **Per-format Tone mode selection.** S-Log3 and Log3G10 are selected inside Nikon's **Tone mode** page under **Video file type → `>`** for each supported format individually, not from a global Log row.
-- **Stock VUI/colr tags.** H.265 10-bit keeps stock `1/1/1` VUI/colr values for all Log modes; S-Log3 and Log3G10 identity is carried via QuickTime `udta/meta` and Nikon NCTG metadata / Picture Control names (`S-LOG3` / `RWGLOG3G10`). How every NLE interprets those tags, and how View Assist looks on a real monitor and EVF, has not been checked on hardware.
-- **High ISO NR in Log.** Unlocked for Log tone in **H.265 10-bit and ProRes 422** only, using Nikon's stock Zf NR tables. ProRes RAW and N-RAW remain excluded.
-- **Diagnostic surfaces.** A few stock diagnostic/satellite icon paths remain unchanged and are not re-badged for S-Log3 or Log3G10.
+## Log
 
-## Anamorphic desqueeze
-
-- **Panel-only vertical squeeze.** LCD and EVF main video rectangles are scaled vertically (including with Open Gate), but **AF boxes, touch focus and the zoom navigator are not remapped**, so overlays may sit out of alignment with the stretched preview.
-- **No HDMI or playback desqueeze.** HDMI output and camera playback stay in stock geometry.
-- **Always writes aspect metadata when active.** There is no separate tagging switch. Whenever desqueeze is on, MOV `tkhd` display width, ProRes `pasp` and H.265 coprime VUI SAR are written together. Because H.265 clips carry both `tkhd` and VUI SAR, check whether your player or NLE applies only one of them. N-RAW (`.NEV`) has no dedicated aspect tag writer.
+- ⚠️ **Log types are chosen per video file type**, on its tone mode page. There is no single Log row.
+- ⚠️ **High ISO NR in Log** is available in H.265 10-bit and ProRes 422 only.
+- ⚠️ **N-RAW clips carry no S-Log3 colour tag.** The tag in ProRes RAW is not yet checked on a camera.
+- ⚠️ **Colour accuracy and editor handling of the Log tags are not yet measured.**
 
 ## Stills
 
-- **No Lossless RAW in C15/C30 bursts.** Nikon's HSFC pipeline does not include the Lossless Compressed RAW stage. If Lossless is saved, C15/C30 shoots **High Efficiency★ (HE★)** and shows Lossless greyed out without overwriting your saved Lossless setting; leaving C15/C30 restores Lossless automatically. Explicitly choosing HE does update your saved setting. The burst NEF builder supports all eight crop areas with Policy B metadata (full FX standard tags plus XMP `crs:`/`zfraw:` selected crop; invalid areas fail closed); C15/C30 RAW uses a single shared decoder queue whose overlapping submissions reject tracked RAW frames with `-15` (a lost callback can keep RAW writes unavailable until restart). SDR C15/C30 unlocks the crop areas with f16 present (custom slots require f16; standalone burst fails closed), and HSFC readout-8 non-FX half-height dimensions are derived/unverified. HLG remains on Nikon's `.HIF` path; in HLG the speed pair and pre-release counts/badges still follow the active pair while crop stays on Nikon's stock clamp.
-- **Continuous H+ frame rate.** The 14–17 fps choices request a temporary 12-bit effective depth and suspend photo flicker reduction without modifying your saved settings, restoring 14-bit and stock pacing on exit. Only the temporary 12-bit path can reach 14–17 fps: full-frame 14-bit readout plus downstream pipeline time is about 85.6 ms + Tv (~10.8–11.6 fps), so editing the requested 71/66/62/58 ms pacing cannot speed up the stock 14-bit H+ pipeline. Standard (14-bit) is a requested depth: downstream stock conditions can still resolve some modes/flags to 12-bit. Legacy untagged values of setting `0x06001E36` are treated as Standard, recalled custom H+ is blocked until recall-state propagation is verified on hardware, and a dirty saved `0x0600040A = 0` is normalized to 14-bit effective depth (including Pixel Shift) while the stored cell remains `0` until Reset all settings. Custom `14 fps` requests 71 ms in electronic shutter as well, whereas `Standard (14-bit)` keeps stock electronic 66 ms.
-- **Image area crops.** 4:3 is photo-only (movie mode falls back to stock DX). Photo 4:3 slot-5 AF uses private single/multi grids; alternate “fine” AF banks remain stock Movie-DX and unverified. Cross-mode playback/EXIF/PTP still keys on the live camera mode rather than the file's capture mode, so viewing a 4:3 still in Movie mode (or a Movie-DX clip in Photo mode) uses the wrong geometry/class. Custom crop areas use CropHiSpeed code `11` (FX Uncropped) as a deliberate policy with actual window geometry preserved; editor behaviour and real LCD/EVF/AF/EXIF output are untested. No captured NEF or JPEG files from the new crop areas have been produced on this build.
-- **Retain full RAW image when cropped (Photo-only toggle).** Off by default. When On, normal still RAW keeps the full FX plane (6064×4040) with standard Nikon tags describing full FX active 6048×4032 and selected crop in XMP `crs:` plus `zfraw:SelectedArea`/`zfraw:CropRect`; JPEG/HEIF, LV, AF, previews and thumbnails stay cropped. Only FX/Photo/still paths are covered (Pixel Shift and special RAW paths are bypassed). Editor compatibility is unverified (ACR Zf default-crop normalization assumes FX active 6048×4032; NX Studio/LibRaw/darktable untested; camera playback shows cropped previews). Full-frame RAW buffers increase DCF estimates/write time; changing the image area between capture and save is an untested edge. The new DSID `0x06001E7A` fills the `f31` reset frame to the exact 26-key limit (16 bytes before saved LR), so no further DSID can be added there.
-- **Pixel Shift merge requires exFAT.** In-camera merging writes long-name `.NEFX` files (`_NZF..._MERGED.NEFX`). FAT32 cards fail fast at the filename probe without modifying source NEFs. End-to-end QEMU merging was run on an earlier build with a 16-frame set; 4-, 8- and 32-frame merges have math and source checks only. A successful merge marks the group merged, so pressing Merge again before rescanning is refused. The Pixel Shift shutter-audio stop and one-shot re-arm hooks (`f26`) are covered by static/host checks only; real-camera sound stop and power-off behavior remain unverified. A constant nonzero MakerNote `0x0054` shift base is refused as ambiguous (`PSM_BAD_LATTICE`).
-- **Sub-second intervals.** Verified statically only (0.1–0.9 s in 0.1 s steps); fractional seconds are shown whenever the tenths field is nonzero even with nonzero hours/minutes. Real cadence under buffer load or long exposures is untested.
+- ⚠️ **C15 and C30 offer only FX and DX.** The i menu and Fn bar grey out the other image areas (🟡). A greyed box may still be selectable by touch or OK, and the camera then records FX.
+- ⚠️ **C15 and C30 cannot save Lossless RAW.** They save High Efficiency★ and keep your Lossless setting.
+- ⚠️ **A DX burst RAW is the full 6064×4040 frame with a DX crop tag.** The file itself cannot be cut to DX.
+- ⚠️ **Burst RAW lacks some of Nikon's lens data.** The NEF-only ShotInfo content with distortion and vignette values is missing in burst files. Burst JPEG files have no Flexible Color data. The Flexible Color data in burst RAW is confirmed on a camera (🟢).
+- ⚠️ **H+ has a speed limit at 14-bit.** Only 12-bit RAW can reach 14 to 17 fps. At 14-bit the camera cannot go much faster than about 11 fps.
+- ⚠️ **In-camera NEF processing of a cropped RAW gives the full frame.** This is a limit of Retain full RAW in crop.
+- ⚠️ **Editors differ in how they read the crop of a full-size RAW.** Lightroom, NX Studio, LibRaw and darktable have not all been checked.
+- ⚠️ **Pixel Shift merge needs an exFAT card.** A FAT32 card stops the merge before it starts, and your files stay as they were. Merging and the keep-awake rule are not yet tested on a camera (🟡).
+- 🟡 **Sub-second intervals** are checked in simulation only. The real shot rate under load is not tested.
 
-## Displays, audio, settings and modules
+## Display, sound and settings
 
-- **Battery percentage & live focal length.** Battery percentage shows bare digits (no `%` sign) and its toggle inside **Battery info** cannot be added individually to My Menu (add **Battery info** instead). Live focal length applies to Photo Live View only and does not synthesize values for unregistered manual lenses.
-- **Custom shutter sound.** Must be `SHUTTER.WAV` in the memory card root: canonical 44-byte WAV, 48 kHz, 16-bit PCM, stereo, at most 65,492 bytes of audio data (~0.34 s), with no trailing chunks. Physical speaker output has not been verified.
-- **Settings persistence and export.** Custom settings flush on normal power-off (sudden power loss can discard recent changes) and are reset by **Reset all settings**, but are **not** exported or imported by **Save/load menu settings (NCSET)**.
-- **Do not load superseded card modules.** The integrated build includes the Fenestra `link81` runtime for separate modules such as `zf-topscreen`, `zf-focus-spoof` and `zf-overheat`, but loading older card modules that duplicate integrated features will conflict with built-in hooks.
+- ⚠️ **Battery percentage** shows bare digits with no `%` sign. Its switch inside Battery info cannot be added to My Menu alone.
+- ⚠️ **Custom shutter sound** must be `SHUTTER.WAV` in the card's top folder: 48 kHz, 16-bit, stereo, at most about 0.34 seconds, with a plain 44-byte header. Sound from the real speaker is not verified (🟡).
+- ⚠️ **Settings are saved at a normal power-off.** Sudden power loss can discard recent changes. Nikon's save and load menu settings does not include them. Reset all settings does reset them.
+- ⚠️ **Do not load the old single-feature card modules** alongside this firmware.

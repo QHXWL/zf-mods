@@ -2,7 +2,7 @@
 
 # Log curves, colour spaces, and High ISO NR in Log
 
-Status: 🟢 Tone mode page, badges, metadata and Log High ISO NR unlock checked in host tests; v0.3.0 passed static/host replay. Never run on a real Nikon Zf.
+Status: 🟢 Confirmed on a camera: the S-Log3 colour tag in ProRes 422 and H.265 files, and View Assist for the new Log types. Colour accuracy is not measured yet. The S-Log3 dot badge, the tone page changes and the playback badges are new in v0.4.0, with a camera test pending.
 
 ## What it does
 
@@ -45,6 +45,12 @@ Each profile swaps in its own curve and colour conversion at recording time, wit
 **High ISO NR.** Only the Log lockout is lifted, and only in the non-RAW codecs (H.265 10-bit and ProRes 422). It uses Nikon's built-in Zf noise-reduction tables, unchanged.
 
 Settings are stored in Nikon's own settings store. They are saved when the camera powers off normally, are cleared by **Reset all settings**, and are not included in NCSET exports.
+
+## New in v0.4.0
+
+- **S-Log3 colour tag.** ProRes 422, ProRes RAW and H.265 10-bit clips recorded in S-Log3 carry the S-Log3 colour tag, together with Nikon's own ISO and white balance entries. This is confirmed in files from a camera for ProRes 422 and H.265. ProRes RAW has not been checked yet. N-Log and Log3G10 clips carry no S-Log3 tag, and N-RAW clips carry none either.
+- **View Assist.** View Assist for the new Log types looks right on a camera.
+- **Badges and pages.** S-Log3 has a dot badge like N-Log, and the tone page shows S-Log3 as text. The tone and file type pages have no help text and show their full list. In playback, each clip's badge and View Assist follow the clip, in any order. These are not yet tested on a camera.
 
 ## Tested so far
 

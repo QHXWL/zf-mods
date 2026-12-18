@@ -2,13 +2,15 @@
 
 # Languages & localization
 
-Status: 🟢 All 29 languages shown in the earlier emulator (QEMU), with glyph coverage checked statically for all 29 languages; v0.3.0 passed static/host replay. Never tested on a real camera.
+Status: 🟡 All 29 languages were shown in the earlier emulator, and glyph coverage was checked for all 29 languages. Not yet tested on a camera.
 
 ## What it does
 
 Under **Setup menu → Language**, the camera now offers all **29** of its interface languages, on every body. The regional restrictions on which language a body may offer are removed.
 
-Labels for the menu items added by this firmware are in **English**, **Simplified Chinese** and **Traditional Chinese**. The entries taken from **Recall shooting functions** have labels in all 29 languages. In other languages, the added items show English that has been checked against the characters the camera can show.
+Menu rows added by this firmware are in English in every language, except a few that also have Simplified and Traditional Chinese text: Auto DX crop, Shutter sound source, Anamorphic desqueeze, H+ fps, the Pixel shift merge page and its status messages, and the Retain full RAW row. The **Recall shooting functions** rows use Nikon's own Z8 text in all 29 languages, and the image area names use Nikon's own text for each language. English text is checked against the characters the camera can show.
+
+Image area names (HX, 4:3, 2.39:1 and 65:24) are shown in each language with Nikon's spacing. Not yet tested on a camera.
 
 ## How you use it
 
@@ -33,4 +35,4 @@ Every added label and message is checked character by character against the char
 - How the translated text wraps or is cut off on the rear screen and in the viewfinder.
 - Whether the language choice stays after power cycles on real hardware.
 
-See [known limits](../known-limits.md) for the full v0.3.0 list.
+See [known limits](../known-limits.md) for the full list.

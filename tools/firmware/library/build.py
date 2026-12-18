@@ -21,13 +21,13 @@ sys.dont_write_bytecode = True
 import package as pkg
 import zflib
 
-ALT_VERSIONS = ("03.01.01", "03.01.00")  # modded 00-platform accepts any version != installed (.01 <-> .00)
+ALT_VERSIONS = ("03.01.02", "03.01.00")  # modded 00-platform accepts any version != installed (.02 <-> .00)
 DEFAULT_VERSION = "auto"
 STATE_FILE = HERE / "local/.last_version"
 
 
 def resolve_version(requested, state_file=STATE_FILE, record=True):
-    """Resolve 'auto' by alternating between 03.01.01 and 03.01.00 (starting at 03.01.01 over stock 03.01.00)."""
+    """Resolve 'auto' by alternating between 03.01.02 and 03.01.00 (starting at 03.01.02 over stock 03.01.00)."""
     if requested == "auto":
         last = state_file.read_text().strip() if state_file.is_file() else zflib.STOCK_VERSION
         version = ALT_VERSIONS[1] if last == ALT_VERSIONS[0] else ALT_VERSIONS[0]
@@ -66,7 +66,7 @@ def main():
     ap.add_argument("--stream", type=Path, help="XOR stream (with --stock-package)")
     ap.add_argument("--k8", type=Path, help="8-byte digest suffix (with --stock-package)")
     ap.add_argument("--version", default=DEFAULT_VERSION,
-                    help="firmware version to report, or 'auto' to alternate 03.01.01 <-> 03.01.00 (default: auto)")
+                    help="firmware version to report, or 'auto' to alternate 03.01.02 <-> 03.01.00 (default: auto)")
     ap.add_argument("--no-record-version", action="store_true",
                     help="do not update local/.last_version after building")
     ap.add_argument("--restore-stock", action="store_true",
@@ -81,11 +81,15 @@ def main():
             ap.error("development replay requires features, --version and --expect-eg-sha256")
         index = json.loads((a.development_library / 'library.json').read_bytes())
         owners = [entry['id'] for entry in index['features']]
+        pngs = index['resources']['pngs']
+        pair_claims = index.get('pair_icon_claims', [])
+        legacy = pngs == 107 and pair_claims == []
+        paired = pngs == 113 and pair_claims == list(range(0x7350, 0x7356))
         zflib.require(index['release_approved'] is False and index['version'] == a.version
                       and index['stock_sha256'] == zflib.STOCK_EG_SHA
                       and index['reference_sha256'] == a.expect_eg_sha256
                       and owners == index['implemented_steps'] and len(set(owners)) == len(owners) == 22
-                      and index['resources']['pngs'] == 107,
+                      and (legacy or paired),
                       'expected the complete tested development export for this version')
     if a.out.exists():
         ap.error("--out already exists")

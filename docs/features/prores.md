@@ -2,7 +2,7 @@
 
 # ProRes 422 grades
 
-Status: 🟡 Menus, grade scaling, container headers and stop/drain logic verified in host suites; emulator cannot record ProRes; v0.3.0 passed static/host replay. Never run on a real camera.
+Status: 🟡 A ProRes 422 HQ clip, with the S-Log3 colour tag, has been recorded on a camera. The other grades are not yet tried on a camera. Menus, grade scaling and stop handling are checked in simulation; the emulator cannot record ProRes. After a recording fault, ProRes no longer stays blocked until restart (simulation only).
 
 ## What it does
 

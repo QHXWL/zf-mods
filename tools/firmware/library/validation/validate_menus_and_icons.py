@@ -165,7 +165,7 @@ def validate_stock_series(stock, cand, trace, check):
     pair_claims = {iid for ns, iid, *_ in trace['claims'] if ns == 'icon' and iid in pair_ids}
     paired = pair_claims == pair_ids
     check(not pair_claims or paired, 'C15/C30 pair icon claims complete or absent')
-    expected_icons = 113 if paired else 107
+    expected_icons = (113 if paired else 107) + 18   # + 18 3840x2560 film strips 0x7454..0x7465 (f10_icons)
     check(len(badges) == resources['pngs'] == expected_icons,
           f'{expected_icons} decoded icons, crop, C25, factory HUD and profile bindings')
     check_catalogue.check(cand)

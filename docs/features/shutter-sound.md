@@ -2,7 +2,7 @@
 
 # Custom shutter sound
 
-Status: 🟡 Static checks and host tests of the sound timings, including keeping Pixel Shift separate, have passed on v0.3.0. Sound from the real speaker is not verified.
+Status: 🟢 The shutter click fixes (no endless click after a Pixel Shift set at 1/50 s and faster, even C15 and C30 bursts, working sleep and power-off after a set) are confirmed on a camera. The custom `SHUTTER.WAV` is built and checked in simulation (🟡); sound from the real speaker is not verified.
 
 ## What it does
 
@@ -26,6 +26,13 @@ Only Nikon's standard shutter sound is replaced, and only outside Pixel Shift. O
 
 Your choice is saved with your other settings when you turn the camera off normally. It defaults to **Default**. **Reset all settings** puts it back to **Default**, and saving menu settings (NCSET) does not include it.
 
+## Click fixes in v0.4.0
+
+- After a Pixel Shift set at shutter speeds of 1/50 s and faster, the click no longer runs on, and sleep and power-off work (see [Pixel Shift](pixelshift.md)).
+- In C15, C30 and other long bursts, the sound is even instead of alternating loud and quiet.
+
+The cause is an empty list of shutter sound lengths in the camera's saved data. This build refills the list in memory at start-up. The fixes are confirmed on a camera with the identical code in Nikon's stock firmware.
+
 ## Tested so far
 
 - Static checks confirmed the file name, folder and header requirements.
@@ -37,4 +44,4 @@ Your choice is saved with your other settings when you turn the camera off norma
 - The sound after Pixel Shift finishes normally, and after it is cancelled.
 - Whether loading again after a card swap works on real hardware.
 
-See [known limits](../known-limits.md) for the full v0.3.0 list.
+See [known limits](../known-limits.md) for the full list.

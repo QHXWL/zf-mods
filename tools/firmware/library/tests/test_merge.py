@@ -21,11 +21,12 @@ class Release(unittest.TestCase):
         self.assertEqual(set(index['versions']), set(merge.VERSIONS))
         entries = index['features']
         self.assertEqual(len({row['id'] for row in entries}), 22)
-        self.assertEqual(sum(row['records'] for row in entries), 2316)
-        self.assertEqual(sum(row['bytes'] for row in entries), 529633)
         for row in entries:
             raw = (merge.LIB / 'features' / (row['id'] + '.json')).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), row['sha256'])
+            records = json.loads(raw)['records']
+            self.assertEqual(len(records), row['records'])
+            self.assertEqual(sum(size - bytes.fromhex(ops[0][1]).count(0) for _, size, _, ops in records), row['bytes'])
 
     def invoke(self, cwd, *args):
         return subprocess.run([sys.executable, '-I', '-B', str(ROOT / 'merge.py'), *args], cwd=cwd,
@@ -75,10 +76,10 @@ class Release(unittest.TestCase):
             shutil.copyfile(merge.LIB / index.name, index)
             (lib / 'features' / '14-video-quality.json').write_bytes(b'{}')
             with self.assertRaisesRegex(ValueError, '14-video-quality'):
-                merge.merge(stock, '03.01.01', lib)
+                merge.merge(stock, merge.VERSIONS[0], lib)
             index.write_bytes(b'{}')
             with self.assertRaisesRegex(ValueError, 'index changed'):
-                merge.merge(stock, '03.01.01', lib)
+                merge.merge(stock, merge.VERSIONS[0], lib)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,9 @@
+{
+  "id": "zf-battery",
+  "kind": "foreground",
+  "display_name": "Battery",
+  "file": "APPS/BATTERY.NLB",
+  "min_abi": 4,
+  "abi_version": 4,
+  "models": "Zf/3.01"
+}

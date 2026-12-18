@@ -2,7 +2,7 @@
 
 # Continuous H+ frame rate
 
-Status: 🟡 Host/static and Unicorn checks only on v0.3.0; earlier QEMU pacing was request-level. Real camera cadence, 12-bit NEF realization and flicker timing are unmeasured. The 14-bit path is physically limited to roughly 10.8–11.6 fps; only the temporary 12-bit path can target 14–17 fps.
+Status: 🟡 Built and checked in simulation. H+ files from a camera are 12-bit; the achieved speed is not measured yet. The 14-bit path is physically limited to roughly 10.8–11.6 fps; only the temporary 12-bit path can target 14–17 fps.
 
 ## What it does
 
@@ -37,8 +37,8 @@ These are **requested scheduler periods**, not guaranteed physical frame rates. 
 - Open **Photo shooting menu → H+ fps** and choose `Standard (14-bit)` or `14`–`17 fps`.
 - **Saved settings and legacy migration:** Standard is stored as `0`; custom options store a tagged value (`0x00100000 + 0..3`) in the same setting (`0x06001E36`). Unmarked legacy values (`1=14-bit`, `2=12-bit`, `3=Auto`, `4=Sync` from older builds, and untagged development values) fail the tag check and are treated as **Standard** until you select an option again. This prevents a stored legacy `4` (Sync) from silently becoming 17 fps 12-bit. Reset all settings also returns the option to Standard. No additional DSID or reset slot is consumed.
 - The saved RAW-depth setting (`0x0600040A`) is never written by this feature. Outside custom H+ the effective depth is forced to 14-bit (including movie and the protected timer modes). If an earlier build persisted the dirty 12-bit value `0x0600040A = 0`, the loaded depth mirror is normalized to 14-bit and Pixel Shift also forces 14-bit effective depth; the stored cell itself remains `0` until **Reset all settings** restores its factory `1`.
-- While an accelerated H+ rate (14–17 fps) is active, photo flicker reduction is temporarily suspended, without changing your saved flicker preference. It is restored when you leave H+.
-- **Recall shooting functions:** recalled custom H+ pacing/depth is deliberately blocked until recall state propagation to the flicker callbacks is proven on hardware. When the recall override (`C+0x1c`) is active, depth, pacing and flicker restriction remain stock instead of applying a custom rate.
+- While an accelerated H+ rate (14–17 fps) applies, the **Photo flicker reduction** row is greyed and flicker reduction is off, without changing your saved flicker preference. It is back when you leave H+. With **Standard (14-bit)**, flicker reduction is available as in stock. Not yet tested on a camera.
+- **Recall shooting functions:** a recalled release mode H+ uses the global H+ fps (`0x06001E36`, not part of the recall set) exactly like a live H+: 12-bit depth, the custom pacing triple and flicker reduction off with the lock. Nikon's depth and flicker policies already resolve the recalled release mode, so the hooks do not test recall shooting (`0x4000012C`). A recall that does not recall the release mode leaves a live custom H+ unchanged. The other override (`C+0x1c`, Nikon's `0x40000122`) still keeps depth, pacing and flicker restriction stock, and C15/C30 recalled behave as live.
 - Switching away from H+ — to Single, CL, CH, movie mode, Pixel Shift, interval timer, focus shift or time-lapse — restores 14-bit effective depth and stock pacing. **Standard (14-bit)** requests the stock 14-bit depth, but downstream stock conditions (for example some mode or flag combinations) can still resolve the effective depth to 12-bit; the label/help and docs therefore describe it as a requested depth, not a guarantee.
 
 ## Design notes
@@ -51,8 +51,8 @@ During [Pixel Shift shooting](pixelshift.md), interval timer, focus shift and ti
 
 ## Tested so far
 
-- Static verifier (`python3 -B -m stock_features.f18_verify`): exact linked code, tagged DSID range/legacy fallback, recall-override guard, normalized RawAdBits load, order-masked pacing/sync stores, picker rows/strings, summary binding helpers, labels and artwork.
-- Host/Unicorn checks (when Unicorn is available): picker encode/decode with legacy values, commit setter failure preserving 0 and skipping refresh, summary cell binding, recall-override fallback, dirty RawAdBits/Pixel Shift depth, and sync-rate Standard/custom/mixed/flicker refusal cases.
+- Static verifier (`python3 -B -m stock_features.f18_verify`): exact linked code, tagged DSID range/legacy fallback, override (`0x40000122`) guard, normalized RawAdBits load, order-masked pacing/sync stores, picker rows/strings, summary binding helpers, labels and artwork.
+- Host/Unicorn checks (when Unicorn is available): picker encode/decode with legacy values, commit setter failure preserving 0 and skipping refresh, summary cell binding, recalled-H+ passthrough and override fallback, dirty RawAdBits/Pixel Shift depth, and sync-rate Standard/custom/mixed/flicker refusal cases.
 - Earlier QEMU/host suites covered scheduler depth decisions, flicker restoration on exit and picker navigation; those models are request-level only.
 
 ## Still unknown

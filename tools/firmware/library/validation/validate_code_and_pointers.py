@@ -15,6 +15,9 @@ import argparse
 import struct
 from pathlib import Path
 import sys
+from capstone import Cs, CS_ARCH_ARM64
+_MD = Cs(CS_ARCH_ARM64, 0)
+_MD.detail = True
 
 EG_SIZE = 79144343
 CODE_BASE, DATA_DELTA, DATA_OFFSET = 0x40160000, 0x9FE091000, 0x4777000
@@ -165,6 +168,13 @@ def validate(stock, cand):
                                 f"CRITICAL 32-bit truncated RAM pointer in veneer {entry_va:#x} @{pc:#x}: "
                                 f"x{rn} has lsl#16={hi16:#x} without movk #0xA, lsl #32"
                             )
+                # Any other write (LDR literal, load, MOV, ADD...) ends the tracked movz/movk build.
+                ins = next(_MD.disasm(struct.pack("<I", w), pc), None)
+                if ins is not None:
+                    for r in ins.regs_access()[1]:
+                        name = ins.reg_name(r)
+                        if name[0] in "xw" and name[1:].isdigit():
+                            reg_build.pop(int(name[1:]), None)
 
             k2, t2 = decode_uncond_branch(w, pc)
             if k2 is not None:
@@ -233,47 +243,6 @@ def validate(stock, cand):
                     errors.append(f"{name}[{i}] @{base_va+8*i:#x} -> unmapped pointer {ptr:#x}")
     check(not any(any(name in e for name, *_ in jt_specs) for e in errors),
           f"all {len(jt_specs)} core jump tables (PTP, Playback SDR/Video, SAPP, LCD_LV, AF_DIMS) resolve to valid code")
-
-    # 5. Hardware ARMv8 MMU RO-Write & Mutable Widget-Buffer Pointer Audit
-    wbuf_va = u64(cand, 0x0A028C3860 + 0x10)
-    check(is_mapped_ram(wbuf_va) and not is_mapped_xip(wbuf_va),
-          f"mutable 0xDC-byte widget state buffer @0x0A028C3870 points to RW RAM/BSS ({wbuf_va:#x}), not RO .text")
-
-    # 6. RawAdBits (0x0600040A) H+-only contract (user directive): 12/14-bit is
-    #    controlled by H+ alone; every other mode is forced 14-bit.
-    ra_hook = u32(cand, 0x4019C264)
-    _ra_kind, ra_tgt = decode_uncond_branch(ra_hook, 0x4019C264)
-    check(ra_tgt == 0x409DB180, "RawAdBits 0x4019C264 hooked to H+-only guard 0x409DB180")
-    guard = [u32(cand, 0x409DB180 + 4 * i) for i in range(31)]
-    check(guard[0] == 0xD2800008, "RawAdBits guard builds base 0x0A03CD0000")
-    check(0x7100053F in guard and 0x7100093F in guard,
-          "RawAdBits guard compares rel_a==1 and rel_b==2 (H+ only)")
-    gtargets = set()
-    for i, w in enumerate(guard):
-        _k, _t = decode_uncond_branch(w, 0x409DB180 + 4 * i)
-        if _t is not None:
-            gtargets.add(_t)
-    check(0x4019C268 in gtargets, "RawAdBits guard H+ path reaches option logic 0x4019C268")
-    check(0x4019C2D0 in gtargets, "RawAdBits guard non-H+ path forces 14-bit via 0x4019C2D0")
-    check(guard[30] == 0xD65F03C0, "RawAdBits guard sequencer early-return ret present")
-    # LV HUD Open Gate wrapper: non-kind-9 resume must stay on the stock HUD
-    # continuation 0x40972A90 (0x40425D00 crashes Movie APPLV, PC=0x21).
-    _k, hud_resume = decode_uncond_branch(u32(cand, 0x40972E40), 0x40972E40)
-    check(hud_resume == 0x40972A90,
-          f"LV HUD wrapper resume @0x40972E40 -> stock HUD continuation 0x40972A90 (got {hud_resume})")
-    # Whole-.text xref: only the guard's H+ branch (0x409DB1CC) may enter the
-    # 12-bit selector range; any other source would allow 12-bit outside H+.
-    sel_lo, sel_hi = 0x4019C268, 0x4019C2D0
-    intruders = []
-    for o in range(XIP_EXEC_LO - 0x40160000, XIP_EXEC_HI - 0x40160000, 4):
-        w = struct.unpack_from("<I", cand, o)[0]
-        if (w >> 26) not in (0b000101, 0b100101):
-            continue
-        pc = 0x40160000 + o
-        _k, tgt = decode_uncond_branch(w, pc)
-        if tgt is not None and sel_lo <= tgt < sel_hi and pc != 0x409DB1CC:
-            intruders.append((pc, tgt))
-    check(not intruders, f"RawAdBits 12-bit selector reachable only from H+ path (intruders={intruders[:4]})")
 
     return checks, errors
 

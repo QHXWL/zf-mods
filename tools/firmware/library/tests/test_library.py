@@ -57,11 +57,11 @@ class Library(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             state = Path(tmp) / ".last_version"
-            self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.01")
+            self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.02")
             self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.00")
-            self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.01")
+            self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.02")
             self.assertEqual(build.resolve_version("03.01.00", state_file=state), "03.01.00")
-            self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.01")
+            self.assertEqual(build.resolve_version("auto", state_file=state), "03.01.02")
 
     def test_development_replay_requires_tested_image(self):
         import tempfile

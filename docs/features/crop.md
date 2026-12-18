@@ -2,7 +2,7 @@
 
 # Image areas and Auto DX crop
 
-Status: 🟢 Eight-area picker, display framing, artwork, Auto DX switches, slot-5 AF and full-RAW snapshot retention checked in host/Unicorn tests and earlier emulator lineage; v0.3.1 passed static/host/Unicorn replay. Never run on a real Nikon Zf.
+Status: 🟢 Files shot on a camera (build 03.01.02) check out: RAW, JPEG, HEIF, previews and lens correction data for the new areas. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced to its likely cause and corrected, but only more camera use can show that it is gone (⚠️). Retain full RAW in crop, the 4:3 size rows and the per-language area names are newer than that build and still need a camera test.
 
 ## What it does
 
@@ -11,7 +11,7 @@ This expands Photo **Choose image area** from Nikon's 4 stock choices to **8 are
 | Image area | Framing | RAW | JPEG |
 | --- | --- | --- | --- |
 | FX (stock) | 3:2 | 6064 × 4040 | 6048 × 4032 (L) |
-| **APS-H (new)** | 3:2 | 4672 × 3120 | 4656 × 3104 (L), 3488 × 2328 (M), 2320 × 1552 (S) |
+| **HX (28×18) (new; called APS-H in earlier versions)** | 3:2 | 4672 × 3120 | 4656 × 3104 (L), 3488 × 2328 (M), 2320 × 1552 (S) |
 | DX (stock) | 3:2 | 3984 × 2656 active | Nikon stock sizes |
 | **4:3 (32×24) (new, photo-only)** | 4:3 | 5392 × 4040 | 5376 × 4032 (L), 4032 × 3024 (M), 2688 × 2016 (S) |
 | 1:1 (stock) | 1:1 | 4032 × 4032 active | Nikon stock sizes |
@@ -19,19 +19,21 @@ This expands Photo **Choose image area** from Nikon's 4 stock choices to **8 are
 | **2.39:1 (36×15) (new)** | 2.39:1 | 6064 × 2536 | 6048 × 2528 (L), 4528 × 1896 (M), 3024 × 1264 (S) |
 | **65:24 (36×13) (new)** | 65:24 | 6064 × 2240 | 6048 × 2232 (L), 4528 × 1674 (M), 3024 × 1116 (S) |
 
-It also adds an **Auto DX crop** switch (default **On**) to both the Photo and Video **Image area** menus. With it on, Nikon's normal behaviour applies: mounting a DX lens selects DX. With it off, a DX lens can be used with the full frame or your chosen area instead of being forced to DX.
+Auto DX crop, a separate setting, has its own page: [Auto DX crop](auto-dx-crop.md).
 
 ## How you use it
 
 Choose an area under **Photo shooting menu → Image area → Choose image area**. The same eight choices appear in the photo *i* menu and the Fn / Quick Action picker when image area is assigned there.
 
-Toggle **Auto DX crop** under Photo or Video **Image area**. The two switches control the same setting. Changing it takes effect straight away, through Nikon's normal lens-change handling, without overwriting your saved image area.
-
 ## Design notes
 
-The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for example, EVF 1136 × 852 for 4:3, 1280 × 852 for APS-H, 1280 × 536 for 2.39:1, and 1280 × 472 for 65:24), playback, and thumbnail sizes — 65:24 thumbnails are raised to 352 × 130 so they stay above the minimum height. The four new areas also have 12 dedicated icons across the menus, Live View, and playback.
+The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for example, EVF 1136 × 852 for 4:3, 1280 × 852 for HX, 1280 × 536 for 2.39:1, and 1280 × 472 for 65:24), playback, and thumbnail sizes — 65:24 thumbnails are raised to 352 × 130 so they stay above the minimum height. The four new areas also have 12 dedicated icons across the menus, Live View, and playback.
 
 **4:3 is photo-only.** In Movie mode, the camera falls back cleanly to Nikon's stock Movie DX area.
+
+**4:3 image sizes.** 4:3 uses the FX L, M and S size rows, like 1:1 and 16:9, even when **Enable DX image sizes** is on. DX keeps Nikon's own rule. Not yet tested on a camera.
+
+**Area names.** The names HX, 4:3, 2.39:1 and 65:24 follow Nikon's spacing in each language, and HX is written in capitals like FX and DX. Not yet tested on a camera.
 
 **4:3 autofocus (slot 5).** Photo 4:3 now uses private full-height AF grids, leaving Nikon's stock AF tables and Movie-DX slot 5 untouched:
 
@@ -44,11 +46,9 @@ The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for
 
 **CropHiSpeed metadata policy.** Stock MakerNote `0x001B` (`CropHiSpeed`) jump-table leaves (`11/2/3/4/6/7/13/20/17`) are kept untouched so cropped captures retain coherent Nikon codes. When **Retain full RAW image when cropped** is On with RAW enabled, `[M+0x26C]` is forced to `0` (FX) at capture snapshot, so Nikon's stock writer emits FX Uncropped code `11` `(11,6064,4040,6064,4040,0,0)` and `CropArea = (8,4,6048,4032)` automatically.
 
-**Auto DX crop** defaults to On, which is Nikon's stock behaviour. Turning it Off stops the camera forcing DX when a DX lens is mounted, and the change is passed through Nikon's normal lens-change handling straight away. Physical OK (`0x2D7`), Right (`0x2AF`), and Center (`0x2B4`) all flip the switch cleanly.
+**Retain full RAW in crop (Photo-only toggle, default On; called "Retain full RAW image when cropped" before v0.4.0).** A fourth row sits directly below Auto DX crop in **Photo shooting menu → Image area**; it does not appear in Movie Image area. The setting is stored as DSID `0x06001E7A` (`0 = On`, `1 = Off`, so both fresh stock NVRAM and Reset All Settings default to **On**). When On and RAW is enabled (`RAW-only` or `RAW+JPEG`/`RAW+HEIF`, `ft < 2`), a 4-hook snapshot architecture forces `[M+0x26C] = 0` (FX) at the per-shot normal-still snapshot (`0x40E8E648`) while keeping `DSID 0x00001F24` untouched. Live View, framing bars, blackout, AF, AE, Auto DX and HUD stay cropped, while the entire still capture pipeline (DMA, ISP `K0/S0`, `BADA48`/`BADCA0`, on-demand `RAWOUT`/`T1` pools, RAW encoder, develop, companion JPEG/HEIF, embedded preview, SubIFD1, `0x001B`, `0x0045` and Playback) runs 100% factory-stock FX `6064×4040`. The true per-shot crop area is saved in a 16-entry `M`-keyed RAM table (`0xA04D83380`) and handed synchronously to the XMP serializer (`0x4101E690`/`0x4101E75C`/`0x410DB464`, non-consuming so both NEF and companion JPEG receive it without racing live area changes) to append Adobe `crs:` soft-crop metadata (`HasCrop=True`, bounds normalized to `6048×4032`) plus `zfraw:SelectedArea` / `zfraw:CropRect`. **JPEG/HEIF-only** captures (`ft == 3`), FX, Movie mode, HSFC (`[M] == 3`), and Pixel Shift (all 4 canonical cells checked) are excluded so JPEG/HEIF-only stays stock-style cropped with no `crs:` XMP. LibRaw/darktable empirical tests on synthetic NEFs confirm clean full-FX decode with zero stride corruption; Lightroom/ACR apply the soft `crs:` crop non-destructively while retaining all FX pixels; NX Studio and in-camera playback display the full FX frame.
 
-**Retain full RAW image when cropped (Photo-only toggle, default On).** A fourth row sits directly below Auto DX crop in **Photo shooting menu → Image area**; it does not appear in Movie Image area. The setting is stored as DSID `0x06001E7A` (`0 = On`, `1 = Off`, so both fresh stock NVRAM and Reset All Settings default to **On**). When On and RAW is enabled (`RAW-only` or `RAW+JPEG`/`RAW+HEIF`, `ft < 2`), a 4-hook snapshot architecture forces `[M+0x26C] = 0` (FX) at the per-shot normal-still snapshot (`0x40E8E648`) while keeping `DSID 0x00001F24` untouched. Live View, framing bars, blackout, AF, AE, Auto DX and HUD stay cropped, while the entire still capture pipeline (DMA, ISP `K0/S0`, `BADA48`/`BADCA0`, on-demand `RAWOUT`/`T1` pools, RAW encoder, develop, companion JPEG/HEIF, embedded preview, SubIFD1, `0x001B`, `0x0045` and Playback) runs 100% factory-stock FX `6064×4040`. The true per-shot crop area is saved in a 16-entry `M`-keyed RAM table (`0xA04D83380`) and handed synchronously to the XMP serializer (`0x4101E690`/`0x4101E75C`/`0x410DB464`, non-consuming so both NEF and companion JPEG receive it without racing live area changes) to append Adobe `crs:` soft-crop metadata (`HasCrop=True`, bounds normalized to `6048×4032`) plus `zfraw:SelectedArea` / `zfraw:CropRect`. **JPEG/HEIF-only** captures (`ft == 3`), FX, Movie mode, HSFC (`[M] == 3`), and Pixel Shift (all 4 canonical cells checked) are excluded so JPEG/HEIF-only stays stock-style cropped with no `crs:` XMP. LibRaw/darktable empirical tests on synthetic NEFs confirm clean full-FX decode with zero stride corruption; Lightroom/ACR apply the soft `crs:` crop non-destructively while retaining all FX pixels; NX Studio and in-camera playback display the full FX frame.
-
-**C15/C30 crop selection.** In SDR C15/C30, the image-area rule group and effective-area clamp are now opened for the selected area (custom slots 2/3/5/6 require the f16 crop tables to be present; a standalone `--only 17` build falls back safely for those custom slots). HLG keeps Nikon's stock clamp. The HSFC LV source reader's readout-8 mode uses derived half-height dimensions for non-FX areas and remains unverified on hardware. C15/C30 NEFs use Policy B metadata for all eight areas (full FX standard tags plus XMP selected crop); invalid areas fail closed. TDEC/ISP, buffers and actual 15/20/25/30 fps cadence still need physical validation.
+**C15/C30 crop selection.** C15 and C30 offer only the FX and DX image areas. The Image area menu, the i menu and the Fn bar grey out the other areas, and the Retain full RAW in crop row is greyed too. A crop that was set before falls back to FX, and comes back when you leave C15/C30. In C15/C30, DX frames carry the DX crop as an instruction in the RAW, like Retain on. The grey rows in the i menu and Fn bar are not yet tested on a camera.
 
 ## Tested so far
 
@@ -63,10 +63,17 @@ Host/Unicorn tests checked:
 - CropHiSpeed policy with synthetic NEF MakerNotes read back by ExifTool for stock and custom areas, plus policy-B full-FX tags and selected-crop XMP round-trips.
 - Current live-mode vectors for cross-mode playback/EXIF/PTP (documenting the unresolved file-mode issue above).
 
+On a camera (build 03.01.02), checked from the files:
+
+- With Retain on, the RAW is 6064 × 4040 and carries the crop in its tags and XMP. JPEG and HEIF are cropped, and so are their previews.
+- With Retain off, the RAW has the size of the crop.
+- The vignette data for 2.39:1, 4:3 and 65:24 matches the exact circle for each crop.
+- In C15 and C30, every frame is FX or DX.
+
 ## Still unknown
 
-- No NEF or JPEG files have yet been captured from the new areas on this build.
-- Movie-mode behaviour of APS-H, 2.39:1, and 65:24 is unverified; the alternate “fine” AF banks for Photo 4:3 remain stock and unverified.
+- Whether the lock-up after a shot in 2.39:1, 4:3 and 65:24 is gone for good. The likely cause was corrected, but only more camera use can show it.
+- Movie-mode behaviour of HX, 2.39:1, and 65:24 is unverified; the alternate “fine” AF banks for Photo 4:3 remain stock and unverified.
 - Real LCD and EVF framing, playback rendering, thumbnails, AF coverage/corner brackets/point illumination, and EXIF tags still need a physical Zf.
 - Cross-mode playback (a 4:3 still reviewed in Movie mode or a Movie-DX clip reviewed in Photo mode) remains live-mode-keyed and unresolved; file metadata/playback tracing is needed before changing it.
 - CropHiSpeed custom-area code `11` is a deliberate policy, not a Nikon-defined 4:3/2.39:1/65:24 label; editor behaviour (NX Studio, Lightroom/ACR, C1) with these files is untested.

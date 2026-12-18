@@ -2,7 +2,7 @@
 
 # C15/C30 speeds and RAW pre-capture
 
-Status: 🟡 Development build. Speed pairs, shooting badges, C25 icons, the MakerNote fix and decode queues are verified in earlier QEMU and v0.3.0 host/static suites only. Never flashed or run on a real camera; release checks remain open.
+Status: 🟢 Confirmed on a camera: 305 burst RAW files (174 FX and DX bursts, then 131 more) carry Nikon's Flexible Color profile data and open with the right profile. The i menu and Fn bar greying (only FX and DX stay active), the speed pairs and the pre-release times are built and checked in simulation, with a camera test pending (🟡).
 
 ## What it does
 
@@ -23,12 +23,15 @@ All six pairs and either slot use the same pre-release count calculation; C25 pr
 
 **Honest Lossless RAW limit:** Nikon's high-speed capture pipeline cannot produce genuine Lossless Compressed RAW. If your saved RAW recording setting is **Lossless**, C15/C30 shoots **High Efficiency★ (HE★)** instead, without overwriting your saved Lossless setting. Leaving C15/C30 restores Lossless automatically.
 
+**Flexible Color profile data.** In v0.4.0, burst RAW files carry Nikon's Flexible Color / Lightroom profile data, the same data a single shot carries. Lightroom opens a burst RAW with the profile "Camera Flexible Color", and its noise reduction follows each frame's ISO. This is confirmed on a camera, in files shot with a Flexible Color Picture Control and Auto ISO, including DX bursts and pre-capture.
+
 ## How you use it
 
 - Choose your speed pair under **Photo shooting menu → C15/C30 speeds** (below **H+ fps** when the H+ feature is present; otherwise at the same position in the Photo menu). The default is `15/30 fps`.
 - Select C15 or C30 on the release-mode bar, which now has dedicated C25 icons and C20/C25 i-menu captions, and set **Image quality** to RAW, RAW+JPEG or JPEG as usual. The six pairs map their first slot to C15/C20/C25 and their second slot to C20/C25/C30; for example C25 can be the first slot in `25/30` or the second slot in `15/25` or `20/25`.
 - Pre-release capture uses Nikon's standard **d3 Pre-release capture** intervals (`Off`, `0.3 s`, `0.5 s`, `1.0 s`), scaled automatically to the active slot's frame rate for every pair, including C25 in either slot.
 - While in C15/C30, the **RAW recording** menu shows **Lossless** greyed out and highlights **High Efficiency★** if Lossless was saved. Pressing OK on High Efficiency★ leaves your saved Lossless preference untouched. Explicitly choosing **High Efficiency** updates your saved preference.
+- In C15/C30, the Image area menu, the i menu and the Fn bar offer only **FX** and **DX**. The other areas are greyed. The i menu and Fn bar greying is not yet tested on a camera.
 - Upgrading from an early two-byte preset build: distinguishable old forms `0x100` (15/25) and `0x101` (20/25) migrate to the matching pair, and other out-of-range values reset to `15/30`. Old value `0x1` (old C15=20/C30=30) cannot be distinguished from current ordinal 1 and reads as `15/25`; re-select your pair after upgrading.
 
 ## Design notes
@@ -37,7 +40,7 @@ Captures High Efficiency★ (5.0 bpp, ~15.3 MB per frame) or High Efficiency (3.
 
 The merged Nikon MakerNote directory is placed cleanly at TIFF+8, so external tools read RAW quality and white balance accurately. The shooting-screen quality badges match Single shooting (the shooting screen has no separate RAW compression glyph).
 
-Strict ownership checks keep high-speed RAW buffers isolated from [Pixel Shift shooting](pixelshift.md). For tracked RAW and RAW+JPEG frames, the L/M/S size class is snapshotted with grade and star at submit time and applied before Y allocation; the JPEG-only fallback reads the live size cells. In SDR C15/C30, image-area selection is enabled together with the still crop tables (custom slots 2/3/5/6 require f16; a standalone burst build fails closed for those slots, while stock 4/8 work); HLG retains Nikon's stock crop clamp. NEFs from all eight supported areas use Policy B: standard Nikon tags describe the full FX plane (RAW 6064×4040, `CropHiSpeed` `(11,6064,4040,6064,4040,0,0)`, `CropArea` `(8,4,6048,4032)`) and the selected crop is stored in XMP `crs:` plus `zfraw:SelectedArea`/`zfraw:CropRect`; invalid areas fail closed. The HSFC readout-8 path derives half-height LV dimensions for non-FX areas, which remain hardware-unverified.
+Strict ownership checks keep high-speed RAW buffers isolated from [Pixel Shift shooting](pixelshift.md). For tracked RAW and RAW+JPEG frames, the L/M/S size class is snapshotted with grade and star at submit time and applied before Y allocation; the JPEG-only fallback reads the live size cells. In C15/C30 only the FX and DX image areas are offered. NEFs use Policy B: standard Nikon tags describe the full FX plane (RAW 6064×4040, `CropHiSpeed` `(11,6064,4040,6064,4040,0,0)`, `CropArea` `(8,4,6048,4032)`) and the selected crop is stored in XMP `crs:` plus `zfraw:SelectedArea`/`zfraw:CropRect`; invalid areas fail closed. The HSFC readout-8 path derives half-height LV dimensions for non-FX areas, which remain hardware-unverified.
 
 The six-pair C15/C30 order is persisted in Nikon's native settings store (reset by Reset all settings; not in NCSET). The **Recall shooting functions** release-mode row uses a versioned `0x100|row` save value; legacy reversed `0..2` values or invalid values are treated as Single frame (row 0) and re-encoded on the next save, so re-select a recalled release mode after upgrading from stock or an early build.
 
@@ -51,13 +54,20 @@ The six-pair C15/C30 order is persisted in Nikon's native settings store (reset 
 
 ### Known limitations
 
-- **NEF metadata / policy B:** the C15/C30 NEF builder now supports all eight areas. Standard Nikon tags always describe the full FX plane, and the selected crop is stored in XMP `crs:` plus a deterministic `zfraw:` extension; missing/malformed XMP or insufficient padding fails with `-5`, capacity overflow with `-4`, and invalid areas fail closed. External editor behavior (NX Studio/LibRaw/darktable, ACR's Zf default-crop normalization, Apple CIRAWFilter) remains unverified. Camera playback/embedded previews stay cropped.
-- **Crop selection in C15/C30:** only SDR C15/C30 unlocks the new crop areas (with f16 present for custom slots); HLG keeps the stock clamp. TDEC/ISP K descriptors, readout-8 derived half-height dimensions, buffers/DMA, AF/overlay geometry and actual 15/20/25/30 fps cadence with crop require physical Zf validation.
+- **NEF metadata / policy B:** standard Nikon tags always describe the full FX plane. For a DX frame, the selected crop is stored in XMP `crs:` plus a deterministic `zfraw:` extension; missing or malformed XMP or too little padding fails with `-5`, and capacity overflow with `-4`. External editor behavior (NX Studio, LibRaw, darktable, ACR's Zf default-crop normalization, Apple CIRAWFilter) remains unverified. Camera playback and embedded previews stay cropped.
+- **NEF crop metadata:** an FX frame (area 0) carries no `crs:`/`zfraw:` crop block, so it matches a normal FX NEF. C15/C30 DX frames always record the full sensor strip and carry the DX crop only as an attribute (XMP `crs:` plus `zfraw:`), like Retain on.
+- **Crop selection in C15/C30:** only FX and DX are offered, so no other crop reaches the burst path. DX readout at the sensor, buffers, AF and overlay geometry and the actual 15/20/25/30 fps cadence with a DX crop still need a physical Zf to confirm.
 - **Decoder overlap:** the high-speed RAW path uses one shared decoder queue. If two submissions overlap (late or missing completion, or cadence faster than the decode wait), the whole outstanding group is disqualified and tracked RAW/RAW+JPEG frames are rejected with an internal `-15` error until the queue drains and an isolated completion succeeds. A permanently missing callback can keep tracked RAW writes unavailable until restart. Host tests cover the queue state machine; real camera timing is unverified.
 - **Mechanical/cadence/card limits:** real release behaviour, achieved 15/20/25/30 fps cadence, card write throughput, DCF cleanup, dual-card behaviour and cold-boot persistence remain unverified on a physical Zf.
 - **Pre-release timing:** only Nikon's stock four d3 values (`Off`, `0.3 s`, `0.5 s`, `1.0 s`) are included; counts scale by `ceil(fps × duration / 10)`. No 0.1–1.0 s custom d3 page is part of this build.
 
 ## Tested so far
+
+On a camera (v0.4.0 lineage), from the card files:
+
+- 305 burst RAW files carry the Flexible Color profile data, once each, with the noise value following the ISO. DX bursts carry the profile data, then the crop.
+- Every burst frame is FX or DX.
+- Burst RAW files recorded as High Efficiency★.
 
 In earlier QEMU runs (v0.2.0-lineage):
 

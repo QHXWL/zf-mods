@@ -1,0 +1,10 @@
+# Expected zf-topscreen.wlm artifact for this source revision.
+# Built with the Fenestra v2 C3.01 host builder:
+#   python -B host/build_sdk_module.py modules/zf-topscreen/src/module.c \
+#     --id zf-topscreen --target zf-c301 --optimize z --output-dir build/<new>
+# src/module.c pins #pragma GCC optimize ("no-inline-functions-called-once")
+# so the setup state machine is not inlined into fenestra_module_entry.
+# Final-carrier revision: depth carrier 0x06000412 @0x0A03E4AB4C (Sync=4 via
+# RAW compression 0x06000409 @0x0A03E4AB28); Lima zf-ubuntu GNU GCC 13.3.0 /
+# GNU ld 2.42, --optimize z; second clean build byte-identical.
+bdc983fcc0c8ff3a38c60cc684b4548fb1d78b26f45cd4ec8480a9e1f53c2cd0  zf-topscreen.wlm  # 13148 bytes

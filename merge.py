@@ -13,9 +13,9 @@ sys.path.insert(0, str(LIB))
 import package
 import zflib
 
-RELEASE = 'v0.3.1'
-INDEX_SHA256 = 'dfe303a8984bf01b49a9446998140dcbbd12bd7bf9cee669555e0aadf732ca52'
-VERSIONS = ('03.01.01', '03.01.00')
+RELEASE = 'v0.4.0'
+INDEX_SHA256 = '70c64d374c20a3169ec38dd0f8b36fbe73f9347f2566e6bf9e68aec740a20bd8'
+VERSIONS = ('03.01.02', '03.01.00')
 FILENAME = 'Z_f_0301.bin'
 EG_START = package.BODY_OFFSET + package.EG_AT
 
@@ -69,7 +69,7 @@ def merge(stock, version, library=LIB):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stock', nargs='?', type=Path, default=Path(FILENAME), help='original Z_f_0301.bin')
-    parser.add_argument('--version', choices=VERSIONS, default=VERSIONS[0], help='target EG version (default 03.01.01)')
+    parser.add_argument('--version', choices=VERSIONS, default=VERSIONS[0], help='target EG version (default 03.01.02)')
     parser.add_argument('--out', type=Path, help='new directory (default build/<version>)')
     args = parser.parse_args(argv)
     out = args.out or Path('build') / args.version
