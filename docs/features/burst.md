@@ -36,7 +36,7 @@ All six pairs and either slot use the same pre-release count calculation; C25 pr
 
 ## Design notes
 
-Captures High Efficiency★ (5.0 bpp, ~15.3 MB per frame) or High Efficiency (3.0 bpp, ~9.2 MB per frame) TicoRAW NEFs at full FX (6048×4032 active) or DX (3984×2656 active) resolution, regardless of companion JPEG size, using Nikon's normal folder and file naming.
+Captures High Efficiency★ (5.0 bpp, ~15.3 MB per frame) or High Efficiency (3.0 bpp, ~9.2 MB per frame) TicoRAW NEFs at the full FX frame (6048×4032 active), regardless of companion JPEG size; a DX burst RAW keeps the full frame and carries a DX crop tag, using Nikon's normal folder and file naming.
 
 The merged Nikon MakerNote directory is placed cleanly at TIFF+8, so external tools read RAW quality and white balance accurately. The shooting-screen quality badges match Single shooting (the shooting screen has no separate RAW compression glyph).
 

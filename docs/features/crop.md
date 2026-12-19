@@ -17,7 +17,7 @@ This expands Photo **Choose image area** from Nikon's 4 stock choices to **8 are
 | 1:1 (stock) | 1:1 | 4032 × 4032 active | Nikon stock sizes |
 | 16:9 (stock) | 16:9 | 6048 × 3400 active | Nikon stock sizes |
 | **2.39:1 (36×15) (new)** | 2.39:1 | 6064 × 2536 | 6048 × 2528 (L), 4528 × 1896 (M), 3024 × 1264 (S) |
-| **65:24 (36×13) (new)** | 65:24 | 6064 × 2240 | 6048 × 2232 (L), 4528 × 1674 (M), 3024 × 1116 (S) |
+| **65:24 (36×13) (new)** | 65:24 | 6064 × 2240 | 6048 × 2232 (L), 4528 × 1672 (M), 3024 × 1104 (S) |
 
 Auto DX crop, a separate setting, has its own page: [Auto DX crop](auto-dx-crop.md).
 

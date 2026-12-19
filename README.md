@@ -6,7 +6,7 @@
 
 **Pro video and stills features for the Nikon Zf, built into the firmware.**
 
-6K N-RAW · 5.4K · 3:2 open gate up to 4800×3200 · ProRes 422 · ProRes RAW · H.265 bitrate tiers · S-Log3 and Log3G10 · anamorphic desqueeze · custom image areas · RAW bursts at C15/C30 · Pixel Shift merge · optimized subject detection (Z8 weights)
+6K N-RAW · 5.4K · 3:2 open gate up to 4800×3200 · ProRes 422 · ProRes RAW · H.265 bitrate tiers · S-Log3 and Log3G10 · anamorphic desqueeze · custom image areas · RAW bursts and pre-capture at C15/C30 · Pixel Shift merge · optimized subject detection (Z8 weights)
 
 ![Experimental](https://img.shields.io/badge/status-experimental-orange)
 ![Tested on the author's camera](https://img.shields.io/badge/hardware-author's%20camera%20only-yellow)
@@ -62,11 +62,12 @@ There is one build, and it contains every feature below. Controls sit in Nikon's
 | 🟡 | **[ProRes 422](docs/features/prores.md)** | ProRes 422 10-bit (MOV), which the Zf does not have, at 5.4K, 4K, Full HD and 3:2 open gate, in four grades: HQ, 422, LT and Proxy | HQ and LT clips recorded on a camera. 422 and Proxy are not yet tried |
 | 🟡 | **[ProRes RAW](docs/features/prores-raw.md)** | ProRes RAW HQ and Standard at FX and DX, 16:9 and 3:2 | ProRes RAW clips recorded on a camera. HQ and Standard are not yet compared |
 | 🟢 | **[S-Log3 and Log3G10](docs/features/log.md)** | Two more Log types next to N-Log. Each is a curve with its own colour space. View Assist for each. S-Log3 clips in ProRes and H.265 carry the S-Log3 colour tag | The colour tag is confirmed in files from a camera, and View Assist looks right on it. Colour accuracy is not yet measured |
+| 🟡 | **[High ISO NR in Log](docs/features/log.md)** | Nikon's High ISO NR also works in Log (N-Log, S-Log3 and Log3G10), in H.265 10-bit and ProRes 422. It uses Nikon's own Zf noise reduction tables. N-RAW and ProRes RAW stay as Nikon made them | Built and checked in simulation. The effect is not yet compared on a camera |
 | 🟡 | **[Anamorphic desqueeze](docs/features/anamorphic.md)** | Live-view desqueeze from 1.25x to 2.00x, also with open gate. On the rear screen, touch focus, the focus box and the zoom frame follow the desqueezed picture. The ratio is written into the file | Touch and focus, and clean playback of new clips, are not yet tested on a camera |
 
 #### New video modes and their exact sizes
 
-30p, 25p and 24p are 29.97p, 25p and 23.976p. "Menu" is the size Nikon's Frame size/frame rate list shows. "File" is the frame size written to the clip, from the firmware's encoder tables. It matches every clip recorded on a camera so far. A † marks a size or frame rate not yet recorded on a camera.
+30p, 25p and 24p are 29.97p, 25p and 23.976p. "Menu" is the size Nikon's Frame size/frame rate list shows. "File" is the frame size written to the clip, from the firmware's encoder tables. It matches every clip recorded on a camera so far. A † on a file size means no clip of that size has been recorded on a camera yet. On the 5.4K and 4800×3200 rows, a † on a frame rate means that rate has not been recorded yet.
 
 | Format | Menu | File | Frame rates |
 | --- | --- | --- | --- |
@@ -90,7 +91,7 @@ There is one build, and it contains every feature below. Controls sit in Nikon's
 | H.265 10-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
 | H.265 8-bit | `[FX] 5376×3024` (5.4K 16:9) | 5376×3024 | 30p, 25p †, 24p † |
 | H.265 8-bit | `[FX 3:2] 4800×3200` (4.8K open gate) | 4800×3200 † | 30p, 25p, 24p |
-| H.265 8-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 | 30p, 25p, 24p |
+| H.265 8-bit | `[FX 3:2] 3840×2560` (open gate) | 3840×2560 † | 30p, 25p, 24p |
 
 The Zf has no ProRes of its own, so every ProRes row is new. At 5376×3024 and 4800×3200, only the LT grade has been recorded so far. H.265 keeps Nikon's sizes, adds 5.4K and 4800×3200, and has bitrate tiers at all of them.
 
@@ -101,11 +102,26 @@ The Zf has no ProRes of its own, so every ProRes row is new. At 5376×3024 and 4
 | 🟢 | **[Image areas and full RAW](docs/features/crop.md)** | Four new image areas: HX, 4:3, 2.39:1 and 65:24. With **Retain full RAW in crop** on, the RAW keeps every pixel and carries the crop as an instruction, while JPEG and HEIF are cropped. Lens correction uses the exact circle for each crop | Files from a camera check out: RAW, JPEG, HEIF, previews and lens data. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced and corrected, and it has not come back in hundreds of shots in those areas on `03.01.02` |
 | 🟡 | **[Auto DX crop](docs/features/auto-dx-crop.md)** | One setting, off by default. With it off, a DX lens keeps the full frame, with dark corners, in photo and video | Built and checked in simulation. Not yet tested on a camera |
 | 🟡 | **[Optimized subject detection (Z8 / EXPEED 7 weights)](docs/features/subject-models.md)** | YCX81's optimized EXPEED 7 models, as used in Z8 mods, for people, animals, birds, vehicles (cars, motorcycles) and airplanes, and the two Auto-mode detectors, built into the firmware. The menus stay Nikon's | The same weights ran smoothly on a camera as the zf-afmodels card module. Built into the firmware they are checked in simulation only |
-| 🟢 | **[RAW bursts at C15 and C30](docs/features/burst.md)** | RAW, RAW+JPEG or JPEG in C15 and C30, with six speed pairs. Burst RAW files carry Nikon's Flexible Color profile data, so they open in Lightroom like single shots | Confirmed on a camera: 305 burst RAW files carry the Flexible Color data. The i menu and Fn bar grey out every area except FX and DX (🟡) |
+| 🟢 | **[RAW bursts and pre-capture at C15 and C30](docs/features/burst.md)** | RAW, RAW+JPEG or JPEG in C15 and C30, also with pre-release capture (Nikon's Off, 0.3 s, 0.5 s and 1.0 s). Six speed pairs: 15/30, 15/25, 15/20, 20/30, 20/25 and 25/30 fps. Burst RAW files carry Nikon's Flexible Color profile data, so they open in Lightroom like single shots | Confirmed on a camera: RAW+JPEG bursts with pre-capture at 15, 20, 25 and 30 fps, and 305 burst RAW files carry the Flexible Color data. The i menu and Fn bar grey out every area except FX and DX (🟡) |
 | 🟡 | **[Continuous H+ speed](docs/features/hplus-fps.md)** | H+ at 14, 15, 16 or 17 fps with 12-bit RAW. Photo flicker reduction is greyed while it applies | H+ files are 12-bit on a camera. The achieved speed is not yet measured |
 | 🟡 | **[Pixel Shift merge](docs/features/pixelshift.md)** | Merge Pixel Shift sets in the camera into `.NEFX` files on an exFAT card. The camera no longer goes to sleep during a merge | Merging and staying awake are not yet tested on a camera. The shutter click fix that came with it is confirmed (see Shutter sound fixes) |
 | 🟡 | **[Recall shooting functions](docs/features/recall-shooting.md)** | Fn, AE-L/AF-L and record buttons can recall a saved release mode, shutter speed, ISO and more. The settings page shows its own title. It also works with manual lenses | Built and checked in simulation. Not yet tested on a camera |
 | 🟡 | **[Sub-second interval timer](docs/features/interval.md)** | Intervals from 0.1 s to 0.9 s in 0.1 s steps | Built and checked in simulation. Not yet tested on a camera |
+
+#### Photo image areas and their sizes
+
+Sizes are in pixels, from the firmware's size tables. "RAW" is the RAW size with **Retain full RAW in crop** off. With it on, every area records the full 6064×4040 RAW with the crop in the file's tags, and JPEG and HEIF keep the sizes below. The L sizes are the same with Retain on and off. A † marks a size of a new area not yet seen in a file from a camera.
+
+| Image area | Shape | RAW | JPEG and HEIF L | M | S |
+| --- | --- | --- | --- | --- | --- |
+| FX (Nikon) | 3:2 | 6064×4040 | 6048×4032 | 4528×3024 | 3024×2016 |
+| DX (Nikon) | 3:2 | 4000×2672 | 3984×2656 | 2976×1992 | 1984×1328 |
+| HX (28×18) | 3:2 | 4672×3120 | 4656×3104 | 3488×2328 † | 2320×1552 |
+| 4:3 (32×24) | 4:3 | 5392×4040 | 5376×4032 | 4032×3024 † | 2688×2016 |
+| 2.39:1 (36×15) | 2.39:1 | 6064×2536 | 6048×2528 | 4528×1896 † | 3024×1264 |
+| 65:24 (36×13) | 65:24 | 6064×2240 | 6048×2232 | 4528×1672 † | 3024×1104 |
+
+Nikon's 1:1 and 16:9 areas keep their own sizes. M and S with Retain on have not been shot on a camera yet. C15 and C30 offer FX and DX only. Their RAW is always the full 6064×4040 frame, and a DX burst RAW carries a DX crop tag. Their JPEG and HEIF use the same L, M and S sizes as single shots.
 
 ### Display, sound and system
 
@@ -115,10 +131,11 @@ The Zf has no ProRes of its own, so every ProRes row is new. At 5376×3024 and 4
 | 🟡 | **[Battery percentage](docs/features/battery.md)** | Battery charge as digits next to the battery icon | Built and checked in simulation. Not yet tested on a camera |
 | 🟡 | **[Focal length display](docs/features/focal-length.md)** | Focal length in live view, in photo and in video standby | Built and checked in simulation. Not yet tested on a camera |
 | 🟡 | **[Languages](docs/features/localization.md)** | All 29 interface languages in Setup, and image area names in each language with Nikon's spacing | Built and checked in simulation. Not yet tested on a camera |
+| 🟡 | **[Menus, My Menu and saved settings](docs/how-it-works.md#menus-my-menu-and-saved-settings)** | The new rows sit in Nikon's own menus, with Nikon-style icons and badges. Most can be added to My Menu. The new settings are saved at a normal power-off, and Reset all settings resets them | Checked in simulation. Saving and resetting the new settings are not yet tested on a camera |
 
 ### Separate card modules
 
-These are Fenestra modules you copy to the card. They are not part of the firmware build.
+These are Fenestra modules you copy to the card. They are not part of the firmware build. The Fenestra runtime that loads them is built in and appears in the Setup menu under Fenestra.
 
 | | Module | What it does | Status |
 | :---: | --- | --- | --- |
@@ -136,7 +153,7 @@ These older card modules do the same job as features now built into the firmware
 | `zf-battery.wlm` | Battery percentage |
 | `zf-anamorphic.wlm` | Anamorphic desqueeze |
 | `zf-crop.wlm` | Image areas and full RAW |
-| `zf-burst.wlm` | RAW bursts at C15 and C30 |
+| `zf-burst.wlm` | RAW bursts and pre-capture at C15 and C30 |
 | `zf-nraw.wlm` | N-RAW 12-bit |
 | `zf-prores.wlm` | ProRes 422 |
 | `zf-prores-raw.wlm` | ProRes RAW |
@@ -151,6 +168,8 @@ Smaller changes in this build:
 - In-camera editing follows Nikon's ZR and Z8: Trim video and Save current frame work only for 8-bit H.265 and H.264 clips. They are greyed for RAW clips with an MP4 proxy, for open gate clips and, for now, for 5.4K clips. Save consecutive frames saves open gate and 5.4K frames at the clip's own size. Checked in simulation only.
 - With the new rows, the H.265 frame size list in the i menu has 21 entries on Nikon's 22-tile grid. Checked in simulation only.
 - The Back button in movie playback has a larger touch area. It is not yet tested on a camera.
+- Open gate live view after the photo/video lever: choosing a 3:2 open gate row after a lever round trip no longer squeezes the picture into 16:9, and going back to a 16:9 row no longer stretches it. Switching between 4K and 3:2 rows with electronic VR on takes the settings along at once. Checked in simulation only.
+- ProRes and N-RAW no longer stay blocked until restart after a recording fault. Checked in simulation only.
 - Tone and file type pages in the Video menu have no help text and show their full list.
 - The Setup language list, the image area names and the menu text were checked for characters the camera cannot draw.
 
