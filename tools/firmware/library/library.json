@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "1c0e0ec6cbe6026337f79b384de19b26c18dd60778d01d555bfd427e371ce2e6",
+ "layout_sha256": "ad6fd2ff693f39c0e365a1601a8a20993cdcc78fe281f895313a1166c30d5e76",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "917a2c08c91973f161cb78b3d4c231977f0575a7e716d08bbd4954422eeb3220",
+ "reference_sha256": "6b0c93d602d01aa68e0cd2d71d59c036953d37413c7a20045bc10f16f658f83c",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -86,16 +86,16 @@
   {
    "id": "11-nraw",
    "title": "N-RAW recording and playback",
-   "records": 150,
-   "bytes": 6872,
-   "sha256": "be8af94d3de0e6739dc78b76f7b7a578586ce52c5cedae5e306dd6342531051e"
+   "records": 152,
+   "bytes": 6874,
+   "sha256": "be3ea3c1aa739acb9aa5485bd28c700b493c0050d54a0f7edf794950f8b1354c"
   },
   {
    "id": "12-open-gate",
    "title": "3:2 Open Gate and DX framing",
-   "records": 74,
-   "bytes": 5241,
-   "sha256": "c736fa8dd713be30683ebce5a3cb9eea888a87708c9c767d9d1658c80a0f20b8"
+   "records": 106,
+   "bytes": 6143,
+   "sha256": "c1ef9011decbb1488ec1c1ec888b74e87c620bc9b79150f231039864fd396802"
   },
   {
    "id": "13-prores",
@@ -170,26 +170,26 @@
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "917a2c08c91973f161cb78b3d4c231977f0575a7e716d08bbd4954422eeb3220",
-   "package_sha256": "335a7225f760d850d20dfa5b3d42092af4987a52239a3679e54e715ce8625175",
+   "eg_sha256": "6b0c93d602d01aa68e0cd2d71d59c036953d37413c7a20045bc10f16f658f83c",
+   "package_sha256": "828b8bacd43e7f0fb471e541f0f8bea5c19596980a169aae5325a46da205ec17",
    "fields": [
     [
      576,
-     "2fda249416be75a02170de5959e481f2bf410d972e542ea3c7413ca61c3e0cae"
+     "678d8c2d322fc130208e921a733eef25fe68941f05cfa85258a5ff54160581c4"
     ],
     [
      79726793,
-     "daff"
+     "d601"
     ]
    ]
   },
   "03.01.02": {
-   "eg_sha256": "dbe366063bfafc9575aed6b6a6e5384537431db2274f770c60a879eacef0db19",
-   "package_sha256": "24880e8d101318ce432264054045f7bfc2265b15f3e54ebc6fc6959f7c48528e",
+   "eg_sha256": "b811ae1701b12783d79c6cf7998b39100ab13e9846e9003ec103a8c2a61d6a37",
+   "package_sha256": "f4714feb66a9ced9dae07ed7059719d7ffe744443fce6789a8abd27f4d9f4b93",
    "fields": [
     [
      576,
-     "0690d02f6c1378ec33a43c388d1ede8cdecd75058d362968c231ac6a4ec6aeaf"
+     "c55248228168250054bd6d14940a1d674e1e5c0e2557de416e874f51a2168e6d"
     ],
     [
      720,
@@ -209,7 +209,7 @@
     ],
     [
      79726793,
-     "20b0"
+     "2c4e"
     ],
     [
      107820245,
@@ -218,6 +218,6 @@
    ]
   }
  },
- "hook_targets": 471,
+ "hook_targets": 500,
  "pngs": 131
 }

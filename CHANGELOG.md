@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.4.5 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.4 with open gate live view, preview and in-camera editing fixes. Same two update targets, `03.01.00` and `03.01.02`.
+
+### Video
+
+- 🟡 **Open gate live view after the photo/video lever:** choosing a `[FX 3:2] 3840×2560` row after a lever round trip squeezed the 3:2 picture into a 16:9 area, and going from open gate straight back to a 16:9 row stretched a 16:9 picture into a 3:2 area (both seen on a camera). Nikon redraws the screen layout only when the image area changes, and open gate and 4K share the FX area. The mod now raises Nikon's own layout-redraw request when the open gate choice changes. Checked in simulation; not yet tested on a camera.
+- 🟡 **Open gate preview picture:** the picture shown before pressing play, and the paused page, now use Nikon's full-screen 3:2 still layout for open gate clips on the rear screen, viewfinder and HDMI. Playing a clip was already 3:2 and is unchanged. Open gate thumbnails in the index grid now show their whole 3:2 picture, like photos. 4K, Full HD and 5.4K clips and stills are unchanged. Checked in simulation; not yet tested on a camera.
+- 🟡 **In-camera editing, matching Nikon's ZR and Z8:** Trim video and Save current frame stay available only for 8-bit H.265 and H.264 clips, which Nikon's own rule already enforces. RAW clips with an MP4 proxy slipped past that rule and are now greyed too, using Nikon's own RAW refusal. Open gate clips are greyed for Trim video and Save current frame, because their full editing size could not be proven safe. Save consecutive frames now saves open gate frames at the clip's own size instead of 1280×720. Trimming a 4K clip while an open gate row is selected now keeps Nikon's 2160 height in the edited clip's metadata. 4K, Full HD and 720p editing is unchanged. Checked in simulation; not yet tested on a camera.
+- Correction to the v0.4.4 notes: playing open gate clips was already 3:2; only the preview before playing was shown in a 16:9 box.
+
+### Offline stock-only merger
+
+- 23 feature files, `2,431` records, `6,138,295` changed bytes before version strings and CRCs (`03.01.02`: `2,434` and `6,138,298`).
+- Package SHA-256: `03.01.00` `828b8bac…ec17`, `03.01.02` `f4714feb…4b93`. `merge.py` rebuilds both byte for byte from Nikon's file.
+
+### Validation
+
+- 34 firmware regression checks and 40 release validations pass on both targets.
+
 ## v0.4.4 · December 18, 2026
 
 [English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)

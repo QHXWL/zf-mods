@@ -35,8 +35,8 @@ python3 merge.py /path/to/Z_f_0301.bin --version 03.01.02 --out build/03.01.02
 When the build works, `merge.py` prints four lines and writes two files:
 
 ```text
-Nikon Zf C3.01 | v0.4.4 | 03.01.02 | 23 features
-SHA-256 24880e8d101318ce432264054045f7bfc2265b15f3e54ebc6fc6959f7c48528e
+Nikon Zf C3.01 | v0.4.5 | 03.01.02 | 23 features
+SHA-256 f4714feb66a9ced9dae07ed7059719d7ffe744443fce6789a8abd27f4d9f4b93
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 ```
@@ -71,7 +71,7 @@ Every build has the same file name, `Z_f_0301.bin`. Keep Nikon's original, the `
 6. **Result.** The finished file in memory must have the exact size and SHA-256 expected for the target. This check runs before the output folder is created.
 7. **Readback.** After writing, `merge.py` reads the file back from disk and checks its hash again before it writes `receipt.json`.
 
-The release has 2,397 changed records and 6,137,391 changed bytes, in 23 feature files. Deeper checks of each record are in the developer tools. They are described in [tools/firmware/library/README.md](../tools/firmware/library/README.md), and the release build passes 34 firmware regression checks and 39 release validations on both targets.
+The release has 2,431 changed records and 6,138,295 changed bytes, in 23 feature files. Deeper checks of each record are in the developer tools. They are described in [tools/firmware/library/README.md](../tools/firmware/library/README.md), and the release build passes 34 firmware regression checks and 39 release validations on both targets.
 
 ## Check your result
 
@@ -80,8 +80,8 @@ The same input always gives the same output, on any computer. From Nikon's origi
 | File | SHA-256 |
 | --- | --- |
 | Nikon's `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `335a7225f760d850d20dfa5b3d42092af4987a52239a3679e54e715ce8625175` |
-| `build/03.01.02/Z_f_0301.bin` | `24880e8d101318ce432264054045f7bfc2265b15f3e54ebc6fc6959f7c48528e` |
+| `build/03.01.00/Z_f_0301.bin` | `828b8bacd43e7f0fb471e541f0f8bea5c19596980a169aae5325a46da205ec17` |
+| `build/03.01.02/Z_f_0301.bin` | `f4714feb66a9ced9dae07ed7059719d7ffe744443fce6789a8abd27f4d9f4b93` |
 
 To check one file:
 
