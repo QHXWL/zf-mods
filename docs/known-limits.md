@@ -2,7 +2,7 @@
 
 # Known limits
 
-These are the known limits for v0.4.0. Each [feature page](features/) also lists what is tested and what is still unknown.
+These are the known limits for v0.5.0. Each [feature page](features/) also lists what is tested and what is still unknown.
 
 🟢 confirmed on a camera · 🟡 built and checked in simulation, camera test pending · ⚠️ known limit
 
@@ -11,13 +11,14 @@ These are the known limits for v0.4.0. Each [feature page](features/) also lists
 - ⚠️ **Only the author's own Zf has run this firmware.** Most new features are not yet tested on a camera. The [README](../README.md#features) says which are.
 - ⚠️ **Going back to stock through the update menu has not been tested** on a camera.
 - ⚠️ **The emulator cannot judge pictures.** It stands in for the sensor and the encoders, so picture quality, colour accuracy, real bitrates and file closing must be checked on a camera.
-- ⚠️ **Lock-up after a shot in 2.39:1, 4:3 and 65:24.** The likely cause was found and corrected. The old build passed the same simulation, so only more camera use can show that it is gone.
 
 ## Video
 
-- ⚠️ **3:2 open gate in H.265 and ProRes 422 is FX only.** Electronic VR and the image area are greyed on those rows. With a DX lens and Auto DX crop on, the camera records Nikon's DX 4K instead. 🟡
-- ⚠️ **Open gate is 30p, 25p and 24p only.** There is no 50p or 60p open gate and no H.264 open gate. DX 3:2 at 60p does not fit the sensor readout.
-- ⚠️ **5.4K video (H.265 and ProRes, 5376×3024) is not in this release.** It is in development.
+- 🟡 **Not yet recorded on a camera:** ProRes 422 HQ, 422 and Proxy at 5376×3024 and 4800×3200, H.265 8-bit at 4800×3200, H.265 8-bit at 5376×3024 at 25p and 24p, and 4800×3200 at 25p and 24p. See [5.4K video and 4800×3200 open gate](features/video-5k4.md).
+- ⚠️ **Not yet checked with 5.4K and 4800×3200:** settings after power-off and after Reset all settings, HDMI output, live view zoom, transfer over USB and Wi-Fi, recall shooting functions, recording to a backup card, and the zoom and info pages in playback.
+- ⚠️ **Trim video and Save current frame** work only for 8-bit H.265 and H.264 clips, as on Nikon's ZR and Z8. They are greyed for open gate clips and RAW clips with an MP4 proxy, and for now for 5.4K clips. Save consecutive frames works for open gate and 5.4K clips at the clip's own size (🟡).
+- ⚠️ **Open gate in H.265 and ProRes 422, and 5.4K, are FX only.** Electronic VR and the image area are greyed on those rows. With a DX lens and Auto DX crop on, the camera records Nikon's DX 4K instead. 🟡
+- ⚠️ **Open gate and 5.4K are 30p, 25p and 24p only.** There is no 50p or 60p at these sizes and no H.264 version. DX 3:2 at 60p does not fit the sensor readout.
 - ⚠️ **R3D NE is not included.** N-RAW records standard `.NEV` files.
 - ⚠️ **N-RAW 6K 3:2 at High quality is limited to 2.5 bits per pixel** instead of 3.0, to fit Nikon's frame buffer.
 - 🟡 **ProRes and N-RAW after a recording fault.** They no longer stay blocked until restart. This is checked in simulation only. Pulling the card during a ProRes recording has not been tried on a camera.

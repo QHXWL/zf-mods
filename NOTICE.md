@@ -15,7 +15,7 @@ Project material is licensed under [Creative Commons Attribution-NonCommercial-S
 
 The release contains Python scripts, stock-relative changes, layout information, tests and documentation. Users supply the original Nikon Zf C 3.01 update. Complete firmware images, private packaging material, flash dumps, personal card contents and build logs are excluded.
 
-The integrated work draws on Zf, Z5II, Z6III and ZR research. Some recording tables, menu resources, glyphs and artwork have third-party origins. No independent ownership or relicensing of those materials is claimed. The separate historical module sources include their own icon generators, runtime checks and format descriptors. Their provenance and test results apply to those modules only.
+The integrated work draws on Zf, Z5II, Z6III and ZR research. Some recording tables, menu resources, glyphs and artwork have third-party origins. The 5.4K badges are Nikon's own ZR badges, and the 5.4K bitrates and ProRes data rates are the ZR's values. No independent ownership or relicensing of those materials is claimed. The separate historical module sources include their own icon generators, runtime checks and format descriptors. Their provenance and test results apply to those modules only.
 
 ## Independence and warranty
 

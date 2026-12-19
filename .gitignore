@@ -8,3 +8,18 @@ build/
 __pycache__/
 .DS_Store
 ._*
+
+# The private firmware source tree shares this working tree; only the release library files are public.
+/tools/firmware/*
+!/tools/firmware/library/
+/tools/firmware/library/*
+!/tools/firmware/library/.gitignore
+!/tools/firmware/library/README.md
+!/tools/firmware/library/package.py
+!/tools/firmware/library/zflib.py
+!/tools/firmware/library/library.json
+!/tools/firmware/library/layout.json
+!/tools/firmware/library/features/
+!/tools/firmware/library/tests/
+/tools/firmware/library/tests/*
+!/tools/firmware/library/tests/test_merge.py

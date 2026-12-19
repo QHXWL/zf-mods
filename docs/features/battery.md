@@ -16,7 +16,7 @@ Turn it on or off under **Setup menu → Battery info → Battery percentage**.
 
 The **Battery percentage** switch sits inside the **Battery info** page, so you cannot add the switch on its own to **My Menu**. You can add **Battery info** itself instead, then open it from there.
 
-This is built into the firmware. It replaces the old standalone `zf-battery.wlm` card module, so do not load `zf-battery.wlm` alongside v0.4.0.
+This is built into the firmware. It replaces the old standalone `zf-battery.wlm` card module, so do not load `zf-battery.wlm` alongside this firmware.
 
 ## Design notes
 

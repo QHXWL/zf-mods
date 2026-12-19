@@ -19,7 +19,14 @@
 Put your unmodified `Z_f_0301.bin` beside `merge.py` and run:
 
 ```sh
-python3 merge.py Z_f_0301.bin
+python3 merge.py Z_f_0301.bin --all
+shasum -a 256 -c RELEASE-HASHES.txt
+```
+
+The first command builds both targets into `build/03.01.00` and `build/03.01.02`. The second checks Nikon's file and both results against [RELEASE-HASHES.txt](../RELEASE-HASHES.txt) (use `sha256sum -c` on Linux). Every line must say `OK`; that is the whole check, and nothing else needs to be tested. To build only one target, pass `--version`:
+
+```sh
+python3 merge.py Z_f_0301.bin --version 03.01.02
 ```
 
 You can also give a path, pick the target, or name the output folder:
@@ -32,14 +39,17 @@ python3 merge.py /path/to/Z_f_0301.bin --version 03.01.02 --out build/03.01.02
 - `--version`: the update target, `03.01.00` or `03.01.02`. The default is `03.01.02`.
 - `--out` (optional): a new folder for the output. It defaults to `build/<version>`. `merge.py` refuses to write into a folder that already exists.
 
-When the build works, `merge.py` prints four lines and writes two files:
+When the build works, `merge.py` prints a short summary and writes two files:
 
+<!-- zf:output -->
 ```text
-Nikon Zf C3.01 | v0.4.5 | 03.01.02 | 23 features
-SHA-256 f4714feb66a9ced9dae07ed7059719d7ffe744443fce6789a8abd27f4d9f4b93
+Nikon Zf C3.01 | v0.5.0 | 03.01.02 | 24 features
+SHA-256 c279ca8ae15ffed25d6c9af35c5d049dc3ce0fa8113f7b99cdf7e2b4bb762984
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
+Check the result: shasum -a 256 -c RELEASE-HASHES.txt
 ```
+<!-- /zf:output -->
 
 | File | What it is |
 | --- | --- |
@@ -71,17 +81,21 @@ Every build has the same file name, `Z_f_0301.bin`. Keep Nikon's original, the `
 6. **Result.** The finished file in memory must have the exact size and SHA-256 expected for the target. This check runs before the output folder is created.
 7. **Readback.** After writing, `merge.py` reads the file back from disk and checks its hash again before it writes `receipt.json`.
 
-The release has 2,431 changed records and 6,138,295 changed bytes, in 23 feature files. Deeper checks of each record are in the developer tools. They are described in [tools/firmware/library/README.md](../tools/firmware/library/README.md), and the release build passes 34 firmware regression checks and 39 release validations on both targets.
+<!-- zf:counts -->
+The release has 2,649 changed records and 6,170,342 changed bytes, in 24 feature files.
+<!-- /zf:counts -->
 
 ## Check your result
 
 The same input always gives the same output, on any computer. From Nikon's original file the SHA-256 values are:
 
+<!-- zf:hashes -->
 | File | SHA-256 |
 | --- | --- |
 | Nikon's `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `828b8bacd43e7f0fb471e541f0f8bea5c19596980a169aae5325a46da205ec17` |
-| `build/03.01.02/Z_f_0301.bin` | `f4714feb66a9ced9dae07ed7059719d7ffe744443fce6789a8abd27f4d9f4b93` |
+| `build/03.01.00/Z_f_0301.bin` | `5b6ee78c24c8b49fa0fe5e547945281324be5372892c053e5efb93647f81dff8` |
+| `build/03.01.02/Z_f_0301.bin` | `c279ca8ae15ffed25d6c9af35c5d049dc3ce0fa8113f7b99cdf7e2b4bb762984` |
+<!-- /zf:hashes -->
 
 To check one file:
 
@@ -94,12 +108,6 @@ If you built both targets and Nikon's file is in the repository folder, one comm
 
 ```sh
 shasum -a 256 -c RELEASE-HASHES.txt
-```
-
-To run the tests of the merger itself, including bad input and both targets:
-
-```sh
-ZF_STOCK_PACKAGE=/path/to/Z_f_0301.bin python3 -B tools/firmware/library/tests/test_merge.py -v
 ```
 
 ## Put the file on a memory card

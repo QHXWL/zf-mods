@@ -19,7 +19,14 @@
 把未修改的 `Z_f_0301.bin` 放在 `merge.py` 旁边，运行：
 
 ```sh
-python3 merge.py Z_f_0301.bin
+python3 merge.py Z_f_0301.bin --all
+shasum -a 256 -c RELEASE-HASHES.txt
+```
+
+第一条命令把两个目标分别构建到 `build/03.01.00` 和 `build/03.01.02`。第二条命令用 [RELEASE-HASHES.txt](../RELEASE-HASHES.txt) 核对尼康原始文件和两个结果（Linux 上用 `sha256sum -c`）。每一行都必须显示 `OK`，这就是全部检查，无需其他测试。只构建一个目标时，使用 `--version`：
+
+```sh
+python3 merge.py Z_f_0301.bin --version 03.01.02
 ```
 
 你也可以指定路径、选择目标或为输出命名文件夹：
@@ -32,14 +39,17 @@ python3 merge.py /path/to/Z_f_0301.bin --version 03.01.02 --out build/03.01.02
 - `--version`：更新目标，`03.01.00` 或 `03.01.02`，默认是 `03.01.02`。
 - `--out`（可选）：输出用的新文件夹，默认是 `build/<版本>`。`merge.py` 拒绝写入已存在的文件夹。
 
-构建成功时，`merge.py` 会打印四行并写出两个文件：
+构建成功时，`merge.py` 会打印简短摘要并写出两个文件：
 
+<!-- zf:output -->
 ```text
-Nikon Zf C3.01 | v0.4.5 | 03.01.02 | 23 features
-SHA-256 f4714feb66a9ced9dae07ed7059719d7ffe744443fce6789a8abd27f4d9f4b93
+Nikon Zf C3.01 | v0.5.0 | 03.01.02 | 24 features
+SHA-256 c279ca8ae15ffed25d6c9af35c5d049dc3ce0fa8113f7b99cdf7e2b4bb762984
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
+Check the result: shasum -a 256 -c RELEASE-HASHES.txt
 ```
+<!-- /zf:output -->
 
 | 文件 | 说明 |
 | --- | --- |
@@ -71,17 +81,21 @@ python3 merge.py Z_f_0301.bin --version 03.01.00
 6. **结果。** 内存中完成的文件必须具有该目标预期的确切大小与 SHA-256。这项检查在创建输出文件夹之前进行。
 7. **读回。** 写入后，`merge.py` 会从磁盘读回文件并再次核对哈希，然后才写出 `receipt.json`。
 
-本版本包含 2,431 条改动记录、共 6,138,295 字节，分布在 23 个功能文件中。对每条记录的更深入检查在开发者工具中，说明见 [tools/firmware/library/README.md](../tools/firmware/library/README.md)，发布构建的两个目标都通过了 34 项固件回归检查和 39 项发布校验。
+<!-- zf:counts -->
+本版本包含 2,649 条改动记录、共 6,170,342 字节，分布在 24 个功能文件中。
+<!-- /zf:counts -->
 
 ## 核对结果
 
 相同的输入在任何电脑上都得到相同的输出。以尼康原始文件为输入，SHA-256 如下：
 
+<!-- zf:hashes -->
 | 文件 | SHA-256 |
 | --- | --- |
 | 尼康的 `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `828b8bacd43e7f0fb471e541f0f8bea5c19596980a169aae5325a46da205ec17` |
-| `build/03.01.02/Z_f_0301.bin` | `f4714feb66a9ced9dae07ed7059719d7ffe744443fce6789a8abd27f4d9f4b93` |
+| `build/03.01.00/Z_f_0301.bin` | `5b6ee78c24c8b49fa0fe5e547945281324be5372892c053e5efb93647f81dff8` |
+| `build/03.01.02/Z_f_0301.bin` | `c279ca8ae15ffed25d6c9af35c5d049dc3ce0fa8113f7b99cdf7e2b4bb762984` |
+<!-- /zf:hashes -->
 
 核对单个文件：
 
@@ -94,12 +108,6 @@ sha256sum build/03.01.02/Z_f_0301.bin          # Linux
 
 ```sh
 shasum -a 256 -c RELEASE-HASHES.txt
-```
-
-运行合并脚本自身的测试（包含错误输入与两个目标）：
-
-```sh
-ZF_STOCK_PACKAGE=/path/to/Z_f_0301.bin python3 -B tools/firmware/library/tests/test_merge.py -v
 ```
 
 ## 把文件放到存储卡上

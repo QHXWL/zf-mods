@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "ad6fd2ff693f39c0e365a1601a8a20993cdcc78fe281f895313a1166c30d5e76",
+ "layout_sha256": "1e5c55bbefdd23dd7f5dec8572b6763513563341947f37a1ea56288107279707",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "6b0c93d602d01aa68e0cd2d71d59c036953d37413c7a20045bc10f16f658f83c",
+ "reference_sha256": "7c69a1759fb19a7558708a6dd9dfa7759c36abcccf245595ebe1db3fa85b0f80",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -79,30 +79,30 @@
   {
    "id": "10-video-core",
    "title": "Movie file types, sizes and frame rates",
-   "records": 593,
-   "bytes": 78771,
-   "sha256": "25c735d06aa3a035a47cb029c0eba7c3ee333da71d8962e876c4993608a9643c"
+   "records": 718,
+   "bytes": 106438,
+   "sha256": "92d2196c3f232ab6fefa94d53a7028d1a81140b92db53b939dea31be267a49de"
   },
   {
    "id": "11-nraw",
    "title": "N-RAW recording and playback",
-   "records": 152,
-   "bytes": 6874,
-   "sha256": "be3ea3c1aa739acb9aa5485bd28c700b493c0050d54a0f7edf794950f8b1354c"
+   "records": 154,
+   "bytes": 7257,
+   "sha256": "e90f782d871ca10b3265a35858ce6a487b4bdcfd0c58a9b15e9991f00561801b"
   },
   {
    "id": "12-open-gate",
    "title": "3:2 Open Gate and DX framing",
    "records": 106,
-   "bytes": 6143,
-   "sha256": "c1ef9011decbb1488ec1c1ec888b74e87c620bc9b79150f231039864fd396802"
+   "bytes": 6252,
+   "sha256": "d024b4066ddb861cc83cb795fe58723c5c84f38c93968443197f48c801b07a8a"
   },
   {
    "id": "13-prores",
    "title": "ProRes 422 and ProRes RAW",
    "records": 67,
    "bytes": 5133,
-   "sha256": "c82e6cc3bab04676860da3fe1bfeab2b74e7e3c89c035fcb578e7722dee79eef"
+   "sha256": "cad4b0740611036a17c3db9e4d17b0159c3123166182e4b1acb2e763ccf7619e"
   },
   {
    "id": "14-video-quality",
@@ -136,15 +136,15 @@
    "id": "28-localization",
    "title": "Localized labels and language fallback",
    "records": 15,
-   "bytes": 5142,
-   "sha256": "2971d702e0557249767412dc74dd659de8a69efc40eb5548438d566af530190b"
+   "bytes": 5337,
+   "sha256": "f482a8ac31ff91761abf04378883536f8354f95710e2dadf51288d7ffc0f8b49"
   },
   {
    "id": "30-menus",
    "title": "Native menus, icons and My Menu",
    "records": 47,
-   "bytes": 9991,
-   "sha256": "872e23e98baed5b35fde79093064d71db21576f76210b837c9c6b371f647e391"
+   "bytes": 9990,
+   "sha256": "60b5cd805e4c85794acaa352b1f531b0bf81e697f88347a365f7da7dd26d14f7"
   },
   {
    "id": "31-settings",
@@ -166,30 +166,37 @@
    "records": 39,
    "bytes": 5605454,
    "sha256": "2cfa41fbd48e9ac5b33e9649b9ecec43cf96a65c25f95eec4356aa71462f8eb7"
+  },
+  {
+   "id": "34-5k4",
+   "title": "5.4K video: H.265 and ProRes 422 5376x3024",
+   "records": 91,
+   "bytes": 3694,
+   "sha256": "f3542ac3c9753793d411f4cf91d55afd32593569b5ff7b96cf7f3bd36b667ff8"
   }
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "6b0c93d602d01aa68e0cd2d71d59c036953d37413c7a20045bc10f16f658f83c",
-   "package_sha256": "828b8bacd43e7f0fb471e541f0f8bea5c19596980a169aae5325a46da205ec17",
+   "eg_sha256": "7c69a1759fb19a7558708a6dd9dfa7759c36abcccf245595ebe1db3fa85b0f80",
+   "package_sha256": "5b6ee78c24c8b49fa0fe5e547945281324be5372892c053e5efb93647f81dff8",
    "fields": [
     [
      576,
-     "678d8c2d322fc130208e921a733eef25fe68941f05cfa85258a5ff54160581c4"
+     "2d2a49e29f45bee83b8b66e0653c58d98db94d791f4299f629eca5ed32fc824c"
     ],
     [
      79726793,
-     "d601"
+     "02a2"
     ]
    ]
   },
   "03.01.02": {
-   "eg_sha256": "b811ae1701b12783d79c6cf7998b39100ab13e9846e9003ec103a8c2a61d6a37",
-   "package_sha256": "f4714feb66a9ced9dae07ed7059719d7ffe744443fce6789a8abd27f4d9f4b93",
+   "eg_sha256": "1f5af2c6c54b2c6c9eee2379cb9f55b30860d21e85e9b61e1a6ad21419083c40",
+   "package_sha256": "c279ca8ae15ffed25d6c9af35c5d049dc3ce0fa8113f7b99cdf7e2b4bb762984",
    "fields": [
     [
      576,
-     "c55248228168250054bd6d14940a1d674e1e5c0e2557de416e874f51a2168e6d"
+     "fd3dca2627a13f8b73dbffbfb67e6b6185dcfc5fe68f159ac6295373fa21c7eb"
     ],
     [
      720,
@@ -209,7 +216,7 @@
     ],
     [
      79726793,
-     "2c4e"
+     "f8ed"
     ],
     [
      107820245,
@@ -218,6 +225,6 @@
    ]
   }
  },
- "hook_targets": 500,
- "pngs": 131
+ "hook_targets": 536,
+ "pngs": 167
 }

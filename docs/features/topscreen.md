@@ -5,7 +5,7 @@
 > [!NOTE]
 > This is a **separate standalone Fenestra card module** (`FENESTRA/zf-topscreen.wlm`), **not** included in the integrated `merge.py` firmware build. It is built separately from its source in [`modules/zf-topscreen/`](../../modules/zf-topscreen/) with WonderLantern/Fenestra (`v0.1.0-2-g67ca45f`, target `zf-c301`) and copied to `FENESTRA/zf-topscreen.wlm` on the memory card.
 
-Status: 📦 Separate Fenestra card module (not in the integrated firmware build). Battery mode has been seen on a real Zf; whether it works alongside the v0.4.0 integrated firmware on a real body has not been tested yet.
+Status: 📦 Separate Fenestra card module (not in the integrated firmware build). Battery mode has been seen on a real Zf; whether it works alongside the integrated firmware on a real body has not been tested yet.
 
 ## What it does
 
@@ -38,7 +38,7 @@ Then open **Setup → Fenestra → Top screen → Top display** and choose what 
 
 Your choice is saved in `FENESTRA/zfts.sel` and remembered after power-off. To disable the module, remove the `.wlm` file from the card, rename it to `zf-topscreen.wlm.disabled`, or use Fenestra's module manager.
 
-It can work alongside the integrated firmware because v0.4.0 includes the Fenestra `link81` runtime. That combination has not been tested on a real body yet, so treat it as unproven on your camera.
+It can work alongside the integrated firmware because it includes the Fenestra `link81` runtime. That combination has not been tested on a real body yet, so treat it as unproven on your camera.
 
 ## Design notes
 
@@ -59,7 +59,7 @@ If a value the module expects is missing or does not make sense, it falls back t
 
 ## Still unknown
 
-- Whether it works alongside the v0.4.0 integrated firmware on a real body. The integrated build includes the Fenestra runtime the module needs, but the combination has not been tested on hardware.
+- Whether it works alongside the integrated firmware on a real body. The integrated build includes the Fenestra runtime the module needs, but the combination has not been tested on hardware.
 - How the burst-speed display behaves together with the integrated build's faster H+ choices on a real body.
 - Long-term behaviour over many power cycles and module restarts on a real camera; most of that evidence comes from the emulator and host tests.
 

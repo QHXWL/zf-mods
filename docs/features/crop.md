@@ -2,7 +2,7 @@
 
 # Image areas and Auto DX crop
 
-Status: 🟢 Files shot on a camera (build 03.01.02) check out: RAW, JPEG, HEIF, previews and lens correction data for the new areas. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced to its likely cause and corrected, but only more camera use can show that it is gone (⚠️). Retain full RAW in crop, the 4:3 size rows and the per-language area names are newer than that build and still need a camera test.
+Status: 🟢 Files shot on a camera (build 03.01.02) check out: RAW, JPEG, HEIF, previews and lens correction data for the new areas. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced and corrected. It has not come back in hundreds of shots in those areas on 03.01.02, in RAW, RAW+JPEG, HEIF and bursts. The renamed Retain full RAW in crop row, the 4:3 size rows and the per-language area names still need a camera test (🟡).
 
 ## What it does
 
@@ -72,7 +72,6 @@ On a camera (build 03.01.02), checked from the files:
 
 ## Still unknown
 
-- Whether the lock-up after a shot in 2.39:1, 4:3 and 65:24 is gone for good. The likely cause was corrected, but only more camera use can show it.
 - Movie-mode behaviour of HX, 2.39:1, and 65:24 is unverified; the alternate “fine” AF banks for Photo 4:3 remain stock and unverified.
 - Real LCD and EVF framing, playback rendering, thumbnails, AF coverage/corner brackets/point illumination, and EXIF tags still need a physical Zf.
 - Cross-mode playback (a 4:3 still reviewed in Movie mode or a Movie-DX clip reviewed in Photo mode) remains live-mode-keyed and unresolved; file metadata/playback tracing is needed before changing it.

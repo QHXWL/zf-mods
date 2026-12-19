@@ -2,7 +2,7 @@
 
 # H.265 bitrate tiers
 
-Status: 🟡 H.265 clips have been recorded on a camera. The bitrate steps and the remaining-time hooks are checked in simulation and are not yet measured on a camera.
+Status: 🟡 H.265 clips have been recorded on a camera, including 5.4K and 4800×3200. The bitrate steps and the remaining-time hooks are checked in simulation and are not yet measured on a camera.
 
 ## What it does
 
@@ -26,7 +26,7 @@ With **H.265 8-bit (MOV)** or **H.265 10-bit (MOV)** selected as the file type, 
 
 ## Design notes
 
-The tiers scale the target bitrate handed to Nikon's H.265 encoder. The scaled target is the stock bitrate multiplied by the chosen percentage and rounded down — `floor(stock × tier / 5)`, where the five tiers run from the full stock rate down to one-fifth of it. This applies across all qualifying Zf H.265 rows. Resolution, frame rate, bit depth and colour are unchanged; the encoder simply works with a smaller budget.
+The tiers scale the target bitrate handed to Nikon's H.265 encoder. The scaled target is the stock bitrate multiplied by the chosen percentage and rounded down — `floor(stock × tier / 5)`, where the five tiers run from the full stock rate down to one-fifth of it. This applies across all qualifying Zf H.265 rows, including the 5.4K and 4800×3200 rows, whose 100% rate is the ZR's 5.4K bitrate. Resolution, frame rate, bit depth and colour are unchanged; the encoder simply works with a smaller budget.
 
 The scaled bitrate also feeds Nikon's remaining-time estimate, so the estimate follows your chosen tier. Labels are plain percentages, without a `★`.
 
@@ -35,7 +35,7 @@ The scaled bitrate also feeds Nikon's remaining-time estimate, so the estimate f
 All in the emulator or on the host-machine test suites:
 
 - Emulator menu rendering, with the row showing as **Video bitrate (H.265)** at 100%.
-- Host verification across all 42 qualifying H.265 rows at all five tiers.
+- Host verification of the qualifying H.265 rows at all five tiers. The 5.4K and 4800×3200 rows go through the same scaling code, but their scaled rates have not been tested on their own.
 - Mutation checks, where deliberately broken values must be caught rather than slipping through.
 
 The emulator and host suites check the menus and the bitrate arithmetic. They cannot judge the recorded picture.

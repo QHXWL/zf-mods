@@ -23,7 +23,7 @@
 
 **无损 RAW 的如实说明：** 尼康的高速捕捉管线无法生成真正的无损压缩 RAW。如果你的 RAW 记录设定保存的是**无损压缩**，C15/C30 会改拍**高效率★（HE★）**，但不会改写你保存的无损压缩设定。离开 C15/C30 后会自动恢复无损压缩。
 
-**Flexible Color 配置数据。** 在 v0.4.0 中，连拍 RAW 文件带有尼康的 Flexible Color / Lightroom 配置数据，与单拍文件所带的数据相同。Lightroom 以“Camera Flexible Color”配置打开连拍 RAW，其降噪随每一帧的 ISO 变化。这已在相机上确认，文件是用 Flexible Color 优化校准加自动 ISO 拍摄的，包括 DX 连拍与预拍。
+**Flexible Color 配置数据。** 从 v0.4.0 起，连拍 RAW 文件带有尼康的 Flexible Color / Lightroom 配置数据，与单拍文件所带的数据相同。Lightroom 以“Camera Flexible Color”配置打开连拍 RAW，其降噪随每一帧的 ISO 变化。这已在相机上确认，文件是用 Flexible Color 优化校准加自动 ISO 拍摄的，包括 DX 连拍与预拍。
 
 ## 使用方法
 

@@ -23,7 +23,7 @@ All six pairs and either slot use the same pre-release count calculation; C25 pr
 
 **Honest Lossless RAW limit:** Nikon's high-speed capture pipeline cannot produce genuine Lossless Compressed RAW. If your saved RAW recording setting is **Lossless**, C15/C30 shoots **High Efficiency★ (HE★)** instead, without overwriting your saved Lossless setting. Leaving C15/C30 restores Lossless automatically.
 
-**Flexible Color profile data.** In v0.4.0, burst RAW files carry Nikon's Flexible Color / Lightroom profile data, the same data a single shot carries. Lightroom opens a burst RAW with the profile "Camera Flexible Color", and its noise reduction follows each frame's ISO. This is confirmed on a camera, in files shot with a Flexible Color Picture Control and Auto ISO, including DX bursts and pre-capture.
+**Flexible Color profile data.** Since v0.4.0, burst RAW files carry Nikon's Flexible Color / Lightroom profile data, the same data a single shot carries. Lightroom opens a burst RAW with the profile "Camera Flexible Color", and its noise reduction follows each frame's ISO. This is confirmed on a camera, in files shot with a Flexible Color Picture Control and Auto ISO, including DX bursts and pre-capture.
 
 ## How you use it
 

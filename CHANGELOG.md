@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.5.0 · December 19, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.5 plus 5.4K video and a 4800×3200 open gate. Same two update targets, `03.01.00` and `03.01.02`. Status marks: 🟢 confirmed on a camera, 🟡 built and checked in simulation with a camera test pending, ⚠️ known limit.
+
+### Video
+
+- 🟢 **5.4K video:** new `[FX] 5376×3024` rows at 30p, 25p and 24p in H.265 8-bit, H.265 10-bit and ProRes 422 (HQ, 422, LT and Proxy), next to the 4K rows. 5.4K uses Nikon's FX 4K sensor readout with a 5376×3024 output, and both encoder cores, as on the ZR. H.265 10-bit (30p, 25p, 24p), H.265 8-bit (30p) and ProRes LT (30p, 25p, 24p) clips recorded and played back on a camera. ProRes HQ, 422 and Proxy, and H.265 8-bit at 25p and 24p, are not yet recorded (🟡).
+- 🟢 **4800×3200 open gate:** new `[FX 3:2] 4800×3200` rows at 30p, 25p and 24p in H.265 8-bit, H.265 10-bit and ProRes 422 (all four grades). They use the open gate front end of the 3840×2560 rows with the 5.4K back end, and follow the open gate lens, focus and metering rules (🟡). H.265 10-bit and ProRes LT clips record and play back on a camera. ProRes 4800×3200 records with 14 frame buffers, as 5.4K does, so both halves of a frame come from the same moment, and plays back at Nikon's own line padding. H.265 8-bit, ProRes HQ, 422 and Proxy, and 25p and 24p are not yet recorded (🟡).
+- 🟡 **Badges:** the 5.4K rows show Nikon's own ZR 5.4K badges, copied pixel for pixel. The 4800×3200 rows show new 4.8K badges in the OG and O★ forms. Both come at 30p, 25p and 24p in the menu, live view and tile sizes.
+- 🟡 **i menu:** with the new rows, the H.265 frame size list has 21 entries. It uses Nikon's 22-tile grid with 21 tiles.
+- 🟡 **Electronic VR and image area** are greyed on the new rows, which record FX with electronic VR off. With a DX lens and Auto DX crop on, the camera records Nikon's DX 4K instead.
+- 🟡 **Playback by the clip's own size:** 5.4K and 4800×3200 clips are recognised from their own size. 4800×3200 clips get the open gate 3:2 playback and preview picture. Playback of older clips is unchanged from v0.4.5 in simulation, and 4K, 3840×2560 and 5.4K clips played normally on a camera with this firmware.
+- 🟡 **In-camera editing:** Trim video and Save current frame are greyed for 4800×3200 clips, as for every open gate clip, and for now for 5.4K clips. Save consecutive frames saves 5.4K and 4800×3200 frames at the clip's own size.
+- 🟡 **H.265 bitrate tiers** cover the 5.4K and 4800×3200 rows too. Their 100% rate is the ZR's 5.4K bitrate. ProRes at 5.4K uses Nikon's own 5.4K ProRes rate rows with the ZR's data rates, scaled by grade.
+- ⚠️ **Not yet checked with the new rows:** settings after power-off and after Reset all settings, HDMI output, live view zoom, USB and Wi-Fi transfer, recall shooting functions, recording to a backup card, and the zoom and info pages in playback.
+
+### Photo
+
+- 🟢 **Lock-up after a shot in 2.39:1, 4:3 and 65:24:** since the v0.4.0 correction it has not come back in hundreds of shots in those areas on `03.01.02` (RAW, RAW+JPEG, HEIF and bursts). It is no longer listed as a known limit.
+
+### Offline stock-only merger
+
+- `python3 merge.py Z_f_0301.bin` still builds both targets byte for byte from Nikon's unmodified file. After building both, `shasum -a 256 -c RELEASE-HASHES.txt` is the only check needed. The package SHA-256 values are in [RELEASE-HASHES.txt](RELEASE-HASHES.txt), and the build details are in [Building the update](docs/building.md).
+
+### Documentation
+
+- README, known limits, How it works and the feature pages are rewritten for this release, in English and Simplified Chinese. New page: [5.4K video and 4800×3200 open gate](docs/features/video-5k4.md).
+- The README vehicle list no longer names trains.
+
 ## v0.4.5 · December 18, 2026
 
 [English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
