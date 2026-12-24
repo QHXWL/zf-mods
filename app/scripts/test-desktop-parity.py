@@ -56,7 +56,7 @@ def collect(app):
             if name == "verify":
                 assert all(step["passed"] for step in data)
             if name == "info":
-                assert data["tag"] == "v" + desktop.version()
+                assert data["tag"] == json.loads((desktop.ROOT / "embedded/library-meta.json").read_bytes())["tag"]
             report["json " + name] = digest(data)
 
         card = root / "SD 記録"
