@@ -73,7 +73,7 @@
 **Tested**
 - On the owner's Zf: complete backups and comparisons, and eleven selections of the v0.5.5 mods and Nikon's original written over each other. Only the blocks that differ were written, and the whole camera was then read back and was identical to the built file.
 - Not tested yet: starting the camera with each of these selections, the SNOR recovery on a real camera, and a write through the app's window on Windows.
-- **From Windows, on the owner's Zf:** the way back to Nikon's original and a full installation of all mods, 341 blocks each, with the app's own USB tool. A new backup after each write was identical to the expected content, byte for byte. A normal start of the camera after these two writes is not confirmed yet.
+- **From Windows, on the owner's Zf:** the way back to Nikon's original and a full installation of all mods, 341 blocks each, with the app's own USB tool. A new backup after each write was identical to the expected content, byte for byte. After the installation the camera started normally, with version 03.01.02 and the mod menus. It was not started with Nikon's original in between.
 
 ### The new app and guides
 

@@ -28,7 +28,7 @@ You need 64-bit Windows 10 or 11. According to the program files, Windows 10 nee
 The app is not signed, so Windows may show a warning about an unknown publisher. Only continue if the SHA-256 is correct.
 
 > [!NOTE]
-> v0.5.6 was tested on one Windows 11 PC with the owner's Zf: many backups and comparisons, **one write of 3 blocks**, after which the camera started and worked normally, and later **a full way back to Nikon's original and a full installation**, 341 blocks each. A new backup after each of the two was correct, byte for byte. A normal start after them is not confirmed yet. The app's own USB tool made these writes, not the window. See [all Windows fixes](windows-fixes.md).
+> v0.5.6 was tested on one Windows 11 PC with the owner's Zf: many backups and comparisons, **one write of 3 blocks**, after which the camera started and worked normally, and later **a full way back to Nikon's original and a full installation**, 341 blocks each. A new backup after each of the two was correct, byte for byte. After the installation the camera started normally, with version 03.01.02 and the mod menus. It was not started with Nikon's original in between. The app's own USB tool made these writes, not the window. See [all Windows fixes](windows-fixes.md).
 
 ## Different on Windows
 

@@ -9,7 +9,7 @@
 
 This is the full list of faults that were found and fixed while testing the Windows app on a real Windows 11 PC with a real Nikon Zf. They are fixed in v0.5.6.
 
-- The real camera was read many times and written **three times**. First 3 blocks, after which it started and worked normally. Then the way back to Nikon's original and a full installation of all mods, 341 blocks and about 10 minutes each. A new backup after each was correct, byte for byte. A normal start after these two is not confirmed yet. The app's own USB tool made the writes, not the window.
+- The real camera was read many times and written **three times**. First 3 blocks, after which it started and worked normally. Then the way back to Nikon's original and a full installation of all mods, 341 blocks and about 10 minutes each. A new backup after each was correct, byte for byte. After the installation the camera started normally, with version 03.01.02 and the mod menus. It was not started with Nikon's original in between. The app's own USB tool made the writes, not the window.
 - "Test" means that an automated test failed before the fix and passes now.
 - "Also macOS" means that the fault is in code that macOS uses too. Some other rows also change shared code, but their fault only shows on Windows.
 - The review of these fixes found gaps in some of the earlier ones. They are listed too.
