@@ -3,7 +3,7 @@ use eframe::egui::{self, Frame, Margin, RichText, Stroke, Ui};
 
 use crate::app::{RepackerApp, ShaCheck, UsbStep};
 use crate::prefs::portable_path;
-use crate::sapp_guard::{Review, Trailer, MODEL_LOST};
+use crate::sapp_guard::{checksum_erased, Review, Trailer, MODEL_LOST, UNPROVEN_MODEL};
 use crate::sapp_runner::{SappBackgroundJob, SappJobKind};
 use crate::theme::{self, StatusTone};
 use crate::views::shared;
@@ -301,7 +301,8 @@ pub fn unusable_eg(app: &mut RepackerApp, ctx: &egui::Context) {
         return;
     };
     let model_lost = reason == MODEL_LOST;
-    let can_keep = model_lost && !app.sapp_recovery_mode;
+    let unproven = model_lost && !app.sapp_recovery_mode && checksum_erased(&path);
+    let can_keep = model_lost && !app.sapp_recovery_mode && !unproven;
     let (mut close, mut stock, mut keep) = (false, false, false);
     let modal = widgets::dialog(ctx, egui::Id::new("unusable_eg"), 640., |ui| {
         ui.label(
@@ -315,6 +316,9 @@ pub fn unusable_eg(app: &mut RepackerApp, ctx: &egui::Context) {
         );
         note(ui, theme::verify_fail(), t(reason));
         quiet(ui, &portable_path(&path));
+        if unproven {
+            note(ui, theme::verify_warn(), t(UNPROVEN_MODEL));
+        }
         let mut way = 0;
         let mut title = |ui: &mut Ui, text| {
             way += 1;
@@ -359,7 +363,17 @@ pub fn unusable_eg(app: &mut RepackerApp, ctx: &egui::Context) {
 
 fn write_step(app: &mut RepackerApp, ui: &mut Ui) {
     if app.write_finished() {
-        card(ui, t("Done. The new firmware is on the camera."), |ui| {
+        let title = if app.settings_open.is_some() {
+            "The firmware is complete. The settings are not confirmed."
+        } else {
+            "Done. The new firmware is on the camera."
+        };
+        card(ui, t(title), |ui| {
+            if app.settings_open.is_some() {
+                note(ui, theme::verify_fail(), t(SETTINGS_LEFT));
+                note(ui, theme::verify_fail(), t(STAY_IN_SAPP));
+                return;
+            }
             done(ui, t("The camera was read again and matches."));
             lines(
                 ui,
@@ -394,7 +408,10 @@ fn write_step(app: &mut RepackerApp, ui: &mut Ui) {
     }
     if app.write_failed() {
         card(ui, t("The write did not finish."), |ui| {
-            note(ui, theme::verify_fail(), t("Do not start the camera normally. Leave it in SAPP and connected."));
+            note(ui, theme::verify_fail(), t(STAY_IN_SAPP));
+            if app.settings_open.is_some() {
+                note(ui, theme::verify_fail(), t(SETTINGS_OPEN));
+            }
             lines(ui, &["Choose Start recovery. The app connects again and writes a saved firmware back.", FAULT]);
             use_zflashkit(ui);
         });
@@ -470,19 +487,28 @@ fn unknown_models(app: &mut RepackerApp, ui: &mut Ui) {
         return;
     }
     let names = app.unknown_models().join(", ");
+    // Keeping it would copy bytes that no checksum proves.
+    let unproven = app.stock_source().is_some_and(|s| checksum_erased(&s.path));
+    if unproven && app.keep_unknown_models {
+        app.choose_unknown_models(false);
+    }
     note(ui, theme::verify_warn(), &fill("Warning: the camera holds an AF model that is not from zf-mods: {}. You can continue. Choose what happens to it:", &[&names]));
     ui.horizontal_wrapped(|ui| {
         for (keep, label) in [
             (false, "Overwrite it with the AF models of this app"),
             (true, "Do not touch it"),
         ] {
-            if widgets::chip_button(ui, t(label), app.keep_unknown_models == keep).clicked()
+            if !(keep && unproven)
+                && widgets::chip_button(ui, t(label), app.keep_unknown_models == keep).clicked()
                 && app.keep_unknown_models != keep
             {
                 app.choose_unknown_models(keep);
             }
         }
     });
+    if unproven {
+        quiet(ui, t(UNPROVEN_MODEL));
+    }
     quiet(ui, t(if app.keep_unknown_models {
         "It stays exactly as it is. The author of zf-mods has not tested it. All other mods are installed."
     } else {
@@ -597,7 +623,7 @@ fn recovery_source(app: &mut RepackerApp, ui: &mut Ui) {
                         (false, "This version, with its mods"),
                         (true, "Nikon's original, rebuilt from it"),
                     ] {
-                        let allowed = choice || app.recovery_record.is_some();
+                        let allowed = choice || app.recovery_record.is_some() && !app.recovery_erased;
                         ui.add_enabled_ui(allowed, |ui| {
                             if widgets::chip_button(ui, t(label), original == choice).clicked()
                                 && original != choice
@@ -609,6 +635,8 @@ fn recovery_source(app: &mut RepackerApp, ui: &mut Ui) {
                 });
                 if app.recovery_record.is_none() {
                     quiet(ui, t("No backup record shows that this file was read from a camera. Recovery installs no mods, so only Nikon's original can go back."));
+                } else if app.recovery_erased {
+                    quiet(ui, t(crate::sapp_guard::ERASED_CRC));
                 }
             }
         } else {
@@ -628,7 +656,7 @@ fn snor_source(app: &mut RepackerApp, ui: &mut Ui) {
                 .sapp_recovery
                 .as_ref()
                 .map(|s| s.path.with_file_name("snor-user-0x05980000.bin"))
-                .filter(|p| p.is_file());
+                .filter(|p| p.is_file() && !app.holds_open_settings(p));
             if let Some(path) = beside {
                 if widgets::secondary_button(ui, t("Use SNOR from the same backup"), true).clicked() {
                     chosen = Some(path);
@@ -667,6 +695,11 @@ pub fn snor_caution(app: &mut RepackerApp, ctx: &egui::Context) {
         return;
     };
     let (mut go, mut normal, mut back) = (false, false, false);
+    let first = if app.settings_open.is_some() {
+        SETTINGS_OPEN
+    } else {
+        "Try the normal recovery first. It only restores the firmware (EG), and that is enough in most cases."
+    };
     let modal = widgets::dialog(ctx, egui::Id::new("snor_caution"), 600., |ui| {
         ui.label(
             RichText::new(t("Caution: this also replaces settings and calibration"))
@@ -677,7 +710,7 @@ pub fn snor_caution(app: &mut RepackerApp, ctx: &egui::Context) {
             ui,
             &[
                 t("SNOR holds the settings and the factory calibration of one single camera. Data from another camera, or a damaged file, can potentially brick it.").into(),
-                t("Try the normal recovery first. It only restores the firmware (EG), and that is enough in most cases.").into(),
+                t(first).into(),
             ],
         );
         lines(ui, &["You need a backup of this exact camera that was made while it was working."]);
@@ -691,17 +724,26 @@ pub fn snor_caution(app: &mut RepackerApp, ctx: &egui::Context) {
     app.snor_caution = Some(sure);
     if go || normal {
         app.snor_caution = None;
+        app.unfinished_write = false;
         app.enter_recovery(go);
     } else if back || modal.should_close() {
         app.snor_caution = None;
     }
 }
 
+const STAY_IN_SAPP: &str = "Do not start the camera normally. Leave it in SAPP and connected.";
+
 /// When it is safe to pull the plug.
 const FAULT: &str = "One long blink followed by many short ones, again and again, is a confirmed fault: SAPP has stopped. Now it is safe to unplug USB, take the battery out for 10 seconds and start SAPP again.";
 
 /// The helper's own words, see rev43_usb.py.
 pub(crate) const BOOT_CHANGED: &str = "The bootloader has changed. Do not switch the camera off, do not take the battery out and do not unplug USB. Without its bootloader the camera may never start again, not even in SAPP.";
+
+/// The write that stopped included settings.
+const SETTINGS_OPEN: &str = "The settings may be half-written too, so choose both files again: the firmware and the settings.";
+
+/// The firmware is confirmed, but settings of an earlier write are not.
+const SETTINGS_LEFT: &str = "The firmware is complete, but the settings of the camera whose write stopped may still be half-written. To restore both, connect that camera, not another one, and choose Start recovery.";
 
 /// After a force quit, a crash or a failed write.
 pub fn unfinished(app: &mut RepackerApp, ctx: &egui::Context) {
@@ -727,6 +769,12 @@ pub fn unfinished(app: &mut RepackerApp, ctx: &egui::Context) {
                 FAULT,
             ],
         );
+        if app.settings_open.is_some() {
+            note(ui, theme::verify_fail(), t(SETTINGS_OPEN));
+        }
+        if app.older_note {
+            note(ui, theme::verify_fail(), t("If you used the advanced recovery, choose both files again: the firmware and the settings."));
+        }
         ui.horizontal_wrapped(|ui| {
             recover = widgets::primary_shutter_cta(ui, t("Open Recovery"), true).clicked();
             fine = widgets::outline_cta(ui, t("The camera already works"), true).clicked();
@@ -734,8 +782,7 @@ pub fn unfinished(app: &mut RepackerApp, ctx: &egui::Context) {
     });
     if recover {
         // The note stays until a write was confirmed.
-        app.unfinished_write = false;
-        app.enter_recovery(false);
+        app.resume_recovery();
     } else if fine {
         app.forget_unfinished_write();
     }
@@ -1203,14 +1250,19 @@ fn reconnect(app: &mut RepackerApp, ui: &mut Ui) {
 
 fn write_dock(app: &mut RepackerApp, ctx: &egui::Context, ui: &mut Ui) {
     if app.write_finished() {
-        if widgets::outline_cta(ui, t("Start over"), true).clicked() {
-            app.sapp_job = None;
-            if app.rechecking() {
-                app.recheck = None;
-                app.set_recovery_mode(false);
+        ui.horizontal_wrapped(|ui| {
+            if app.settings_open.is_some() && cta(ui, t("Start recovery"), true, true) {
+                app.resume_recovery();
             }
-            app.usb_step = UsbStep::Connect;
-        }
+            if widgets::outline_cta(ui, t("Start over"), true).clicked() {
+                app.sapp_job = None;
+                if app.rechecking() {
+                    app.recheck = None;
+                    app.set_recovery_mode(false);
+                }
+                app.usb_step = UsbStep::Connect;
+            }
+        });
         return;
     }
     if app.boot_changed() {
@@ -1224,8 +1276,7 @@ fn write_dock(app: &mut RepackerApp, ctx: &egui::Context, ui: &mut Ui) {
             }
             let start = if again { widgets::outline_cta } else { widgets::primary_shutter_cta };
             if start(ui, t("Start recovery"), true).clicked() {
-                app.enter_recovery(false);
-                app.usb_step = UsbStep::Connect;
+                app.resume_recovery();
             }
         });
         return;
@@ -1237,7 +1288,9 @@ fn write_dock(app: &mut RepackerApp, ctx: &egui::Context, ui: &mut Ui) {
     let recovery = app.sapp_recovery_mode;
     let checked = app.checked_write().cloned();
     let can_check = app.flash_plan().is_some();
+    let settings_left = app.settings_open.is_some() && checked.as_ref().is_some_and(|c| c.units == 0);
     match &checked {
+        Some(_) if settings_left => note(ui, theme::verify_fail(), t(SETTINGS_LEFT)),
         Some(c) if c.units == 0 => note(
             ui,
             theme::verify_pass(),
@@ -1295,6 +1348,9 @@ fn write_dock(app: &mut RepackerApp, ctx: &egui::Context, ui: &mut Ui) {
         } else {
             "Write to camera…"
         });
+        if settings_left && cta(ui, t("Start recovery"), true, true) {
+            app.resume_recovery();
+        }
         // Zero blocks: there is nothing to write.
         if !app.rechecking() && cta(ui, write, ready && changes, ready && changes) {
             app.open_review(Review::Write);

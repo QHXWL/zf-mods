@@ -18,6 +18,10 @@ pub const BACKUP_PART: &str =
 /// The app cannot get Nikon's original out of a file, so the user has to provide it.
 pub const MODEL_LOST: &str = "This backup holds an AF model that is not from zf-mods, and Nikon's original AF model cannot be restored from it.";
 pub const NOT_REBUILT: &str = "Nikon's original C 3.01 could not be rebuilt from this file. It is damaged, belongs to another firmware version, or holds mods that changed too much.";
+/// The camera's own update erases it. For a published version the app knows the right one.
+pub const ERASED_CRC: &str = "This copy cannot be written as it is, because its checksum is missing.";
+pub const UNPROVEN_MODEL: &str = "This file has no checksum, so nobody knows whether its AF model is complete. The app will not copy it.";
+pub const HALF_SETTINGS: &str = "This backup was made after the write with settings started, so it may hold half-written settings. Choose a backup from before that write.";
 pub const DAMAGED: &str = "This file is damaged. It is neither Nikon's original C 3.01 (wrong SHA-256) nor a complete modded firmware (wrong checksum).";
 
 const NOR_BYTES: u64 = 128 * 1024 * 1024;
@@ -81,13 +85,23 @@ pub struct Modded {
     pub unknown_models: Vec<String>,
     /// For one of them, Nikon's original could not be restored.
     pub model_lost: bool,
+    /// The file has no checksum, so nothing proves its bytes.
+    pub erased: bool,
 }
 
 impl Snapshot {
     /// Without Nikon's AF model there is no recovery to the original, and no other AF model fits.
     pub fn check_models(&self, keep: bool) -> Result<(), &'static str> {
-        let lost = self.rebuilt_from.as_ref().is_some_and(|m| m.model_lost);
-        if lost && !keep { Err(MODEL_LOST) } else { Ok(()) }
+        let Some(modded) = &self.rebuilt_from else {
+            return Ok(());
+        };
+        if keep && modded.erased && !modded.unknown_models.is_empty() {
+            Err(UNPROVEN_MODEL)
+        } else if modded.model_lost && !keep {
+            Err(MODEL_LOST)
+        } else {
+            Ok(())
+        }
     }
 
     fn unknown_models(&self) -> &[String] {
@@ -117,10 +131,38 @@ fn reference(payload: &str) -> Option<&'static Reference> {
     REFS.get(payload)
 }
 
+const ERASED: [u8; 2] = [0xff; 2];
+
+/// The firmware in this EG or NOR file ends in an erased checksum.
+pub fn checksum_erased(path: &Path) -> bool {
+    let at = match fs::metadata(path).map(|m| m.len()) {
+        Ok(len) if len == EG_SIZE_WITH_CRC as u64 => EG_PAYLOAD_SIZE as u64,
+        Ok(NOR_BYTES) => EG_START + EG_PAYLOAD_SIZE as u64,
+        _ => return false,
+    };
+    let mut stored = [0; 2];
+    let read = |mut file: fs::File| {
+        file.seek(SeekFrom::Start(at))?;
+        file.read_exact(&mut stored)
+    };
+    fs::File::open(path).and_then(read).is_ok() && stored == ERASED
+}
+
+/// The time in the name of the session folder that holds `path`, as the helper wrote it.
+pub fn session_stamp(path: &Path) -> Option<&str> {
+    let folder = path.parent()?.file_name()?.to_str()?;
+    let rest = ["zf-nor-backup-", "zf-recovery-", "INCOMPLETE-do-not-use-"]
+        .iter()
+        .find_map(|prefix| folder.strip_prefix(prefix))?;
+    rest.get(..15).filter(|stamp| {
+        stamp.bytes().enumerate().all(|(i, c)| if i == 8 { c == b'-' } else { c.is_ascii_digit() })
+    })
+}
+
 fn bad_trailer(stored: &[u8], known: &Reference) -> Trailer {
     if stored.is_empty() {
         Trailer::Missing
-    } else if stored == [0xff, 0xff] {
+    } else if stored == ERASED {
         Trailer::Erased
     } else if known
         .previous_crc
@@ -438,11 +480,8 @@ pub fn backup_images(root: &Path) -> Vec<EgSource> {
             let payload = hash(&result["eg_payload_sha256"]);
             // Receipt fields are hints for the picker. Snapshot hashes the bytes again.
             let (expected, trailer) = match result["eg_crc16_ok"].as_bool() {
-                Some(true) => (raw.clone(), Trailer::Valid),
+                Some(true) => (Some(raw.clone()), Trailer::Valid),
                 Some(false) => {
-                    let Some(known) = payload.as_deref().and_then(reference) else {
-                        continue;
-                    };
                     let mut stored = [0; 2];
                     if fs::File::open(&path)
                         .and_then(|mut f| {
@@ -453,13 +492,18 @@ pub fn backup_images(root: &Path) -> Vec<EgSource> {
                     {
                         continue;
                     }
-                    (known.member.clone(), bad_trailer(&stored, known))
+                    match payload.as_deref().and_then(reference) {
+                        Some(known) => (Some(known.member.clone()), bad_trailer(&stored, known)),
+                        // Nikon's original can still be rebuilt from it.
+                        None if stored == ERASED => (None, Trailer::Erased),
+                        None => continue,
+                    }
                 }
                 None => continue,
             };
             images.push(EgSource {
                 path,
-                expected: Some(expected),
+                expected,
                 capture: Some(Capture {
                     raw,
                     payload,
@@ -581,7 +625,7 @@ impl EgSource {
             let known = reference(&info.payload_sha256);
             // The camera's own full write leaves the checksum erased, or keeps an older one. With the
             // app's record, this is what the camera holds. Any other wrong checksum means damage.
-            let erased = bytes[EG_PAYLOAD_SIZE..] == [0xFF; 2];
+            let erased = bytes[EG_PAYLOAD_SIZE..] == ERASED;
             if known.is_none() && info.has_crc && !info.crc16_ok && !erased && record.is_none() {
                 return Err(DAMAGED);
             }
@@ -615,6 +659,7 @@ impl EgSource {
                     // Unpublished builds have no version tag.
                     release: known.map(|r| r.build.as_str()).filter(|tag| tag.starts_with('v')),
                     model_lost,
+                    erased,
                     unknown_models: clean.unknown.into_iter().map(|model| model.name).collect(),
                 }),
             });
@@ -624,11 +669,15 @@ impl EgSource {
             .filter(|v| v.starts_with("03.01."))
             .ok_or("Expected matching Zf 03.01.xx versions.")?;
         let known = reference(&info.payload_sha256);
+        let erased = bytes[EG_PAYLOAD_SIZE..] == ERASED;
         let (trailer, member) = if info.has_crc && info.crc16_ok {
             (Trailer::Valid, info.sha256_with_crc)
         } else {
-            let release =
-                known.ok_or("CRC missing or invalid. Unknown payload. Recovery blocked.")?;
+            let release = known.ok_or(if erased {
+                ERASED_CRC
+            } else {
+                "CRC missing or invalid. Unknown payload. Recovery blocked."
+            })?;
             let trailer = bad_trailer(&bytes[EG_PAYLOAD_SIZE..], release);
             bytes.truncate(EG_PAYLOAD_SIZE);
             bytes.extend_from_slice(&crc16_xmodem(&bytes).to_be_bytes());
@@ -936,6 +985,27 @@ mod tests {
     }
 
     #[test]
+    fn the_af_model_of_an_erased_file_is_never_kept() {
+        let snapshot = |erased| Snapshot {
+            file: tempfile::NamedTempFile::new().unwrap().into_temp_path(),
+            with_unknown: None,
+            version: "03.01.00".into(),
+            trailer: Trailer::Valid,
+            member: STOCK_EG_SHA256.into(),
+            rebuilt_from: Some(Modded {
+                version: "?".into(),
+                release: None,
+                model_lost: false,
+                erased,
+                unknown_models: vec!["Bird".into()],
+            }),
+        };
+        assert!(snapshot(false).check_models(true).is_ok());
+        assert!(snapshot(true).check_models(false).is_ok());
+        assert_eq!(snapshot(true).check_models(true), Err(UNPROVEN_MODEL));
+    }
+
+    #[test]
     fn wrong_file_types_are_named() {
         let temp = tempfile::tempdir().unwrap();
         for (size, reason) in [
@@ -1035,7 +1105,10 @@ mod tests {
         });
         fs::write(dir.join("backup-receipt.json"), receipt.to_string()).unwrap();
 
-        assert!(backup_images(temp.path()).is_empty());
+        // It is listed, because Nikon's original may be rebuilt from it.
+        let images = backup_images(temp.path());
+        assert_eq!(images[0].snapshot().unwrap_err(), ERASED_CRC);
+        assert!(images[0].expected.is_none() && images.len() == 1);
         let source = EgSource {
             path: eg_path.clone(),
             expected: None,

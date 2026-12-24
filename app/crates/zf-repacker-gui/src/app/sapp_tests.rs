@@ -123,10 +123,14 @@ extra={}
 if '--snor' in args:
     snor=Path(value('--snor')).read_bytes()
     assert len(snor)==40370176
-    extra=dict(target_snor_sha256=hashlib.sha256(snor).hexdigest(),snor_units_to_write=1)
+    extra=dict(target_snor_sha256=hashlib.sha256(snor).hexdigest(),snor_units_to_write=0 if Path('same').exists() else 1)
     if '--apply' in args: Path('snor-applied').write_text(extra['target_snor_sha256'])
 if '--apply' in args:
     assert Path('reviewed').read_text()==digest
+    if Path('refuse').exists():
+        sys.exit('error: Another camera\nNothing was written to the camera.')
+    if Path('stop').exists():
+        sys.exit('error: USB connection lost\nThe camera now holds a mix of old and new firmware.')
     if Path('cut').exists():  # every block written, then the last comparison breaks off
         sys.exit('error: USB connection lost\nAll units were written, but the final check did not pass.')
     Path('applied').write_text(digest)
@@ -349,17 +353,8 @@ fn snor_is_only_written_by_the_advanced_recovery() {
     let ctx = egui::Context::default();
     let mut app = setup(&ctx, root.path(), "en-US");
     fs::write(root.path().join("fake.py"), FAKE_HELPER).unwrap();
-    let eg = root.path().join("eg-live-before.bin");
-    write_eg(&eg);
-    let raw = fs::read(&eg).unwrap();
-    let receipt = serde_json::json!({"validation_round1": {
-        "passed": true, "eg_full_sha256": zf_repacker_core::crypto::sha256_hex(&raw),
-    }});
-    fs::write(root.path().join("backup-receipt.json"), receipt.to_string()).unwrap();
-    let snor = root.path().join("snor-user-0x05980000.bin");
-    let mut raw = vec![0u8; 40_370_176];
-    raw[1] = 1;
-    fs::write(&snor, &raw).unwrap();
+    let (eg, snor) = write_backup(root.path());
+    let mut raw = fs::read(&snor).unwrap();
     app.enter_recovery(false);
     app.usb_step = UsbStep::Connect;
     app.start_sapp_probe(&ctx);
@@ -404,6 +399,309 @@ fn snor_is_only_written_by_the_advanced_recovery() {
     // Leaving through any other page ends the recovery.
     app.set_tab(ActiveTab::ModStudio);
     assert!(!app.sapp_recovery_mode && !app.snor_mode && app.sapp_snor.is_none());
+}
+
+/// The two files of an advanced recovery, and the record that a camera held this firmware.
+fn write_backup(folder: &Path) -> (PathBuf, PathBuf) {
+    let eg = folder.join("eg-live-before.bin");
+    write_eg(&eg);
+    let receipt = serde_json::json!({"validation_round1": {
+        "passed": true, "eg_full_sha256": zf_repacker_core::crypto::sha256_hex(&fs::read(&eg).unwrap()),
+    }});
+    fs::write(folder.join("backup-receipt.json"), receipt.to_string()).unwrap();
+    let snor = folder.join("snor-user-0x05980000.bin");
+    let mut raw = vec![0u8; 40_370_176];
+    raw[1] = 1;
+    fs::write(&snor, &raw).unwrap();
+    (eg, snor)
+}
+
+/// Settings that were half written stay open until settings are confirmed, not only the firmware.
+#[test]
+fn half_written_settings_stay_open_until_they_are_confirmed() {
+    let root = tempfile::tempdir_in(std::env::current_dir().unwrap()).unwrap();
+    let ctx = egui::Context::default();
+    let mut app = setup(&ctx, root.path(), "en-US");
+    fs::write(root.path().join("fake.py"), FAKE_HELPER).unwrap();
+    let (eg, snor) = write_backup(root.path());
+    let mark = |name: &str, on: bool| {
+        let path = root.path().join(name);
+        if on { fs::write(path, "").unwrap() } else { fs::remove_file(path).unwrap() }
+    };
+    // Choose the files and check them. Then write, if the check found a difference.
+    let run = |app: &mut RepackerApp, settings: bool| {
+        app.enter_recovery(settings);
+        app.usb_step = UsbStep::Connect;
+        app.start_sapp_probe(&ctx);
+        finish(app, &ctx);
+        app.pick_eg(&eg);
+        if settings {
+            app.pick_snor(&snor);
+        }
+        app.preflight(&ctx);
+        finish(app, &ctx);
+        if app.checked_write().unwrap().units > 0 {
+            confirm(app, Review::Write);
+            app.confirm_sapp_review(&ctx);
+            finish(app, &ctx);
+        }
+    };
+    let note = |app: &RepackerApp| fs::read_to_string(app.write_marker()).ok().map(|t| t.contains("SNOR"));
+    let shows = |app: &mut RepackerApp, label: &str| {
+        let mut frame = eframe::Frame::_new_kittest();
+        let mut found = false;
+        for _ in 0..3 {
+            app.sapp_last_port_scan = Instant::now();
+            let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1280., 900.));
+            let input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+            let output = ctx.run(input, |ctx| app.update(ctx, &mut frame));
+            found = output.shapes.iter().any(|s| matches!(&s.shape,
+                egui::Shape::Text(text) if text.galley.text().contains(label)));
+        }
+        found
+    };
+    const LEFT: &str = "may still be half-written";
+
+    // A firmware write that stops, then an attempt with settings that wrote nothing.
+    mark("stop", true);
+    run(&mut app, false);
+    assert_eq!(note(&app), Some(false));
+    mark("refuse", true);
+    run(&mut app, true);
+    assert_eq!(note(&app), Some(false), "no settings were written");
+    mark("refuse", false);
+    // The advanced recovery stops. No attempt with the firmware alone forgets the settings.
+    run(&mut app, true);
+    assert!(app.write_failed() && note(&app) == Some(true));
+    mark("refuse", true);
+    run(&mut app, false);
+    assert_eq!(note(&app), Some(true));
+    mark("refuse", false);
+    run(&mut app, false);
+    assert!(app.write_failed() && note(&app) == Some(true));
+    mark("stop", false);
+    run(&mut app, false);
+    assert!(app.write_finished() && note(&app) == Some(true));
+    assert!(shows(&mut app, LEFT) && !shows(&mut app, "Switch the camera on"));
+    mark("same", true);
+    run(&mut app, false);
+    assert!(app.checked_write().is_some() && note(&app) == Some(true));
+    assert!(shows(&mut app, LEFT) && !shows(&mut app, "already has exactly this firmware"));
+    mark("same", false);
+    // Written completely, but not compared: the second check knows only the firmware.
+    mark("cut", true);
+    run(&mut app, false);
+    app.start_recheck();
+    app.start_sapp_probe(&ctx);
+    finish(&mut app, &ctx);
+    mark("same", true);
+    app.preflight(&ctx);
+    finish(&mut app, &ctx);
+    assert!(app.rechecking() && app.write_finished() && note(&app) == Some(true));
+    assert!(shows(&mut app, LEFT));
+    // Start recovery leads to the advanced one, through its own question.
+    app.resume_recovery();
+    assert_eq!(app.snor_caution, Some(false));
+    // Settings that were compared close the case.
+    run(&mut app, true);
+    assert!(app.checked_write().is_some() && note(&app).is_none() && app.settings_open.is_none());
+    // So does a confirmed write of them.
+    app.snor_caution = None;
+    mark("same", false);
+    mark("cut", false);
+    mark("stop", true);
+    run(&mut app, true);
+    assert_eq!(note(&app), Some(true));
+    mark("stop", false);
+    run(&mut app, true);
+    assert!(app.write_finished() && note(&app).is_none() && app.settings_open.is_none());
+    assert!(shows(&mut app, "Switch the camera on"));
+}
+
+#[test]
+fn half_written_settings_survive_a_restart_and_a_new_folder() {
+    let root = tempfile::tempdir_in(std::env::current_dir().unwrap()).unwrap();
+    let ctx = egui::Context::default();
+    let cc = eframe::CreationContext::_new_kittest(ctx.clone());
+    let start = |folder: &Path| {
+        let mut app = RepackerApp::from_prefs(&cc, UserPrefs::default(), vec![], vec![]);
+        app.open_folder(&ctx, folder);
+        app
+    };
+    let old = start(root.path()).write_marker();
+    // An older app wrote the same one line for the firmware alone and for settings.
+    fs::write(&old, "The app started to write to the camera.\n").unwrap();
+    let mut app = start(root.path());
+    assert!(app.unfinished_write && app.settings_open.is_none() && app.older_note);
+    app.resume_recovery();
+    assert!(app.sapp_recovery_mode && !app.snor_mode && app.snor_caution.is_none() && !app.unfinished_write);
+
+    let firmware = Note { settings: None, older: false };
+    app.note_open_write(&firmware).unwrap();
+    let mut app = start(root.path());
+    assert!(app.unfinished_write && !app.older_note && app.open_write() == Some(firmware));
+
+    let settings = Note { settings: Some("20261223-101500".into()), older: false };
+    app.note_open_write(&settings).unwrap();
+    let mut app = start(root.path());
+    assert!(app.unfinished_write && app.settings_open == settings.settings);
+    app.resume_recovery();
+    assert!(app.snor_caution.is_some() && app.unfinished_write, "Go back returns to the question");
+    // The note moves to a new folder, and never disappears if it is the same one.
+    let other = root.path().join("other");
+    fs::create_dir(&other).unwrap();
+    app.unfinished_write = false;
+    app.set_backup_folder(&other);
+    assert!(!old.exists() && !app.unfinished_write && app.open_write() == Some(settings.clone()));
+    app.set_backup_folder(&other.join("../other"));
+    assert!(app.write_marker().is_file() && !app.unfinished_write);
+    let mut app = start(&other);
+    assert!(app.unfinished_write && app.settings_open == settings.settings);
+    app.forget_unfinished_write();
+    assert!(app.settings_open.is_none() && app.open_write().is_none());
+
+    // A folder that holds a note of its own is asked about, as at a start.
+    let third = root.path().join("third");
+    fs::create_dir(&third).unwrap();
+    fs::write(third.join(WRITE_NOTE), format!("x\n{SETTINGS_NOTE}{SINCE_NOTE}20261224-090000\n")).unwrap();
+    app.set_backup_folder(&third);
+    assert!(app.unfinished_write && app.settings_open.as_deref() == Some("20261224-090000"));
+    // Both open: the earlier start counts.
+    app.note_open_write(&settings).unwrap();
+    fs::write(other.join(WRITE_NOTE), format!("x\n{SETTINGS_NOTE}{SINCE_NOTE}20261224-090000\n")).unwrap();
+    app.unfinished_write = false;
+    app.set_backup_folder(&other);
+    assert!(app.unfinished_write && app.settings_open == settings.settings);
+
+    // Confirmed while the drive is away: the note must not come back with the drive.
+    let away = root.path().join("away");
+    fs::rename(&other, &away).unwrap();
+    app.forget_unfinished_write();
+    assert!(app.open_write().is_none());
+    fs::rename(&away, &other).unwrap();
+    assert!(app.open_write().is_none() && !other.join(WRITE_NOTE).exists());
+    // A new note there is not taken for the old one.
+    fs::rename(&other, &away).unwrap();
+    app.forget_unfinished_write();
+    fs::rename(&away, &other).unwrap();
+    app.note_open_write(&settings).unwrap();
+    assert!(app.open_write() == Some(settings));
+}
+
+/// A backup made while settings may be half-written would confirm them by itself.
+#[test]
+fn settings_saved_after_the_stopped_write_are_refused() {
+    use std::time::SystemTime;
+    let root = tempfile::tempdir_in(std::env::current_dir().unwrap()).unwrap();
+    let ctx = egui::Context::default();
+    let mut app = setup(&ctx, root.path(), "en-US");
+    // The form and the clock of the session folders, which the helper names with Python.
+    let python = &app.sapp_bundle.as_ref().unwrap().python_bin;
+    let stamp = || crate::platform::local_stamp(SystemTime::now());
+    let before = stamp();
+    let output = std::process::Command::new(python)
+        .args(["-c", "from datetime import datetime; print(datetime.now().strftime('%Y%m%d-%H%M%S'))"])
+        .output()
+        .unwrap();
+    let helper = String::from_utf8(output.stdout).unwrap().trim().to_owned();
+    assert!(before <= helper && helper <= stamp(), "{before} {helper}");
+
+    let (_, snor) = write_backup(root.path());
+    let session = |name: &str| {
+        let dir = root.path().join(name);
+        fs::create_dir(&dir).unwrap();
+        fs::copy(&snor, dir.join("snor-user-0x05980000.bin")).unwrap();
+        dir.join("snor-user-0x05980000.bin")
+    };
+    let good = session("zf-nor-backup-20261223-101459-01");
+    let same = session("zf-recovery-20261223-101500");
+    let later = session("zf-nor-backup-20261224-080000");
+    let note = root.path().join(WRITE_NOTE);
+    fs::write(&note, format!("x\n{SETTINGS_NOTE}{SINCE_NOTE}20261223-101500\n")).unwrap();
+    app.open_folder(&ctx, root.path());
+    for path in [&same, &later] {
+        app.pick_snor(path);
+        let (ok, text) = app.snor_pick.clone().unwrap();
+        assert!(!ok && text.contains("half-written") && app.sapp_snor.is_none(), "{text}");
+        assert!(app.holds_open_settings(path));
+    }
+    app.pick_snor(&good);
+    assert!(app.snor_pick.as_ref().unwrap().0 && app.sapp_snor.is_some());
+
+    // A note without the time counts from when the file was written.
+    fs::write(&note, format!("x\n{SETTINGS_NOTE}")).unwrap();
+    app.open_folder(&ctx, root.path());
+    let since = app.settings_open.clone().unwrap();
+    assert!(since >= before && since <= stamp(), "{since}");
+    assert!(!app.holds_open_settings(&later) || since <= "20261224-080000".into());
+    assert!(app.holds_open_settings(&session("zf-nor-backup-20990101-000000")));
+    app.forget_unfinished_write();
+    assert!(!app.holds_open_settings(&later));
+}
+
+/// After the check of a broken write, the same file chosen by hand can be written again.
+#[test]
+#[ignore = "set ZF_TEST_MODDED to one real modded EG, or Nikon's original C 3.01"]
+fn a_file_chosen_again_after_a_broken_write_can_be_restored() {
+    let file = PathBuf::from(std::env::var_os("ZF_TEST_MODDED").unwrap());
+    let work = tempfile::tempdir().unwrap();
+    let ctx = egui::Context::default();
+    let mut app = setup(&ctx, work.path(), "en-US");
+    for advanced in [false, true] {
+        app.recheck = Some(EgSource::stock(file.clone()));
+        app.start_recheck();
+        assert!(app.rechecking());
+        app.enter_recovery(advanced);
+        app.pick_eg(&file);
+        // With a backup record, the mods stay preselected.
+        assert_eq!(app.sapp_recovery.as_ref().unwrap().path, file);
+        assert!(!app.rechecking() && app.recheck.is_none());
+    }
+}
+
+/// Keeping a foreign AF model would copy bytes that no checksum proves.
+#[test]
+fn an_erased_file_does_not_offer_to_keep_its_af_model() {
+    let work = tempfile::tempdir().unwrap();
+    let ctx = egui::Context::default();
+    let mut app = setup(&ctx, work.path(), "en-US");
+    let path = work.path().join("modded.eg.bin");
+    write_eg(&path);
+    app.set_recovery_mode(false);
+    app.usb_step = UsbStep::Write;
+    app.sapp_stock_eg_path = path.display().to_string();
+    let shows = |app: &mut RepackerApp, label: &str| {
+        let mut frame = eframe::Frame::_new_kittest();
+        let mut found = false;
+        for _ in 0..3 {
+            app.sapp_last_port_scan = Instant::now();
+            let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1280., 1600.));
+            let input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+            let output = ctx.run(input, |ctx| app.update(ctx, &mut frame));
+            found = output.shapes.iter().any(|s| matches!(&s.shape,
+                egui::Shape::Text(text) if text.galley.text().contains(label)));
+        }
+        found
+    };
+    app.folder_chosen = true;
+    app.agreed = true;
+    for erased in [false, true] {
+        if erased {
+            let mut eg = fs::read(&path).unwrap();
+            eg[EG_PAYLOAD_SIZE..].fill(0xFF);
+            fs::write(&path, eg).unwrap();
+        }
+        assert_eq!(crate::sapp_guard::checksum_erased(&path), erased);
+        app.unusable_eg = None;
+        app.unknown_models = vec!["Bird (PCNNP 744)".into()];
+        app.keep_unknown_models = true;
+        assert_eq!(shows(&mut app, "Do not touch it"), !erased, "chip");
+        assert_eq!(shows(&mut app, "so nobody knows whether its AF model is complete"), erased);
+        assert_eq!(app.keep_unknown_models, !erased);
+        app.unusable_eg = Some((path.clone(), crate::sapp_guard::MODEL_LOST));
+        assert_eq!(shows(&mut app, "Do not touch it"), !erased, "dialog");
+        assert_eq!(shows(&mut app, "so nobody knows whether its AF model is complete"), erased);
+    }
 }
 
 #[test]
@@ -1063,6 +1361,73 @@ fn a_file_without_a_way_back_to_the_original_asks_for_it() {
     assert_eq!(app.unusable_eg, Some((path, NOT_REBUILT)));
 }
 
+/// Without its checksum nobody knows whether these bytes are whole. They never go back as they are.
+#[test]
+fn an_erased_checksum_leads_to_the_original_only() {
+    let work = tempfile::tempdir().unwrap();
+    let ctx = egui::Context::default();
+    let mut app = setup(&ctx, work.path(), "en-US");
+    let session = work.path().join("zf-nor-backup-20261223-040859");
+    fs::create_dir(&session).unwrap();
+    let real = std::env::var_os("ZF_TEST_MODDED").map(|path| fs::read(path).unwrap());
+    let unknown = real.is_none();
+    let mut eg = real.unwrap_or_else(|| {
+        write_eg(&session.join("eg-live-before.bin"));
+        fs::read(session.join("eg-live-before.bin")).unwrap()
+    });
+    assert_eq!(eg.len(), zf_repacker_core::constants::EG_SIZE_WITH_CRC);
+    let crc = [eg[EG_PAYLOAD_SIZE], eg[EG_PAYLOAD_SIZE + 1]];
+    let path = session.join("eg-live-before.bin");
+    for trailer in [[0xFF; 2], [crc[0] ^ 1, crc[1]]] {
+        eg.truncate(EG_PAYLOAD_SIZE);
+        eg.extend_from_slice(&trailer);
+        fs::write(&path, &eg).unwrap();
+        fs::write(
+            session.join("backup-receipt.json"),
+            serde_json::json!({"passed": true, "validation_round1": {"passed": true, "eg_crc16_ok": false,
+                "eg_full_sha256": zf_repacker_core::crypto::sha256_hex(&eg),
+                "eg_payload_sha256": zf_repacker_core::crypto::sha256_hex(&eg[..EG_PAYLOAD_SIZE])}}).to_string(),
+        )
+        .unwrap();
+        app.refresh_sapp_backup_status();
+        app.unusable_eg = None;
+        app.pick_eg(&path);
+        let erased = trailer == [0xFF; 2];
+        assert_eq!(app.sapp_images.iter().any(|s| s.path == path), erased);
+        if !erased {
+            // Wrong, but not erased: refused as before.
+            let (ok, text) = app.sapp_pick.clone().unwrap();
+            assert!(!ok && text.contains("Recovery blocked") && app.sapp_recovery.is_none(), "{text}");
+        } else if unknown {
+            // The app tried to rebuild the original, which this example does not hold.
+            assert_eq!(app.unusable_eg, Some((path.clone(), NOT_REBUILT)));
+            assert!(app.sapp_recovery.is_none());
+        } else {
+            assert!(app.sapp_pick.as_ref().unwrap().0 && app.recovery_modded && app.recovery_erased);
+            // As the start of an installation too, no checksum is claimed for this file.
+            app.set_recovery_mode(false);
+            app.pick_eg(&path);
+            let (ok, text) = app.sapp_pick.clone().unwrap();
+            assert!(ok && !text.contains("checksum") && text.contains("was rebuilt"), "{text}");
+            app.set_recovery_mode(true);
+            app.pick_eg(&path);
+            for original in [true, false] {
+                app.recover_original(original);
+                let source = app.sapp_recovery.clone().unwrap();
+                assert_eq!(source, EgSource::stock(path.clone()));
+                assert_eq!(source.snapshot().unwrap().member, STOCK_EG_SHA256);
+            }
+        }
+    }
+    // A file that differs from its receipt stays refused.
+    eg.truncate(EG_PAYLOAD_SIZE);
+    eg.extend_from_slice(&[0xFF; 2]);
+    fs::write(&path, &eg).unwrap();
+    app.pick_eg(&path);
+    let (ok, text) = app.sapp_pick.clone().unwrap();
+    assert!(!ok && text.contains("differs from the receipt") && app.sapp_recovery.is_none(), "{text}");
+}
+
 /// Both recovery choices for a real modded file, and the same file as the start of an installation.
 #[test]
 #[ignore = "set ZF_TEST_MODDED to one real modded EG or NOR backup"]
@@ -1178,7 +1543,7 @@ fn a_refused_write_is_not_a_broken_write() {
         let mut app = RepackerApp::from_prefs(&cc, UserPrefs::default(), vec![], vec![]);
         app.open_folder(&ctx, temp.path());
         fs::write(app.write_marker(), "x").unwrap();
-        app.earlier_write_open = earlier;
+        app.earlier_write = earlier.then_some(Note { settings: None, older: true });
         app.sapp_verified = true;
         app.usb_step = UsbStep::Write;
         let (tx, rx) = mpsc::channel();

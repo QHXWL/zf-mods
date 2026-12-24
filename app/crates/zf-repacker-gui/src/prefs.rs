@@ -122,17 +122,22 @@ pub fn load_prefs(folder: &Path) -> Option<UserPrefs> {
 }
 
 pub fn save_prefs(folder: &Path, prefs: &UserPrefs) -> std::io::Result<()> {
-    use std::io::Write;
     let mut json = serde_json::to_string_pretty(prefs)?;
     json.push('\n');
+    save_text(folder, SETTINGS_FILE, &json)
+}
+
+/// Replace the file in one step. A failure keeps the old one.
+pub fn save_text(folder: &Path, name: &str, text: &str) -> std::io::Result<()> {
+    use std::io::Write;
     // Windows renames a file with a path over 260 characters only in this form.
     let folder = &folder.canonicalize()?;
     let mut temp = tempfile::Builder::new()
         .prefix(crate::platform::TEMP_PREFIX)
         .tempfile_in(folder)?;
-    temp.write_all(json.as_bytes())?;
+    temp.write_all(text.as_bytes())?;
     temp.as_file().sync_all()?;
-    temp.persist(folder.join(SETTINGS_FILE))?;
+    temp.persist(folder.join(name))?;
     Ok(())
 }
 

@@ -34,7 +34,8 @@ use crate::motion;
 use crate::prefs::{expand_tilde_path, load_prefs, portable_path, save_prefs, UserPrefs};
 use crate::sapp_guard::{
     scan_backups, stock_image, BackupInfo, CheckedWrite, EgSource, FlashPlan,
-    Modded, Review, SnorSource, DAMAGED, MODEL_LOST, NOT_REBUILT,
+    session_stamp, Modded, Review, SnorSource, DAMAGED, ERASED_CRC, HALF_SETTINGS, MODEL_LOST,
+    NOT_REBUILT,
 };
 use crate::sapp_runner::{
     detect_usb_sapp_ports, locate_sapp_bundle, SappBackgroundJob, SappBundlePaths, SappJobKind,
@@ -382,7 +383,14 @@ pub struct RepackerApp {
     pub allow_close: bool,
     /// An earlier write was never confirmed, for example after a force quit.
     pub unfinished_write: bool,
-    earlier_write_open: bool,
+    /// When the first write with settings started that nothing has confirmed since.
+    pub settings_open: Option<String>,
+    /// The note is from an older app, which did not say whether settings were written.
+    pub older_note: bool,
+    /// The note before the current write.
+    earlier_write: Option<Note>,
+    /// Confirmed notes that could not be deleted yet.
+    stale_notes: Vec<PathBuf>,
     /// Written completely, but the final comparison broke off. A new check can confirm it.
     pub recheck: Option<EgSource>,
     /// The firmware file that the last job refused.
@@ -453,6 +461,8 @@ pub struct RepackerApp {
     pub sapp_pick: Option<(bool, String)>,
     /// The file chosen for a recovery holds mods, so Nikon's original can be rebuilt from it.
     pub recovery_modded: bool,
+    /// Its checksum is erased, so only that original can go back.
+    pub recovery_erased: bool,
     /// A file that Nikon's original cannot be rebuilt from, and the reason.
     pub unusable_eg: Option<(PathBuf, &'static str)>,
     /// AF models in the chosen file that are not from zf-mods.
@@ -519,6 +529,43 @@ fn fallback_lib_info() -> EmbeddedLibraryInfo {
     }
 }
 
+const WRITE_NOTE: &str = "WRITE-NOT-CONFIRMED.txt";
+/// The second line of the note. A note of an older app has neither.
+const SETTINGS_NOTE: &str = "Settings and calibration (SNOR) were part of this write.\n";
+const FIRMWARE_NOTE: &str = "Only the firmware (EG) was part of this write.\n";
+/// The third line, in the form of the session folder names.
+const SINCE_NOTE: &str = "First write with settings: ";
+
+/// What the note of an unconfirmed write says.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Note {
+    settings: Option<String>,
+    older: bool,
+}
+
+impl Note {
+    /// Both writes are open. The earlier one with settings counts.
+    fn and(self, other: Note) -> Note {
+        let settings = self.settings.into_iter().chain(other.settings).min();
+        let older = settings.is_none() && (self.older || other.older);
+        Note { settings, older }
+    }
+}
+
+/// When the file was written, in the form of the session folder names.
+fn written(path: &Path) -> String {
+    let time = std::fs::metadata(path).and_then(|m| m.modified());
+    crate::platform::local_stamp(time.unwrap_or_else(|_| std::time::SystemTime::now()))
+}
+
+/// Deleted, or already gone from a folder that can be reached.
+fn deleted(path: &Path) -> bool {
+    match std::fs::remove_file(path) {
+        Ok(()) => true,
+        Err(e) => e.kind() == std::io::ErrorKind::NotFound && path.parent().is_some_and(Path::is_dir),
+    }
+}
+
 /// Says what went wrong and how to finish with the tool of the system.
 fn format_failed(format: CardFormat, reason: &str) -> String {
     let text = match format {
@@ -572,7 +619,10 @@ impl RepackerApp {
         app.drives_unanswered = self.drives_unanswered;
         std::mem::swap(&mut app.port_scan, &mut self.port_scan);
         app.prefs_dirty = fresh;
-        app.unfinished_write = app.write_marker().is_file();
+        app.stale_notes = std::mem::take(&mut self.stale_notes);
+        let open = app.open_write();
+        app.unfinished_write = open.is_some();
+        app.show_note(open.as_ref());
         app.restore_inputs(ctx);
         *self = app;
     }
@@ -779,7 +829,10 @@ impl RepackerApp {
             close_sure: false,
             allow_close: false,
             unfinished_write: false,
-            earlier_write_open: false,
+            settings_open: None,
+            older_note: false,
+            earlier_write: None,
+            stale_notes: vec![],
             recheck: None,
             refused_eg: None,
             recovery_record: None,
@@ -853,6 +906,7 @@ impl RepackerApp {
             sapp_recovery: None,
             sapp_pick: None,
             recovery_modded: false,
+            recovery_erased: false,
             unusable_eg: None,
             unknown_models: vec![],
             keep_unknown_models: false,
@@ -1761,6 +1815,7 @@ impl RepackerApp {
         let mut sapp_finished = false;
         let mut verify_next = false;
         let mut unusable = None;
+        let mut with_settings = false;
         if let Some(job) = self.sapp_job.as_mut() {
             if let Some((kind, success)) = job.poll() {
                 sapp_finished = true;
@@ -1804,6 +1859,7 @@ impl RepackerApp {
                     let writing = self.sapp_writing.take();
                     let plan = self.sapp_preflight.take().or(writing);
                     if kind.is_full_flash() {
+                        with_settings = plan.as_ref().is_some_and(|p| p.snor.is_some());
                         // A check compares the firmware only, so it cannot confirm restored settings.
                         self.recheck = plan
                             .as_ref()
@@ -1845,20 +1901,29 @@ impl RepackerApp {
                 }
             }
         }
-        let confirmed = self.sapp_job.as_ref().is_some_and(|j| {
-            j.kind.is_full_flash()
-                && (j.last_success == Some(true) && j.round2_passed
-                    // An attempt that wrote nothing does not repair an earlier broken write.
-                    || j.nothing_written() && !self.earlier_write_open)
-        });
-        // The whole firmware was read again and equals a checked file.
+        let flash = self.sapp_job.as_ref().filter(|j| j.kind.is_full_flash());
+        let confirmed = flash.is_some_and(|j| j.last_success == Some(true) && j.round2_passed);
+        let untouched = flash.is_some_and(SappBackgroundJob::nothing_written);
+        // Every block of the firmware, and of the settings if they were chosen too, was read
+        // again and equals a checked file.
         let equal = self.sapp_recovery_mode
             && self.checked_write().is_some_and(|w| w.units == 0);
         if sapp_finished && (confirmed || equal) {
             if !self.rechecking() {
                 self.recheck = None;
             }
-            self.forget_unfinished_write();
+            with_settings |= equal && self.sapp_preflight.as_ref().is_some_and(|p| p.snor.is_some());
+            // The firmware alone says nothing about half-written settings.
+            if with_settings || self.settings_open.is_none() {
+                self.forget_unfinished_write();
+            }
+        } else if sapp_finished && untouched {
+            // An attempt that wrote nothing does not repair an earlier broken write.
+            match self.earlier_write.clone() {
+                // Without a new note the current one stays. It only asks for more.
+                Some(note) => _ = self.note_open_write(&note),
+                None => self.forget_unfinished_write(),
+            }
         }
         if sapp_finished {
             self.sapp_images = scan_backups(&expand_tilde_path(&self.sapp_backup_dir));
@@ -2017,11 +2082,18 @@ impl RepackerApp {
         }
     }
 
-    fn accept_eg(&mut self, source: EgSource) {
+    fn accept_eg(&mut self, mut source: EgSource) {
         self.recovery_record = source.read_from_camera().then(|| source.path.clone());
         self.unknown_models.clear();
         self.keep_unknown_models = false;
-        let copy = source.snapshot().and_then(|copy| {
+        let mut copy = source.snapshot();
+        let erased = matches!(copy, Err(ERASED_CRC));
+        if erased {
+            // Nobody can say whether these bytes are whole. A rebuilt original proves itself.
+            source = EgSource::stock(source.path);
+            copy = source.snapshot();
+        }
+        let copy = copy.and_then(|copy| {
             let checked = copy.check_models(false);
             if checked.is_err() && !self.sapp_recovery_mode {
                 // Leaving the AF model alone still works, so the file stays selected.
@@ -2034,10 +2106,14 @@ impl RepackerApp {
             Ok(copy) => {
                 self.recovery_modded =
                     copy.member != STOCK_EG_SHA256 || copy.rebuilt_from.is_some();
+                self.recovery_erased = erased;
                 if let Some(modded) = &copy.rebuilt_from {
                     self.unknown_models.clone_from(&modded.unknown_models);
                 }
                 let text = match &copy.rebuilt_from {
+                    Some(Modded { erased: true, .. }) => {
+                        t("Nikon's original C 3.01 was rebuilt from this file, and its SHA-256 is correct.").into()
+                    }
                     Some(Modded { version, release: Some(release), .. }) => fill(
                         "Modded firmware: exactly the release zf-mods {} (EG {}). Nikon's original C 3.01 was rebuilt from it, and its SHA-256 is correct.",
                         &[release, version],
@@ -2055,6 +2131,8 @@ impl RepackerApp {
                 };
                 if self.sapp_recovery_mode {
                     self.invalidate_review();
+                    // A file chosen by hand is no longer the check of the last write.
+                    self.recheck = None;
                     self.sapp_recovery = Some(source);
                 } else {
                     self.select_stock_source(Some(&source.path));
@@ -2081,8 +2159,18 @@ impl RepackerApp {
         self.accept_eg(EgSource::stock(path.into()));
     }
 
+    /// A session that began after an unconfirmed write of settings may have saved them half-written.
+    pub fn holds_open_settings(&self, path: &Path) -> bool {
+        matches!((&self.settings_open, session_stamp(path)), (Some(since), Some(made)) if made >= since.as_str())
+    }
+
     pub fn pick_snor(&mut self, path: &Path) {
-        self.snor_pick = Some(match SnorSource::read(path) {
+        let read = if self.holds_open_settings(path) {
+            Err(HALF_SETTINGS)
+        } else {
+            SnorSource::read(path)
+        };
+        self.snor_pick = Some(match read {
             Ok(source) => {
                 self.invalidate_review();
                 self.sapp_snor = Some(source);
@@ -2255,6 +2343,16 @@ impl RepackerApp {
         }
     }
 
+    /// After an unconfirmed write. Half-written settings need the advanced recovery, which asks first.
+    pub fn resume_recovery(&mut self) {
+        if self.settings_open.is_some() {
+            self.snor_caution = Some(false);
+        } else {
+            self.unfinished_write = false;
+            self.enter_recovery(false);
+        }
+    }
+
     /// Compare the camera again with the file that was just written.
     pub fn start_recheck(&mut self) {
         let Some(source) = self.recheck.clone() else {
@@ -2276,17 +2374,42 @@ impl RepackerApp {
             self.status_hint = Some((false, t(reason).into()));
             return;
         }
-        crate::platform::set_folder(folder);
         let changed = expand_tilde_path(&self.sapp_backup_dir) != folder
             || self
                 .sapp_backup
                 .as_ref()
                 .is_some_and(|b| b.dir.parent().and_then(|p| p.canonicalize().ok()) != folder.canonicalize().ok());
-        self.sapp_backup_dir = portable_path(folder);
+        let (open, old) = (self.open_write(), self.write_marker());
+        let before = std::mem::replace(&mut self.sapp_backup_dir, portable_path(folder));
         if changed {
+            let new = self.write_marker();
+            // The new folder may hold the note of another write. It is asked about as at a start.
+            let there = if new.is_file() && new.canonicalize().ok() != old.canonicalize().ok() {
+                self.open_write()
+            } else {
+                None
+            };
+            self.unfinished_write |= there.is_some();
+            // The note is about the camera, so it moves along.
+            if let Some(mut note) = open {
+                if let Some(there) = there {
+                    note = note.and(there);
+                }
+                if let Err(error) = self.note_open_write(&note) {
+                    self.status_hint = Some((false, format!("{} · {error}", self.sapp_backup_dir)));
+                    self.sapp_backup_dir = before;
+                    return;
+                }
+                if old.canonicalize().ok() != new.canonicalize().ok() {
+                    self.delete_note(old);
+                }
+            }
+            let open = self.open_write();
+            self.show_note(open.as_ref());
             self.sapp_backup = None;
             self.sapp_verified = false;
         }
+        crate::platform::set_folder(folder);
         self.refresh_sapp_backup_status();
         self.mark_prefs_changed();
     }
@@ -2294,6 +2417,10 @@ impl RepackerApp {
     /// Example states for `--check-window` and the layout tests. No device is used.
     pub fn preview_usb(&mut self, state: &str) {
         use zf_repacker_core::sd::DriveKind;
+        // The same screen while settings are still open.
+        self.settings_open = state.ends_with("-settings").then(|| "20261222-150000".into());
+        self.older_note = state.ends_with("-older");
+        let state = state.trim_end_matches("-settings").trim_end_matches("-older");
         let home = expand_tilde_path("~/Documents/ZfSappBackups");
         let session = home.join("zf-nor-backup-20261222-150000");
         // Later screens check that the drive is still there. The question only shows its path.
@@ -2303,7 +2430,7 @@ impl RepackerApp {
             std::env::current_dir().unwrap_or_default()
         };
         if !matches!(state, "usb" | "card" | "ready" | "format" | "format-last" | "gpt" | "gpt-format" | "gpt-last" | "copy" | "copy-last"
-            | "connect" | "connected" | "working" | "backup" | "verify" | "backed-up" | "sha" | "original" | "unknown" | "lost" | "write" | "checked"
+            | "connect" | "connected" | "working" | "backup" | "verify" | "backed-up" | "sha" | "original" | "unknown" | "lost" | "write" | "checked" | "same" | "erased"
             | "review" | "last" | "finished" | "failed" | "boot" | "recovery" | "snor" | "snor-last" | "works" | "snor-works" | "drive"
             | "caution" | "agree" | "folder" | "sd-backup" | "recovery-start" | "snor-start" | "reading" | "writing" | "close" | "close-last" | "unfinished")
         {
@@ -2416,7 +2543,7 @@ impl RepackerApp {
             true,
             t("Unmodified: the SHA-256 is exactly that of Nikon's original C 3.01.").into(),
         ));
-        if matches!(state, "recovery" | "snor" | "snor-last" | "works" | "snor-works") {
+        if matches!(state, "recovery" | "erased" | "same" | "snor" | "snor-last" | "works" | "snor-works") {
             self.sapp_backup = None;
             self.sapp_verified = false;
             self.sapp_recovery_mode = true;
@@ -2431,6 +2558,15 @@ impl RepackerApp {
                     "Modded firmware: exactly the release zf-mods {} (EG {}). Nikon's original C 3.01 was rebuilt from it, and its SHA-256 is correct.",
                     &[&"v0.5.5", &"03.01.02"],
                 ),
+            ));
+        }
+        if state == "erased" {
+            self.recovery_modded = true;
+            self.recovery_erased = true;
+            self.recovery_record = Some(source.clone());
+            self.sapp_pick = Some((
+                true,
+                t("Nikon's original C 3.01 was rebuilt from this file, and its SHA-256 is correct.").into(),
             ));
         }
         if state == "lost" {
@@ -2507,7 +2643,7 @@ impl RepackerApp {
             ));
             return;
         }
-        if matches!(state, "write" | "recovery" | "snor") {
+        if matches!(state, "write" | "recovery" | "erased" | "snor") {
             return;
         }
         let (_, rx) = mpsc::channel();
@@ -2535,7 +2671,7 @@ impl RepackerApp {
                 expected: Some("c80bed94f9b7b9283edd9144789825974df49f73c7592211aa2ccd2a8d11ceb2".into()),
                 capture: None,
             },
-            units: 339,
+            units: if state == "same" { 0 } else { 339 },
             snor_units: self.snor_mode.then_some(12),
             version: "03.01.00".into(),
             trailer: crate::sapp_guard::Trailer::Valid,
@@ -2872,7 +3008,7 @@ impl RepackerApp {
         if self.is_sapp_running() || self.running_build().is_some() {
             return;
         }
-        let Some(bundle) = &self.sapp_bundle else {
+        let Some(bundle) = self.sapp_bundle.clone() else {
             return;
         };
         if kind != SappJobKind::StageSappLed {
@@ -2890,10 +3026,17 @@ impl RepackerApp {
             ]);
         }
         if kind.is_full_flash() {
-            self.earlier_write_open = self.write_marker().is_file();
+            self.earlier_write = self.open_write();
+            let settings = plan.as_ref().is_some_and(|p| p.snor.is_some());
+            let mut note = Note {
+                settings: settings.then(|| crate::platform::local_stamp(std::time::SystemTime::now())),
+                older: false,
+            };
+            if let Some(earlier) = self.earlier_write.clone() {
+                note = earlier.and(note);
+            }
             // Without this note a force quit during a write could not be explained later.
-            let text = "The app started to write to the camera. This file is removed after the camera was read back and compared.\n";
-            if let Err(error) = std::fs::write(self.write_marker(), text) {
+            if let Err(error) = self.note_open_write(&note) {
                 self.status_hint = Some((false, format!("{} · {error}", self.sapp_backup_dir)));
                 return;
             }
@@ -3217,12 +3360,64 @@ impl RepackerApp {
 
     /// This file exists from the start of a write until the camera was read back.
     fn write_marker(&self) -> PathBuf {
-        expand_tilde_path(&self.sapp_backup_dir).join("WRITE-NOT-CONFIRMED.txt")
+        expand_tilde_path(&self.sapp_backup_dir).join(WRITE_NOTE)
+    }
+
+    /// The unconfirmed write in the note.
+    fn open_write(&mut self) -> Option<Note> {
+        self.stale_notes.retain(|path| !deleted(path));
+        let path = self.write_marker();
+        if self.stale_notes.contains(&path) {
+            return None;
+        }
+        match std::fs::read_to_string(&path) {
+            Ok(text) => {
+                let settings = text.contains(SETTINGS_NOTE).then(|| {
+                    let since = text.lines().find_map(|line| line.strip_prefix(SINCE_NOTE));
+                    since.map_or_else(|| written(&path), str::to_owned)
+                });
+                let older = settings.is_none() && !text.contains(FIRMWARE_NOTE);
+                Some(Note { settings, older })
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                self.settings_open.clone().map(|since| Note { settings: Some(since), older: false })
+            }
+            // Nobody knows what it says.
+            Err(_) => Some(Note { settings: Some(written(&path)), older: false }),
+        }
+    }
+
+    fn note_open_write(&mut self, note: &Note) -> std::io::Result<()> {
+        self.stale_notes.retain(|path| !deleted(path));
+        let mut text = String::from("The app started to write to the camera. This file is removed after the camera was read back and compared.\n");
+        match &note.settings {
+            Some(since) => text += &format!("{SETTINGS_NOTE}{SINCE_NOTE}{since}\n"),
+            None if !note.older => text += FIRMWARE_NOTE,
+            None => {}
+        }
+        crate::prefs::save_text(&expand_tilde_path(&self.sapp_backup_dir), WRITE_NOTE, &text)?;
+        let path = self.write_marker();
+        self.stale_notes.retain(|stale| *stale != path);
+        self.show_note(Some(note));
+        Ok(())
+    }
+
+    fn show_note(&mut self, note: Option<&Note>) {
+        self.settings_open = note.and_then(|n| n.settings.clone());
+        self.older_note = note.is_some_and(|n| n.older);
+    }
+
+    /// A drive that is gone now would bring the note back later, so it is tried again.
+    fn delete_note(&mut self, path: PathBuf) {
+        if !deleted(&path) {
+            self.stale_notes.push(path);
+        }
     }
 
     pub fn forget_unfinished_write(&mut self) {
         self.unfinished_write = false;
-        let _ = std::fs::remove_file(self.write_marker());
+        self.show_note(None);
+        self.delete_note(self.write_marker());
     }
 
     /// Reading or writing the camera. Everything else is locked meanwhile.
@@ -3953,12 +4148,12 @@ impl eframe::App for RepackerApp {
             views::shared::agreement(self, ctx);
         } else if !self.folder_chosen {
             views::shared::folder_dialog(self, ctx);
+        } else if self.snor_caution.is_some() {
+            views::sapp_flash::snor_caution(self, ctx);
         } else if self.unfinished_write {
             views::sapp_flash::unfinished(self, ctx);
         } else if self.drive_ask.is_some() {
             views::shared::drive_dialog(self, ctx);
-        } else if self.snor_caution.is_some() {
-            views::sapp_flash::snor_caution(self, ctx);
         } else if self.sapp_review.is_some() {
             views::sapp_flash::review(self, ctx);
         } else if self.unusable_eg.is_some() {

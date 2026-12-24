@@ -386,6 +386,61 @@ pub fn folder_problem(
     None
 }
 
+/// The local time in the form of the session folder names, which Python's datetime.now() makes.
+pub fn local_stamp(time: std::time::SystemTime) -> String {
+    let secs = time.duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+    let [year, month, day, hour, minute, second] = local_parts(secs);
+    format!("{year:04}{month:02}{day:02}-{hour:02}{minute:02}{second:02}")
+}
+
+#[cfg(unix)]
+fn local_parts(secs: u64) -> [i32; 6] {
+    use std::ffi::{c_char, c_int, c_long};
+    #[repr(C)]
+    struct Tm {
+        // Second, minute, hour, day, month, year, weekday, day of the year, summer time.
+        fields: [c_int; 9],
+        offset: c_long,
+        zone: *const c_char,
+    }
+    unsafe extern "C" {
+        fn localtime_r(time: *const c_long, out: *mut Tm) -> *mut Tm;
+    }
+    let time = secs as c_long;
+    let mut tm = Tm { fields: [0; 9], offset: 0, zone: std::ptr::null() };
+    if unsafe { localtime_r(&time, &mut tm) }.is_null() {
+        return [0; 6];
+    }
+    let [second, minute, hour, day, month, year, ..] = tm.fields;
+    [year + 1900, month + 1, day, hour, minute, second]
+}
+
+#[cfg(windows)]
+fn local_parts(secs: u64) -> [i32; 6] {
+    // Year, month, weekday, day, hour, minute, second, millisecond.
+    type SystemTime = [u16; 8];
+    unsafe extern "system" {
+        fn FileTimeToSystemTime(file: *const u64, out: *mut SystemTime) -> i32;
+        fn SystemTimeToTzSpecificLocalTime(
+            zone: *const std::ffi::c_void,
+            utc: *const SystemTime,
+            local: *mut SystemTime,
+        ) -> i32;
+    }
+    // Steps of 100 ns since 1601.
+    let file = secs * 10_000_000 + 116_444_736_000_000_000;
+    let (mut utc, mut local) = ([0; 8], [0; 8]);
+    let ok = unsafe {
+        FileTimeToSystemTime(&file, &mut utc) != 0
+            && SystemTimeToTzSpecificLocalTime(std::ptr::null(), &utc, &mut local) != 0
+    };
+    if !ok {
+        return [0; 6];
+    }
+    let [year, month, _, day, hour, minute, second, _] = local.map(i32::from);
+    [year, month, day, hour, minute, second]
+}
+
 /// Normalize serial port names (`com3`, `\\.\COM10` -> `COM3`, `COM10` on Windows).
 pub fn normalize_tty(raw: &str) -> String {
     let trimmed = raw.trim();

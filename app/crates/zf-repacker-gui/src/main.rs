@@ -19,7 +19,7 @@ use eframe::egui;
 /// Marks an unpublished build: set ZF_TEST_BUILD while compiling.
 pub const TEST_LABEL: &str = if option_env!("ZF_TEST_BUILD").is_some() { " · TEST" } else { "" };
 
-/// The version on screen. The mods inside have not changed since v0.5.5.
+/// The version on screen.
 pub fn app_version() -> String {
     format!("{}{TEST_LABEL}", zf_repacker_core::modlib::RELEASE)
 }

@@ -205,7 +205,7 @@ fn guided_usb_screens_fit() {
     for language in ["en-US", "zh-CN", "zh-TW", "ja-JP"] {
         for state in [
             "card", "ready", "connect", "connected", "working", "backup", "verify", "backed-up", "sha", "write", "checked", "finished",
-            "failed", "boot", "original", "lost", "unknown", "recovery", "snor", "snor-last", "works", "snor-works", "recovery-start", "snor-start", "caution", "drive", "folder", "reading", "writing", "close", "close-last", "unfinished", "format", "format-last", "gpt", "gpt-format", "gpt-last", "copy", "copy-last", "review", "last",
+            "failed", "boot", "original", "lost", "unknown", "recovery", "snor", "snor-last", "works", "snor-works", "recovery-start", "snor-start", "caution", "drive", "folder", "reading", "writing", "close", "close-last", "unfinished", "unfinished-settings", "caution-settings", "failed-settings", "finished-settings", "same-settings", "unfinished-older", "erased", "format", "format-last", "gpt", "gpt-format", "gpt-last", "copy", "copy-last", "review", "last",
             "agree",
         ] {
             let ctx = Context::default();
@@ -240,12 +240,12 @@ fn guided_usb_screens_fit() {
                     "reading" | "writing" => "Transfer log",
                     "close" => "Close anyway…",
                     "close-last" => "Close the app now",
-                    "unfinished" => "Open Recovery",
+                    "unfinished" | "unfinished-settings" | "unfinished-older" => "Open Recovery",
                     "drive" => "Yes, use this drive",
                     "folder" => "Choose a folder…",
                     "original" => "Choose the original C 3.01…",
                     "lost" => "Do not touch it",
-                    "caution" => "Normal recovery (EG)",
+                    "caution" | "caution-settings" => "Normal recovery (EG)",
                     "works" | "snor-works" => "Yes, it works",
                     "snor-last" => "Restore to camera now",
                     "connect" => "Refresh USB SAPP Ports",
@@ -255,10 +255,10 @@ fn guided_usb_screens_fit() {
                     "verify" => "Compare with the camera",
                     "sha" => "Choose a file…",
                     "backed-up" => "Next · Build / Flash",
-                    "write" | "recovery" | "snor" => "Check without writing",
+                    "write" | "recovery" | "erased" | "snor" => "Check without writing",
                     "checked" | "unknown" => "Write to camera…",
                     "finished" => "Start over",
-                    "failed" => "Start recovery",
+                    "failed" | "failed-settings" | "finished-settings" | "same-settings" => "Start recovery",
                     "boot" => crate::views::sapp_flash::BOOT_CHANGED,
                     "format" | "gpt" | "gpt-format" | "copy" | "review" => "Continue",
                     "format-last" if cfg!(windows) => "Open the Windows format window",
@@ -276,10 +276,10 @@ fn guided_usb_screens_fit() {
                 );
                 // Flash is only in the top bar after a compared backup, and recovery has no mods.
                 let bar: Vec<_> = app.top_steps().iter().map(|s| s.label).collect();
-                let recovery = matches!(state, "recovery" | "snor" | "snor-last" | "works" | "snor-works" | "recovery-start" | "snor-start");
+                let recovery = matches!(state, "recovery" | "erased" | "same-settings" | "snor" | "snor-last" | "works" | "snor-works" | "recovery-start" | "snor-start");
                 assert_eq!(
                     bar.contains(&"Build / Flash"),
-                    matches!(state, "backed-up" | "sha" | "original" | "lost" | "unknown" | "write" | "checked" | "finished" | "failed" | "boot" | "review" | "last" | "writing" | "close" | "close-last"),
+                    matches!(state, "backed-up" | "sha" | "original" | "lost" | "unknown" | "write" | "checked" | "finished" | "finished-settings" | "failed" | "failed-settings" | "boot" | "review" | "last" | "writing" | "close" | "close-last"),
                     "{case} {bar:?}"
                 );
                 assert_eq!(bar == ["Prepare", "Recovery"], recovery, "{case}");
@@ -312,7 +312,7 @@ fn guided_usb_screens_fit() {
                 // ZFlashKit is the way on when this app fails, but it writes no settings.
                 assert_eq!(
                     output.shapes.iter().any(|s| matches!(&s.shape, Shape::Text(text) if text.galley.text() == t("AnyZcam/ZFlashKit  ↗"))),
-                    matches!(state, "failed" | "recovery" | "works"),
+                    matches!(state, "failed" | "failed-settings" | "recovery" | "erased" | "same-settings" | "works"),
                     "{case} ZFlashKit"
                 );
                 // Recovery is marked on every page, together with the way back.
@@ -322,6 +322,14 @@ fn guided_usb_screens_fit() {
                             && screen.contains_rect(text.visual_bounding_rect())))
                 };
                 assert_eq!(shows("← Back to normal mode"), recovery, "{case}");
+                // Open settings are named without scrolling, wherever recovery starts or seems done.
+                let left = ["The settings may be half-written too, so choose both files again: the firmware and the settings.",
+                    "The firmware is complete, but the settings of the camera whose write stopped may still be half-written. To restore both, connect that camera, not another one, and choose Start recovery."];
+                assert_eq!(left.iter().any(|text| shows(text)), state.ends_with("-settings"), "{case} settings");
+                assert_eq!(shows("If you used the advanced recovery, choose both files again: the firmware and the settings."), state.ends_with("-older"), "{case} older");
+                if state == "finished-settings" {
+                    assert!(shows("The firmware is complete. The settings are not confirmed."), "{case} title");
+                }
                 // The first page of a recovery says what it needs.
                 assert_eq!(shows("Before you start"), state.ends_with("-start"), "{case}");
                 assert_eq!(
