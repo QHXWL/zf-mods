@@ -754,11 +754,12 @@ pub fn check_preflight(
                     && p.canonicalize().ok() == path.canonicalize().ok())
         });
         let unknown = snapshot.unknown_models();
+        let library = zf_repacker_core::modlib::embedded_library_info().map_err(|_| invalid)?;
         if snapshot.check_models(plan.keep_unknown_models).is_err()
             || (built["unrestored_models"] == serde_json::json!([])) != (snapshot.member == STOCK_EG_SHA256)
             || built["unknown_models"] != serde_json::json!(unknown)
             || built["unknown_models_kept"] != (plan.keep_unknown_models && !unknown.is_empty())
-            || built["library_tag"] != concat!("v", env!("CARGO_PKG_VERSION"))
+            || built["library_tag"] != library.tag
             || built["af_selection"] != serde_json::to_value(requested_af).map_err(|_| invalid)?
             || built["wifi_region"] != serde_json::json!(wifi)
             || &csv != banks

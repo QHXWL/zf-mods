@@ -13,7 +13,7 @@
 
 **只想安装 zf-mods？** 请从 [Releases](https://github.com/QHXWL/zf-mods/releases) 下载应用，并按照[安装指南](../docs/install-and-flash.zh-CN.md)操作。您不需要此文件夹。
 
-此文件夹包含应用 `ZfFirmwareRepacker` 的源代码。目前没有可下载的应用。
+此文件夹包含应用 `ZfFirmwareRepacker` 的源代码。应用版本为 v0.5.6，其中的模组与 v0.5.5 相同。
 
 ## 工作流程
 

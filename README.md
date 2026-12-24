@@ -94,9 +94,6 @@ The [feature list](docs/features-and-menus.md) shows the sign for each feature. 
 
 </div>
 
-> [!NOTE]
-> **These guides describe the next version of the app.** There is no app download at the moment: the old ones were removed because they contained small pieces of Nikon's data.
-
 This project contains **no Nikon firmware and no keys**. Installing over USB needs no key.
 
 <br>

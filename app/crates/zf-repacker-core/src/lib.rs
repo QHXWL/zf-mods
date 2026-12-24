@@ -508,7 +508,7 @@ mod tests {
     #[test]
     fn embedded_mod_library_info_banks_af_slots_and_full_verification() {
         let info = modlib::embedded_library_info().expect("embedded library info must load");
-        assert_eq!(info.tag, concat!("v", env!("CARGO_PKG_VERSION")));
+        assert_eq!(info.tag, "v0.5.5"); // the mods, not the app
         assert_eq!(info.base_bank_id, modlib::BASE_BANK_ID);
         assert_eq!(info.banks.len(), 9); // 1 required base + 8 cohesive selectable banks
         assert_eq!(info.features.len(), 33);

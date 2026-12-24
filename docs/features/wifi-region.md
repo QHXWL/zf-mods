@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 Checked in simulation only. Not yet tested on a camera. Not in a published version yet: it comes with the next version of the app.
+> **Status** &nbsp;🟡 Checked in simulation only. Not yet tested on a camera. New in v0.5.6 of the app.
 
 ## What it does
 

@@ -2337,7 +2337,37 @@ class FolderGone(unittest.TestCase):
         return usb.main(["stage-sappled", str(card)]), self.log.getvalue()
 
 
+def run_all():
+    """Every test in a process of its own, several at a time. More than eight were not faster."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def names(suite):
+        for item in suite:
+            yield from names(item) if isinstance(item, unittest.TestSuite) else [item.id().removeprefix("__main__.")]
+
+    def run(name):
+        done = subprocess.run([sys.executable, *(["-I"] if sys.flags.isolated else []), "-B", "-X", "utf8",
+                               os.path.abspath(__file__), name], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        text = done.stdout.decode("utf-8", "replace")
+        # Exactly this one test must have run.
+        passed = done.returncode == 0 and re.search(r"^Ran 1 test in ", text, re.M) is not None
+        skipped = "OK (skipped=1)" in text
+        print(f"{name} ... {'skipped' if skipped else 'ok'}" if passed else f"{text}\nFAILED: {name}", flush=True)
+        return passed, skipped
+
+    tests = list(names(unittest.defaultTestLoader.loadTestsFromModule(sys.modules["__main__"])))
+    started, jobs = time.monotonic(), max(1, min(8, (os.cpu_count() or 2) // 2))
+    with ThreadPoolExecutor(jobs) as pool:
+        results = list(pool.map(run, tests))
+    failed = sum(not passed for passed, _ in results)
+    print(f"Ran {len(results)} tests in {time.monotonic() - started:.0f}s with {jobs} at a time: "
+          f"{failed} failed, {sum(skipped for _, skipped in results)} skipped")
+    return 1 if failed or not tests else 0
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] in (["probe"], ["backup"], ["verify-backup"], ["flash-eg"]):
         sys.exit(replay_gui())
+    if len(sys.argv) == 1:
+        sys.exit(run_all())
     unittest.main(verbosity=2)

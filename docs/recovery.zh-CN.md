@@ -28,9 +28,6 @@
 > [!TIP]
 > **如果本应用失败，请使用 [ZFlashKit 应用](#用-zflashkit-恢复)。** 在此之前请让相机留在 SAPP 模式；写入未完成时，不要正常启动相机。ZFlashKit 可以写回您保存的 `eg-live-before.bin`。
 
-> [!NOTE]
-> **本指南介绍的是应用的下一个版本。** 目前没有可下载的应用。v0.5.5 的应用界面不同。
-
 ## 现在是什么情况？
 
 > 📘 **AnyZcam 文档（英文）：** [ZFlashKit](https://github.com/AnyZcam/ZFlashKit#readme) · [错误与恢复](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUIDE-PRODUCTION.md#9-mutation-protocol-error-handling-and-recovery) · [写入时断电](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUI-INTEGRATION.md#9-crash-recovery-awareness-power-cut-mid-write)
@@ -155,11 +152,11 @@
 不需要。写入一半的相机备份不能用于恢复。请保留写入前的备份，并复制到另一个位置。
 
 **可以使用 v0.5.5 的备份吗？**<br>
-可以。下一个版本会列出 v0.5.5 的备份文件夹，并能用它们恢复。已使用 v0.5.5 自己的备份代码和写入一半的模拟相机进行测试：固件逐字节恢复。
+可以。v0.5.6 会列出 v0.5.5 的备份文件夹，并能用它们恢复。已使用 v0.5.5 自己的备份代码和写入一半的模拟相机进行测试：固件逐字节恢复。
 
 ### 在 v0.5.5 中恢复
 
-已发布的应用界面不同，但启动 SAPP 的方法相同。
+应用 v0.5.5 的界面不同，但启动 SAPP 的方法相同。
 
 1. 打开 **3 安装**，选择 **SAPP USB**，点击顶部的**恢复**。
 2. 在**恢复来源**下点击**选择备份的 EG…**，选择**写入前 · 原厂**；或选择 EG / NOR 文件。

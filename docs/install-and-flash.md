@@ -20,9 +20,6 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-> [!NOTE]
-> **This guide describes the next version of the app.** There is no app download at the moment. The app of v0.5.5 looks different.
-
 **On this page:** [Choose your way](#choose-your-way) · [Before you start](#before-you-start) · [Install over USB](#install-over-usb) · [Update](#update-from-an-earlier-version) · [If something goes wrong](#if-something-goes-wrong) · [Install from an SD card](#install-from-an-sd-card) · [Reference](#reference)
 
 ## Choose your way

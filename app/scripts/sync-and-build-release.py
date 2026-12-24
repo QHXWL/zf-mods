@@ -331,11 +331,9 @@ def main(argv: list[str] | None = None) -> int:
     meta_json = ROOT_DIR / "embedded" / "library-meta.json"
     if not meta_json.is_file():
         raise FileNotFoundError(f"missing {meta_json} after sync")
-    tag = json.loads(meta_json.read_text(encoding="utf-8"))["tag"]
-    cargo_ver = desktop.version()
-    print(f"==> Embedded library tag: {tag} | Cargo workspace version: v{cargo_ver}")
-    if tag != f"v{cargo_ver}":
-        raise RuntimeError(f"version mismatch: embedded library tag is {tag} but Cargo.toml is v{cargo_ver}")
+    # The app has its own version. The mods inside it keep theirs.
+    tag = f"v{desktop.version()}"
+    print(f"==> App: {tag} | mods: {json.loads(meta_json.read_text(encoding='utf-8'))['tag']}")
 
     # -------------------------------------------------------------------------
     # Stage 3/7: Static GUI ownership, Clippy (-D warnings) & Rust test suite

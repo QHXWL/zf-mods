@@ -20,9 +20,6 @@
 
 > 📘 **SAPP 与 USB 部分的父项目（AnyZcam）：** [ZFlashKit 应用](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-> [!NOTE]
-> **本指南介绍的是应用的下一个版本。** 目前没有可下载的应用。v0.5.5 的应用界面不同。
-
 **本页内容：** [选择安装方式](#选择安装方式) · [开始之前](#开始之前) · [通过 USB 安装](#通过-usb-安装) · [更新](#从旧版本更新) · [遇到问题时](#遇到问题时) · [通过 SD 卡安装](#通过-sd-卡安装) · [参考资料](#参考资料)
 
 ## 选择安装方式

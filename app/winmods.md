@@ -63,7 +63,7 @@ Summary of the 7 modified files in `app/crates/zf-repacker-gui/src/`:
 
 ### 1.3 Windows Known Folders, `~` Path Expansion & `prefs.json` Resilience
 
-> **Replaced in the next version.** The app no longer writes to `%APPDATA%` or to any other profile folder. Settings are saved as `app-settings.json` in the folder the user chooses. `default_backup_dir` and `windows_roaming_appdata` were removed.
+> **Replaced in v0.5.6.** The app no longer writes to `%APPDATA%` or to any other profile folder. Settings are saved as `app-settings.json` in the folder the user chooses. `default_backup_dir` and `windows_roaming_appdata` were removed.
 
 - **Files:** `app/crates/zf-repacker-gui/src/platform.rs` (`default_backup_dir`, `windows_known_folder`, `windows_roaming_appdata`), `app/crates/zf-repacker-gui/src/prefs.rs`, `app/crates/zf-repacker-gui/src/app.rs`
 - **Root causes on Windows:**

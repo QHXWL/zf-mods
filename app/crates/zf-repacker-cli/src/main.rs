@@ -590,7 +590,7 @@ fn run(cli: Cli) -> Result<(), String> {
                 let s = serde_json::to_string_pretty(&receipt).map_err(|e| e.to_string())?;
                 println!("{s}");
             } else {
-                println!("Built keyless zf-mods EG ({}):", receipt.library_tag);
+                println!("Built keyless zf-mods EG ({}):", zf_repacker_core::modlib::RELEASE);
                 if receipt.started_from_modded {
                     if receipt.unrestored_models.is_empty() {
                         println!("  Start:    modded file, Nikon's original rebuilt and proven");
@@ -679,7 +679,7 @@ fn run_mods(command: ModsCommands) -> Result<(), String> {
                 let s = serde_json::to_string_pretty(&info).map_err(|e| e.to_string())?;
                 println!("{s}");
             } else {
-                println!("Embedded zf-mods Library (ZFMLIB02): {}", info.tag);
+                println!("Embedded zf-mods Library (ZFMLIB02): {}", zf_repacker_core::modlib::RELEASE);
                 let opt_banks = info.banks.len().saturating_sub(1);
                 let total_combos = 1usize << opt_banks;
                 println!(
@@ -719,7 +719,7 @@ fn run_mods(command: ModsCommands) -> Result<(), String> {
                 let total_combos = 1usize << opt_banks;
                 println!(
                     "Embedded zf-mods {} Banks (Minimum Base + {} Selectable = {} zero-conflict combinations):",
-                    info.tag, opt_banks, total_combos
+                    zf_repacker_core::modlib::RELEASE, opt_banks, total_combos
                 );
                 for (i, b) in info.banks.iter().enumerate() {
                     let role = if b.required {
@@ -784,7 +784,7 @@ fn run_mods(command: ModsCommands) -> Result<(), String> {
                 let s = serde_json::to_string_pretty(&info.features).map_err(|e| e.to_string())?;
                 println!("{s}");
             } else {
-                println!("Embedded zf-mods {} features ({} total):", info.tag, info.features.len());
+                println!("Embedded zf-mods {} features ({} total):", zf_repacker_core::modlib::RELEASE, info.features.len());
                 for (i, f) in info.features.iter().enumerate() {
                     println!(
                         "  {:2}. {:18} | bank={:17} | {:19} | {:4} rec | {:9} B | {}",
@@ -905,7 +905,7 @@ fn run_mods(command: ModsCommands) -> Result<(), String> {
                 println!("STATUS:   {}", receipt.status);
                 println!(
                     "Library:  {} | Mode: {:?} | Version: {} ({})",
-                    receipt.library_tag, receipt.mode, receipt.target_version, receipt.directory_label
+                    zf_repacker_core::modlib::RELEASE, receipt.mode, receipt.target_version, receipt.directory_label
                 );
                 println!(
                     "Banks:    {} (glue_mask={}, w2={})",

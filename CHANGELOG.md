@@ -5,7 +5,9 @@
 > [!CAUTION]
 > **Important: [Read before you start](README.md#read-before-you-start)**
 
-## Next version (not released yet)
+## v0.5.6 · December 23, 2026
+
+**This is an update of the app and the guides only.** The mods are the same as in v0.5.5, and the finished firmware is identical, byte for byte. If v0.5.5 is already installed in your camera, you do not need to install it again.
 
 **Repository**
 - **Old versions and downloads were removed** because they contained small pieces of Nikon's data. The history starts again with this cleaned version. The firmware it builds is exactly that of v0.5.5.
@@ -70,7 +72,8 @@
 
 **Tested**
 - On the owner's Zf: complete backups and comparisons, and eleven selections of the v0.5.5 mods and Nikon's original written over each other. Only the blocks that differ were written, and the whole camera was then read back and was identical to the built file.
-- Not tested yet: starting the camera with each of these selections, the SNOR recovery on a real camera, and a full installation from Windows. One write of 3 blocks from Windows worked on the owner's Zf, and the camera started normally afterwards.
+- Not tested yet: starting the camera with each of these selections, the SNOR recovery on a real camera, and a write through the app's window on Windows.
+- **From Windows, on the owner's Zf:** the way back to Nikon's original and a full installation of all mods, 341 blocks each, with the app's own USB tool. A new backup after each write was identical to the expected content, byte for byte. A normal start of the camera after these two writes is not confirmed yet.
 
 ### The new app and guides
 

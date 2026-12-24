@@ -1096,7 +1096,7 @@
     "zf-shutter-shield.wlm": "42-shutter-shield"
   },
   "sapp_files_sha256": {
-    "constants.py": "3ec1dd11f98e9c0b1c1336d3a23fe1cc6a642d1069b2d421a5e584b3c5fd20f1",
+    "constants.py": "e5803098be958156ff79f0d53e31d63d15ea37c82cf3744245f1b173b37919cd",
     "rev43_usb.py": "8def1f86b36c7912dcd5fa1970db42e16cb1c013709976105a2c6e5c50bf76ef",
     "zf_sapp_usb.py": "9b002a9f4d41852669442cd3a3eb65a81c6cc7270631a8a5a2669d571a533864",
     "eg-references.json": "03393d5f0e3c2cf06f7f0636a691ddeece95794c409fbf902ae3d4af2e662cd3",

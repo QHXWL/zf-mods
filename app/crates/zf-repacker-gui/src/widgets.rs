@@ -261,7 +261,7 @@ fn note_button(ui: &Ui, label: &str, resp: &Response) {
     ui.ctx().data_mut(|d| d.insert_temp(id, resp.rect));
 }
 
-pub fn baseplate_footer(ui: &mut Ui, tag: &str, shortcuts: &str) {
+pub fn baseplate_footer(ui: &mut Ui, version: &str, shortcuts: &str) {
     let w = ui.available_width();
     let (rect, _) = ui.allocate_exact_size(Vec2::new(w, theme::BASEPLATE_HEIGHT), Sense::hover());
     let p = ui.painter();
@@ -282,7 +282,7 @@ pub fn baseplate_footer(ui: &mut Ui, tag: &str, shortcuts: &str) {
         theme::terracotta(),
     );
 
-    let serial = format!("zf-mods {tag}  ·  Nikon Zf C 3.01");
+    let serial = format!("zf-mods {version}  ·  Nikon Zf C 3.01");
     p.text(
         Pos2::new(rect.left() + 32.0, rect.center().y),
         Align2::LEFT_CENTER,

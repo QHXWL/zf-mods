@@ -58,6 +58,9 @@ use crate::repack::{
     check_header_reversed_32b, ensure_safe_output_dir, write_file_create_new, ProgressEvent,
 };
 
+/// The release this app belongs to, as shown to the user. Receipts keep the tag of the library.
+pub const RELEASE: &str = concat!("v", env!("CARGO_PKG_VERSION"));
+
 const EMBEDDED_LIBRARY_ZFM: &[u8] = include_bytes!("../../../embedded/zf-mods-library.zfm");
 const CONTAINER_MAGIC: &[u8; 8] = b"ZFMLIB02";
 const EG_PACKAGE_OFFSET: usize = BODY_OFFSET + EG_BODY_OFFSET; // 0x8E334
@@ -1508,7 +1511,7 @@ pub fn verify_embedded_library() -> Result<Vec<VerificationStep>, RepackError> {
         passed: true,
         detail: format!(
             "ZFMLIB02 {} verified ({} banks, {} features, {} AF slots)",
-            lib.header.tag,
+            RELEASE,
             lib.info.banks.len(),
             lib.info.features.len(),
             lib.info.af_slots.len()
@@ -1718,7 +1721,7 @@ pub fn verify_embedded_library() -> Result<Vec<VerificationStep>, RepackError> {
         passed: true,
         detail: format!(
             "{} verified: 1 required base + {selectable_count} selectable banks ({total_combos} combos), {glue_count} glue masks, {} AF slots ({total_af_variants} variants), {} B container.",
-            lib.header.tag,
+            RELEASE,
             lib.info.af_slots.len(),
             EMBEDDED_LIBRARY_ZFM.len()
         ),
@@ -2705,7 +2708,7 @@ pub fn verify_pair(req: &VerifyPairRequest) -> Result<PairVerificationReport, Re
                     passed: true,
                     detail: format!(
                         "Exact bit-for-bit match with official {} {ver} package SHA-256.",
-                        lib.header.tag
+                        RELEASE
                     ),
                     sha256: Some(cand_sha.clone()),
                 });
@@ -3034,7 +3037,7 @@ where
             "Verify official full-release hashes",
             format!(
                 "Asserting exact package & EG SHA-256 parity with official {} {}...",
-                lib.header.tag, req.target_version
+                RELEASE, req.target_version
             ),
         );
         if pkg_sha != expected.package_sha256 {
@@ -3055,7 +3058,7 @@ where
             passed: true,
             detail: format!(
                 "Exact bit-for-bit match with official {} {} package SHA-256 AND EG SHA-256.",
-                lib.header.tag, req.target_version
+                RELEASE, req.target_version
             ),
             sha256: Some(pkg_sha.clone()),
         });

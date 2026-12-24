@@ -7,9 +7,9 @@
 > [!CAUTION]
 > **Important: [Read before you start](../README.md#read-before-you-start)**
 
-This is the full list of faults that were found and fixed while testing the Windows app on a real Windows 11 PC with a real Nikon Zf. They are not in release v0.5.5.
+This is the full list of faults that were found and fixed while testing the Windows app on a real Windows 11 PC with a real Nikon Zf. They are fixed in v0.5.6.
 
-- The real camera was read many times and written **once: 3 blocks**, read back and compared. It then started and worked normally. A full installation and the way back to Nikon's original only ran against a simulated camera.
+- The real camera was read many times and written **three times**. First 3 blocks, after which it started and worked normally. Then the way back to Nikon's original and a full installation of all mods, 341 blocks and about 10 minutes each. A new backup after each was correct, byte for byte. A normal start after these two is not confirmed yet. The app's own USB tool made the writes, not the window.
 - "Test" means that an automated test failed before the fix and passes now.
 - "Also macOS" means that the fault is in code that macOS uses too. Some other rows also change shared code, but their fault only shows on Windows.
 - The review of these fixes found gaps in some of the earlier ones. They are listed too.
@@ -43,7 +43,7 @@ This is the full list of faults that were found and fixed while testing the Wind
 | With the older SAPP protocol, a camera that did not answer was called "disconnected", and a pulled cable gave a raw system error. Also macOS. | Each case has its own message. | Test, simulated port only |
 | Older SAPP protocol: the receive queue was small. During a full read, a pulled cable was hidden behind a file error. A write that Windows cancelled said only "0 bytes". | Larger queue, a clear message, and no leftover file. | Test, simulated port only. No test covers the queue size. |
 | If the window was closed by force during a backup, the helper and `sapp.exe` could wait for each other forever and keep the camera locked. Also macOS. | The helper keeps reading the output of `sapp.exe`. | Test |
-| On a very busy PC, reads still lost some bytes in spite of the high priority: 18 of 40 reads of 16 MiB while a heavy test program ran. The loss was always noticed, but after three losses in a row the job gave up and blamed the cable. | A read with missing bytes is repeated. After three losses it goes on in pieces of 4 MiB, then of 1 MiB. If even eight tries for one small piece are not enough, the app says that the computer was too busy and that other programs should be closed. | Loss seen on the real camera under load, smaller pieces by test |
+| On a very busy PC, reads still lost some bytes in spite of the high priority: 18 of 40 reads of 16 MiB while a heavy test program ran. The loss was always noticed, but after three losses in a row the job gave up and blamed the cable. | A read with missing bytes is repeated. After three losses it goes on in pieces of 4 MiB, then of 1 MiB. If even eight tries for one small piece are not enough, the app says that the computer was too busy and that other programs should be closed. | Real camera under very heavy load: the old version gave up once, the new one passed 4 of 4 comparisons with every byte identical. Test |
 | When the cable moved to another USB socket during a backup or a comparison, the app gave up after about 14 seconds and told the user to take the battery out, although the camera was fine. Also macOS. | A read waits up to 25 seconds for the cable, like a write. | Fault seen with a real cable, fix by test |
 | Texts of `sapp.exe` were read with the system code page. The helper could crash on Chinese Windows when it was started by hand. | They are always read as UTF-8. | Test |
 
@@ -117,6 +117,7 @@ Every byte and every checksum is still checked. The second read of a backup must
 | New tests: every list in four languages, small screens, text without single Windows font files, the ways to plug the cable in again. |
 | The test of the transfer page checks the progress bar and the log that are really drawn, not only the values behind them. |
 | The tests can run while the app itself uses the camera. |
+| The USB tests run several at a time. The full build script now takes 8 minutes instead of 27, with the same tests. |
 | The long recovery test may take up to 15 minutes. The old limit of 3 minutes was too short for a slow PC. |
 | The package script called every clean end of the app a failure, because Windows PowerShell 5.1 had lost the exit code. |
 
@@ -136,7 +137,7 @@ Every byte and every checksum is still checked. The second read of a backup must
 
 ## 9. Not tested
 
-- A full installation, a recovery and the way back to Nikon's original on a real camera.
+- A write through the app's window, a write with a pulled cable, and the recovery of settings on a real camera.
 - A memory card that was formatted in the camera, a locked BitLocker drive, a sleeping hard drive, and an empty card reader.
 - OneDrive, network folders and Controlled Folder Access.
 - Remote Desktop, two screens with different scaling, and a PC with 4 GB of memory.

@@ -762,10 +762,7 @@ impl RepackerApp {
         Self {
             tab: ActiveTab::ModStudio,
             last_install_tab: ActiveTab::SappFlash,
-            lib_info: std::rc::Rc::new(EmbeddedLibraryInfo {
-                tag: format!("{}{}", lib_info.tag, crate::TEST_LABEL),
-                ..lib_info
-            }),
+            lib_info: std::rc::Rc::new(lib_info),
             lib_load_error,
 
             probe_tx,
@@ -3418,7 +3415,7 @@ impl eframe::App for RepackerApp {
                                     .color(theme::engrave()),
                             );
                             if !compact {
-                                widgets::status_pill(ui, &self.lib_info.tag, StatusTone::Locked);
+                                widgets::status_pill(ui, &crate::app_version(), StatusTone::Locked);
                             }
                         });
                         ui.label(
@@ -3611,7 +3608,7 @@ impl eframe::App for RepackerApp {
                     }
                     widgets::baseplate_footer(
                         ui,
-                        &self.lib_info.tag,
+                        &crate::app_version(),
                         t(crate::platform::SHORTCUTS),
                     );
                 });

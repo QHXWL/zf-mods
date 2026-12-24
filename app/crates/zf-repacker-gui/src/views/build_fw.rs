@@ -67,7 +67,8 @@ fn render_selected_banks_build(
     }
 
     let big_digits = format!("{active_features}");
-    let tags = [app.lib_info.tag.as_str(), t("SD card"), t("Updatable")];
+    let version = crate::app_version();
+    let tags = [version.as_str(), t("SD card"), t("Updatable")];
     let meter_cap = if resolved.is_none() {
         t("Invalid bank selection")
     } else if ready_segs == 12 {

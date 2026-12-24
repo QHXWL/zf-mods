@@ -28,9 +28,6 @@ Take your time. The mods never change the camera's bootloader, so you can normal
 > [!TIP]
 > **If this app fails, use the [ZFlashKit app](#recover-with-zflashkit).** Leave the camera in SAPP mode until then, and do not start it normally after an unfinished write. ZFlashKit writes your saved `eg-live-before.bin` back.
 
-> [!NOTE]
-> **This guide describes the next version of the app.** There is no app download at the moment. The app of v0.5.5 looks different.
-
 ## What is happening?
 
 > 📘 **AnyZcam guides:** [ZFlashKit](https://github.com/AnyZcam/ZFlashKit#readme) · [Errors and recovery](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUIDE-PRODUCTION.md#9-mutation-protocol-error-handling-and-recovery) · [Power cut during a write](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUI-INTEGRATION.md#9-crash-recovery-awareness-power-cut-mid-write)
@@ -155,11 +152,11 @@ No. An install and the normal recovery only write the firmware area. The app als
 No. A backup of a half-written camera is no use for recovery. Keep the one from before the write, and copy it to a second place.
 
 **Can I use a backup from v0.5.5?**<br>
-Yes. The next version lists the backup folders of v0.5.5 and restores from them. Tested with v0.5.5's own backup code and a simulated camera that was half written: the firmware came back byte for byte.
+Yes. v0.5.6 lists the backup folders of v0.5.5 and restores from them. Tested with v0.5.5's own backup code and a simulated camera that was half written: the firmware came back byte for byte.
 
 ### Recovery in v0.5.5
 
-The released app looks different. SAPP starts in the same way.
+The app v0.5.5 looks different. SAPP starts in the same way.
 
 1. Open **3 Install** and choose **SAPP USB**. Click **Recovery** at the top.
 2. Under **Recovery source**, click **Choose backup EG…** and pick **Before write · Stock**, or **Choose EG / NOR File…**.

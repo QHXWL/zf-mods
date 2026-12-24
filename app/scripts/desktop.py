@@ -44,8 +44,9 @@ def version():
 
 def check_inputs():
     meta = json.loads((ROOT / "embedded/library-meta.json").read_bytes())
-    if meta["tag"] != "v" + version() or sha(ROOT / "embedded/zf-mods-library.zfm") != meta["container_sha256"]:
-        raise ValueError("Frozen library or app version mismatch")
+    helper = (ROOT / "embedded/sapp/constants.py").read_text(encoding="utf-8")
+    if f'SUITE_VERSION = "v{version()}"' not in helper or sha(ROOT / "embedded/zf-mods-library.zfm") != meta["container_sha256"]:
+        raise ValueError("Version of the USB helper or mod library file mismatch")
     for name in RESOURCES:
         if sha(ROOT / "embedded/sapp" / name) != meta["sapp_files_sha256"][name]:
             raise ValueError(f"Resource differs from synchronized library: {name}")

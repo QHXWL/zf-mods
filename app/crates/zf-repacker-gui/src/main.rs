@@ -19,6 +19,11 @@ use eframe::egui;
 /// Marks an unpublished build: set ZF_TEST_BUILD while compiling.
 pub const TEST_LABEL: &str = if option_env!("ZF_TEST_BUILD").is_some() { " · TEST" } else { "" };
 
+/// The version on screen. The mods inside have not changed since v0.5.5.
+pub fn app_version() -> String {
+    format!("{}{TEST_LABEL}", zf_repacker_core::modlib::RELEASE)
+}
+
 fn check_bundle() -> Result<(), String> {
     let tools = sapp_runner::locate_sapp_bundle()?;
     let mut check = platform::python_command(&tools.python_bin);
@@ -156,7 +161,7 @@ fn run() -> eframe::Result {
     #[allow(unused_mut)]
     let mut options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title(format!("Zf Firmware Studio — Nikon Zf C 3.01{TEST_LABEL}"))
+            .with_title(format!("Zf Firmware Studio {} — Nikon Zf C 3.01", app_version()))
             .with_inner_size(initial_size)
             .with_min_inner_size(min_size)
             .with_drag_and_drop(true)
