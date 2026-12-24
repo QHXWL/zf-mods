@@ -1,0 +1,31 @@
+[package]
+name = "zf-repacker-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "zf-repacker-gui"
+path = "src/main.rs"
+
+[dependencies]
+egui = "0.31"
+memmap2 = "0.9"
+png = "0.18"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zf-repacker-core = { path = "../zf-repacker-core" }
+tempfile = "3"
+
+[target.'cfg(not(windows))'.dependencies]
+eframe = "0.31"
+
+# Remote Windows desktops can expose only OpenGL 1.1. Use the native D3D12
+# backend, including the system software adapter on machines without a GPU.
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.31", default-features = false, features = ["accesskit", "default_fonts", "wgpu"] }
+wgpu = { version = "24", default-features = false, features = ["dx12"] }
+
+[build-dependencies]
+winresource = { version = "0.1", default-features = false }

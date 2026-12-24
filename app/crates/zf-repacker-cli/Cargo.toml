@@ -1,0 +1,14 @@
+[package]
+name = "zf-repacker-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "zf-repacker"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde_json = "1"
+zf-repacker-core = { path = "../zf-repacker-core" }

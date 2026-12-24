@@ -1,0 +1,57 @@
+<p align="right"><b>English</b> | <a href="shutter-sound.zh-CN.md">简体中文</a></p>
+
+# Custom shutter sound
+
+[Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
+
+<p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
+
+> [!CAUTION]
+> **Important: [Read before you start](../../README.md#read-before-you-start)**
+
+> **Status** &nbsp;🟢 The shutter click fixes (no endless click after a Pixel Shift set at 1/50 s and faster, even C15 and C30 bursts, working sleep and power-off after a set) are tested on the owner's Zf. The custom `SHUTTER.WAV` is built and checked in simulation (🟡); sound from the real speaker is not verified.
+
+## What it does
+
+You can replace Nikon's electronic shutter sound with your own `.WAV` file on the memory card. During [Pixel Shift shooting](pixelshift.md), the camera keeps using Nikon's own sound path.
+
+## How you use it
+
+Prepare a WAV file named **`SHUTTER.WAV`** in the root folder of your memory card (drive A) with these exact specifications:
+
+- A standard 44-byte WAV header, with no extra information or trailing chunks.
+- **48 kHz** sample rate, **16-bit PCM**, **stereo (2 channels)**.
+- Audio data that is not empty, is a multiple of 4 bytes, and is at most **65,492 bytes** — about **0.34 seconds**. The whole file is at most 65,536 bytes.
+
+Then enable it under **Setup menu → Camera sounds → Shutter sound source → From card**. Choose **Default** to use Nikon's built-in sound instead.
+
+The first file that loads correctly is kept for that power cycle. If loading fails because the file is missing or not valid, putting the card back in or choosing **From card** again tries again.
+
+## Design notes
+
+Only Nikon's standard shutter sound is replaced, and only outside Pixel Shift. Other camera sounds stay as Nikon made them. Every stage of Pixel Shift shooting is checked, from getting the sound to how long it plays and finishing playback, so Pixel Shift always uses Nikon's native sound path without being disturbed.
+
+Your choice is saved with your other settings when you turn the camera off normally. It defaults to **Default**. **Reset all settings** puts it back to **Default**, and saving menu settings (NCSET) does not include it.
+
+## Click fixes in v0.4.0
+
+- After a Pixel Shift set at shutter speeds of 1/50 s and faster, the click no longer runs on, and sleep and power-off work (see [Pixel Shift](pixelshift.md)).
+- In C15, C30 and other long bursts, the sound is even instead of alternating loud and quiet.
+
+The cause is an empty list of shutter sound lengths in the camera's saved data. This build refills the list in memory at start-up. The fixes are tested on the owner's Zf with the identical code in Nikon's stock firmware.
+
+## Tested so far
+
+- On the owner's Zf: no endless click after a Pixel Shift set, even C15 and C30 bursts, and normal sleep and power-off afterwards.
+- Static checks confirmed the file name, folder and header requirements.
+- Host tests covered 96 Pixel Shift sound timings matched to Nikon's own, turning the feature off, a playback request that fails, time-lapse shooting, and normal custom sound playback.
+
+## Still unknown
+
+- Whether the sound can be heard from the real speaker on a Zf, and its clipping, volume and timing.
+- The sound after Pixel Shift finishes normally, and after it is cancelled.
+- Whether loading again after a card swap works on real hardware.
+
+---
+
+<p align="center"><a href="../features-and-menus.md">All features</a> &nbsp;·&nbsp; <a href="../known-limits.md">Known limits</a></p>

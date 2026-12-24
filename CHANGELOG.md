@@ -1,0 +1,514 @@
+# Changelog
+
+<p align="center"><img src="docs/images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
+
+> [!CAUTION]
+> **Important: [Read before you start](README.md#read-before-you-start)**
+
+## Next version (not released yet)
+
+**Repository**
+- **Old versions and downloads were removed** because they contained small pieces of Nikon's data. The history starts again with this cleaned version. The firmware it builds is exactly that of v0.5.5.
+
+**Guides**
+- **Clearer warnings:** one red picture on every page, and the details on the front page and in the install and recovery guides: AI-generated code, no support, rules for issues, no Nikon code or keys.
+
+**App**
+- **Recovery now asks whether the chosen backup really works**, before the last warning. A checksum only shows that a file is complete.
+- **Safer USB, after a comparison with ZFlashKit's source code:**
+  - The app takes only a camera in SAPP for the camera, never another USB serial device.
+  - The bootloader is also checked after a write that stopped. If it ever changed, the app says: do not switch off.
+  - If the cable comes loose during an install or a recovery, plug it back in within 25 seconds, in any USB socket. The app checks that it is the same camera and continues. After that time it stops: restart SAPP and run the job again; written blocks are skipped. A different or unidentified camera gets no more writes. It tries this a few times. A backup or a comparison continues in the same USB socket.
+  - If the drive with the backup folder disappears during a write, the app finishes the write and the final check without it.
+  - A recovery that restores settings checks right before the first write that it is still the camera it has read.
+- **The app now explains the lamp codes of SAPP** and when it is safe to unplug and restart: after a confirmed fault, never while the lamp shows 5 blinks.
+- **Backups made by v0.5.5 work in the new app**, for recovery and as a starting file. Tested with a simulated camera that v0.5.5 had written only halfway.
+- **Wi-Fi region:** choose which of Nikon's nine Wi-Fi channel lists the camera uses. Off by default. Only the main firmware changes. Not yet tested on a camera.
+- **A backup of an already modded camera is now enough to install**, for every published version since v0.2.0. The app rebuilds Nikon's original C 3.01 from it, including the original AF models, and continues only if its SHA-256 is exactly Nikon's.
+- **Backups with mods from other authors work too**, as long as they changed only a small part of Nikon's own code and data.
+- **An AF model from someone else no longer stops anything.** The app warns, and you choose: overwrite it with the AF models of the app, or do not touch it. This needs no internet. If Nikon's AF model cannot be restored, the app says so and offers the ways that still work.
+- **The SD card way asks you to make a backup first, in step 4**, at least of SNOR (settings and factory calibration). It does not force one. The SD card way is now only in step 3, no longer in the Tools menu.
+- **Format card… on a Mac now always makes FAT32 with an MBR partition table**, whatever the size of the card. Before, cards over 32 GB got exFAT. The app then reads the card back and reports an error if the format is wrong.
+- **Format card… now also works for cards in USB readers and for cards the Mac cannot read.** The system disk is always refused. On a Mac, hard drives and SSDs are refused too. On Windows, the format window opens for memory cards and all USB drives, also external hard drives, never for built-in drives. A card in a built-in reader that Windows reports as a built-in drive needs Windows Disk Management. Right before formatting, the app checks again that it is the same card. A drive that does not answer no longer blocks the app on a Mac.
+- **New: Tools → Format a card back to GPT…** gives a card GPT and exFAT again, with the same two warnings.
+- **If formatting fails, the app now says how to finish:** with Disk Utility on a Mac or Disk Management on Windows, and with which settings.
+- **Writing over USB is faster and survives short USB dropouts.** Before, every block opened three new connections. Now 64 blocks share one. If USB breaks off, the app reads the last blocks again and continues where it stopped. Backups and checks repeat by themselves.
+- **The screen now says that only the changed blocks are written.** The comparison before it still reads the whole camera.
+- **Over USB, no firmware file is copied to the memory card any more.** The app always writes only the blocks that differ, directly over USB, and checks every block. The option **Full EG (All 1,208 units)** and `--flash-mode` of the command line are gone: the result was the same, only much slower.
+- **The app needs much less memory.** It holds one copy of the firmware or the flash at a time and frees it right after use. Measured on a Mac: 1.2 GB before and 0.3 GB now for an SD card build, 840 MB before and 330 MB now for a write over USB.
+- **Windows: more reliable on any PC.** The command line finds the camera by its USB identity, an empty card reader no longer opens a "no disk" message, and if the window cannot open, the app says why. A weak PC with one processor core and no graphics card is enough. According to the program files it needs Windows 10 version 1607 or newer; this oldest version was not tested.
+- **The Mac app gives memory back right after use.** After several large jobs the window kept up to 670 MB, now about 10 MB plus what the window itself needs. The backup and the new firmware are in memory before the first block is written.
+- **The window can be as small as 640 × 450** on Windows and Mac. Everything scales down to fit, and nothing is cut off.
+- If the camera is unplugged on Windows, the message now shows the real reason.
+- **On a very busy computer, reads go on in smaller pieces** instead of giving up.
+- A write no longer stops halfway if the backup folder disappears and the app is in a write-protected Windows folder. A removed drive and a damaged receipt now give a plain message.
+- The USB tool also runs from a fresh copy of the source code. Before, it did not find its SAPP file there.
+- A backup that the app itself read from a camera is no longer called damaged when only the 2 checksum bytes at the end are old. Some other tools leave them like that.
+- The app refuses to copy a SAPP other than its own to the card, and **Check connection** reports a SAPP that cannot write single blocks.
+- **New: Check again.** If all blocks were written but the last comparison broke off, the app reads the camera once more instead of asking for a recovery.
+- A write that is refused before the first block now says **Nothing was written to the camera**. It no longer looks like a write that stopped halfway.
+- Only one job can use the camera at a time, also with two copies of the app or the command line.
+- **Recovery writes a modded file back only if the app itself read it from a camera.** From any other modded file it restores only Nikon's original.
+- Error messages for a stopped SAPP, a flash error, a changed backup or camera and a damaged block are now plain sentences in all four languages.
+- **The app and the guides now say how to format the card: on the computer as exFAT with Master Boot Record, or with Format card… in the app, but not in the camera.** After formatting in the camera, the app may not see the card correctly, and no files can be copied to it.
+- **Open Backup Folder** is now also in the **Tools** menu, on the Build / Flash page, in Recovery and on the last page.
+- In Recovery, the list of saved firmware begins with Nikon's original.
+- The SHA-256 field keeps the cursor while you type. Before, only the first character arrived.
+- A key file shows **KEY FOUND, NOT CHECKED** until it was really checked.
+- While a dialog is open, nothing behind it can be pressed, also not by screen readers or automation.
+- An empty folder that macOS left behind after a drive was pulled out is no longer listed as a drive.
+- An unmodified starting file must have Nikon's exact SHA-256. A modded one is compared with the published releases, or its checksum must be correct. Damaged files are refused.
+- **If a file cannot be used, the app says what to do:** reinstall Nikon's C 3.01, or choose a file with the original EG, which is checked by its SHA-256.
+- **New check before every build:** every changed place, the code around it, and that each hook leads to real code.
+- **Recovery can go back to Nikon's original without a stock backup.** Pick a backup with mods and choose **Nikon's original, rebuilt from it**.
+- **The mod files no longer contain copied pieces of Nikon's menu, video and photo tables.** They only say where to copy them from in your own firmware. The finished firmware is exactly the same as before.
+- The app contains neither Nikon's firmware nor Nikon's AF models. It holds a repair code, a kind of checksum that cannot be turned into firmware on its own, and one published AF model per subject, locked with a key that only a real C 3.01 firmware gives.
+
+**Building the SD card file**
+- **`merge.py` now needs your own keys** (`--key-json`, or `--stream` with `--k8`). The app's SD card build already did. This project does not provide keys. The USB way still needs none.
+- `merge.py` and the app's SD card build accept only Nikon's original C 3.01 file, checked by SHA-256. Backups and modded files work only over USB.
+
+**Tested**
+- On the owner's Zf: complete backups and comparisons, and eleven selections of the v0.5.5 mods and Nikon's original written over each other. Only the blocks that differ were written, and the whole camera was then read back and was identical to the built file.
+- Not tested yet: starting the camera with each of these selections, the SNOR recovery on a real camera, and a full installation from Windows. One write of 3 blocks from Windows worked on the owner's Zf, and the camera started normally afterwards.
+
+### The new app and guides
+
+A new, guided app and new guides. **The firmware is the same as in v0.5.5:** if your camera already runs v0.5.5, you do not need to install it again.
+
+**App**
+- The top bar and the buttons follow the order of the work: Select Mods, AF Models, Prepare, Back up, Build / Flash. **The last step appears only after the backup was compared with the camera.**
+- One folder for everything: you choose it at every start. Backups, builds, settings and temporary files stay in it. The app saves nothing anywhere else on the computer. Settings of earlier versions are not read.
+- All drives are detected, except the system disk, floppy disks, CD/DVD, network drives and disk images. Drives that are not SD cards are in a submenu. Nothing is preselected, and every choice needs a second confirmation.
+- The app asks whether the camera is fully working before it makes a backup. A backup works with any valid firmware version. It only reads, so these steps show no warnings. Installing the mods still needs C 3.01.
+- Verify backup: a second full read of the camera, compared with the saved file byte by byte. Writing is locked until both are identical.
+- The backup holds the bootloader (BL), the firmware (EG), settings and calibration (SNOR) and a complete copy. `SHA256.json` beside the files says what each one is, and the app uses it to check them. The bootloader can never be written.
+- **Tools → Recovery** writes a chosen firmware (EG) back. **Tools → Advanced recovery** also restores SNOR of the same camera, behind its own caution. Both need no new backup and never install mods. A brown bar marks recovery mode on every page and holds the button **← Back to normal mode**.
+- Prompt and button for formatting the card, a check of the card's format, and two confirmations before every erase, copy and write.
+- The live log and the progress bar are always visible while the app reads or writes. Every written block has its own line. The bars move in small, real steps: several times per second while reading, and three steps per block (check, write, verify) while writing.
+- During a transfer all other buttons are locked. Closing the app asks twice, also with Command+Q or Alt+F4. After a force quit during a write, the next start explains what to do.
+- Optional SHA-256 check for any file. A wrong file is refused at once, with a hint which one to choose.
+- Agreement to the disclaimer at every start.
+- Same fonts and layout on Mac and Windows.
+- Recovery says on its first page that it needs an earlier backup or an EG dump.
+- The licences of all fonts, tools and subject-detection data in the app are included. They are open source or free for non-commercial use. [NOTICE](NOTICE.md) also names the few items that come from Nikon.
+
+**Fixes**
+- A write continues if the app is closed. Before, the camera could be left with a mix of old and new firmware.
+- The Mac no longer goes to sleep during a transfer.
+- A damaged SAPP history no longer blocks backup and recovery.
+- A failed backup folder is renamed to `INCOMPLETE-do-not-use-…`. A damaged stock backup no longer hides an older good one.
+
+**Guides**
+- **New: [SAPP lamp codes and errors](docs/sapp-error-codes.md)**, with when it is safe to unplug, and [recovery with the ZFlashKit app](docs/recovery.md#recover-with-zflashkit) for the case that this app fails. The guides of the parent project are linked at the top of each section.
+- Every guide says that support is not available.
+- New section on [updating from an earlier version](docs/install-and-flash.md#update-from-an-earlier-version). A camera that already runs zf-mods can be used directly.
+- New install and recovery guides with pictures, new README and feature list, and new pages for Shutter Shield and the QWERTY keyboard.
+- New pages for the app on [Mac](docs/macos-app.md) and [Windows](docs/windows-app.md).
+- New [card speed](docs/known-limits.md#card-speed) table for the added video formats.
+- All menu pictures were taken again with the current firmware.
+
+## v0.5.5 · December 21, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+Upgrades **Shutter Shield (`42-shutter-shield`)** to camera-verified **Rev-6.1** (eliminating Viltrox ETZ / FTZ open-close oscillation & stuck-shutter glitches, fixing bare-mount cold-boot auto-open, and enforcing decoupled state-aware single-shot motion invariants), reorganizes the repository into clean `scripts/` / `docs/` / `app/` / `modules/` trees with regrouped 9-bank maintainer build scripts and structured bilingual docs, ships native **Windows x64 portable** & **macOS arm64** desktop apps (`ZfFirmwareRepacker`) alongside the portable build-scripts archive, adds zero-secret key validation + GUI key input boxes, hardens backup integrity & fail-closed recovery, and verifies cross-OS / relocated-folder build execution. Same two update targets, `03.01.00` and `03.01.02` (**33 features, 3,228 records, 6,362,216 changed bytes**, `library.json` `7f49ecb8…ff2`; `03.01.00` pkg `d4fc09e6…c37` / EG `c80bed94…ceb2`, `03.01.02` pkg `d8eafa5c…fee` / EG `26c2351b…10f`).
+
+- 🟢 **Shutter Shield Rev-6.1 (`42-shutter-shield`, 17 hooks, `8,192` B, camera-verified on Nikon Zf):**
+  - **Decoupled Power-ON & Lens-Change State Machine:** Power-ON unconditionally auto-reopens the Rear curtain (including bare-mount / unchipped manual lenses) while keeping the Switch-OFF battery/card boot guard intact; Toggle #2 (`Close shutter on lens change`) only triggers on hot lens detach/attach while powered ON.
+  - **Viltrox ETZ / FTZ Bounce & Stuck-Shutter Fixes:** adds monotonic Nikon RTOS clock (`0x40D3288C`) debounce (`250 ms` Z-mount / `400 ms` FTZ detach, `350 ms` post-open settle, `1 s` inter-cycle cooldown, `10 s / 3-cycle` oscillation breaker), atomic worker request swap & compare-clear (so detach never erases `STARTUP_COLD`/`WARM_CANCEL`), fixes `H6` ABI register preservation and CAPCOM `TX` vs `PG8`/`Arm2` suppression symmetry, enforces strict 1-shot-per-state (`OPEN` → never open; `CLOSED` → never close) with physical PI verification under lock, and passes **32/32** Unicorn suites (`f42_verify`), `check_flow`, `check_hook_frames`, `6/6` release gates (`34/34` causal regressions), `120/120` feature validators, and live Nikon Zf hardware testing (🟢).
+- **Clean Repository Reorganization, Structured Bilingual Docs & Regrouped Mod Build Scripts:** Separated the repository cleanly into `scripts/` (`merge.py`, `build-windows.ps1`, `build-windows.bat`, `library/`, `sapp/`), `docs/` (monolithic `README.md` / `README.zh-CN.md` split into structured bilingual guides linked from concise landing pages), `app/` (desktop app docs), and `modules/` (only the 2 compatible optional `.wlm` modules `zf-overheat` and `zf-topscreen`); removed `archive/` (221 legacy files), 9 built-in-duplicate modules, legacy wrappers, and scratch clutter; regrouped all 33 maintainer firmware features into 9 structured, heavily commented bank scripts (`firmware/mods/*.py`, gitignored in public `zf-mods`) with exact EG & `trace.json` verification across all 64 glue masks and adapted `zf-fw-repacker` natively with zero GUI regressions.
+- **Native Windows x64 & macOS arm64 Desktop Apps (`ZfFirmwareRepacker-v0.5.5-Windows-x64.zip`, `ZfFirmwareRepacker-v0.5.5-macOS-arm64.zip`):** Windows switched to `eframe` `wgpu` (Direct3D 12) renderer with Windows symbol font support, self-contained CPython 3.13.18 + pySerial + `sapp.exe`, macOS signed Python native stdlib extensions, unified SD bus/volume-identity checks, LF-normalized checksums across OSes, and full native GitHub Actions window-rendering (24 frames × 2 OSes) + 25/25 cross-platform parity verification.
+- **Windows USB/Serial & Script Completeness (`ZFlashCli` / `ZFlashKit` audit):** `scripts/sapp/rev43_usb.py` normalizes `\\.\COMn` (`COM10+`) with explicit flow control disabled; `scripts/sapp/zf_sapp_usb.py` uses `CREATE_NO_WINDOW` for child `sapp.exe` calls and `SetThreadExecutionState` keep-awake during active USB NOR transfers; `platform.rs` grows `QueryDosDeviceW` buffers dynamically and sorts `COM*` numerically; adds full native Windows scripts (`scripts/build-windows.ps1`, `scripts/build-windows.bat`, and `zf-fw-repacker/scripts/build-windows-full.ps1`).
+- **Zero-Secret Key Validation & GUI Key Input Boxes:** Adds zero-secret cryptographic key validation (`zf-repacker validate-key` and `scripts/library/package.py`, outputting `KEY FAIL` if any single key fails) and adds editable `Key JSON`, `Stream + K8`, and masked in-memory-only `Manual Hex` (`AES-256 KEY`, `CTR IV`, `K8 SUFFIX`) input boxes + inline `Validate Key` button in the GUI. Zero keys exist anywhere in the repo, history, or preferences (`.gitignore` fortified).
+- **Backup Integrity & Fail-Closed Recovery Hardening:** Independently reports capture integrity, HW anchors, payload SHA-256, and standalone CRC trailer status (`valid` / `erased_ffff` / `stale` / `mismatch`); adds 6-unit SAP1 `nor-hash` HW anchors and per-chunk CRC-32/SHA-256 receipts; fixes GUI Round 1 anchor messaging when no HW anchors ran; refuses blind CRC recomputation over unverified payloads; admits verified/reference-matched (`scripts/sapp/eg-references.json`) backups safely onto temporary copies without modifying raw backups.
+- **Location-Independent Build Scripts:** Tested on macOS and Ubuntu Linux VM with all folders and CWDs separated; fixes `._*` AppleDouble handling, Apple `/usr/bin/python3` OpenSSL loading, `--check-hashes` with external stock paths, and public/relocated `sync-and-build-release.py` operation.
+
+## v0.5.4 · December 21, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+Built cleanly on `v0.5.3`, `v0.5.4` upgrades **Shutter Shield (`42-shutter-shield`)** to **Rev-6.0 (17 hooks)** after an 8-agent cross-validated deep RE audit (4 Gemini Pro + 4 DeepSeek) — eliminating the cold-boot no-open / ignored-S2 / auto-off black-screen bug, removing the `H8a` shutdown-inhibitor hold, restoring native `0x40F26C8C` timing-generator completion on suppressed PG8/Arm2 paths, enforcing positive power-off eligibility (blocking Standby Timer `App=3/SysC=2`), fixing physical body S2 (`0x40`) + deferred (`0x10`) isolated recovery, and hardening all 5 lens-event/FTZ edge cases — upgrades **Photo LV 60 Hz & Z8 Lens Body ID (`41-focus-spoof`)** to ARM64 atomic `ldar`/`stlr` session-latch ordering, fixes the **SAPP SAP1 `probe` hex-opcode crash and `--upload` invocation** alongside bundled **`AnyZcam/ZFlashCore v0.2.1` `SAPPLED.BIN`**, redesigns **`ZfFirmwareRepacker-v0.5.4-macOS.zip`** into a **Full Studio Shell** with a unified 7-stage release pipeline, and adds top-of-README **Recovery to Stock `C 3.01`** instructions and public upstream credits. Same two update targets, `03.01.00` and `03.01.02` (**33 features, 3,228 records, 6,361,887 changed bytes**). Status marks: 🟢 confirmed on a camera, 🟡 built and checked in simulation/QEMU with full camera testing pending, ⚠️ known limit.
+
+### Shutter Shield (`42-shutter-shield`, Rev-6.0)
+
+- 🟡 **17-hook Cross-Validated Shutter Shield (`42-shutter-shield`, independent `shutter-shield` bank, `22` records, `7,433` changed B / `7,820` B code, `372` B free):**
+  - **Boot & Cold-Open Architecture (`H8a` removed, `H6` relocated to `0x40F0BFA0`):** removes `H8a` (`0x40F0D23C` restored to stock `bl 0x40CACD80`) and its deferred shutdown-inhibitor watchdog completely; simplifies `H8b` (`0x40F0C010`) to a pure `boot_400_done` observer; relocates `H6` from `0x40F0CFC0` (restored stock) to `0x40F0BFA0` (post-`4902`/`4901` priority checks, guarding `w24 != 0 && w22 == 0 && [0x0A03CC4670] == 6`, clearing `DSID 0x242B = 0` on `OPEN_OK`); validates `cre_notify_thr` (`tskid >= 1 && flgid >= 1`) with repeated-init protection; guards bypassed PI reads (`[0x0A03CC544C] == 2`).
+  - **Positive Power-Off & Non-Blocking Cancel (`H_P3`, `H2`, `H4a`, `H10`):** replaces negative shutdown-reason exclusion with a positive allowlist (`APP_REASON ∈ {0, 1}`, deferred `S+0x38 ∈ {0, 1}`, effective SysC `== 1` — explicitly rejecting Standby Timer `App=3/SysC=2`), requires confirmed Power-ON wake (`wakeup_seen && wakeup_is_pwron`) in `H_P3`, converts `H2` cancel (`0x40D6B250`) into a non-blocking observer queuing `WARM_CANCEL` to `SHSHLD` (preventing App-thread stalls before `0x40D5A5B0` and preserving stock double-reread), and makes `H4a` (checking `FN_CLEAN_ENABLED` first) and `H10` strictly read-only drains (`sh_wait_motion_idle_ro`).
+  - **CAPCOM / Timing-Generator Integrity & Mechanical Safety (`PG8`, `Arm2`, `H5`, `sh_close_auto`):** calls Nikon's native `0x40F26C8C` on suppressed PG8 (`0x0A02ADAB28`) and Arm2 (`0x0A02ADAB30`) paths so `TG_EXEC (0x0A02931F50)` is restored to `0x13` and `0x0A03CC4DD0` completion bits never stall; removes premature `H5` `440C` clearing; rejects unverified `0x800000` wait timeouts before `FN_COIL_CTRL(0)`; adopts Nikon's native `0x40F13430` reopen wrapper and `0x4051C5B0` Setup toggle helper; fixes `sh_clear_closed_ui` to verify vtable slot `+8` (`0x40F9C5F8`) and skip clearing `0x2420` while fatal `0x1031` is active.
+  - **Physical Body S2 (`0x40`) + Deferred (`0x10`) Recovery (`H11`), Generation-Bound `H7`, & 5 Lens/FTZ Fixes:** isolates `H11` (`0x40D5BD2C`) manual S2 presses (`0x40` physical body S2, `0x10` deferred, and all nonzero `0x0408001B` sources) into dedicated `pending_s2_req` (never clobbered by lens/power work), verifies worker `flgid >= 1` before consuming, and preserves Nikon's `0x0A0336F519` press/release pairing; binds `H7` (`0x40F135AC`) to `cmd0_tx_gen != open_tx_gen_snap` + valid PI settle; qualifies all SysC lens events (`03`/`04`/`05`/`06`) against live `LDET` & `LENS_PROTO`, clears stale FTZ latch on `H9(1/3)`, and enforces `lens_gen` + `sh_is_lens_ready` under lock.
+  - **Verification:** passes **25/25** Unicorn ARM64 suites (`f42_verify`), `check_flow.py`, `check_hook_frames.py`, `6/6` gate checks (`34/34` causal regressions), `126/126` release checks on both `03.01.00` and `03.01.02`, and live 4-core `zf-qemu` Run 1 (native `0x4051C5B0` UI toggles + Phase 3 PoNR close with `TG_EXEC=0x13`) & Run 2 (Switch-OFF `C5=1` boot: 22 stock `ZF_ACCESS_LED` pulses, 0 shutter movements). Real-camera field verification of Rev-6.0 pending (🟡).
+
+### Focus & Lens Compatibility (`41-focus-spoof`)
+
+- 🟡 **ARM64 acquire/release atomic session latch (`41-focus-spoof`, `21` records, `1,283` B):** upgrades all `SESSION_Z8ID_RAM` (`0x0A04D83840`) accesses across all 4 `MlLens` lifecycle hooks and 7 SPI1 TX/RX sites to `ldar`/`stlr` for cross-core visibility; passes `f41_verify`, `check_flow.py`, `check_hook_frames.py`, and `126/126` release checks.
+
+### Battery Percentage HUD (`22-battery`)
+
+- 🟡 **Dynamic Photo LCD/HDMI font-fit & Video HDMI layout (`22-battery`, `19` records, `9,640` B code, `600` B free):** replaces static Photo LCD shrink thresholds with live `FN_MEASURE_TEXT` (`0x40329284`) descending font-fit (`28 px 0x4AD → 26 px 0x4B0 → 24 px 0x4B3 → 22 px 0x4B6 → 18 px 0x4BC`) against `budget = gap - 3` (guarantees zero overlap and zero left-jump), exempts 1-digit (`0–9%`) at full `28 px`, caches `applied_fit_budget` in `STATE+0x28` for zero-redraw steady-state ticks, enables `L_ABOVE` on Video HDMI (`w28 == 1`) matching Video LCD, fixes `from_cont` `bx0 == 657` in `SYNTH_620`, updates `is_our_font` for `0x4B0`/`0x4B3`, and leaves **EVF (`w28 == 2`) 100% untouched** (`14/14` Unicorn ARM64 scenarios in `f22_verify`, `126/126` release suite).
+
+### SAPP USB Tools, Full Studio Shell GUI & Unified Build Pipeline
+
+- **SAPP SAP1 USB fixes (`tools/sapp/zf_sapp_usb.py`, `tools/sapp/rev43_usb.py`, `SUITE_VERSION = "v0.5.4"`):** fixes `_bitmap_supports()` crash (`invalid literal for int() with base 10: '0x01'`) when `sapp hello` (`ZFlashCore v0.2.1`) returns hex opcode strings, adds `--flash-mode {diff,full}` (unit-diff `nor-push` + boot-hash check + 8-chunk `nor-pull` backup/verify when supported, automatic safe fallback to SAP1 `flash eg --upload --in <path>`), parses live `sapp` NDJSON byte/unit progress (`host_bytes`/`announced` and `done`/`total`), expands `~` on CLI paths, strips macOS `._*` sidecars in `stage-sappled`, and bundles clean upstream `AnyZcam/ZFlashCore v0.2.1` (`a4e9eb9`) `--dev-extract` (`PAYLOAD_DEV_EXTRACT=1`) `SAPPLED.BIN` (SHA-256 `f5e90f13…d2f5`, `324,028` B — enabling `0x33 nor-hash`, `0x34 nor-pull`, and `0x3a nor-push`).
+- **Full Studio Shell macOS App (`ZfFirmwareRepacker-v0.5.4-macOS.zip`):** redesigned top 3-step interactive stepper (`1. Select Mods → 2. AF Models → 3. Install`), persistent right-side Live Build Summary Inspector Rail with dynamic W2 code-cave capacity meter, `Tools ▾` dropdown & Light/Dark toggle, unified Step 3 `SAPP Flash` / `Build FW` segmented switcher & Action Dock, persisted `Diff only (Fast)` / `Full EG` flash mode toggle, **3-stage real-time `0% → 100%` progress bars** (`1/3 First Read & Build`, `2/3 Writing Camera NOR`, `3/3 Post-Write Verification`), enlarged vertical transfer log viewer (`320–460 px`), and complete README feature/menu & recovery guides.
+- **Mandatory Camera NOR + `SNOR_USER` Backup-First SAPP Flow (`tools/sapp/{constants,rev43_usb,zf_sapp_usb}.py`, `ZfFirmwareRepacker.app`):** removes the external Stock EG file picker from SAPP Flash and enforces backing up **both** the full 128 MiB NOR (`nor-full-128m.bin`, `nor-bootloader-0x00000000.bin`, `eg-live-before.bin`) and the camera's unique `SNOR_USER` calibration partition (`snor-user-0x05980000.bin`, `0x05980000..0x08000000`, `40,370,176` B) directly from the camera first; uses the camera's own backed-up Stock `C 3.01` EG automatically as build & stock-restore input, never deletes any user backup folders, and provides an always-available **`Open Backup Folder`** button.
+- **Cross-OS build & SAPP scripts (`merge.py`, `tools/sapp/rev43_usb.py`, `tools/sapp/zf_sapp_usb.py`, `sync-and-build-release.py`):** adds pure-Python `merge.py --check-hashes` (works identically on macOS, Linux, and Windows without `shasum`/`sha256sum`), guards POSIX-only `fcntl`/`termios`/`tty` imports in `rev43_usb.py` so `zf_sapp_usb.py` runs cleanly on Windows (`COM*` via `winreg`, `sapp.exe`) and Linux (`/dev/serial/by-id/*` + `/dev/ttyACM*`), removes all hardcoded workstation paths from `sync-zf-mods.py`, and replaces the macOS-only bash release driver with a pure-Python 3 cross-platform `sync-and-build-release.py` orchestrator.
+- **Unified 7-stage release pipeline & checksums (`RELEASE-HASHES.txt`):** single-source SAPP sync + SHA-256 parity check, 10-corner `check_flow` across 64 glue masks, `cargo clippy --workspace --all-targets -- -D warnings` (0 warnings), `40/40` Rust release tests (incl. 4-language × 9-resolution responsive layout & rendered meter animations), `91/91` `zf-repacker mods verify`, `33` features, `3,228` records, `6,361,887` changed bytes (`library.json` SHA-256 `85d40245…a666`). Package SHA-256: `03.01.00` `cbc1d175…9abe` (EG `df6a5f9d…6090`, flashed live via SAPP GUI `exit 0`), `03.01.02` `402376ab…b769` (EG `11555543…3789`).
+
+## v0.5.3 · December 21, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+Built strictly on official `v0.5.2` (`87cd01a`), `v0.5.3` hardens **Photo Live View 60 Hz & Z8 Lens Body ID (`41-focus-spoof`)** with a **13-hook `MlLens` mount-session lifecycle latch** and an **unconditional Movie-mode guard** (promoted into its own independent selectable bank `focus-spoof`), upgrades **Shutter Shield (`42-shutter-shield`)** to **Rev-5.1** (late Phase-3 Point-of-No-Return power-off close, 12-flag hardware motion interlock, fail-closed Switch-OFF battery/card boot passthrough preserving stock status LED behavior, fast electronic lens/cold-boot auto-reopen, and untouched stock S2 Shutter-Closed recovery — verified on real Nikon Zf hardware + live 4-core `zf-qemu` + 21 Unicorn suites), and ships synchronized **`ZfFirmwareRepacker-v0.5.3-macOS.zip`** (`base-essentials` + **8 cohesive zero-conflict selectable banks** / **256 combinations** / **16 AF model variants**, unified Keyless USB SAPP Flash + SD Card Build FW). All 31 other `v0.5.2` features remain bit-for-bit identical to official `v0.5.2` (`87cd01a`). Same two update targets, `03.01.00` and `03.01.02` (**33 features, 3,228 records, 6,361,776 changed bytes**). Status marks: 🟢 confirmed on a camera, 🟡 built and checked in simulation/QEMU with full camera testing pending, ⚠️ known limit.
+
+### Shutter Shield (`42-shutter-shield`, Rev-5.1)
+
+- 🟢 **Hardened 17-hook Rear-curtain Shutter Shield (`42-shutter-shield`, independent `shutter-shield` bank, `22` records, `7,661` B):**
+  - **Late Phase-3 Point-of-No-Return power-off close (`H_P3` @ `0x40D65F80`) & Phase-4 power-cut drain (`H10` @ `0x40D664A4`):** closes the Rear curtain only after Nikon's native Phases 0/1/2 finish (~1.1 s: LVStop, Touch off, Lens off, Clean-at-shutdown, SNOR/Card/LED flush), so rapid `OFF → ON` flips cancel cleanly with zero shutter clicks. Matches Nikon's stock shutdown-reason table `0x43D6DBA0` (`APP_REASON != 2`, primary/deferred SysC reason `!= 4`, `DSID 0x2401/0x2402 == 0`) to skip Dead Battery/Overtemp, and leaves SysC Phase 1/2 polls (`0x40D65ED8`, `0x40D65F4C`) 100% stock.
+  - **12-flag hardware motion serialization & post-`Mg2=0` settle (`C1`–`C5`):** sends `CAPCOM_SEND(cmd=2)` before `TG_PREP(0x0F)`, requires both `[4E44] == 1` and live `Mg2` coil `[0x0A02932039] == 1` for Fast Path, holds `closing_lock` across Rear-curtain fall/PI/settle, refcounts in-flight CAPCOM TX (`cmd 0, 2, 3, 4, 7, 8`), verifies physical PI + `[45AC] & 0x187F == 0` in `H7`, guards `H2(0x05020103)` against post-PoNR (`SYSC_PHASE_FLAGS` bit 3) and non-resuming aborts (`[x1] == 1`), and preserves stock S2 Shutter-Closed popup recovery (`0x0A0282D800 → 0x40D58114` untouched).
+  - **Fail-closed Switch-OFF boot guard & fast lens/cold-boot reopen (`C6`–`C8`):** captures Nikon's exact `0x40D65448` wakeup discriminator (`([x1+0] | 2) == 3`) at `H2(0x05020101)` so Switch-OFF battery/card/USB wakeups never actuate the shutter or stall startup barriers (preserving stock access/status LED behavior). Tracks authoritative `MlLens` protocol via `H9` (`0x41042EA4`) for instant electronic Z-mount & FTZ CPU F-lens detach close and attach/cold-boot reopen while ignoring empty FTZ and non-CPU manual lenses.
+  - **Verification:** audited across all hooks by 8 independent analyses (4 Gemini Pro + 4 DeepSeek), passed **21/21** Unicorn ARM64 suites (`f42_verify`), **126/126** release checks on both `03.01.00` and `03.01.02`, live 4-core `zf-qemu` Run 1 (UI toggles + Phase 3 PoNR close) & Run 2 (Switch-OFF `C5=1` boot: 22 stock `ZF_ACCESS_LED` pulses, 0 shutter movements), and flashed + confirmed on physical Nikon Zf hardware via SAPP Round-2 128 MiB NOR readback (🟢).
+
+### Focus & Lens Compatibility (`41-focus-spoof`)
+
+- 🟡 **Hardened 13-hook mount-session lifecycle & unconditional Movie-mode guard (`41-focus-spoof`, independent `focus-spoof` bank, `21` records, `1,272` B):**
+  - **Unconditional Movie-mode guard on Photo LV 60 Hz (`0x40EEE570`, `0x40EEF7D0`):** checks `ldr w8, [x19, #0x1c]; cbnz w8, stock_30hz` before reading the Store-B carrier (`0x06000E21`) so Movie mode — including the `0x0A03CC1390 = 1, 0x0A03CC138C = 0` transition window — always stays stock (`29.97 Hz` code `6`), while active Rear LCD and Stage-1 idle in Photo mode lock cleanly to `59.94 Hz` (code `4`) when enabled. Stage-2 Deep Eco (`7.493 Hz`), Starlight min-FPS floor, HSFC pre-capture override, and sensor readout clamps remain untouched.
+  - **13-hook `MlLens` mount-session lifecycle + 3-state BSS latch (`0x0A04D83840`):** adds 4 explicit lifecycle hooks (`0x4104E388` connect entry, `0x41038058` terminal failure, `0x4104F2DC` primary disconnect, `0x410626FC` emergency `V33-OFF`) alongside all 7 SPI1 Body-ID TX/RX sites (`0x41054BA0`, `0x41057BAC`, `0x4105B740`, `0x410507D8`, `0x41057C68`, `0x4105B5F4`, `0x41063530`) using a 3-state latch (`0 = invalid`, `2 = Zf 0x6F`, `3 = Z8 0x6C`) and a 24-byte literal pool (`0x409F8FE8..0x409F8FFF`). Primary attach/remount resamples the configured identity; secondary FTZ reconnects and standby/resume preserve the active session; primary disconnect, terminal failure, and emergency rail-off invalidate the latch; USB/PTP/EXIF (`0x4113DDD0`) and hotshoe Speedlight (`0x41091DB8`) remain strictly stock `"Z f"` (`0x6F`).
+  - **Independent selectable mod bank (`focus-spoof`):** split out of `focus-lens` into its own standalone bank (`glue_bit = 5`, 64 glue masks `00..63`, 256 zero-conflict combinations) in `ZfFirmwareRepacker.app`, leaving `focus-lens` focused cleanly on Non-CPU MF Assist (`38-noncpu-mf-assist`) and `a10` Focus Box Color (`40-focus-box-color`).
+  - **Verification:** passes `f41_verify`, `126/126` feature checks on both `03.01.00` and `03.01.02`, `6/6` gate checks (`34/34` causal regressions), and an independent zero-trust Capstone + Unicorn audit (`2,710/2,710` lifecycle/LV/NZCV/menu-callback cases + `192/192` runtime validator echo cases + stock planner Movie-transition regression). Real-camera field testing (physical 3rd-party Z lenses, FTZ/F-mount reconnects, battery/thermal soak) remains pending (🟡).
+
+### Tooling, Merger & GUI App
+
+- **Offline stock-only merger (`merge.py`) & release checksums (`RELEASE-HASHES.txt`):** 33 feature files, `3,228` records, `6,361,776` changed bytes before version strings and CRCs (`library.json` SHA-256 `1aecdb62…3e35`). Package SHA-256: `03.01.00` `68d75ef6…5123` (EG `bbdcb207…3294`), `03.01.02` `eeabd962…fdb3` (EG `2520a01c…f642`). Passes `6/6` gate checks (`34/34` causal regressions), `126/126` feature-tier checks on both versions, and clean `/usr/bin/python3 -I -S -B merge.py --all` reproduction.
+- **Unified macOS Studio (`ZfFirmwareRepacker-v0.5.3-macOS.zip`):** rebuilt and signed with embedded `ZFMLIB02` `v0.5.3` library (`256/256` zero-overlap bank combinations including independent `shutter-shield` Rev-5.1 and `focus-spoof`, `64` glue masks `00..63`, `16` EXPEED 7 AF model variants), and `SUITE_VERSION = "v0.5.3"` SAPP tools.
+
+## v0.5.2 · December 21, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+Built strictly on official `v0.5.1` (`6134486`), `v0.5.2` hardens **S-Log3 and Log3G10 color science & Nikon ZR parity** (`15-log`, `LOG-R10` with `C8` enabled), adds an independent **QWERTY on-screen keyboard** (`43-qwerty-keyboard`, exposed as its own standalone selectable `qwerty-keyboard` mod bank), upgrades default Bird 744 AF weights using **Hayes's [`NNIIYYYX/e7.5-preview`](https://github.com/NNIIYYYX/e7.5-preview)** (CC BY-NC-SA 4.0) alongside all 15 **YCX81 [`YCX81/expeed7-models`](https://github.com/YCX81/expeed7-models)** variants inside `33-afmodels`, and ships synchronized **`ZfFirmwareRepacker-v0.5.2-macOS.zip`** (`base-essentials` + 7 cohesive zero-conflict selectable banks / 128 combinations / 16 AF model variants with upstream repository links & credits, unified Keyless USB SAPP Flash + SD Card Build FW). All 30 other `v0.5.1` features remain bit-for-bit identical to official `v0.5.1` (`6134486`). Same two update targets, `03.01.00` and `03.01.02` (**33 features, 3,220 records, 6,356,966 changed bytes**). Status marks: 🟢 confirmed on a camera, 🟡 built and checked in simulation/QEMU with full camera testing pending, ⚠️ known limit.
+
+### Log Color Science & Nikon ZR Parity (`15-log`)
+
+- 🟢/🟡 **Hardened S-Log3 & Log3G10 pipeline (`15-log`, `85` records, `13,686` B — `LOG-R10` with `C8=1, C5=1`):**
+  - **`A1` — `CPXS` 32-sector chroma-cache & Movie-lever isolation:** fixes warm `PC35` profile transitions (`N-Log ↔ S-Log3 / Log3G10` at `0x410E5300`), prevents Nikon's `+0x40` fixed-sector branch (`0x410E57FC` → `0xA029C7EE0`) from overriding custom flat `CPXS`, forces a dirty sector rebuild when returning from `+0x40` fixed mode (`0x410E57F0`), and gates all live ISP table overrides strictly to Movie mode.
+  - **`B` — Analytical Zf `S-Gamut3.Cine` linear matrix (`M1`):** upgrades Sony `S-Log3` `M1` to the analytical Zf `D65` camera-to-XYZ fit (`996, 207, -179 / 12, 1152, -140 / 37, -130, 1117`, exact `1024/1024/1024` neutral row sums, reducing peak Q10 reference residual by `97.7%` from `19.75` to `0.46`).
+  - **`C1` — Unclamped 229-knot RED `Log3G10` highlight curve:** removes the 24-knot `24693` (`~771.66` 10-bit code) upper plateau so all `229/229` recording (`2997..26894`, `~93.66..840.44` codes) and preview NLG (`375..3362`) knots follow the official RED Log3G10 Rev C formula, matching Nikon ZR `C 2.00`'s dynamic ceiling convention while preserving the Zf knot-400 middle-grey anchor (`~340.94` codes).
+  - **`C8` — Nikon ZR `C 2.00` tone-3 RED calibration adapted to Zf IMX410:** transfers Nikon ZR `C 2.00`'s dedicated tone-3 RED camera-to-XYZ reference (`0x412A08C0`) across the Zf IMX410 standard reference (`791, 244, -11 / -34, 1085, -27 / 7, 18, 999`, exact `1024/1024/1024` neutral row sums) while leaving Nikon's runtime per-unit `SNOR_USER` factory trim (`0x1170B2` / `0x1170C4` @ `0x41133B38`) completely intact across individual Zf bodies.
+  - **`C5.1` — Native ZR `2/2/1` full-range BT.709 `H.265 10-bit Log3G10` signaling:** emits ZR-style `2/2/1` (`Unspecified / Unspecified / BT.709`) full-range (`video_full_range_flag = 1`) container `colr` (`nclc`) and HEVC/AVC SPS VUI signaling when incoming color index is `0`, leaving `S-Log3` (`1/1/1`), `N-Log` (`9/1/9`), `SDR`, `HLG`, and RAW proxy streams untouched.
+  - **`A2.1`, `D1`, `D2.1` — View Assist concurrency & clip metadata lifecycle:** tracks actually uploaded hardware tables on the shared `0xA02F84A88` display cache with 4-slot CAS concurrency and overflow recovery (`A2.1`), excludes `ProRes RAW` from Sony rendered-video `com.sony.s-log3-cine` customcolor metadata (`D1`), and synchronizes muxer, NCTG, and encoder tags via a monotonic-generation clip-open snapshot and ISP producer anchor (`D2.1`).
+  - **Verification:** flashed to physical Nikon Zf NOR with Round-2 full 128 MiB byte-for-byte readback pass (🟢), full-system `zf-qemu` live HUD / *i*-Menu / `A2.1` closed-loop UI verification, and 354-case Unicorn + fault-injection suites (`f15_verify` + `test_f15_extended`); physical colour-chart accuracy and external NLE auto-detection checks remain pending (🟡).
+
+### Keyboard & Subject Detection
+
+- 🟡 **QWERTY on-screen keyboard (`43-qwerty-keyboard`, independent `qwerty-keyboard` bank, `6` records, `218` B):** converts Nikon's ABCD uppercase and lowercase on-screen keyboards (modes 1–4: Image Comment, Copyright, Picture Control, Wi-Fi/FTP & IPTC) into standard 4×10 QWERTY (`Row 0: 1 2 3 4 5 6 7 8 9 0`, `Row 1: QWERTYUIOP`, `Row 2: ASDFGHJKL_`, `Row 3: ZXCVBNM + Space + Aa&`) via 4 mode-gated hooks in a 4 KiB W2 cave (`0x409CB000..0x409CBFFF`). Symbols, `Aa&`, and Modes 0/5/6 (3/10-char folder codes, IPv6 hex, IPv4 digits) stay completely stock. Exposed as one standalone selectable mod bank in `ZfFirmwareRepacker.app` and published standalone as [`QHXWL/zf-keyboard`](https://github.com/QHXWL/zf-keyboard); remove `zf-keyboard.wlm` from `FENESTRA/` when using the built-in bank. Verified across static + trace + Unicorn (`7` modes, `4` hooks, `Aa&` D-pad/touch) and live `zf-qemu` typing tests.
+- 🟡 **Bird AF upgraded to `E7.5-preview` (`33-afmodels`, `39` records, `5,762,933` changed bytes / `8,588,977` B payload):** updates the default Bird (`PCNNP 744`) slot in-place from `PCNNP744_V4.BIN` to [`NNIIYYYX/e7.5-preview`](https://github.com/NNIIYYYX/e7.5-preview) (`PCNNP744_E75_PREVIEW.BIN`, `1,543,726`-byte body, `0 ms` latency delta) by **Hayes** (CC BY-NC-SA 4.0) while keeping all 15 [`YCX81/expeed7-models`](https://github.com/YCX81/expeed7-models) variants by **YCX81** (`V4`, `V3_CAL`, `V3`, `V2`, People, Animal, Vehicle, Airplane, Auto Animal, Auto Vehicle) selectable per slot in `ZfFirmwareRepacker.app` (`16` total embedded variants + Stock). Verified with `f33_verify`, `126/126` feature checks, and `34/34` causal regressions.
+
+### Credits
+
+- Retrained Bird 744 weights (`E7.5-preview`) are by **Hayes** — [`NNIIYYYX/e7.5-preview`](https://github.com/NNIIYYYX/e7.5-preview) (`CC BY-NC-SA 4.0`).
+- Optimized EXPEED 7 subject-detection weights (`People`, `Animal`, `Bird V4/V3_CAL/V3/V2`, `Vehicle`, `Airplane`, `Auto Animal`, `Auto Vehicle`) and benchmarks are by **YCX81** — [`YCX81/expeed7-models`](https://github.com/YCX81/expeed7-models).
+
+### Tooling, Merger & GUI App
+
+- **Offline stock-only merger (`merge.py`) & release checksums (`RELEASE-HASHES.txt`):** 33 feature files, `3,220` records, `6,356,966` changed bytes before version strings and CRCs (`library.json` SHA-256 `e6b0bd79…91f7`). Package SHA-256: `03.01.00` `7928e1ca…f6e8` (EG `64f3e4b6…7c2b`), `03.01.02` `52c136db…c75d` (EG `0d0c7e87…7471`). Passes `6/6` gate checks (`34/34` causal regressions), `126/126` feature-tier checks on both versions, and clean `/usr/bin/python3 -I -S -B merge.py --all` reproduction.
+- **Unified macOS Studio (`ZfFirmwareRepacker-v0.5.2-macOS.zip`):** rebuilt and signed with embedded `ZFMLIB02` `v0.5.2` library (`128/128` zero-overlap bank combinations including independent `qwerty-keyboard`, `16` EXPEED 7 AF model variants with clickable upstream repository links & credits for `NNIIYYYX/e7.5-preview` and `YCX81/expeed7-models`), and `SUITE_VERSION = "v0.5.2"` SAPP tools.
+
+## v0.5.1 · December 20, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.5.0 plus Manage Picture Control Imaging Cloud slots 1–9, an independent Delete custom button in `f2` and `g2`, AUTO-mode Picture Control & Shutter type (`d6`) unlock, Non-CPU manual-focus assist, Manage Picture Control runtime Hide Creative 1–20 toggle, and `a10` Focus point color (`Red` / `White` with black borders) — **30 features total** — plus companion macOS GUI builder (`ZfFirmwareRepacker-v0.5.1-macOS.zip`, 9 zero-conflict selectable banks / 512 combinations / 15 AF model variants) and v0.5.0 audit/tooling/documentation fixes. Same two update targets, `03.01.00` and `03.01.02`. Status marks: 🟢 confirmed on a camera, 🟡 built and checked in simulation/QEMU with full camera testing pending, ⚠️ known limit.
+
+### Picture Control, Focus & Custom Controls
+
+- 🟢 **Hardware cold-boot & full QEMU `M2M3` verification:** The published 30-feature `03.01.02` build (`a8beb16a…`) boots and runs cleanly on a real Nikon Zf and passes `123/123` release checks plus full interactive QEMU `M2M3` menu verification (`0` `ZF_RAMDMP` faults).
+- 🟡 **[Manage Picture Control: Imaging Cloud slots 1–9](docs/features/cloud-slots.md) (`35-picctrl`):** expands all eight Photo and Video Manage Picture Control slot pages (Save/edit, Rename, Delete, Copy to card) from 9 to 18 rows (Custom C-1..C-9 + Cloud 1..9) using Nikon's stock Cloud icons and names. Includes private stack-copy const-safety in `f35_overwrite_write_nvram`, backend fixes for Retouch C-1 preservation, Video Create/Delete on non-banked group `0x71`, immediate Photo/Retouch/Video RAM cache and dropdown refresh, and saved-bank (banks 1 & 2) selection reset on Cloud deletion.
+- 🟡 **[Independent Delete button (`f2` / `g2`)](docs/features/delete-button.md) (`36-delete-button`):** adds the rear Delete button as an independent customizable shooting control in Photo `f2` (`0x02001725`) and Video `g2` (`0x02001763`) with full Fn role parity (including Recall shooting functions in Photo), independent sub-settings, dedicated rear-camera diagram (`0x7490`) + stock trash-can cap (`0x0090`), hidden/variant-A/variant-B lens control-ring layouts, and independent custom-controls reset via shooting reset slot 2. Playback deletion, review, menus, keyboard, and chords stay stock.
+- 🟡 **[AUTO mode: Picture Controls & Shutter type (`d6`)](docs/features/auto-unlock.md) (`37-auto-unlock`):** 22 in-place patches (67 bytes, zero code cave) unlocking Photo/Video/HLG Set Picture Control, Video HLG quality (`0x0B3`), i-menu/Fn Picture Control, runtime activator & `*` modified indicator (`0x41072834`/`0x410726C0`/`0x410730F0`/`0x41073144`), and `d6` Shutter type (`Cap 0x199`, `0x40E9BCE0`, and global shared `0x06001501` across all 6 `CapModeBank` count sites) in AUTO while keeping all stock HLG/Log/RAW, Silent, HSFC, and lens restrictions intact.
+- 🟡 **[Non-CPU lens manual-focus assist](docs/features/noncpu-mf-assist.md) (`38-noncpu-mf-assist`):** enables Nikon's native PDAF electronic rangefinder (`EE 0x4000010D`) and green Focus Box / MF Subject Box confirmation (`EE 0x4000010C`/`0x4000010D`) for unchipped non-CPU lenses (`proto ∈ {0, 2}`) whenever the new Setup toggle (`0x06000E1D`, default ON, item `0x5B04` / proxy `0x5B05` directly above Non-CPU lens data) is ON and the active Non-CPU lens slot (`0x06001B33`) has a non-zero focal length (`0x06001B34..0x06001B47`).
+- 🟡 **[Manage Picture Control: Hide Creative 1–20](docs/features/hide-creative20.md) (`39-hide-creative20`):** adds a persistent inline **Hide Creative 1-20** toggle (`OFF` default, Store B DSID `0x06000E1E`, enrolled in `Reset all settings`) as row 4 of Photo (`PT[0x64]`, item `0x5E48`) and Video (`PT[0x13E]`, item `0x5E49`) Manage Picture Control using a 4 KiB W2 cave (`0x409FE000..0x409FF000`). Live-hides/restores all 20 Creative Picture Controls across service DSID lists, UI presence wrapper, static menus (`PT[0x53]`/`0x12D`/`0x65`/`0x13F`), Retouch (`PT[0x32B]`), UI-1..UI-5 quick-select/command-dial panels (with full `.data` SDR restoration on `ON → OFF`), and UI-6 i-Menu strip (`0x404B8084`) with active-Creative & saved-bank (`1 & 2`) clamping to Standard on `OFF → ON` and cold boot.
+- 🟡 **[Focus point color (`a10`)](docs/features/focus-box-color.md) (`40-focus-box-color`):** adds a persistent **Focus point color** picker (`Red` default / `White` with inner & outer black borders, Store B DSID `0x06000E1F`, enrolled in `Reset all settings`) to Custom Settings **`a10 Focus point display`** (`PT[0x18E]` → `PT[0x199]`, W2 cave `0x409FF000..0x40A00000`, `W2 = 0x40A00000`).
+
+### Fixes & Documentation
+
+- **Documentation accuracy (English & Simplified Chinese):** corrected cross-mode slot-5 playback (`> 3000` stored crop-height threshold), Retain full RAW metadata (`0x001B` code 11 vs companion code 13; 480 + 140 frame-tracking tables), EVF/overlay anamorphic notes, 5.4K/4800 playback triage instructions, and Log colour-space audit notes (RED M1 matches D65 reference within 0.62 Q10 steps; Sony S-Gamut3.Cine M1 green-to-blue term kept unchanged pending real colour-chart measurement; stock N-Log and playback mismatch guard preserved).
+- **Build & validation tooling:** declared `29-focal-length` → `22-battery` in `CODE_LINKS`, seeded `check_flow` from modified callback pointers, derived baseline fixture versions from `trace.json` instead of directory basenames, and pinned `zfbuild.series` cache keys against drift.
+
+## v0.5.0 · December 19, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.5 plus 5.4K video and a 4800×3200 open gate. Same two update targets, `03.01.00` and `03.01.02`. Status marks: 🟢 confirmed on a camera, 🟡 built and checked in simulation with a camera test pending, ⚠️ known limit.
+
+### Video
+
+- 🟢 **5.4K video:** new `[FX] 5376×3024` rows at 30p, 25p and 24p in H.265 8-bit, H.265 10-bit and ProRes 422 (HQ, 422, LT and Proxy), next to the 4K rows. 5.4K uses Nikon's FX 4K sensor readout with a 5376×3024 output, and both encoder cores, as on the ZR. H.265 10-bit (30p, 25p, 24p), H.265 8-bit (30p) and ProRes LT (30p, 25p, 24p) clips recorded and played back on a camera. ProRes HQ, 422 and Proxy, and H.265 8-bit at 25p and 24p, are not yet recorded (🟡).
+- 🟢 **4800×3200 open gate:** new `[FX 3:2] 4800×3200` rows at 30p, 25p and 24p in H.265 8-bit, H.265 10-bit and ProRes 422 (all four grades). They use the open gate front end of the 3840×2560 rows with the 5.4K back end, and follow the open gate lens, focus and metering rules (🟡). H.265 10-bit and ProRes LT clips record and play back on a camera. ProRes 4800×3200 records with 14 frame buffers, as 5.4K does, so both halves of a frame come from the same moment, and plays back at Nikon's own line padding. H.265 8-bit, ProRes HQ, 422 and Proxy, and 25p and 24p are not yet recorded (🟡).
+- 🟡 **Badges:** the 5.4K rows show Nikon's own ZR 5.4K badges, copied pixel for pixel. The 4800×3200 rows show new 4.8K badges in the OG and O★ forms. Both come at 30p, 25p and 24p in the menu, live view and tile sizes.
+- 🟡 **i menu:** with the new rows, the H.265 frame size list has 21 entries. It uses Nikon's 22-tile grid with 21 tiles.
+- 🟡 **Electronic VR and image area** are greyed on the new rows, which record FX with electronic VR off. With a DX lens and Auto DX crop on, the camera records Nikon's DX 4K instead.
+- 🟡 **Playback by the clip's own size:** 5.4K and 4800×3200 clips are recognised from their own size. 4800×3200 clips get the open gate 3:2 playback and preview picture. Playback of older clips is unchanged from v0.4.5 in simulation, and 4K, 3840×2560 and 5.4K clips played normally on a camera with this firmware.
+- 🟡 **In-camera editing:** Trim video and Save current frame are greyed for 4800×3200 clips, as for every open gate clip, and for now for 5.4K clips. Save consecutive frames saves 5.4K and 4800×3200 frames at the clip's own size.
+- 🟡 **H.265 bitrate tiers** cover the 5.4K and 4800×3200 rows too. Their 100% rate is the ZR's 5.4K bitrate. ProRes at 5.4K uses Nikon's own 5.4K ProRes rate rows with the ZR's data rates, scaled by grade.
+- ⚠️ **Not yet checked with the new rows:** settings after power-off and after Reset all settings, HDMI output, live view zoom, USB and Wi-Fi transfer, recall shooting functions, recording to a backup card, and the zoom and info pages in playback.
+
+### Photo
+
+- 🟢 **Lock-up after a shot in 2.39:1, 4:3 and 65:24:** since the v0.4.0 correction it has not come back in hundreds of shots in those areas on `03.01.02` (RAW, RAW+JPEG, HEIF and bursts). It is no longer listed as a known limit.
+
+### Offline stock-only merger
+
+- `python3 merge.py Z_f_0301.bin` still builds both targets byte for byte from Nikon's unmodified file. After building both, `shasum -a 256 -c RELEASE-HASHES.txt` is the only check needed. The package SHA-256 values are in [RELEASE-HASHES.txt](RELEASE-HASHES.txt), and the build details are in [Building the update](docs/building.md).
+
+### Documentation
+
+- README, known limits, How it works and the feature pages are rewritten for this release, in English and Simplified Chinese. New page: [5.4K video and 4800×3200 open gate](docs/features/video-5k4.md).
+- The README vehicle list no longer names trains.
+
+## v0.4.5 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.4 with open gate live view, preview and in-camera editing fixes. Same two update targets, `03.01.00` and `03.01.02`.
+
+### Video
+
+- 🟡 **Open gate live view after the photo/video lever:** choosing a `[FX 3:2] 3840×2560` row after a lever round trip squeezed the 3:2 picture into a 16:9 area, and going from open gate straight back to a 16:9 row stretched a 16:9 picture into a 3:2 area (both seen on a camera). Nikon redraws the screen layout only when the image area changes, and open gate and 4K share the FX area. The mod now raises Nikon's own layout-redraw request when the open gate choice changes. Checked in simulation; not yet tested on a camera.
+- 🟡 **Open gate preview picture:** the picture shown before pressing play, and the paused page, now use Nikon's full-screen 3:2 still layout for open gate clips on the rear screen, viewfinder and HDMI. Playing a clip was already 3:2 and is unchanged. Open gate thumbnails in the index grid now show their whole 3:2 picture, like photos. 4K, Full HD and 5.4K clips and stills are unchanged. Checked in simulation; not yet tested on a camera.
+- 🟡 **In-camera editing, matching Nikon's ZR and Z8:** Trim video and Save current frame stay available only for 8-bit H.265 and H.264 clips, which Nikon's own rule already enforces. RAW clips with an MP4 proxy slipped past that rule and are now greyed too, using Nikon's own RAW refusal. Open gate clips are greyed for Trim video and Save current frame, because their full editing size could not be proven safe. Save consecutive frames now saves open gate frames at the clip's own size instead of 1280×720. Trimming a 4K clip while an open gate row is selected now keeps Nikon's 2160 height in the edited clip's metadata. 4K, Full HD and 720p editing is unchanged. Checked in simulation; not yet tested on a camera.
+- Correction to the v0.4.4 notes: playing open gate clips was already 3:2; only the preview before playing was shown in a 16:9 box.
+
+### Offline stock-only merger
+
+- 23 feature files, `2,431` records, `6,138,295` changed bytes before version strings and CRCs (`03.01.02`: `2,434` and `6,138,298`).
+- Package SHA-256: `03.01.00` `828b8bac…ec17`, `03.01.02` `f4714feb…4b93`. `merge.py` rebuilds both byte for byte from Nikon's file.
+
+### Validation
+
+- 34 firmware regression checks and 40 release validations pass on both targets.
+
+## v0.4.4 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.3 with an open gate playback fix. Same two update targets, `03.01.00` and `03.01.02`.
+
+### Video
+
+- 🟡 **Open gate clips play back sharp again:** open gate clips looked very blurry in in-camera playback, with bars at the top and bottom. The mod told Nikon's playback a 3:2 picture size (1620×1080 / 640×424) that the clips do not store (they store 1920×1080 and 640×360, like every Nikon movie), so the camera fell back to the small thumbnail. Nikon's own sizes are back. Open gate clips now play in a 16:9 box, as Nikon plays every movie; a full-screen 3:2 view is planned separately. Checked in simulation; not yet tested on a camera.
+
+### Offline stock-only merger
+
+- 23 feature files, `2,397` records, `6,137,391` changed bytes before version strings and CRCs (`03.01.02`: `2,400` and `6,137,394`).
+- Package SHA-256: `03.01.00` `335a7225…5175`, `03.01.02` `24880e8d…528e`. `merge.py` rebuilds both byte for byte from Nikon's file.
+
+### Validation
+
+- 34 firmware regression checks and 40 release validations pass on both targets.
+
+### Known issue
+
+- Choosing a `[FX 3:2] 3840×2560` row after a photo/video lever round trip can show the 3:2 live view squeezed into the 16:9 area; live view zoom restores it. Being traced.
+
+## v0.4.3 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.2 with one open gate fix. Same two update targets, `03.01.00` and `03.01.02`.
+
+### Video
+
+- 🟡 **In-camera editing with an open gate row selected:** while a `[FX 3:2] 3840×2560` H.265 or ProRes 422 row was selected, saving a frame from a normal 4K clip, or trimming it, used the 3840×2560 size instead of the clip's own. Those two editing size lookups now return the clip's real size. Recording, live view and RAW open gate rows are unchanged. Checked in simulation (a new test fails on v0.4.2 and passes now; 1,296 other cases unchanged); not yet tested on a camera. The size written into the edited clip's metadata is not changed yet.
+
+### Offline stock-only merger
+
+- 23 feature files, `2,402` records, `6,137,495` changed bytes before version strings and CRCs (`03.01.02`: `2,405` and `6,137,498`).
+- Package SHA-256: `03.01.00` `6479db39…ab82`, `03.01.02` `45a3a025…94a1`. `merge.py` rebuilds both byte for byte from Nikon's file.
+
+### Validation
+
+- 34 firmware regression checks and 40 release validations pass on both targets.
+
+## v0.4.2 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.1 with new badges for the 3840×2560 open gate rows. Same two update targets, `03.01.00` and `03.01.02`.
+
+### Video
+
+- 🟡 **3.8K open gate badges:** the 18 badges of the `[FX 3:2] 3840×2560` rows (30p, 25p and 24p; OG and O★; menu, live view and tile sizes) now read **3.8K** instead of 2560. The "3.8K" lettering is copied pixel for pixel from Nikon's own Zf 3.8K badges, on Nikon's 4.0K OG / O★ badge, so the frame-rate digits now match Nikon's too. Same icon IDs (`0x7454` to `0x7465`); no other change.
+
+### Offline stock-only merger
+
+- 23 feature files, `2,402` records, `6,137,465` changed bytes before version strings and CRCs (`03.01.02`: `2,405` and `6,137,468`).
+- Package SHA-256: `03.01.00` `f12cbb90…0de1`, `03.01.02` `e0fe3da0…3873`. `merge.py` rebuilds both byte for byte from Nikon's file.
+
+### Validation
+
+- 34 firmware regression checks and 40 release validations pass on both targets. Against v0.4.1 the firmware differs only in the 18 badge images, their size records and the checksums.
+
+## v0.4.1 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+v0.4.0 plus YCX81's optimized subject-detection models built into the firmware. Same two update targets, `03.01.00` and `03.01.02`.
+
+### Photo and video
+
+- 🟡 **Optimized subject detection:** the People, Animal, Bird (V4), Vehicle and Airplane detectors and the two Auto-mode detectors (V2) are replaced by the optimized models from [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models), the same set as the camera-tested card module [zf-afmodels](https://github.com/QHXWL/zf-afmodels). Trains are covered by Vehicle detection and Auto. Each model is written over Nikon's at the same place and size; in the Auto-mode detectors only the weight areas change. No on/off switch: to return to Nikon's models, install a build without this feature or Nikon's own file. Built into the firmware, this is checked in simulation only.
+- ⚠️ **Remove duplicate card modules:** older card modules that do the same job as built-in features must not be loaded with this firmware: `zf-afmodels.wlm`, `zf-battery.wlm`, `zf-anamorphic.wlm`, `zf-crop.wlm`, `zf-burst.wlm`, `zf-nraw.wlm`, `zf-prores.wlm`, `zf-prores-raw.wlm`, `zf-log.wlm`.
+
+### Offline stock-only merger
+
+- 23 feature files, `2,402` records, `6,137,841` changed bytes before version strings and CRCs (`03.01.02`: `2,405` and `6,137,844`), `474` direct hook targets, `131` icons.
+- Package SHA-256: `03.01.00` `3a2c5dce…7e92`, `03.01.02` `d13840d7…22e9`. `merge.py` rebuilds both byte for byte from Nikon's file.
+
+### Validation
+
+- 34 firmware regression checks and 40 release validations pass on both targets. The models differ from a build without them only inside the 39 model areas.
+
+### Credits
+
+- The optimized weights and their benchmarks are by **YCX81**.
+
+## v0.4.0 · December 18, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+One build with all features, for two update targets, `03.01.00` and `03.01.02` (`03.01.01` is dropped). The author installs and uses these builds on their own Zf. Status marks: 🟢 confirmed on a camera, 🟡 built and checked in simulation with a camera test pending, ⚠️ known limit. 5.4K video (H.265 and ProRes, 5376×3024) is in development and not in this release.
+
+### Offline stock-only merger
+
+- Regenerated all 22 stock-relative feature files from fresh builds (`2,361` records, `532,387` changed bytes before version strings and CRCs, `474` direct hook targets, `131` icons, `library.json` SHA-256 `70c64d37…0bd8`). The `03.01.02` target has `2,364` records and `532,390` bytes, because three records hold version strings.
+- `python3 merge.py Z_f_0301.bin` builds `03.01.02` by default. `--version 03.01.00` builds the other target. Both packages are rebuilt byte for byte from Nikon's unmodified file.
+- Package SHA-256: `03.01.00` `8fdeb7d7…5490`, `03.01.02` `09adbdab…a4fd`.
+
+### Photo
+
+- 🟢 **Burst RAW carries Flexible Color:** C15/C30 burst RAW files now carry Nikon's Flexible Color / Lightroom profile data. Lightroom opens them with the profile "Camera Flexible Color", and noise reduction follows each frame's ISO. Confirmed on a camera in 305 files (174 and 131), including DX bursts and pre-capture.
+- 🟡 **C15/C30 i menu and Fn bar:** only FX and DX stay active, and the other image areas are greyed. A greyed box may still be selected by touch or OK, and the camera records FX.
+- 🟢 **Image areas with full RAW:** files from a camera check out: with Retain on, the RAW is 6064×4040 with the crop in the tags and XMP, and JPEG, HEIF and their previews are cropped. With Retain off the RAW is the crop size.
+- 🟢 **Exact RAW vignette for 2.39:1, 4:3 and 65:24:** with Retain off, vignette and lateral lens correction use the exact circle for each crop. Confirmed in files from a camera.
+- 🟡 **Retain row renamed:** the row is now "Retain full RAW in crop", in English and in Chinese. HX is written in capitals, and the area names follow Nikon's spacing and text in each language.
+- 🟡 **4:3 image sizes:** 4:3 uses the FX L, M and S rows, and its icon no longer blinks.
+- 🟡 **Auto DX crop:** one shared setting for photo and video, off by default. Reset all settings puts it back to off. With Auto DX on and a DX lens, RAW open gate rows record DX 3:2.
+- 🟡 **Recall shooting functions:** the bar above the rows reads "Recall shooting functions" (or the hold version), with Nikon's Z8 text, instead of "Disable". It works with manual lenses and recalls the H+ speed. Saved release modes are read correctly again.
+- 🟡 **Photo flicker reduction** is greyed while H+ at 14–17 fps applies.
+- 🟡 **Pixel Shift merge keeps the camera awake:** the camera no longer powers off during a merge when the menu power off delay runs out.
+- ⚠️ **Focus-line crash:** corrected the likely cause of the lock-up after a shot in 2.39:1, 4:3 and 65:24. The old build passed the same simulation, so only more camera use can confirm it.
+- 🟢 **Shutter click:** the click no longer runs on after a Pixel Shift set at 1/50 s and faster, C15/C30 bursts sound even instead of loud and quiet in turn, and sleep and power-off work after a set. Confirmed on a camera with the identical sound-list fix.
+
+### Video
+
+- 🟡 **3:2 open gate rows:** the H.265 and ProRes 422 rows are named `[FX 3:2] 3840×2560`, and electronic VR and the image area are greyed on them. A 3:2 row records with electronic VR off, and a stored DX area records FX. With a DX lens and Auto DX on, these rows record Nikon's DX 4K. Open gate recording itself is confirmed on a camera (🟢).
+- 🟡 **RAW open gate DX fallback:** with a DX lens, RAW open gate rows record DX 3:2. RAW DX 3:2 live view and recording work on a camera (🟢).
+- 🟡 **Open gate lens, focus and metering:** lens correction follows the recorded size, the focus area allows the largest FX custom area (21×13), and metering covers the full frame.
+- 🟡 **Open gate playback:** RAW open gate clips show their 3:2 picture in the playback box and on the paused page.
+- 🟡 **Live view fixes:** the 3:2 live view no longer squeezes to 16:9 when the lever switches between photo and video, and switching between the UHD and 3:2 rows with electronic VR on takes the settings along at once.
+- 🟡 **Anamorphic:** tap focus, the focus box and the zoom frame follow the desqueeze on the rear screen. New clips play back in the camera without artifacts. Clips recorded before v0.4.0 may still show artifacts.
+- 🟡 **Focal length in video standby:** shown, and hidden while recording.
+- 🟢 **S-Log3 colour tag:** ProRes 422, ProRes RAW and H.265 clips recorded in S-Log3 carry the S-Log3 colour tag, and Nikon's own ISO and white balance entries are kept. Confirmed in ProRes 422 and H.265 files from a camera. ProRes RAW is not yet checked, and N-RAW has no tag. View Assist for the new Log types looks right on a camera.
+- 🟡 **S-Log3 badge, tone and file type pages:** S-Log3 has a dot badge like N-Log and a text row on the tone page. The tone and file type pages have no help text and show their full list. Log playback badges follow each clip.
+- 🟡 **ProRes and N-RAW recording stops:** after a recording fault they no longer stay blocked until restart. Tested in simulation only.
+- 🟡 **18 new 2560p open gate icons:** 30p, 25p and 24p, in the OG and O★ forms, in the menu, live view and tile sizes. Nikon's own icons are not replaced.
+- 🟡 **Playback Back button:** the Back button in movie playback has a larger touch area.
+
+### Build and release tooling
+
+- One developer-side build entry point, `zf-build`, runs the whole build from Nikon's file. It is not part of this public repository.
+- The release targets are `03.01.00` and `03.01.02`. `03.01.01` is dropped.
+- `merge.py` reports v0.4.0 and the targets above.
+- Parts of the build moved to simplify it. This includes moving the video encoder tables out of the area Nikon's encoder microcode overlaps, and smaller shared hooks.
+
+### Validation
+
+- 34 firmware regression checks and 39 release validations pass on both targets. `merge.py` output for both targets equals the freshly built packages.
+- Camera status is as marked above. Everything marked 🟡 has been checked in simulation only.
+
+## v0.3.1 · December 16, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+### Offline stock-only merger
+
+- Refreshed [merge.py](scripts/merge.py) and the 22 stock-relative feature files (`2,200` records, `503,267` changed bytes, `392` direct hook targets, `library.json` SHA-256 `bd2518ed…1a6f`) from fresh `03.01.01` and `03.01.00` source builds. Single command remains `python3 merge.py Z_f_0301.bin` (`--version 03.01.00` to alternate).
+
+### Major bug fixes & re-architecture
+
+- **Retain full RAW image when cropped (re-architected, default On):** Replaced v0.3.0's descriptor-only overrides (which caused RAW stride corruption on cropped captures) with a clean 4-hook snapshot architecture. When the Photo → Image area toggle (`DSID 0x06001E7A`, `0 = On`, `1 = Off`, default On & Reset All = On) is On and RAW is enabled (`RAW-only` or `RAW+JPEG`/`RAW+HEIF`), normal still capture forces `[M+0x26C] = 0` (FX) at the per-shot snapshot (`0x40E8E648`) so the entire still pipeline (DMA, ISP `K0/S0`, `RAWOUT`/`T1` pools, RAW encoder, develop, companion JPEG/HEIF, embedded preview, SubIFD1, `0x001B`, `0x0045`, Playback) runs 100% factory-stock FX `6064×4040`, while Live View, framing bars, blackout, AF, AE, Auto DX and HUD stay cropped. A 16-entry M-keyed RAM table carries the per-shot crop area race-free into the XMP serializer (`0x4101E690`/`0x4101E75C`/`0x410DB464`) to append Policy-B `crs:` + `zfraw:SelectedArea`/`zfraw:CropRect` metadata. **JPEG/HEIF-only** (`ft == 3`) stays stock-style cropped with no `crs:` XMP.
+- **Pixel Shift shutter audio loop & shutdown hang fixes (`f26`, `f17a`, `f19`):** Removed the three re-entrant `STOP_HOOKS` (`0x40F73648`/`0x40F87308`/`0x40F96F08`) and queue-corrupting `QUEUE` hook (`0x40E29D60`); added a `[cache+16]` request-owner latch in `f26` enforcing 100% stock pass-through whenever shutter sound source is Default or any of the four canonical Pixel Shift cells (`CD0C50`/`CD0A84`/`CD0C70`/`CA5B0C`) is active; gated `f17a` (`raw_mod_on()` plus `size_pub`/`size_eval`/`hsfc_lv_lookup`) off during Pixel Shift even when the release dial is on C15/C20/C25/C30; restored conditional `power_held` release in `f19` `drop_stale_heap`.
+- **Log playback View Assist fix (`f15`):** Fixed all three playback mappers (`0x40D8BD98`, `0x40D8A99C`, `0x40D8C290`), populated View Assist donor pointers in indices `2..3`, and hooked View Assist getter join/bypass sites so all Log formats and modes receive proper View Assist in playback.
+- **Menu OK-button (`0x2D7`) & custom crop fixes (`f16`):** Fixed physical OK button presses on Auto DX (Photo & Movie) and Retain full RAW toggles, removed the non-stock `0x2A8` enter guard, restored stock `CropHiSpeed` jump-table codes (`3/4/7/13`) for cropped capture, and fixed slot-2/6 LCD helper miss-path stores.
+- **Outer Photo menu icons & C25/C30 icon cache fixes (`f18`, `f17a`, `f17b`):** Restored dual-bind (`[[widget+0x118]]` + `bind_value 0x40400458`) so H+ and C15/C30 outer menu icons render properly; added `*id_io` writeback in `f17a` `.Llookup` to eliminate blitter cache poisoning on C25/C30; added boot-time `preset()` migration; restored legacy plain Recall rows `3..5` in `f17b`.
+
+### Validation
+
+- Both `03.01.00` and `03.01.01` builds passed `run_all_validations.py` (**47/47**), `verify.py`, `test_merge.py` (**4/4**), `test_library.py` (**6/6**), `check_all_causal_regressions.py` (**33/33**), and individual feature Unicorn/host suites (including **626 Unicorn checks** in `f16_test.py` and **96 stock-matched Pixel Shift audio schedules** in `test_pixel_audio.py`).
+- **Not yet QEMU-booted or tested on physical Nikon Zf hardware.**
+
+## v0.3.0 · December 15, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+### Offline stock-only merger
+
+- Refreshed [merge.py](scripts/merge.py) and the 22 stock-relative feature files from a fresh source rebuild of both targets. The same single command still builds from Nikon's unmodified Zf C 3.01 package with only Python 3.9+ and the standard library: `python3 merge.py Z_f_0301.bin`.
+- Both targets carry the same 22 feature groups (2,204 stock-relative records, 502,128 changed bytes before version strings and CRCs). Default target `03.01.01`; `--version 03.01.00` alternates for a camera already on `03.01.01`.
+- Verifies exact input size/SHA-256, pinned index/feature hashes, non-overlapping extents, exact output SHA-256 and disk readback, and refuses an existing output directory.
+
+### Stills, crops and burst fixes
+
+- **Retain full RAW image when cropped** (Photo-only toggle, default Off): keeps the full FX RAW plane (6064×4040), writes standard full-FX Nikon tags plus XMP `crs:`/`zfraw:SelectedArea`/`zfraw:CropRect` selected-crop metadata, and leaves JPEG/HEIF, Live View, AF, previews and thumbnails cropped.
+- **Image area/Auto DX fixes:** private 4:3 single/multi AF grids and photo-gated class mapping, Auto DX redraw-only guard, readout-8 sizing, custom CropHiSpeed code 11 policy, and width/origin/RAWOUT handling. Cross-mode playback/EXIF/PTP remains live-mode-keyed and is documented as an open limit.
+- **C15/C30 fixes:** versioned Recall release rows, refreshed C25 artwork/captions, submit-time L/M/S class snapshots, DCF cleanup, corrected Nikon MakerNote TIFF+8 placement, Policy B NEF/XMP metadata for all eight crop areas, SDR crop selection with f16 present, guarded single-queue RAW decoder ownership, honest HE★ fallback without overwriting saved Lossless, and **stock d3 pre-release times only** (Off / 0.3 / 0.5 / 1.0 s).
+- **Continuous H+ hardening:** tagged setting `0x06001E36` (Standard `0`, custom `0x00100000+0..3`), legacy untagged values treated as Standard, recalled custom H+ blocked, interrupt-masked atomic pacing updates, temporary photo flicker suspension, dirty saved `RawAdBits=0` normalized to safe 14-bit effective depth (including Pixel Shift), and the 14-bit physical floor (~85.6 ms + Tv) documented.
+- **Pixel Shift fixes:** guarded shutter-sound stop hooks at Pixel Shift set end/cancel/mode-off and one-shot re-arm, zero-shift lattice synthesis from real Zf NEF evidence with constant-nonzero-base refusal (`PSM_BAD_LATTICE`), repeated-merge refusal, merge-owned inactivity keep-alive, and capture-time feature deferral.
+- **Settings and intervals:** new full-RAW DSID registration reaches the exact 26-key reset frame limit (16 bytes before saved LR); sub-second interval summary/persistence fixes; battery/focal/shutter-sound/localization behavior carried forward.
+
+### Video and modules
+
+- Retained the six-format movie catalogue (82 frame-size/frame-rate rows), N-RAW four quality tiers, 3:2 Open Gate and DX framing, four ProRes 422 grades, ProRes RAW Standard/HQ, five H.265 bitrate tiers, S-Log3/Log3G10 per-format Tone mode selection with Log High ISO NR, and panel/display-aspect anamorphic desqueeze.
+- Separate Fenestra card modules (`zf-topscreen`, `zf-focus-spoof`, `zf-overheat`) remain outside the integrated firmware build; the integrated firmware includes the Fenestra `link81` runtime.
+
+### Documentation and validation
+
+- Rewrote the bilingual user guides, feature pages, known limits, build guide and feature overview for v0.3.0, including exact screen paths, persisted settings, evidence boundaries and physical test checklists.
+- Fresh `03.01.00` and `03.01.01` source builds passed stock-trace replay, static/host A64 and Unicorn suites, and byte-exact package verification. Targeted feature verifiers and causal regression checks passed on the fresh full build.
+- **No v0.3.0 build has been QEMU-booted or tested on a physical Nikon Zf.** QEMU screenshots and menu results in the guides are historical v0.2.0-lineage evidence; physical camera and external-editor validation remain open. See [Known limits](docs/known-limits.md).
+
+## v0.2.0 · December 15, 2026
+
+[English guide](README.md) · [简体中文](README.zh-CN.md) · [Checksums](RELEASE-HASHES.txt)
+
+### Offline stock-only builder
+
+- Added [merge.py](scripts/merge.py), an offline single-command builder (`python3 merge.py Z_f_0301.bin`) that needs only Python 3.9+ and Nikon's unmodified Zf C 3.01 update file—no separate keys, decrypted images or third-party packages.
+- Defaults to target `03.01.01`, with `--version 03.01.00` available for cameras already running `03.01.01`. Both targets carry the same 22 feature groups (2,177 stock-relative records, 490,892 changed bytes before version strings and CRCs).
+- Verifies input size and SHA-256, pinned index and feature hashes, non-overlapping extents, output SHA-256 and disk readback, and refuses to write into an existing directory.
+
+### Video
+
+- Rebuilt the six-format movie catalogue with 82 frame-size and frame-rate rows: N-RAW 12-bit (`.NEV`, 20 rows), ProRes RAW 12-bit (12 rows), ProRes 422 10-bit (12 rows), H.265 10-bit (15 rows), H.265 8-bit (15 rows) and H.264 8-bit (8 stock rows). R3D NE is excluded.
+- Restored all four **N-RAW quality tiers** (`High★`, `Fine★`, `Normal`, `Basic`) with matching encoder budgets, remaining-time estimates and the 2.5 bpp buffer cap for 6K 3:2 High.
+- Added **Anamorphic desqueeze** (`Off` plus seven ratios from `1.25×` to `2.00×`) immediately below **Video quality** in the Video recording menu, showing both current values side by side on adjacent rows.
+- Updated **S-Log3** and **Log3G10** selection inside Nikon's per-format Tone mode page, added the adjacent Video menu profile badge, preserved stock N-Log badge IDs and kept stock High ISO NR unlocked for Log in H.265 10-bit and ProRes 422.
+- Updated **ProRes RAW** sensor pairing and shared **ProRes 422 / ProRes RAW** sealed-drain stop logic, and verified all 12 ProRes RAW choices and DX `3840×2560` Open Gate cold restore in QEMU.
+- Verified **H.265 bitrate tiers** at 100%, 80%, 60%, 40% and 20% of stock for both 8-bit and 10-bit H.265.
+
+### Stills and shared controls
+
+- Isolated **Pixel Shift shooting** from custom shutter sound, H+ timing/12-bit depth/flicker overrides and HSFC RAW buffers, and kept time-lapse handling separate. Kept in-camera **Pixel shift merge** to `.NEFX` on exFAT cards (with FAT32 fast-fail) and added inactivity keep-alive during active merges.
+- Updated **C15/C30 speeds** (`15/30`, `15/25`, `15/20`, `20/30`, `20/25`, `25/30` fps), Recall shooting functions pairs, dedicated C25 artwork, shooting-screen quality badges matching Single, MakerNote TIFF+8 header placement and honest Lossless → HE★ fallback without overwriting your saved Lossless setting.
+- Updated **Continuous H+ frame rate** (`Standard (14-bit)` vs 14–17 fps 12-bit) so RAM pacing words update directly and leaving H+ restores 14-bit depth and stock timing.
+- Updated **Image area** artwork (APS-H, 4:3, 2.39:1, 65:24), Auto DX crop framing updates on toggle, **Battery info** footer and 100% edge clearance, **Focal length display**, **Custom shutter sound** (`SHUTTER.WAV`), **Sub-second intervals** (0.1–0.9 s), **29-language unlock** and **My Menu / Reset all settings** integration.
+
+### Documentation and validation
+
+- Rewrote all English and Simplified Chinese documentation from source and verification records, with fresh `zf-qemu` screenshots from the `03.01.01` build.
+- Both build targets remain **experimental and unverified on a physical Nikon Zf**. See [Known limits](docs/known-limits.md).
+
+## Earlier work
+
+Earlier development history and the transition from standalone card modules to the integrated stock-relative build are preserved in git history (`9b45800` and earlier). Use [RELEASE-HASHES.txt](RELEASE-HASHES.txt) for v0.2.0 verification.

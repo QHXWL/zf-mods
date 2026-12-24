@@ -1,0 +1,73 @@
+<p align="right"><b>English</b> | <a href="pixelshift.zh-CN.md">简体中文</a></p>
+
+# Pixel Shift shooting and in-camera merge
+
+[Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
+
+<p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
+
+> [!CAUTION]
+> **Important: [Read before you start](../../README.md#read-before-you-start)**
+
+> **Status** &nbsp;🟡 Merging and the new keep-awake rule are built and checked in simulation, with a camera test pending. The shutter click fix that came with this feature is tested on the owner's Zf (see below).
+
+## What it does
+
+Adds an in-camera **Pixel shift merge** page right below Nikon's **Pixel shift shooting** menu, so you can merge eligible 4-, 8-, 16- or 32-shot Pixel Shift sequences directly on the camera into a `.NEFX` file, with live progress display and sleep keep-alive while merging.
+
+Pixel Shift **shooting** itself stays Nikon's stock sequence. During capture, the shared custom features defer to Nikon: [custom shutter sound](shutter-sound.md) falls back to Nikon's native audio path, [H+ fps](hplus-fps.md) restores stock 14-bit depth/pacing/flicker, and [C15/C30 burst](burst.md) does not claim Pixel Shift RAW buffers. While Pixel Shift is on, the photo features of this project that could disturb it (for example Retain full RAW in crop and the H+ speed) are switched off and greyed. This is not yet tested on a camera.
+
+## How you use it
+
+- Shoot your Pixel Shift sequence normally using Nikon's **Photo shooting menu → Pixel shift shooting** (4, 8, 16 or 32 shots). During capture, Nikon's sequence controls take priority over custom shutter sound, H+ fps and HSFC RAW handling.
+- Open **Photo shooting menu → Pixel shift merge**, directly below **Pixel shift shooting** (not in Setup):
+  - **Scan cards**: scans for eligible, unmerged Pixel Shift groups.
+  - **Merge all groups**: merges the discovered groups into long-name `.NEFX` files (`_NZF..._MERGED.NEFX`) while showing live progress.
+  - **Cancel merge**: cancels an active merge cleanly, without leaving partial output files.
+
+**exFAT memory card required:** because `.NEFX` uses long filenames, merging requires an **exFAT** card. On a **FAT32** card, the pre-merge filename check fails fast with a write-error notice and leaves all source NEFs untouched.
+
+## Shutter click and power-off
+
+On Nikon's own firmware, the electronic shutter click can run on after a Pixel Shift set at 1/50 s and faster, and sleeping or powering off then freezes the camera until the battery is removed. It happens on stock firmware too. The cause is an empty list of shutter sound lengths in the camera's saved data. This build refills that list in memory at start-up. The click then stops after each set, sleep and power-off work, and C15 and C30 bursts sound even instead of loud and quiet in turn. This was tested on the owner's Zf with the identical code in Nikon's stock firmware. The same code is in this build, and the Pixel Shift part of the camera test list checks it again.
+
+## Design notes
+
+<details>
+<summary><b>Show the technical details</b></summary>
+
+The merge engine operates only on already-recorded files, and performs a create/close/remove probe for the long `.NEFX` filename before allocating scratch memory. A successful merge marks the chosen groups as merged, so pressing **Merge all groups** again before rescanning is refused with the already-merged notice instead of creating `_MERGED_2.NEFX`.
+
+Real Zf Pixel Shift NEFs write constant MakerNote `0x0054 = (0, 256, 0, 256)` (zero shift) on every frame and record frame position in `0x005E`/`0x0056`, so the engine synthesizes Nikon's deterministic 4/8/16/32-shot nominal lattice for that measured zero base. A constant nonzero `0x0054` base is treated as ambiguous and refused (`PSM_BAD_LATTICE`); varying `0x0054` values subtract frame 0 before the lattice/residual check.
+
+While a merge is running, the camera does not go to sleep or switch off by itself, even if the **Power off delay** for **Menus** (custom setting c3, 1 minute) runs out. Normal sleep resumes about a minute after the merge ends or is cancelled. Not yet tested on a camera.
+
+Capture-time isolation checks all Pixel Shift lifecycle signals, so custom shutter sound falls back to Nikon's native audio path, H+ fps restores stock depth/pacing/flicker, and C15/C30 burst never claims Pixel Shift RAW buffers. The `f26` stop/rearm hooks above additionally target Pixel Shift capture-service teardown; time-lapse video remains cleanly separated.
+
+</details>
+
+## Tested so far
+
+In earlier QEMU runs (v0.2.0-lineage), on emulated media:
+
+- A 16-frame NEF group on exFAT scanned, showed percentage progress, and produced a deterministic 516.6 MB `.NEFX` file — identical SHA-256 across two runs.
+- Re-merging an already-merged group was refused (after rescan in the archived QEMU run; the in-memory merged flag and refusal without rescan are covered by host tests).
+- A merge cancelled cleanly with zero partial files.
+- On FAT32 the merge failed fast, with all 16 source NEFs intact.
+
+In v0.3.0 host/static suites:
+
+- 192 Pixel Shift sequences (2,880 synthetic frames).
+- 640 depth/timing/flicker checks, 600 RAW lifecycles and merge inactivity checks. Simulated shutter schedules: with the sound list refilled, none of 550 runs on without end, and without it 230 of 550 do.
+- Host worker tests for repeated-merge refusal and lattice zero-base acceptance and nonzero-constant refusal.
+
+## Still unknown
+
+- End-to-end merging has been run in QEMU only on a 16-frame fixture. The 4-, 8- and 32-frame merges have math and source checks only.
+- Real-camera merge speed, heat, battery draw and image alignment quality; nominal lattice frame order/sign is not hardware-verified.
+- Whether the camera stays awake for the whole merge with a 1 minute menu delay, and sleeps about a minute after it.
+- Storage removal during a merge, normal sleep after cleanup, and physical audio timing during capture, remain untested on hardware.
+
+---
+
+<p align="center"><a href="../features-and-menus.md">All features</a> &nbsp;·&nbsp; <a href="../known-limits.md">Known limits</a></p>

@@ -1,0 +1,26 @@
+# The library files are checked by SHA-256, so git must never change their line ends (Windows: core.autocrlf).
+* text=auto
+*.json text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.txt text eol=lf
+*.tsv text eol=lf
+*.md text eol=lf
+*.rs text eol=lf
+*.svg text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.S text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.zfm binary
+*.zlib binary
+*.whl binary
+*.exe binary
+*.BIN binary
+*.wlm binary
+app/embedded/sapp/sapp binary

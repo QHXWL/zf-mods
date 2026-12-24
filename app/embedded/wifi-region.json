@@ -1,0 +1,20 @@
+{
+ "schema": "zf-mod-option/v1",
+ "id": "44-wifi-region",
+ "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
+ "va": "0x40762b20",
+ "size": 4,
+ "stock_sha16": "1021ea14b9db7bef",
+ "default": "4-6",
+ "choices": [
+  ["4-6", 6, "200fc0eb"],
+  ["1-3", 3, "800fc0eb"],
+  ["20-22", 22, "200dc0eb"],
+  ["17-19", 19, "800dc0eb"],
+  ["25", 25, "c00cc0eb"],
+  ["23-24", 24, "e00cc0eb"],
+  ["8-10", 10, "a00ec0eb"],
+  ["14-16", 16, "e00dc0eb"],
+  ["7", 7, "000fc0eb"]
+ ]
+}

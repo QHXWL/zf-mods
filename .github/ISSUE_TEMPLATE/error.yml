@@ -1,0 +1,35 @@
+name: Report an error · 报告错误
+description: Any issue about damage to your camera that is not proven to come from a concrete error will be removed. 凡涉及相机损坏、但未被证明由具体错误造成的 Issue，都会被移除。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Read this first · 请先阅读
+
+        - **The author does not offer any support for a bricked or damaged camera, in any way, shape or form.**
+        - **You can open an issue.** Any issue about damage to your camera that is not proven to come from a concrete error will be removed.
+        - **The author will not provide any decrypted Nikon code or any key.** Do not ask for them.
+        - This project is 100% AI-generated and might contain errors. You use it at your own risk.
+        - Never post backup files, keys, names or serial numbers.
+
+        - **对于变砖或损坏的相机，作者不以任何方式或形式提供任何支持。**
+        - **您可以提交 Issue。** 凡涉及相机损坏、但未被证明由具体错误造成的 Issue，都会被移除。
+        - **作者不会提供任何解密后的尼康代码或任何密钥。** 请不要索取。
+        - 本项目 100% 由 AI 生成，可能有错误。使用风险由您自行承担。
+        - 请勿发布备份文件、密钥、姓名或序列号。
+  - type: input
+    id: where
+    attributes:
+      label: File or page, and version · 文件或页面，以及版本
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: What is the error, and did it damage your camera? · 错误是什么，是否损坏了相机？
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps, log or pictures, if you have them (optional) · 操作步骤、日志或图片（可选）

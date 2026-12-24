@@ -1,0 +1,63 @@
+<p align="right"><b>English</b> | <a href="cloud-slots.zh-CN.md">简体中文</a></p>
+
+# Manage Picture Control: Imaging Cloud slots 1–9
+
+[Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
+
+<p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
+
+> [!CAUTION]
+> **Important: [Read before you start](../../README.md#read-before-you-start)**
+
+> **Status** &nbsp;🟡 Checked in simulation only. The firmware with this feature starts on the owner's Zf, but the feature itself has not been tested on a camera.
+
+## What it does
+
+Picture Controls from Nikon Imaging Cloud sit in slots 1 to 9. With this mod you can manage them in the camera, next to your own C-1 to C-9: **save or edit, rename, delete** and **copy to a card**.
+
+- The cloud symbol marks a cloud slot. Cloud `1` and custom `C-1` are two different slots.
+- Photo, video and retouch share the cloud slots.
+- If you delete a slot that is in use, the camera also resets that choice in your saved shooting settings.
+- Nikon's 20 Creative Picture Controls stay as they are.
+
+## How you use it
+
+Open **Manage Picture Control** in the Photo shooting or the Video recording menu.
+
+## Not yet tested on a camera
+
+Saving after power-off, working together with the Wi-Fi sync of Nikon Imaging Cloud, overwriting a used slot, renaming in video, HLG and black and white.
+
+## Technical details
+
+<details>
+<summary><b>Show the technical details, tests and open points</b></summary>
+
+### What it does
+
+Adds Nikon Imaging Cloud slots **1–9** alongside Custom slots **C-1–C-9** across all eight **Manage Picture Control** pages (Photo and Video: **Save/edit**, **Rename**, **Delete**, and **Load/save → Copy to card**).
+
+- Look for the stock cloud symbol beside the slot number (`1`–`9`). Custom `C-1` and Cloud `1` are distinct storage slots.
+- Cloud slots are shared across Photo, Video, and Retouch (`0x710B`–`0x7113`), using Nikon's stock Cloud icons and names.
+- All 20 stock Creative Picture Controls stay untouched.
+
+### Backend fixes included
+
+- Preserves Retouch `C-1` on Cloud create/edit/rename/delete (avoids Nikon's stock fallback that pointed unmapped IDs to Retouch `C-1`).
+- Fixes Video Create and Video Delete on non-banked group `0x71` and refreshes Photo, Retouch, and Video RAM caches plus live dropdowns immediately after save/rename/delete.
+- On Cloud slot deletion, resets matching active selections in current state **and** saved banks 1 and 2 (matching Nikon's stock Cloud deletion rules for Photo, Movie + Same as photo, and B&W selectors).
+
+### Tested so far
+
+- **Static & Unicorn:** all 8 expanded 18-slot pages, 12 lookup tables, 10 getters, CRUD NVRAM/RAM sync, and 9 slots × 2 saved banks × 3 selectors deletion reset.
+- **QEMU:** Save As to Cloud 9 and Cloud 1, cold-restart persistence of Cloud 1 across all 3 caches, selection from Photo menu / i menu / SDR Video menu, Photo Rename, Movie Delete with in-use warning and live fallback, and card Copy to card / Copy to camera import.
+
+### Still unknown
+
+- Physical camera persistence, Nikon Imaging Cloud Wi-Fi sync coexistence and conflict handling, saved-bank recall after Cloud deletion on hardware, occupied-slot overwrite, movie rename/import/export, HLG, and B&W recall.
+
+</details>
+
+---
+
+<p align="center"><a href="../features-and-menus.md">All features</a> &nbsp;·&nbsp; <a href="../known-limits.md">Known limits</a></p>

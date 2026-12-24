@@ -1,0 +1,16 @@
+ZFlashCli by AnyZcam, revision 5ef61fa3aa4a with local ops.go changes.
+https://github.com/AnyZcam/ZFlashCli
+Both bundled CLI executables use this same checkout. See ZFlashCli.txt for terms.
+
+SAPPLED.BIN is ZFlashCore v0.2.1 by AnyZcam (a4e9eb9, --dev-extract).
+https://github.com/AnyZcam/ZFlashCore
+Same terms: CC BY-NC-SA 4.0, see ZFlashCli.txt.
+
+Subject-detection weights by YCX81, Copyright (c) 2026 YCX81.
+https://github.com/YCX81/expeed7-models
+CC BY-NC-SA 4.0 (text in ZFlashCli.txt), see expeed7-models-NOTICE.txt and
+expeed7-models-EXCEPTIONS.txt. Packed into the camera's firmware layout.
+
+Bird-detection weights: based on E7.5-preview by Hayes, CC BY-NC-SA 4.0.
+https://github.com/NNIIYYYX/e7.5-preview
+Packed into the camera's firmware layout.

@@ -1,0 +1,237 @@
+{
+  "ad5de7d72212b983279697e6059cc34740e34326e216770525ed77017d0e9e09": {
+    "build": "v0.5.5",
+    "version": "03.01.00",
+    "crc": "1690",
+    "member": "c80bed94f9b7b9283edd9144789825974df49f73c7592211aa2ccd2a8d11ceb2"
+  },
+  "e460be76dd25443338ecd5e203fdaa3203a438b934a60ead2ba63d536b021764": {
+    "build": "v0.5.5",
+    "version": "03.01.02",
+    "crc": "ecdf",
+    "member": "26c2351bca17680711da763c28b2b19b9518de23a71ad615a1a27db3c7bb010f"
+  },
+  "0584f3a045590f5a1944b7b03ce5bf75a9660302769ac1424a36d3c0b3264098": {
+    "build": "v0.5.4",
+    "version": "03.01.00",
+    "crc": "c325",
+    "member": "df6a5f9d207ecad1d31c94c1c0fc9c237132d4985da7a6aefc9829be7cea6090",
+    "previous_crc": "34d5"
+  },
+  "849da75ef77610155901495dccfc69c2a28b9008972cfdb28e7e086109346746": {
+    "build": "v0.5.4",
+    "version": "03.01.02",
+    "crc": "396a",
+    "member": "115555434e6f117099940c66a2fa950acc78ff6b17ef86a97be9cdf268e73789"
+  },
+  "13e754a30acbb8ea6b9870ba20823ea1d227e6e8047947a8a56595bdf4563262": {
+    "build": "722314b",
+    "version": "03.01.00",
+    "crc": "34d5",
+    "member": "112882c741a7e17120c214247084a6a04c1d86a5e59f09fc9a15c84dad257093"
+  },
+  "21f58a989a145f10425bb76f51a3d15de2bb3f3eef6210dc28025a5934299bb7": {
+    "build": "722314b",
+    "version": "03.01.02",
+    "crc": "ce9a",
+    "member": "d913c5b196ff3db16d305d8b0986902ce3f290f7b21990be1870d65110a567db"
+  },
+  "4313bb33a750f7aac5d1d95347dab43a2b3b3009d4100cf99493e82e37e2b389": {
+    "build": "c498b8d",
+    "version": "03.01.00",
+    "crc": "4080",
+    "member": "e452abe2e75fb2015710c93dae07762dec631cdf5f016017ce4a13be56a18411"
+  },
+  "9610a574b04440ec837d989e44d1e39de38a08c7f696114a003d412a6d638ffe": {
+    "build": "c498b8d",
+    "version": "03.01.02",
+    "crc": "bacf",
+    "member": "1ccf0df0c9b35808d9e0459315265c4bfd790d421ae7e578902f9474d9be65aa"
+  },
+  "22a038672b8b7898da931cd78296f32551a893c83f5e2b699254f2217ee67155": {
+    "build": "v0.5.3",
+    "version": "03.01.00",
+    "crc": "5647",
+    "member": "bbdcb207564d1fb42e54f6898ebfe3e2420ee9948e7b323702a69fe358593294"
+  },
+  "0b012e41894ca4a3b76aa08cf56326834d0c20be1ed2fc7432be9a1f43f88af4": {
+    "build": "v0.5.3",
+    "version": "03.01.02",
+    "crc": "ac08",
+    "member": "2520a01c4c46ae2679675f4a244bbb0ef5fa2660335238a185c05a43f808f642"
+  },
+  "4dbd79b24ef716d5b4604bf0fcf20a156124281977390c5c04ce42b2f8db853e": {
+    "build": "71bd340",
+    "version": "03.01.00",
+    "crc": "ed42",
+    "member": "50e2bf3ffea569abf6d6f1561e30f69c8818b21d468e4cc495db646dae668e2c"
+  },
+  "5991e0d36a860303ebe806bb97762f14fde7b20ab169ca1c81eed9f0db7eb346": {
+    "build": "71bd340",
+    "version": "03.01.02",
+    "crc": "170d",
+    "member": "6e9a0e30eabebace3c77c79ce677e824deb6d27312ceeae53519091fb6311b14"
+  },
+  "439ad445eb5eebf3d60a3fd6cefa88ca816d420653de552d41bedac6cb58b26e": {
+    "build": "v0.5.2",
+    "version": "03.01.00",
+    "crc": "8cad",
+    "member": "64f3e4b62532e5ed5aaf7ecd14c43f8fcfe3340d5d682fa7d10a6f2292367c2b"
+  },
+  "a316d780bfb17ad8132dc825a5846e6e2b3c181b64c02fffcce2771693d9f1f5": {
+    "build": "v0.5.2",
+    "version": "03.01.02",
+    "crc": "76e2",
+    "member": "0d0c7e87e86855d86cbc18612b4c15d77610773937bb5a6d7b1187807fde7471"
+  },
+  "a54b6d58f405ea975bcd3dca5b2f8d184cd79f7741190dfbd9a66b0d54f0b67a": {
+    "build": "212a622",
+    "version": "03.01.00",
+    "crc": "8b53",
+    "member": "b0192ce4ca438ab956c3a140b135f5418664daac47e73ff051e15501c896073d"
+  },
+  "62ac5b179da46893eeeb6b8dc870d4d7623e9053e85613ad60540ba76c8caf03": {
+    "build": "212a622",
+    "version": "03.01.02",
+    "crc": "711c",
+    "member": "a8beb16ad0cf9f6576865658b3069d73214ac9714a362c013e22af5929a3ad87"
+  },
+  "6891edd22d9a40042e4718480d29082682bbd12aea172c51f4f164b97f74fe08": {
+    "build": "stock",
+    "version": "03.01.00",
+    "crc": "a01d",
+    "member": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8"
+  },
+  "b84e7bfe7356788799dd774539208bc10e1555774e0d92b85f3aef054aae2969": {
+    "build": "v0.3.0",
+    "version": "03.01.00",
+    "crc": "6272",
+    "member": "2991b1d4f69f3731a51e7cbf3f047e8de90c0965b47cf541feee412a4ed52bcd"
+  },
+  "6644c2ff66ef8f4e78179cb0ad8260905b7290edce426ec58c9edcf8a467a503": {
+    "build": "v0.3.0",
+    "version": "03.01.01",
+    "crc": "9745",
+    "member": "75ff62adcaf9e9213bfb0c9b7811cf0d20598943fe7e608d0eebfd0902192326"
+  },
+  "ec99cb097fa39dd335455a0b7413058c549cf4ad9d2974545bc8fdf10e5e3bb4": {
+    "build": "v0.2.0",
+    "version": "03.01.00",
+    "crc": "a259",
+    "member": "06b88a050cf21cf6cbbcdf29e1903ea4e5458437eb077ffa242b4b1ca206d1ee"
+  },
+  "6749a6d5a380ad1295cba019afb8385c8e40376b6ee55b019624f924f56c4f6f": {
+    "build": "v0.2.0",
+    "version": "03.01.01",
+    "crc": "576e",
+    "member": "ecbb10b141d6cae30e81109b7a2dc9d65f34c021f13bb484355cc989d0a6f7de"
+  },
+  "4e4896c79c4769beb3738637f612cb97070abd3558fc234d5c7ec024d03fad0f": {
+    "build": "v0.3.1",
+    "version": "03.01.01",
+    "crc": "d85c",
+    "member": "4f48c6cec43cd534867d165eea316c6565a15ef29f3086a638e841d918200234"
+  },
+  "18dc473d12af66b12a4e8962cce909f5bf90525d1880846f6fe472d08fe757bb": {
+    "build": "v0.4.0",
+    "version": "03.01.02",
+    "crc": "ae9f",
+    "member": "84c19dd45f1e5deb20122f76855f6fa7eaf99315f7615a0ad6d2ed97637b9b7b"
+  },
+  "d6f49932c06f8dec2516152084ac086a275e1e483602fae1c9c01b7de332df71": {
+    "build": "v0.4.0",
+    "version": "03.01.00",
+    "crc": "54d0",
+    "member": "ec11cb2090e5b1ae9dcaba549b058c7c26536f43cadbcc5f94e35c9c051898a2"
+  },
+  "0e0f2f5ceba9d4a7d9ae05ef1c3c96b83f7682515ed064af667d24df8769798f": {
+    "build": "v0.3.1",
+    "version": "03.01.00",
+    "crc": "2d6b",
+    "member": "74dfb83b63eddfb30b27619f4c2573c329e9ad0029a8512cafeeb8e991587674"
+  },
+  "b2d073040b915027bed32732856ed0a670fa69fdb340d1163ca5240c89b4b349": {
+    "build": "v0.4.1",
+    "version": "03.01.02",
+    "crc": "c50e",
+    "member": "beb5c4df5b5331af63abed75c482ebd835c25187c5f9e1f7921655505f3126af"
+  },
+  "01eaf24f3439c399abccabcd9ddce4b303f1e55ced1d358305469731dcbccbc5": {
+    "build": "v0.4.1",
+    "version": "03.01.00",
+    "crc": "3f41",
+    "member": "5dd230ede683874cbd37f5e67493aecdafc06f07562a1b6e45b770b33050ce55"
+  },
+  "e3ed8c4ba0d91e2b2c562debd197e4754ea60151fd6f24969f0644ba41b81ffb": {
+    "build": "v0.4.2",
+    "version": "03.01.00",
+    "crc": "f546",
+    "member": "5eee15b86a5f7261c3dfcb7cdf7714c8e86bf7cd309e288d33f3a01aaacd1aa3"
+  },
+  "f1917abd789d4f092bfa292f798cf3c3a51cfbfd1526927c4894b8fe9b54267b": {
+    "build": "v0.4.2",
+    "version": "03.01.02",
+    "crc": "0f09",
+    "member": "63e0bbd9ad309ede3fb446aa9f86b0f9f032d9ac51ded0e494b4e1f87792a0f7"
+  },
+  "99103a92dab464f285ac61ac515b263de312f40b10086f5757ddb143a782c5c8": {
+    "build": "v0.4.3",
+    "version": "03.01.02",
+    "crc": "8fc4",
+    "member": "ae946bbcdffc0bbe120ecd9e13b597875242896713c61bc312cfdbd04794fe49"
+  },
+  "1571d0334d2a992113cfa6fd648d2eb71fa7712c06388b9b479efede8d96cf50": {
+    "build": "v0.4.3",
+    "version": "03.01.00",
+    "crc": "758b",
+    "member": "3bb08c7032892174921b51494ae373ff2462121d42bd33f48c6327ade752e65b"
+  },
+  "1036e90cb1a55d3963bfef29e7993148e54ef96856d6c740d910d0ee59d0d5df": {
+    "build": "v0.4.4",
+    "version": "03.01.02",
+    "crc": "80ad",
+    "member": "dbe366063bfafc9575aed6b6a6e5384537431db2274f770c60a879eacef0db19"
+  },
+  "304ec1b732e792701c3a61ab86e0dab9ce1b5e2d607f45c63a757785efb4cccf": {
+    "build": "v0.4.4",
+    "version": "03.01.00",
+    "crc": "7ae2",
+    "member": "917a2c08c91973f161cb78b3d4c231977f0575a7e716d08bbd4954422eeb3220"
+  },
+  "9e88177572d0f3b37c7b446d78d17227108dac2e53ac258b2e4d63518a4a2700": {
+    "build": "v0.5.0",
+    "version": "03.01.02",
+    "crc": "58f0",
+    "member": "1f5af2c6c54b2c6c9eee2379cb9f55b30860d21e85e9b61e1a6ad21419083c40"
+  },
+  "454c3545a4e130d82f229bb6874970cc864262921c0d15412ab623e83cb79f7a": {
+    "build": "v0.4.5",
+    "version": "03.01.02",
+    "crc": "8c53",
+    "member": "b811ae1701b12783d79c6cf7998b39100ab13e9846e9003ec103a8c2a61d6a37"
+  },
+  "799dd6b34ef6df14e828a55e2f89afe94bbef14949d5a413be568901ee2e3041": {
+    "build": "v0.5.0",
+    "version": "03.01.00",
+    "crc": "a2bf",
+    "member": "7c69a1759fb19a7558708a6dd9dfa7759c36abcccf245595ebe1db3fa85b0f80"
+  },
+  "879c025a70b053e1cc0e33abc78137048a4409ff26fd699ee046e5b3c9c2838b": {
+    "build": "v0.4.5",
+    "version": "03.01.00",
+    "crc": "761c",
+    "member": "6b0c93d602d01aa68e0cd2d71d59c036953d37413c7a20045bc10f16f658f83c"
+  },
+  "f23302bbc35241aee158d238ea4edd7dede753dde87c8fa33014ce0008bf0eb4": {
+    "build": "v0.5.1",
+    "version": "03.01.02",
+    "crc": "e51a",
+    "member": "40e2f95b4cfe0ad3b199e10db1c7629f44c4f4ac2ff47cd18f2b29f4fe886bce"
+  },
+  "d5b20fdf9f300cdfa0fd69f66b803cd7d27ee378e6c254bb36620ad0b9ec45a2": {
+    "build": "v0.5.1",
+    "version": "03.01.00",
+    "crc": "1f55",
+    "member": "4a6c9cdd55728b09678bdaba9a49c8970ff5af4363c655ba976ce696ff78f531"
+  }
+}

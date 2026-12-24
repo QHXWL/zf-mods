@@ -1,0 +1,54 @@
+# =============================================================================
+# QHXWL/zf-mods .gitignore
+# Public repository tracks: root metadata, scripts/, docs/, app/, modules/.
+# Private firmware source tree (zf-firmware-src.git) lives under /firmware/.
+# NEVER commit Nikon firmware images, camera backups, or cryptographic keys.
+# =============================================================================
+
+# --- Compiled & build outputs ---
+*.o
+*.elf
+*.bin
+!app/embedded/sapp/SAPPLED.BIN
+*.bi
+*.wlm
+*.pyc
+*.pyo
+build/
+dist/
+out/
+/app/target/
+/app/dist/
+__pycache__/
+.pytest_cache/
+.venv/
+
+# --- OS, editor & local tooling scratch ---
+.DS_Store
+._*
+*.swp
+*~
+.gstack/
+
+# --- Private Nikon firmware, camera NOR backups & secret key material ---
+Z_f_*.bin
+nor-*.bin
+snor-*.bin
+eg-*.bin
+ZfSappBackups/
+*.key
+*.pem
+*.p12
+*.der
+*key*.json
+!scripts/library/**/*.json
+*secret*
+.env
+.env.*
+zf-body-stream*
+zf-digest-suffix*
+fenestra-local/
+key-material/
+
+# --- Private firmware build source tree (tracked separately in zf-firmware-src.git) ---
+/firmware/

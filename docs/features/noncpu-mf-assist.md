@@ -1,0 +1,61 @@
+<p align="right"><b>English</b> | <a href="noncpu-mf-assist.zh-CN.md">简体中文</a></p>
+
+# Non-CPU lens manual-focus assist
+
+[Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
+
+<p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
+
+> [!CAUTION]
+> **Important: [Read before you start](../../README.md#read-before-you-start)**
+
+> **Status** &nbsp;🟡 Checked in simulation only. The firmware with this feature starts on the owner's Zf, but the feature itself has not been tested on a camera.
+
+## What it does
+
+Helps you focus with manual lenses that have **no electronic contacts**. The camera shows Nikon's focus arrows and dot, and the focus point turns green when the subject is sharp.
+
+Lenses with contacts, also on an FTZ adapter, work as before.
+
+## How you use it
+
+1. Open **Setup menu → Non-CPU lens data** and set the **focal length** of your lens. Without it, nothing changes.
+2. Leave **Focus assist for non-CPU lens** switched on. It is directly above **Non-CPU lens data**, is on by default, and can be added to **My Menu**.
+
+## Not yet tested on a camera
+
+The assist with a real manual lens.
+
+## Technical details
+
+<details>
+<summary><b>Show the technical details, tests and open points</b></summary>
+
+### What it does
+
+Enables Nikon's native PDAF-backed manual-focus electronic rangefinder (triangle/circle focus indicator) and in-focus green Focus Box / MF Subject Box confirmation for unchipped non-CPU manual lenses.
+
+- Adds a Setup menu switch **Focus assist for non-CPU lens** directly above **Non-CPU lens data** (also available in My Menu and enrolled in **Reset all settings**, default **ON**).
+- Activates automatically for unchipped non-CPU lenses (`proto ∈ {0, 2}`) whenever:
+  1. **Focus assist for non-CPU lens** is **ON**, and
+  2. The currently selected **Non-CPU lens data** slot (`1..20`) has a non-zero focal length configured.
+- When the selected Non-CPU lens slot has no focal length configured (`0 mm`), or when the toggle is **OFF**, stock Nikon behavior applies unchanged (preventing spurious focus confirmation with no lens attached).
+- Chipped Z-mount and FTZ lenses keep stock Nikon behavior unchanged.
+
+### Where to find it
+
+- **Setup menu → Focus assist for non-CPU lens** (immediately above **Non-CPU lens data**): `ON` (default) / `OFF`.
+- **Setup menu → Non-CPU lens data**: set a focal length for the lens slot you are using.
+
+### Technical summary
+
+- Feature ID: `38-noncpu-mf-assist`
+- Store B DSID: `0x06000E1D` (default `0 = ON`, enrolled in `Reset all settings`)
+- Setup item / My Menu proxy: `0x5B04` / `0x5B05`
+- Hooks: Gate 1 (`0x40DB2120` in `0x40DB2080`, rangefinder `EE 0x4000010D`) and Gate 2 (`0x40DB1DB4` in `0x40DB0B18`, green focus/subject box confirmation `EE 0x4000010C/0x4000010D`) routed into `0x409FD000`.
+
+</details>
+
+---
+
+<p align="center"><a href="../features-and-menus.md">All features</a> &nbsp;·&nbsp; <a href="../known-limits.md">Known limits</a></p>
