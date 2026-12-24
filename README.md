@@ -107,6 +107,7 @@ This project contains **no Nikon firmware and no keys**. Installing over USB nee
 | bring back a camera that does not start, or return to Nikon's firmware | **[Recovery](docs/recovery.md)** |
 | find an option, a video size or a photo size | **[Features and menus](docs/features-and-menus.md)** |
 | see what does not work or is not tested | **[Known limits](docs/known-limits.md)** |
+| see known faults, workarounds and fix progress | **[Known issues](docs/known-issues.md)** |
 | choose what goes into my firmware | [Mod groups and AF models](docs/modular-banks.md) |
 | understand saving, playback and card modules | [How it works](docs/how-it-works.md) |
 | build the update file myself | [Building](docs/building.md) |

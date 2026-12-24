@@ -107,6 +107,7 @@
 | 恢复无法启动的相机，或恢复尼康固件 | **[恢复](docs/recovery.zh-CN.md)** |
 | 查找选项、视频尺寸或照片尺寸 | **[功能与菜单](docs/features-and-menus.zh-CN.md)** |
 | 了解哪些不可用或未测试 | **[已知限制](docs/known-limits.zh-CN.md)** |
+| 查看已知故障、临时办法与修复进展 | **[已知问题](docs/known-issues.zh-CN.md)** |
 | 选择固件包含的内容 | [功能组与 AF 模型](docs/modular-banks.zh-CN.md) |
 | 了解保存、回放与存储卡模块 | [工作原理](docs/how-it-works.zh-CN.md) |
 | 自行构建更新文件 | [构建](docs/building.zh-CN.md) |

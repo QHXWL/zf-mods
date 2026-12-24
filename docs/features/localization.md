@@ -15,6 +15,8 @@
 
 Under **Setup menu → Language**, the camera now offers all **29** of its interface languages, on every body. The regional restrictions on which language a body may offer are removed.
 
+Some cameras still show only a few languages. See [Known issues](../known-issues.md#not-all-menu-languages-appear-issue-15).
+
 Menu rows added by this firmware are in English in every language, except a few that also have Simplified and Traditional Chinese text: Auto DX crop, Shutter sound source, Anamorphic desqueeze, H+ fps, the Pixel shift merge page and its status messages, and the Retain full RAW row. The **Recall shooting functions** rows use Nikon's own Z8 text in all 29 languages, and the image area names use Nikon's own text for each language. English text is checked against the characters the camera can show.
 
 Image area names (HX, 4:3, 2.39:1 and 65:24) are shown in each language with Nikon's spacing. Not yet tested on a camera.

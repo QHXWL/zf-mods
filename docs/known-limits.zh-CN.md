@@ -13,6 +13,8 @@
 
 哪些不可用，以及哪些尚无人测试。各[功能页面](README.md#every-feature)有更多说明。
 
+故障及其修复进展见[已知问题](known-issues.zh-CN.md)。
+
 ⚠️ &nbsp;已知限制<br>
 🟡 &nbsp;仅通过模拟检查，未在相机上测试<br>
 🟢 &nbsp;已在机主的 Zf 上测试

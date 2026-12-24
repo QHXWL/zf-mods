@@ -26,6 +26,7 @@
 | **About the mods** | |
 | [Features and menus](features-and-menus.md) | Every option, where it is, what was tested, all sizes |
 | [Known limits](known-limits.md) | What does not work or is not tested, and which card is fast enough |
+| [Known issues](known-issues.md) | Faults, workarounds and how far each fix is |
 | [Mod groups and AF models](modular-banks.md) | What you can choose in the app |
 | [How it works](how-it-works.md) | Common questions, saving, playback, card modules |
 | **More** | |
@@ -76,6 +77,7 @@
 | **关于模组** | |
 | [功能与菜单](features-and-menus.zh-CN.md) | 所有选项、位置、测试情况与全部尺寸 |
 | [已知限制](known-limits.zh-CN.md) | 哪些不可用或未测试，以及需要多快的存储卡 |
+| [已知问题](known-issues.zh-CN.md) | 故障、临时办法与各项修复进展 |
 | [功能组与 AF 模型](modular-banks.zh-CN.md) | 在应用中可以选择什么 |
 | [工作原理](how-it-works.zh-CN.md) | 常见问题、保存、回放与存储卡模块 |
 | **更多** | |

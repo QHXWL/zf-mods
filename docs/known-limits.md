@@ -13,6 +13,8 @@
 
 What does not work, and what nobody has tested yet. Each [feature page](README.md#every-feature) has more details.
 
+Faults and the progress of their fixes are on [Known issues](known-issues.md).
+
 ⚠️ &nbsp;known limit<br>
 🟡 &nbsp;checked in simulation only, not on a camera<br>
 🟢 &nbsp;tested on the owner's Zf
