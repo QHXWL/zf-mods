@@ -241,7 +241,7 @@ The app compares the SNOR file with the camera. Nine backups of the owner's Zf a
 
 The owner's Zf accepted a build with a lower version number. Going back to Nikon's original file through this menu has not been tested. If your camera refuses the file, use USB.
 
-**Before you go back,** set **Image area** to FX and **Video file type** to H.264 or H.265, then switch the camera off normally. Nikon's firmware does not know the added image areas, ProRes and RAW video, but your last choice stays saved. Already went back? Turn the lever to video before you switch the camera on, then choose **Setup menu → Reset all settings**. This advice comes from the firmware code and was not tested on a camera.
+**Before you go back,** set **Image area** to FX and **Video file type** to H.264 or H.265, then switch the camera off normally. Nikon's firmware does not know the added image areas, ProRes and RAW video, but your last choice stays saved. Already went back? Turn the lever to **photo** before you switch the camera on, then choose **Setup menu → Reset all settings**. If the screen stays black or the camera restarts again and again, take the battery out, turn the lever to photo and try again. With RAW video still stored, a start with the lever on video can end in endless restarts. One Zf user reported this with a RAW video module on the card. This advice was not tested on our camera.
 
 ---
 
