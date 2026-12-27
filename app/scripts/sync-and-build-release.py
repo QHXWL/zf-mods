@@ -5,11 +5,11 @@ Runs natively on macOS, Linux, and Windows using the shared desktop packager and
   1/7. Public zf-mods merger integrity & private zfbuild unit tests
   2/7. Embedded ZFMLIB02 bank container + single-source SAPP helper sync & version parity check
   3/7. GUI ownership checks, cargo clippy (-D warnings), and cargo test --release --workspace
-  4/7. Release binary build + OS-native bundle packaging:
+  4/7. Release binary build + OS-native bundle packaging + `--check-bundle` (includes `mods verify` 91/91):
          - macOS:   dist/macOS/ZfFirmwareRepacker.app (icon + deep ad-hoc codesign)
          - Linux:   dist/linux/ZfFirmwareRepacker/
          - Windows: dist/windows/ZfFirmwareRepacker/
-  5/7. Bundled CLI `mods verify` (91/91), in-memory SAPP syntax compile, and byte-exact SAPP parity
+  5/7. In-memory SAPP syntax compile, byte-exact SAPP parity, and offline SD/USB build parity
   6/7. Distributable release archives (app zip, optional `git archive` zf-mods zip, SAPPLED.BIN)
   7/7. Pure-Python SHA256SUMS manifest generation & self-verification (no shasum/sha256sum needed)
 
@@ -19,14 +19,17 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
-import desktop
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+import desktop
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 if (ROOT_DIR.parent / "scripts" / "library").is_dir():
@@ -108,6 +111,16 @@ def _resolve_sappled(explicit: Path | None, zf_mods_dir: Path) -> Path:
     )
 
 
+def _load_rustflags_env(base_env: dict[str, str]) -> dict[str, str]:
+    """Reuse canonical CARGO_ENCODED_RUSTFLAGS from app/scripts/build-release.py."""
+    spec = importlib.util.spec_from_file_location("build_release", ROOT_DIR / "scripts" / "build-release.py")
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Could not load scripts/build-release.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.rustflags_env(ROOT_DIR, base_env)
+
+
 def _sync_presynced_public(zf_mods_dir: Path, sappled_src: Path) -> None:
     """Verify pre-synced embedded ZFMLIB02 container against public zf-mods & sync SAPP tools."""
     meta_json = ROOT_DIR / "embedded" / "library-meta.json"
@@ -118,7 +131,7 @@ def _sync_presynced_public(zf_mods_dir: Path, sappled_src: Path) -> None:
             raise FileNotFoundError(f"missing required file for pre-synced build: {p}")
 
     meta = json.loads(meta_json.read_text(encoding="utf-8"))
-    actual_index_sha = _sha256_file(lib_json)
+    actual_index_sha = hashlib.sha256(lib_json.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     if actual_index_sha != meta.get("index_sha256"):
         raise RuntimeError(
             f"embedded library-meta.json index_sha256 ({meta.get('index_sha256')}) "
@@ -156,7 +169,7 @@ def _sync_presynced_public(zf_mods_dir: Path, sappled_src: Path) -> None:
         for name in ("constants.py", "rev43_usb.py", "zf_sapp_usb.py", "eg-references.json", "SAPPLED.BIN")
     }
     if json.loads(meta_json.read_bytes()) != meta:
-        meta_json.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        meta_json.write_bytes((json.dumps(meta, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     print(f"    Verified pre-synced ZFMLIB02 ({actual_zfm_sha[:16]}...) & synced SAPP tools from {sapp_src_dir}")
 
 
@@ -182,7 +195,7 @@ def _verify_sha256sums(sums_path: Path) -> None:
 
 
 def _verify_build_parity(mods: Path, cli: Path, helpers: Path, stock: Path, stock_eg: Path | None,
-                         env: dict[str, str]) -> None:
+                         key_json: Path | None, env: dict[str, str]) -> None:
     """Exercise distributable builds with local fixtures only, never a camera or card."""
     meta = json.loads((ROOT_DIR / "embedded/library-meta.json").read_bytes())
     index = json.loads((mods / "scripts" / "library" / "library.json").read_bytes())
@@ -193,9 +206,9 @@ def _verify_build_parity(mods: Path, cli: Path, helpers: Path, stock: Path, stoc
                 for v, entry in index["versions"].items()}
     if meta["versions"] != versions:
         raise RuntimeError("app targets or release hashes differ from library.json")
-    if stock.is_file() and env.get("ZF_KEY_JSON"):
+    if stock.is_file() and key_json is not None:
         merge = [sys.executable, "-I", "-B", str(mods / "scripts" / "merge.py"), str(stock.resolve())]
-        keys = ["--key-json", env["ZF_KEY_JSON"]]
+        keys = ["--key-json", str(key_json)]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             _run([*merge, "--all", *keys], cwd=root, env=env)
@@ -212,12 +225,14 @@ def _verify_build_parity(mods: Path, cli: Path, helpers: Path, stock: Path, stoc
                     raise RuntimeError(f"app verifier disagrees with merge.py for {version}")
                 print(f"    Package matched merge.py and release manifest: {version}")
     else:
-        print("    SD package parity skipped (supply --stock and set ZF_KEY_JSON to your key file)")
+        print("    SD package parity skipped (supply --stock and --key-json or set ZF_KEY_JSON)")
     if stock_eg is not None:
         if not stock_eg.is_file() or _sha256_file(stock_eg) != index["stock_eg_sha256"]:
             raise ValueError("--stock-eg requires the original full C 3.01 EG")
-        test_env = dict(env, ZF_STOCK_EG=str(stock_eg.resolve()), ZF_TEST_CLI=str(cli),
-                        ZF_SAPP_HELPERS=str(helpers), ZF_TEST_PYTHON=sys.executable)
+        bundled_py = helpers / ("runtime/python.exe" if IS_WINDOWS else "runtime/bin/python3")
+        test_python = str(bundled_py) if bundled_py.is_file() else sys.executable
+        test_env = dict(env, ZF_STOCK_EG=str(stock_eg), ZF_TEST_CLI=str(cli),
+                        ZF_SAPP_HELPERS=str(helpers), ZF_TEST_PYTHON=test_python)
         _run(["cargo", "test", "--release", "-p", "zf-repacker-gui",
               "gui_script_and_packaged_cli_build_parity", "--", "--ignored"], cwd=ROOT_DIR, env=test_env)
     else:
@@ -247,7 +262,9 @@ def main(argv: list[str] | None = None) -> int:
                         help="Output directory for unified release assets + SHA256SUMS (default: dist/release)")
     parser.add_argument("--stock", type=Path, default=default_stock,
                         help=f"Path to stock Nikon Z_f_0301.bin (default: {default_stock})")
-    parser.add_argument("--stock-eg", type=Path, default=os.environ.get("ZF_STOCK_EG"),
+    parser.add_argument("--key-json", type=Path, default=os.environ.get("ZF_KEY_JSON") or None,
+                        help="Path to your own key JSON file for SD package parity tests (or ZF_KEY_JSON)")
+    parser.add_argument("--stock-eg", type=Path, default=os.environ.get("ZF_STOCK_EG") or None,
                         help="Original C 3.01 EG for offline GUI/USB parity tests (or ZF_STOCK_EG)")
     parser.add_argument("--python", type=Path, default=default_python,
                         help=f"Python interpreter with zfbuild dependencies (default: {default_python})")
@@ -261,9 +278,11 @@ def main(argv: list[str] | None = None) -> int:
                         help="Skip creating zf-mods-<TAG>.zip")
     args = parser.parse_args(argv)
 
-    env = _build_env()
+    env = _load_rustflags_env(_build_env())
     zf_mods_dir = args.zf_mods.expanduser().resolve()
-    stock_pkg = args.stock.expanduser()
+    stock_pkg = args.stock.expanduser().resolve()
+    key_json = args.key_json.expanduser().resolve() if args.key_json else None
+    stock_eg = args.stock_eg.expanduser().resolve() if args.stock_eg else None
     venv_py = args.python.expanduser().resolve()
     out_dir = args.release_dir.expanduser().resolve()
 
@@ -271,10 +290,10 @@ def main(argv: list[str] | None = None) -> int:
         raise FileNotFoundError(f"zf-mods directory not found: {zf_mods_dir}")
     if not venv_py.is_file():
         raise FileNotFoundError(f"expected Python interpreter not found: {venv_py}")
+    if key_json is not None and not key_json.is_file():
+        raise FileNotFoundError(f"--key-json file not found: {key_json}")
 
     has_mods_zip = not args.no_git_archive and (zf_mods_dir / ".git").exists()
-    if has_mods_zip:
-        _check_source_ref(zf_mods_dir, args.git_ref)
     sappled_src = _resolve_sappled(args.sappled, zf_mods_dir)
     has_private_zfbuild = (
         (zf_mods_dir / "firmware" / "zfbuild" / "config.py").is_file()
@@ -282,6 +301,12 @@ def main(argv: list[str] | None = None) -> int:
         and (zf_mods_dir.parent / "zf-afmodels").is_dir()
     )
     use_presynced = args.skip_sync or not has_private_zfbuild
+    if not use_presynced:
+        if stock_eg is None or not stock_eg.is_file():
+            raise ValueError("--stock-eg is required for private sync (must exist before sync-zf-mods.py)")
+        if (zf_mods_dir / "app").resolve() != ROOT_DIR.resolve():
+            # The script would clean only the mod files and leave the library of this app as it is.
+            raise ValueError(f"the mod files must be in the same checkout as this app: {ROOT_DIR.parent}")
 
     # -------------------------------------------------------------------------
     # Stage 1/7: Public merger integrity & optional private zfbuild unit tests
@@ -292,10 +317,12 @@ def main(argv: list[str] | None = None) -> int:
         raise FileNotFoundError(f"missing {merge_test}")
     merge_env = dict(env)
     if stock_pkg.is_file():
-        merge_env["ZF_STOCK_PACKAGE"] = str(stock_pkg.resolve())
+        merge_env["ZF_STOCK_PACKAGE"] = str(stock_pkg)
     else:
         print(f"WARNING: stock package not found at {stock_pkg}; running test_merge.py without ZF_STOCK_PACKAGE",
               file=sys.stderr)
+    if key_json is not None:
+        merge_env["ZF_KEY_JSON"] = str(key_json)
     _run([sys.executable, "-I", "-B", str(merge_test), "-v"], env=merge_env)
 
     zfbuild_tests = zf_mods_dir / "firmware" / "zfbuild" / "tests"
@@ -314,7 +341,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"==> [2/7] Verifying pre-synced ZFMLIB02 & syncing SAPP tools ({reason})...")
         _sync_presynced_public(zf_mods_dir, sappled_src)
     else:
-        print("==> [2/7] Syncing ZFMLIB02 (10-mask check_flow) + single-source SAPP tools...")
+        print("==> [2/7] Syncing ZFMLIB02 (16-mask check_flow) + single-source SAPP tools...")
         sync_cmd = [
             str(venv_py), str(ROOT_DIR / "scripts" / "sync-zf-mods.py"),
             "--zf-mods", str(zf_mods_dir),
@@ -323,10 +350,12 @@ def main(argv: list[str] | None = None) -> int:
         ]
         _run(sync_cmd, cwd=ROOT_DIR, env=env)
         # Published mod files must not repeat pieces of Nikon's tables.
-        if not args.stock_eg:
-            raise ValueError("--stock-eg is required after a new library export")
-        _run([str(venv_py), str(ROOT_DIR / "scripts" / "strip-nikon-tables.py"), str(args.stock_eg), str(zf_mods_dir)],
+        assert stock_eg is not None
+        _run([str(venv_py), str(ROOT_DIR / "scripts" / "strip-nikon-tables.py"), str(stock_eg), str(zf_mods_dir)],
              cwd=ROOT_DIR, env=env)
+
+    if has_mods_zip:
+        _check_source_ref(zf_mods_dir, args.git_ref)
 
     meta_json = ROOT_DIR / "embedded" / "library-meta.json"
     if not meta_json.is_file():
@@ -339,7 +368,7 @@ def main(argv: list[str] | None = None) -> int:
     # Stage 3/7: Static GUI ownership, Clippy (-D warnings) & Rust test suite
     # -------------------------------------------------------------------------
     print("==> [3/7] Running cargo clippy --release --locked (-D warnings) & cargo test --release --locked --workspace...")
-    _run([sys.executable, str(ROOT_DIR / "scripts" / "check-ui-ownership.py")], cwd=ROOT_DIR, env=env)
+    _run([sys.executable, "-B", str(ROOT_DIR / "scripts" / "check-ui-ownership.py")], cwd=ROOT_DIR, env=env)
     _run(["cargo", "clippy", "--release", "--locked", "--workspace", "--all-targets", "--", "-D", "warnings"], cwd=ROOT_DIR, env=env)
     _run(["cargo", "test", "--release", "--locked", "--workspace"], cwd=ROOT_DIR, env=env)
 
@@ -349,18 +378,19 @@ def main(argv: list[str] | None = None) -> int:
     print("==> [4/7] Packaging the desktop application...")
     app_dir = desktop.package(desktop.HOST)
     gui_bin, cli_bin, sapp_res_dir = desktop.paths(app_dir, desktop.HOST)
+    mark = "-TEST" if env.get("ZF_TEST_BUILD") else ""
     if IS_MACOS:
-        zip_name = f"ZfFirmwareRepacker-{tag}-macOS-arm64.zip"
+        zip_name = f"ZfFirmwareRepacker{mark}-{tag}-macOS-arm64.zip"
     elif IS_WINDOWS:
-        zip_name = f"ZfFirmwareRepacker-{tag}-Windows-x64.zip"
+        zip_name = f"ZfFirmwareRepacker{mark}-{tag}-Windows-x64.zip"
     else:
-        zip_name = f"ZfFirmwareRepacker-{tag}-Linux.zip"
+        zip_name = f"ZfFirmwareRepacker{mark}-{tag}-Linux.zip"
 
     zfm_file = ROOT_DIR / "embedded" / "zf-mods-library.zfm"
     sapp_src_dir = zf_mods_dir / "scripts" / "sapp"
 
     # -------------------------------------------------------------------------
-    # Stage 5/7: Post-package verification (CLI self-check, SAPP parity)
+    # Stage 5/7: Post-package verification (SAPP syntax/parity, SD/USB parity)
     # -------------------------------------------------------------------------
     print("==> [5/7] Verifying bundled CLI and SAPP helper parity...")
     for py_path in sorted(sapp_res_dir.glob("*.py")):
@@ -377,8 +407,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # -------------------------------------------------------------------------
     # Check the actual packaged binaries and helpers before publishing any archives.
-    _verify_build_parity(zf_mods_dir, cli_bin, sapp_res_dir, stock_pkg,
-                         args.stock_eg.expanduser() if args.stock_eg else None, env)
+    _verify_build_parity(zf_mods_dir, cli_bin, sapp_res_dir, stock_pkg, stock_eg, key_json, env)
 
     # Stage 6/7: Package distributable release archives into out_dir
     # -------------------------------------------------------------------------
@@ -390,7 +419,7 @@ def main(argv: list[str] | None = None) -> int:
     sappled_out = out_dir / "SAPPLED.BIN"
     sums_path = out_dir / "SHA256SUMS"
 
-    for stale in (zip_path, sappled_out, sums_path, out_dir / "SHA256SUMS.txt"):
+    for stale in (zip_path, mods_zip_path, sappled_out, sums_path, out_dir / "SHA256SUMS.txt"):
         if stale.exists():
             stale.unlink()
 

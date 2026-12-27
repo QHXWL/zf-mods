@@ -18,13 +18,17 @@ When you mount a DX lens, Nikon's own behaviour is to switch to the DX image are
 - **Off (the default in this project):** a DX lens keeps the full frame, in photo and in video. The corners are dark, because a DX lens does not cover the full frame. This holds after a power cycle and after you change lenses.
 - **On:** Nikon's normal behaviour. A DX lens selects DX.
 
-Nikon's own setting is On. This project ships with it Off, so a DX lens does not change your image area by itself. **Reset all settings** puts it back to Off.
+**After installing, the setting is Off.** To get Nikon's behaviour back, switch it on once.
 
-With open gate, a DX lens and Auto DX crop on, the RAW FX rows record DX 3:2, and the H.265 and ProRes 422 3:2 rows record Nikon's own DX 4K. See [3:2 open gate](opengate-dx.md).
+**Reset photo shooting menu** and **Reset all settings** put it back to Off. **Reset video recording menu** leaves it alone.
+
+With a DX lens and Auto DX crop on, the 3:2 and 5.4K rows of H.265 and ProRes 422 are grey. If you chose one of them before, the camera records Nikon's own DX 4K. A RAW FX 3:2 row records DX 3:2. See [3:2 open gate](opengate-dx.md).
 
 ## How you use it
 
 Open **Photo shooting menu → Image area** or **Video recording menu → Image area**, and switch **Auto DX crop**. Both menus show the same setting. The change takes effect at once, through Nikon's normal lens-change handling, and it does not overwrite your saved image area. The OK, Right and Center buttons all switch it.
+
+You can add Auto DX crop to **My Menu**. Photo and video share this setting, so adding it from either menu gives one entry. This is new in v0.5.7 and checked in simulation, not yet on a camera.
 
 ## Design notes
 

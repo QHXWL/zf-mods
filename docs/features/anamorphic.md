@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 Menu layout, ratio picker and the display and file-tag maths were checked in the earlier emulator build and in computer tests. Tap focus, the focus box, the zoom frame and clean playback of new clips are new in v0.4.0, built and checked in simulation, with a camera test pending.
+> **Status** &nbsp;🟡 Menu layout, ratio picker and the display and file-tag maths were checked in the earlier emulator build and in computer tests. Tap focus, the focus box, the zoom frame and clean playback of new clips came with v0.4.0, and the subject boxes that follow the picture with v0.5.7. They are checked in simulation, not yet on a camera.
 
 ## What it does
 
@@ -17,7 +17,14 @@ Anamorphic lenses squeeze a wide image onto the sensor. Without desqueeze, live 
 
 The ratios are **Off**, **1.25×**, **1.30×**, **1.33×** (exact 133/100), **1.50×**, **1.60×**, **1.80×**, and **2.00×**. It works with both 16:9 and 3:2 [Open Gate](opengate-dx.md).
 
-It also writes display-aspect metadata into recorded video files whenever a ratio is active. The recorded pixels themselves are never resized.
+The focus point and the subject boxes follow the desqueezed picture on the rear screen and in the viewfinder. Tap focus works on the rear screen. The HDMI picture is not desqueezed, and its boxes are unchanged. Playback in the camera is not desqueezed either.
+
+When a ratio is active, the file also gets a tag with the right picture shape. The recorded pixels themselves are never resized.
+
+| File type | Shape tag in the file |
+| --- | --- |
+| H.265, ProRes 422, ProRes RAW | Yes |
+| H.264, N-RAW and its MP4 proxy | No. Set the ratio in your editor |
 
 ## How you use it
 
@@ -38,11 +45,11 @@ Match the ratio to the squeeze factor marked on your lens. There is no separate 
 <details>
 <summary><b>Show the technical details</b></summary>
 
-**Panel scaling and overlays.** The firmware adjusts the height of the LCD and EVF movie image and centres it between black bars. At 1.33×, a 16:9 LCD preview scales from 576 to 434 px high and a 3:2 Open Gate preview from 682 to 512 px. Rear-screen touch focus, the focus box and the zoom navigator use adjusted coordinates. Tests of the drawing code also show changes to the navigator in both EVF sizes. A separate external overlay pass can use the same coordinates. These tests do not establish what reaches an HDMI monitor. Desqueeze targets live view and leaves in-camera playback unchanged.
+**Panel scaling and overlays.** The firmware adjusts the height of the LCD and EVF movie image and centres it between black bars. At 1.33×, a 16:9 LCD preview scales from 576 to 434 px high and a 3:2 Open Gate preview from 682 to 512 px. Rear-screen touch focus, the focus and subject boxes, the marks of the focus area and the zoom navigator use adjusted coordinates, the boxes and the navigator also in the EVF. HDMI output keeps Nikon's own frame positions. Desqueeze targets live view and leaves in-camera playback unchanged.
 
-**File aspect metadata.** Whenever a ratio is active in movie mode, the firmware writes ProRes `pasp` (`hSpacing` / `vSpacing`) for ProRes 422 and ProRes RAW, and a matching H.265 VUI SAR (`EXTENDED_SAR`, in coprime form). The MOV `tkhd` width is left at the coded width, because Nikon playback sizes its decode buffers from it. N-RAW (`.NEV`) files get no dedicated aspect tag. Clips recorded with this build are meant to play back in the camera without artifacts; clips recorded with older builds can still show large graphic artifacts in playback.
+**File aspect metadata.** Whenever a ratio is active in movie mode, the firmware writes ProRes `pasp` (`hSpacing` / `vSpacing`) for ProRes 422 and ProRes RAW, and a matching H.265 VUI SAR (`EXTENDED_SAR`, in coprime form). The MOV `tkhd` width is left at the coded width, because Nikon playback sizes its decode buffers from it. Clips recorded with this build are meant to play back in the camera without artifacts; clips recorded with older builds can still show large graphic artifacts in playback.
 
-Settings are stored in Nikon's own settings store. They are cleared by **Reset all settings** and are not included in NCSET exports.
+Settings are stored in Nikon's own settings store. They are cleared by **Reset video recording menu** and **Reset all settings** and are not included in NCSET exports.
 
 </details>
 
@@ -55,9 +62,8 @@ Settings are stored in Nikon's own settings store. They are cleared by **Reset a
 ## Still unknown
 
 - How the picture lines up on a real LCD and EVF while recording, including transitions with Open Gate.
-- Whether tap focus, the focus box and the zoom frame line up on a real rear screen at every ratio.
+- Whether tap focus, the boxes and the zoom frame line up on a real screen and viewfinder at every ratio.
 - How players and editors handle the H.265 VUI SAR tag, or portrait rotation.
-- Whether `.NEV` files carry any usable aspect tag.
 - Whether the stored ratio survives a cold start on real hardware.
 
 ---

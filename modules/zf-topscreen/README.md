@@ -2,15 +2,10 @@
 
 # zf-topscreen — battery, burst speed and shots left on the Nikon Zf top display
 
-<p align="center"><img src="../../docs/images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. If you download, build, install or use it, you agree to this."></p>
+<p align="center"><img src="../../docs/images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
 
 > [!CAUTION]
-> - **This mod is highly risky.** It can potentially brick your camera, void its warranty and erase your data.
-> - **You proceed at your own risk. The author is not responsible for anything that happens.**
-> - **You must know what you are doing.** Do your own research first, or use AI agents to help you understand how this mod works.
-> - **No instructions are completely foolproof**, and these are not either.
-> - **If you download, build, install or use anything from this project, or do anything else with it, you agree to all of this.** If you do not agree, stop now.
-> - Provided "as is", without any warranty. Not affiliated with Nikon.
+> **Important: [Read before you start](../../README.md#read-before-you-start)**
 
 A [Fenestra](https://github.com/WonderLantern/Fenestra) `.wlm` module for the **Nikon Zf, firmware C 3.01**
 (module file `zf-topscreen.wlm`, module id `zf-topscreen`; earlier versions were called `zf-topbatt`). The Zf's two-digit segment display on top of the camera normally shows the aperture. This module
@@ -29,14 +24,9 @@ lets you choose what it shows instead:
 
 The module only changes those two digits and the decimal point; it adds nothing to the rear
 LCD, EVF, or HDMI output. It works in every mode in which the camera updates the top display
-(photo and movie, all exposure modes, menus, lens and aperture changes), and it can be loaded
-together with other modules, including a separate rear-LCD/EVF battery module. The choice is
+(photo and movie, all exposure modes, menus, lens and aperture changes). Load only one card
+module at a time (see [Card modules](../../docs/how-it-works.md#card-modules)). The choice is
 remembered across power-off.
-
-> [!WARNING]
-> Firmware modules run with full privileges inside the camera firmware. A fault can freeze or
-> crash the camera, corrupt a memory card, or require removing the battery. You use it at your
-> own risk; see [Disclaimer](#disclaimer).
 
 ## Features
 
@@ -148,6 +138,8 @@ shows "Preflight guard (stock kept)" on its page and leaves the camera untouched
 ## Install
 
 1. Download `zf-topscreen.wlm` from the [Releases](https://github.com/QHXWL/zf-topscreen/releases) page (or build it, below).
+   The current download (v0.5.2) does not have the RAW depth display yet. If you change
+   **C15/C30 speeds** in the camera, it can show a wrong burst speed in C15 and C30.
 2. Copy it to `FENESTRA/zf-topscreen.wlm` on the card.
    On macOS copy without extended attributes and remove AppleDouble files — Fenestra treats a
    `._zf-topscreen.wlm` file as a module and refuses to load modules if one is present:
@@ -279,20 +271,6 @@ cited older artifacts, not proof of the new build.
 | zf-qemu, v0.5.0 one save file: `zfts0000.sel` (`m=1`) and `zfts0001.sel` (`m=2`), no `zfts.sel` → Burst speed applied (display `15` with zf-burst at 15 fps), card afterwards holds `ZFTS.SEL` (`m=2`) and no numbered files | passed |
 | Host unit test, v0.5.0: remove paths fit the 64-byte buffer; numbered files only → save `zfts.sel` and delete them; `zfts.sel` present → keep it, delete numbered; without remove or `card.files` nothing is deleted | passed |
 | zf-qemu, v0.4.0 with zf-burst v0.2.0 (*H+ speed* 16 fps), H+ with NEF: zf-burst set 12-bit and wrote 62 ms to the three 12-bit CH extended words; the module read bit depth 0 and showed `16` from the first poll on | passed |
-
-## Disclaimer
-
-This is an unofficial, independent project. It is **not affiliated with, authorised, or endorsed
-by Nikon Corporation** or by the Fenestra / WonderLantern authors. "Nikon" and "Zf" are trademarks
-of their owners and are used only to describe compatibility.
-
-This repository contains no Nikon firmware, no decrypted or modified firmware images, and no
-Nikon code; it contains only original source code, a few instruction words and addresses needed
-to verify the hook sites, and documentation. You must supply your own camera and firmware.
-
-The software is provided **as is, without warranty of any kind**. Modifying camera firmware
-behaviour can void your warranty, damage data, or make the camera malfunction. You are solely
-responsible for any use. Do not use it on a camera you cannot afford to have fail.
 
 ## License
 

@@ -13,7 +13,7 @@
 
 ## Install
 
-You need 64-bit Windows 10 or 11. According to the program files, Windows 10 needs version 1607 or newer. That oldest version was not tested. **A normal weak PC is enough**: one processor core, no graphics card and no large memory. Python and all tools are included.
+You need 64-bit Windows 10 or 11 on a normal PC processor (x64). There is no version for Windows on ARM. According to the program files, Windows 10 needs version 1607 or newer. That oldest version was not tested. **A normal weak PC is enough**: one processor core, no graphics card and no large memory. Python and all tools are included.
 
 1. Download `ZfFirmwareRepacker-<version>-Windows-x64.zip` from [Releases](https://github.com/QHXWL/zf-mods/releases).
 2. Check the ZIP in PowerShell and compare the result with the SHA-256 on the release page:
@@ -28,7 +28,11 @@ You need 64-bit Windows 10 or 11. According to the program files, Windows 10 nee
 The app is not signed, so Windows may show a warning about an unknown publisher. Only continue if the SHA-256 is correct.
 
 > [!NOTE]
-> v0.5.6 was tested on one Windows 11 PC with the owner's Zf: many backups and comparisons, **one write of 3 blocks**, after which the camera started and worked normally, and later **a full way back to Nikon's original and a full installation**, 341 blocks each. A new backup after each of the two was correct, byte for byte. After the installation the camera started normally, with version 03.01.02 and the mod menus. It was not started with Nikon's original in between. The app's own USB tool made these writes, not the window. See [all Windows fixes](windows-fixes.md).
+> **v0.5.7 has not been tested on a Windows PC or a physical camera yet.** The v0.5.7 app, build and simulated USB/recovery tests ran on a Mac only.
+>
+> v0.5.6 was tested on one Windows 11 PC with the owner's Zf: many backups and comparisons, **one write of 3 blocks**, after which the camera started and worked normally, and later **a full way back to Nikon's original and a full installation**, 341 blocks each. A new backup after each of the two was correct, byte for byte. After the installation the camera started normally, with version 03.01.02 and the mod menus. It was not started with Nikon's original in between. The app's own USB tool made these writes, not the window.
+>
+> **Not tested on Windows:** a write to a real camera through the window, or with a pulled cable. Recovery of settings on a real camera. A card in a built-in reader, OneDrive and network folders, Remote Desktop, a PC with 4 GB of memory, and the build of the SD card file with Nikon's file and a key.
 
 ## Different on Windows
 
@@ -64,5 +68,5 @@ Windows itself may remember things like the last folder of a file window.
 
 ## Update or remove the app
 
-- **Update:** extract the new ZIP into a **new** folder. Do not mix files of two versions. Choose the same folder for your files again. Your backups stay as they are.
+- **Update:** extract the new ZIP into a **new** folder. Do not mix files of two versions. Choose the same folder for your files again. Your backups stay as they are. For the camera, see [Update from an earlier version](install-and-flash.md#update-from-an-earlier-version).
 - **Remove:** delete the app. It has no installer. Keep your backups.

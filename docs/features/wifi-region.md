@@ -46,6 +46,21 @@ The firmware contains no country names. We compared its channel lists with Nikon
 
 ## Which number to choose
 
+The app cannot show your camera's own number. This table shows which numbers have the channels that Nikon's manuals list for a **Zf** sold there:
+
+| Zf sold in | Number |
+| --- | :---: |
+| Japan | 1-3 |
+| South Korea | 4-6 |
+| Mainland China | 25 |
+| U.S.A., Canada, Mexico | 20-22 |
+| Other countries in the Americas | 23-24 |
+| Europe, except Georgia | 8-10 |
+| Georgia | 14-16 |
+| Other countries in Africa, Asia and Oceania | 7 |
+
+To use a network, follow these steps:
+
 1. Look in your router's settings for the channel it uses.
 2. Find out which channels are allowed where you are.
 3. Choose a number that contains the router's channel **and** only channels that are allowed where you are.
@@ -64,14 +79,16 @@ There is no menu item in the camera. To change the number, build and install aga
 ## Design notes
 
 - Only the main firmware changes. The number that Nikon stored in your camera is never overwritten.
-- It changes one instruction (4 bytes). The camera then sends the number you chose to its Wi-Fi part instead of its own.
+- It changes two instructions in one 12-byte block. The camera then sends the number you chose to its Wi-Fi part instead of its own.
+- New in v0.5.7: it also works if the stored number is 0, 11-13 or 26-33. Nikon does not use these numbers, and up to v0.5.6 the option had no effect with them.
 - It works with any selection of mods and does not depend on them. **All banks** does not turn it on.
-- It has nothing to do with the camera's language or the language mod.
-- When the camera makes its own network for a phone, it still uses 2.4 GHz.
+- It has nothing to do with the camera's [language](localization.md). The two are separate numbers.
+- When the camera makes its own network for a phone, it always uses Nikon's region 7, so only 2.4 GHz.
+- The transmit power is the same for all choices.
 
 ## Tested so far
 
-- In simulation: all nine choices with seven different stored numbers, a failed read of the stored number, and the second way Wi-Fi starts. Only the region number changed.
+- In simulation: all nine choices with every number in Nikon's table (0 to 33), a failed read of the stored number, and the second way Wi-Fi starts. Only the region number changed.
 - All nine choices were built from Nikon's firmware. Nikon's original came back exactly from each of them.
 
 ## Still unknown

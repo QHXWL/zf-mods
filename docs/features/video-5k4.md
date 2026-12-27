@@ -44,7 +44,7 @@ The 5.4K rows show Nikon's own ZR badges for this size, copied pixel for pixel. 
 
 With the new rows, the H.265 frame size list in the i menu has 21 entries. It uses Nikon's 22-tile grid with 21 tiles.
 
-**Electronic VR and image area are greyed on these rows.** They record FX with electronic VR off, even if electronic VR or a DX image area was stored. With a DX lens and [Auto DX crop](auto-dx-crop.md) on, the camera records Nikon's DX 4K instead.
+**Electronic VR and image area are greyed on these rows.** They record FX with electronic VR off, even if electronic VR or a DX image area was stored. A button set to **Choose image area** is locked for video on these rows, too. With a DX lens and Auto DX crop on, the rows themselves are grey. For this case, for USB programs and for the one choice shared by all file types, see [3:2 Open Gate and DX framing](opengate-dx.md#what-it-does).
 
 ## Playback and editing
 
@@ -68,9 +68,8 @@ For a playback problem, record the codec, bit depth, frame rate, previous clip s
 
 ## Still unknown
 
-- ProRes 422 HQ and 422 at both sizes, Proxy at 5376×3024, H.265 8-bit at 4800×3200, 5376×3024 H.265 8-bit at 25p and 24p, and 4800×3200 at 25p and 24p.
-- Long takes, card speed and heat at these sizes.
-- These were not checked for the new rows: settings after power-off and after Reset all settings, HDMI output, live view zoom, transfer over USB and Wi-Fi, recall shooting functions, recording to a backup card, and the zoom and info pages in playback.
+- The formats marked as not yet recorded at the top of this page.
+- Long takes, HDMI and other open points: see [Video: not tested](../known-limits.md#video-not-tested).
 
 ---
 

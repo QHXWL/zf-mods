@@ -20,9 +20,11 @@ Two separate switches. Both are **off** by default.
 
 ## How you use it
 
-Open **Custom Settings → a12 Focus peaking**. Both switches are on that page.
+Open the **Setup menu**. Both switches are above **Battery info**. You can add them to **My Menu**.
 
-After you change **Z8 lens body ID**, take the lens off and put it back on, or restart the camera.
+Up to v0.5.6 they were under Custom Settings a12 Focus peaking. Your choice stays when you update from v0.5.5 or v0.5.6.
+
+After you change **Z8 lens body ID**, take the lens off and put it back on, or restart the camera. With an FTZ, changing only the F-mount lens is not enough. Take the FTZ off and put it back on, or restart the camera.
 
 ## Design notes
 

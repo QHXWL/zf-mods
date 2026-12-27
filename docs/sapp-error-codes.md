@@ -42,15 +42,16 @@ If a write was unfinished, "safe" means a restart **into SAPP**, not a normal st
 | --- | --- |
 | **5 blinks**, and the app shows progress | 🟢 **Leave it on.** It is working. Do not touch the battery or the cable |
 | The app closed or the computer slept, and the lamp shows **5 blinks** | 🟢 **Leave it on.** The camera may still be writing. Wait until it shows 2 or 3 blinks, then open the app again |
-| **2 or 3 blinks** after a write stopped | 🟢 **Leave it on.** Check the cable, then repeat the step or open Recovery |
+| **2 or 3 blinks** after a write stopped | 🟢 **Leave it on.** Check the cable, then follow [The write stopped halfway](recovery.md#the-write-stopped-halfway) |
 | "Another program, or a write that still runs in the background, is using the camera's USB port" | 🟢 **Leave it on.** Another program uses the camera. Wait, or close that program |
+| "The camera reports that a flash operation failed earlier" | 🔄 **Restart SAPP** once and repeat the step. If the message comes back, do not write to this camera. This guide has no further step for that |
 | The app says that the camera differs after a write | 🟢 **Leave it on.** Read again, or restore a backup, before you switch off |
 | **1 long blink, then 10 or more short ones**, again and again | 🔄 **Restart SAPP.** It has stopped and does not come back by itself |
 | 1 long blink and 26 short ones, **only once**, then normal blinking | 🟢 **Leave it on.** SAPP could not read the card, but it runs and USB works |
-| The lamp looks normal, but the app gets no answer (`no_hello`) | Try another cable or port first. No answer after that: 🔄 **Restart SAPP** |
+| The lamp shows **2 or 3 blinks**, but the app gets no answer (`no_hello`) | Try another cable or port first. No answer after that: 🔄 **Restart SAPP**. With 5 blinks, leave it on and wait |
 | The cable was off for more than 30 seconds | 🔄 **Restart SAPP** if the lamp shows code 23 |
 | The camera switched off, or the battery ran empty | 🔄 **Restart SAPP** with a full battery |
-| Another pattern of long and short blinks, or no blinking at all | 🔄 **Restart SAPP** |
+| Another pattern of long and short blinks, or no blinking at all, and the app shows no progress | 🔄 **Restart SAPP** |
 
 After a write that stopped halfway, always go back **into SAPP** and finish the [recovery](recovery.md#the-write-stopped-halfway) before you start the camera normally.
 
@@ -58,7 +59,7 @@ After a write that stopped halfway, always go back **into SAPP** and finish the 
 
 > 📘 **AnyZcam guides:** [Bootloader check and repair](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUIDE-DEV.md#72-mandatory-post-write-boot-integrity-sweep) · [Protected areas](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUIDE-DEV.md#71-nor-danger-unit-map)
 
-This has never happened to us, and the app never writes there. It checks the bootloader after every write, also after one that stopped, because this is the one case in which a restart can make things worse.
+This has never happened to us, and the app never writes there. It checks the bootloader after every write, also after one that stopped, because this is the one case in which a restart can make things worse. If the camera no longer answers, for example after a lamp code, this check is not possible.
 
 1. **Leave the camera on and connected.** Do not take the battery out. While SAPP runs, the bootloader can still be repaired.
 2. Keep the computer awake and keep your backup folder.
@@ -111,7 +112,7 @@ With any of these codes except 26, SAPP has stopped. **No write is running any m
 The names come from the [list of USB failures in ZFlashCore](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/payload/usb/usb.h#L24-L42), for exactly the SAPP version in the app. The advice below is ours.
 
 - **A · At the start:** restart SAPP with a full battery. If the same code returns, copy `SAPPLED.BIN` from the app to the card again, then restart.
-- **B · During the connection:** restart SAPP. Then use another cable, plug it directly into the computer without a hub, and keep the computer awake. Repeat the step.
+- **B · During the connection:** restart SAPP. Then use another cable, plug it directly into the computer without a hub, and keep the computer awake. Repeat the step. After a write that stopped, use [Recovery](recovery.md#the-write-stopped-halfway) instead.
 - **C · Too late:** restart SAPP and connect the cable within 30 seconds. If it returns, use another cable or port. A charging cable without data wires gives this code too.
 - **D · Card:** you can continue over USB. If SAPP misbehaves later, format the card on the computer as exFAT with Master Boot Record and copy SAPP again.
 
@@ -127,10 +128,10 @@ The app shows its own texts. The log and the command line also show the words of
 | ---: | --- | --- | --- |
 | 0 | `OK` | Done | – |
 | 1 | `ENGINE_ERROR`, `BAD_ARGS`, `BUSY`, `UNAVAILABLE`, `not_advertised` | The camera answered, but refused or failed | Read the line below it. With `not_advertised` the card holds another SAPP |
-| 2 | – | Wrong command or missing file on the computer | The camera was not touched |
+| 2 | – | The command was wrong, or the computer could not use a file | With `sent: false` beside it, nothing was sent. Otherwise, if a write was running, the camera is half-written: do not start it normally, use [Recovery](recovery.md#the-write-stopped-halfway) |
 | 3 | `NO_FIN`, `link_lost` | USB broke off in the middle | Leave SAPP on, unless the lamp shows a code. The app checks what was written |
 | 4 | `no_hello`, `busy`, timeout | No answer, or another program uses the port | See the first table |
-| 130 | – | You stopped it | – |
+| 130 | – | You stopped it | If a write was running, the camera is half-written, and no bootloader check was made: do not start it normally, use [Recovery](recovery.md#the-write-stopped-halfway). Never press Ctrl+C during a write |
 
 - `sent: false` means that the camera received nothing.
 - `in_doubt: true` means that a write command was sent, but its answer was lost. Never repeat it blindly. This app first reads the block again.

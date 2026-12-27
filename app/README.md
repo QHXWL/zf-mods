@@ -13,7 +13,7 @@
 
 **Do you just want to install zf-mods?** Download the app from [Releases](https://github.com/QHXWL/zf-mods/releases) and follow the [install guide](../docs/install-and-flash.md). You do not need this folder.
 
-This folder holds the source code of the app, named `ZfFirmwareRepacker`. The app is v0.5.6. The mods inside it are those of v0.5.5.
+This folder holds the source code of the app, named `ZfFirmwareRepacker`. The app and the mods inside it are v0.5.7.
 
 ## How it works
 

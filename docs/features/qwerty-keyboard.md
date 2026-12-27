@@ -24,11 +24,11 @@ Z X C V B N M  space
 
 ## How you use it
 
-It is automatic. There is no menu item. You see it wherever the camera asks for text: image comment, copyright, Picture Control names, Wi-Fi and FTP, and IPTC.
+It is automatic. There is no menu item. You see it wherever the camera asks for text: image comment, copyright, Picture Control names, folder names, Wi-Fi and FTP, and IPTC. File names and IP addresses are the exception.
 
 ## Design notes
 
-- The symbol page, the `Aa&` key and the keyboards for folder names and IP addresses stay as Nikon made them.
+- The symbol page, the `Aa&` key and the keyboards for file names and IP addresses stay as Nikon made them.
 - This replaces the old card module. Delete `zf-keyboard.wlm` from the `FENESTRA` folder.
 
 ## Tested so far

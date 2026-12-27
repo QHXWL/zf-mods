@@ -34,6 +34,25 @@ The Mac app is ad hoc signed. Windows builds are unsigned. These builds are for 
 
 When adding a feature, implement its decisions in the shared code first. Pass a normalized path, volume or port back from OS-specific code. Keep OS branches out of layout, build policy and recovery checks.
 
+## Windows parts
+
+The app is the same on Windows and Mac. Only these parts differ, and they must stay.
+
+| Part | File | What Windows needs |
+| --- | --- | --- |
+| Graphics | `crates/zf-repacker-gui/src/main.rs` | Only Direct3D 12. OpenGL is not probed, because the AMD driver `atio6axx.dll` crashed the app at the start. Without a graphics card, the software renderer (WARP) is used. `ZF_FORCE_WARP=1` forces it for a test |
+| Window size | `crates/zf-repacker-gui/src/platform.rs` | The first window fits the free part of the screen at any scaling |
+| USB port | `crates/zf-repacker-gui/src/platform.rs` | Only connected devices with the USB identity of SAPP (1209:0001) count. Names such as `com3` and `\\.\COM10` are brought into one form |
+| Staying awake | `crates/zf-repacker-gui/src/platform.rs` | `AwakeGuard` keeps the PC awake during a transfer |
+| Explorer | `crates/zf-repacker-gui/src/platform.rs` | The path is passed as raw arguments |
+| Child programs | `crates/zf-repacker-gui/src/platform.rs` | Started without a console window |
+| Temporary firmware copies | `crates/zf-repacker-gui/src/sapp_guard.rs` | Closed before another program reads them, because Windows locks open files |
+| Settings | `crates/zf-repacker-gui/src/prefs.rs` | `app-settings.json` in the chosen folder, written to a new file and then renamed |
+| Fonts | `crates/zf-repacker-gui/src/theme/locale.rs` | Fallback fonts for Chinese and Japanese on an English Windows |
+| Memory cards | `crates/zf-repacker-core/src/sd/windows.rs` | Finds memory cards and other drives |
+| Programs | `scripts/build-release.py` | The C runtime is linked in, so no Visual C++ package is needed |
+| Package | `scripts/desktop.py` | The ZIP is checked for paths of the build computer and tested in a folder with spaces and Chinese characters |
+
 ## Verify a release
 
 Run on the intended host using `python3` on macOS and `python` on Windows.
@@ -49,9 +68,9 @@ python -B scripts/test-desktop-parity.py
 python -B scripts/test-native-window.py
 ```
 
-The window test needs an interactive desktop. It opens and closes a real window for each combination of six views and four languages. The parity script runs an additional offline test with the shipped runtime.
+The window test needs an interactive desktop. It opens and closes a real window for each combination of six views and four languages. The parity script runs an additional offline test with the shipped runtime. Nothing here publishes a release. Tests that need a real backup or Nikon's file run only if you have these files on your computer.
 
-The final job compares both platform reports. No release is published. Fixture-dependent backup and stock comparisons need local inputs and are excluded from ordinary CI. See build script parity.
+On Windows, [build-windows-full.ps1](scripts/build-windows-full.ps1) runs all of these steps in one go.
 
 To check an extracted application without opening preferences or devices, run the GUI with `--check-bundle`. This launches the local CLI verifier, the Python helper help command, the native transport version command and, on Windows, the serial import check. In PowerShell use the process exit code because the GUI has no console.
 
@@ -72,4 +91,4 @@ Before distributing, test the extracted bundle from a path with spaces and non-L
 - To package existing binaries, add `--target windows --binaries target/x86_64-pc-windows-gnu/release` or `--target macos --binaries target/release`. Mac packaging needs Apple tools. A cross-build checks files and architecture only. Run the native test before release.
 - To update the embedded snapshot from a matching zf-mods checkout, use `app/scripts/sync-and-build-release.py`. Make changes to synchronized helpers at their source, then refresh the snapshot. The release script rejects mismatched resource digests.
 - When refreshing SAP1, build both native executables from the same Go source with `CGO_ENABLED=0`, `go build -trimpath` and the matching GOOS/GOARCH pairs darwin/arm64 and windows/amd64. Keep the helper notices current.
-- Intel Mac and native Windows ARM64 packages require matching native helpers, interpreter distributions and package architecture checks. Neither is produced by the current matrix.
+- Intel Mac and native Windows ARM64 packages require matching native helpers, interpreter distributions and package architecture checks. Neither is built now.

@@ -13,6 +13,9 @@ import json
 from pathlib import Path
 import sys
 
+_LIB_DIR = str(Path(__file__).resolve().parent)
+if _LIB_DIR not in sys.path:
+    sys.path.insert(0, _LIB_DIR)
 import zflib
 
 PACKAGE_SHA = "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6"
@@ -402,7 +405,16 @@ def validate_keys(package_path, *, stream_path=None, k8_path=None, key_json_path
                 "checks": [{"key_name": "key_json", "passed": False, "detail": f"KEY FAIL: file not found: {p}"}],
             })
         else:
-            results.append(validate_key_entry_bytes(pkg_bytes, key_json_text=p.read_text(encoding="utf-8-sig")))
+            try:
+                text = p.read_text(encoding="utf-8-sig")
+            except (OSError, UnicodeDecodeError) as exc:
+                results.append({
+                    "status": KEY_FAIL_STATUS, "passed": False, "mode": "key_json",
+                    "cipher_key_ok": False, "digest_suffix_ok": False,
+                    "checks": [{"key_name": "key_json", "passed": False, "detail": f"KEY FAIL: could not read {p}: {exc}"}],
+                })
+            else:
+                results.append(validate_key_entry_bytes(pkg_bytes, key_json_text=text))
 
     if stream_path is not None or k8_path is not None:
         sp = Path(stream_path).expanduser() if stream_path else None
@@ -414,7 +426,17 @@ def validate_keys(package_path, *, stream_path=None, k8_path=None, key_json_path
                 "checks": [{"key_name": "stream_and_k8", "passed": False, "detail": "KEY FAIL: missing --stream or --k8 file"}],
             })
         else:
-            results.append(validate_key_entry_bytes(pkg_bytes, stream_bytes=sp.read_bytes(), k8_bytes=kp.read_bytes()))
+            try:
+                s_bytes = sp.read_bytes()
+                k_bytes = kp.read_bytes()
+            except OSError as exc:
+                results.append({
+                    "status": KEY_FAIL_STATUS, "passed": False, "mode": "stream_and_k8",
+                    "cipher_key_ok": False, "digest_suffix_ok": False,
+                    "checks": [{"key_name": "stream_and_k8", "passed": False, "detail": f"KEY FAIL: could not read stream/k8: {exc}"}],
+                })
+            else:
+                results.append(validate_key_entry_bytes(pkg_bytes, stream_bytes=s_bytes, k8_bytes=k_bytes))
 
     if not results:
         raise ValueError("KEY FAIL: provide --key-json and/or (--stream and --k8)")

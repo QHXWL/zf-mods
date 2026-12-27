@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 Files shot on the owner's Zf (build 03.01.02) check out: RAW, JPEG, HEIF, previews and lens correction data for the new areas. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced and corrected. It has not come back in hundreds of shots in those areas on 03.01.02, in RAW, RAW+JPEG, HEIF and bursts. The renamed Retain full RAW in crop row, the 4:3 size rows and the per-language area names still need a camera test (🟡).
+> **Status** &nbsp;🟢 Files shot on the owner's Zf (v0.5.5 or earlier) check out: RAW, JPEG, HEIF, previews and lens correction data for the new areas. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced and corrected. It has not come back in hundreds of shots in those areas with those versions, in RAW, RAW+JPEG, HEIF and bursts. The renamed Retain full RAW in crop row, the 4:3 size rows, the per-language area names and everything marked "new in v0.5.7" are checked in simulation, not yet on a camera (🟡).
 
 ## What it does
 
@@ -18,15 +18,15 @@ This expands Photo **Choose image area** from Nikon's 4 stock choices to **8 are
 | Image area | Framing | RAW | JPEG |
 | --- | --- | --- | --- |
 | FX (stock) | 3:2 | 6064 × 4040 | 6048 × 4032 (L) |
-| **HX (28×18) (new; called APS-H in earlier versions)** | 3:2 | 4672 × 3120 | 4656 × 3104 (L), 3488 × 2328 (M), 2320 × 1552 (S) |
+| **HX (28×18) (new; called APS-H in earlier versions)** | 3:2 | 6064 × 4040, crop noted | 4656 × 3104 (L), 3488 × 2328 (M), 2320 × 1552 (S) |
 | DX (stock) | 3:2 | 3984 × 2656 active | Nikon stock sizes |
-| **4:3 (32×24) (new, photo-only)** | 4:3 | 5392 × 4040 | 5376 × 4032 (L), 4032 × 3024 (M), 2688 × 2016 (S) |
+| **4:3 (32×24) (new, photo-only)** | 4:3 | 6064 × 4040, crop noted | 5376 × 4032 (L), 4032 × 3024 (M), 2688 × 2016 (S) |
 | 1:1 (stock) | 1:1 | 4032 × 4032 active | Nikon stock sizes |
 | 16:9 (stock) | 16:9 | 6048 × 3400 active | Nikon stock sizes |
-| **2.39:1 (36×15) (new)** | 2.39:1 | 6064 × 2536 | 6048 × 2528 (L), 4528 × 1896 (M), 3024 × 1264 (S) |
-| **65:24 (36×13) (new)** | 65:24 | 6064 × 2240 | 6048 × 2232 (L), 4528 × 1672 (M), 3024 × 1104 (S) |
+| **2.39:1 (36×15) (new)** | 2.39:1 | 6064 × 4040, crop noted | 6048 × 2528 (L), 4528 × 1896 (M), 3024 × 1264 (S) |
+| **65:24 (36×13) (new)** | 65:24 | 6064 × 4040, crop noted | 6048 × 2232 (L), 4528 × 1672 (M), 3024 × 1104 (S) |
 
-Auto DX crop, a separate setting, has its own page: [Auto DX crop](auto-dx-crop.md).
+Auto DX crop, a separate setting, has its own page: [Auto DX crop](auto-dx-crop.md). It is Off after installing, so a DX lens gives dark corners until you switch it on.
 
 ## How you use it
 
@@ -38,14 +38,56 @@ Auto DX crop, a separate setting, has its own page: [Auto DX crop](auto-dx-crop.
 
 <p align="center"><sub>The Image area page. Emulator screenshot of the current firmware.</sub></p>
 
-Choose an area under **Photo shooting menu → Image area → Choose image area**. The same eight choices appear in the photo *i* menu and the Fn / Quick Action picker when image area is assigned there.
+Choose an area under **Photo shooting menu → Image area → Choose image area**. The same eight choices appear in the photo *i* menu.
+
+**With a button and a dial (new in v0.5.7).** Set the Fn or Delete button to **Choose image area**, hold it and turn a dial. All eight areas come in the order of the menu. In v0.5.5 and v0.5.6 the dial skipped HX, 4:3, 2.39:1 and 65:24.
+
+- In C15 and C30 only FX and DX can be chosen. Your own choice comes back when you leave C15/C30. The Image area tile of the *i* menu shows the area in use.
+- With a DX lens and Auto DX crop on, the area stays DX and the dial does nothing.
+- Custom setting d8, **Limit selectable image area**, now lists all eight areas: FX, HX, DX, 4:3, 1:1, 16:9, 2.39:1 and 65:24. FX cannot be switched off.
+- The Delete or Fn button and the dial in the *i* menu leave out the areas you untick. The page that opens with OK from the *i* menu still shows all areas, as on Nikon's firmware.
+- Everything is ticked at the start. **Reset custom settings** ticks everything again. An asterisk before d8 shows that something is unticked (new in v0.5.7, not tested on a camera).
+
+### Full-size or cropped RAW
+
+**Retain full RAW in crop**, on the Image area page, is On after installing.
+
+- **On:** the RAW keeps the full 6064 × 4040 picture and carries the crop as an instruction. JPEG and HEIF are cropped. The number of shots remaining counts full-size RAW files.
+- **Off:** in DX, 1:1 and 16:9 the RAW is as small as the area. In HX, 4:3, 2.39:1 and 65:24 the camera saves the full 6064 × 4040 RAW and notes the crop in the file (new in v0.5.7).
+
+The reason: Adobe programs refused the small files of HX, 2.39:1 and 65:24 and showed 4:3 as a square. The new files are about 31 MB instead of 18 to 28 MB. Fewer fit on the card, and bursts are shorter. Test files made on a computer open correctly in Adobe programs. A file from a camera has not been tested yet. Pictures you already took do not change.
+
+**Two exceptions:** Pixel Shift RAW files are saved cropped in every area except FX. In interval shooting with time-lapse video, a RAW in DX or 16:9 is saved cropped, also with the switch on.
+
+**The JPEG beside the RAW can show a slightly different frame than before.** This is new in v0.5.7 with Retain off in HX, 4:3, 2.39:1 and 65:24, when distortion correction is on. With barrel distortion it shows about 0.5 to 1.3% more in HX, 2.39:1 and 65:24, and the same in 4:3. With pincushion distortion it shows about 0.4 to 1.1% less in all four. These numbers are calculated for example lenses, not measured.
+
+The switch works for RAW and RAW+JPEG/HEIF pictures. It does nothing for JPEG or HEIF alone, FX, video and Pixel Shift. C15 and C30 always save the full RAW. New in v0.5.7: the single RAW pictures that a multiple exposure or an HDR overlay saves follow the same rules as normal RAW pictures. Up to v0.5.6 they were always cropped. If you choose a new full RAW as the first picture of a multiple exposure, the result is an FX picture. This is checked in simulation, not yet on a camera.
+
+**Zoom in playback shows the crop (new in v0.5.7).** This concerns HX, 4:3, 2.39:1 and 65:24. Up to v0.5.6, zooming into an HLG RAW taken with Retain on showed the whole 3:2 frame. Now it shows the crop, with Retain on or off. The RAW of a RAW+JPEG or RAW+HEIF pair does the same when the camera zooms into the RAW. The whole frame is still in the file. This is checked in simulation, not yet on a camera.
+
+You can add the switch to **My Menu**. There it is grey in the same cases as on its own page. **Reset photo shooting menu** and **Reset all settings** put it back to On.
+
+If you update from v0.3.0, check this switch once: its stored value has the opposite meaning since v0.3.1.
+
+### DX lenses
+
+With Auto DX crop on, only DX can be chosen, as on Nikon's firmware. With it off, the camera treats the lens like an FX lens, and every image area can be used. With every lens, Retain full RAW decides the RAW size in DX, 1:1 and 16:9. The other areas always save the full RAW, except in Pixel Shift. With a DX lens and Auto DX crop on, **Retain full RAW in crop** is now grey in the same camera states as with an FX lens.
+
+With Retain on, the JPEG of a DX lens in the DX area is corrected for distortion to within a few pixels of Nikon's DX result. Lenses with very strong distortion get a weaker correction. RAW editors that use Nikon's lens data see the adjusted correction. This is new in v0.5.7.
+
+### What does not work with the added areas
+
+- **Resize** in the camera is not available for pictures in 4:3, 2.39:1 and 65:24.
+- In 2.39:1 and 65:24 the 2.35:1, 1.85:1 and 16:9 framing guides are not shown, because they are larger than the picture.
+- **USB programs** can read an added area, but they can set only FX, DX, 1:1 and 16:9. For 2.39:1, HX, 4:3 and 65:24 a program may show an unknown value (0x12, 0x13, 0x15, 0x16). If it writes that value back, the camera refuses it and keeps your area. In C15/C30 the camera reports the area in use, FX or DX.
+- **Nikon's firmware** does not know the added areas. Set Image area to FX before you go back to it. See [Go back to Nikon's firmware](../recovery.md#go-back-to-nikons-firmware).
 
 ## Design notes
 
 <details>
 <summary><b>Show the technical details</b></summary>
 
-The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for example, EVF 1136 × 852 for 4:3, 1280 × 852 for HX, 1280 × 536 for 2.39:1, and 1280 × 472 for 65:24), playback, and thumbnail sizes — 65:24 thumbnails are raised to 352 × 130 so they stay above the minimum height. The four new areas also have 12 dedicated icons across the menus, Live View, and playback.
+The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for example, EVF 1136 × 852 for 4:3, 1280 × 852 for HX, 1280 × 536 for 2.39:1, and 1280 × 472 for 65:24), playback, the overview frame shown while you zoom in live view, and thumbnail sizes — 65:24 thumbnails are raised to 352 × 130 so they stay above the minimum height. The four new areas also have 12 dedicated icons across the menus, Live View, and playback.
 
 **4:3 is photo-only.** In Movie mode, the camera falls back cleanly to Nikon's stock Movie DX area.
 
@@ -62,7 +104,7 @@ The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for
 
 **Cross-mode playback.** Photo 4:3 and Movie DX share slot 5. Six playback readers select class 3 when the stored crop height exceeds 3000 and class 1 otherwise. This field can differ from the output height of a Small JPEG. Preview sizing also uses stored dimensions and aspect information. Live device properties such as PTP dimensions follow a separate path. In a RAW pair, a lookup can prefer the JPEG or HEIF companion.
 
-**Crop metadata.** With Retain enabled, the NEF records the full sensor in MakerNote `0x001B` (CropHiSpeed code `11`) and the selected crop in `0x0045` (CropArea). For example, a retained 65:24 NEF uses `(11,6064,4040,6064,4040,0,0)` and `(8,904,6048,2232)`. In the same host test, JPEG and HEIF used crop code `13` and kept the input FX rectangle `(8,4,6048,4032)` in `0x0045`.
+**Crop metadata.** With Retain enabled, the NEF records the full sensor in MakerNote `0x001B` (CropHiSpeed code `11`) and the selected crop in `0x0045` (CropArea). For example, a retained 65:24 NEF uses `(11,6064,4040,6064,4040,0,0)` and `(8,904,6048,2232)`. With Retain off, the full RAW files of HX, 4:3, 2.39:1 and 65:24 carry the crop window in the free values of `0x001B`, for example `(11,6064,4040,6064,2240,0,900)` for 65:24 (v0.5.7). In the same host test, JPEG and HEIF used crop code `13` and kept the input FX rectangle `(8,4,6048,4032)` in `0x0045`.
 
 **Retain full RAW in crop.** The Photo shooting menu places this switch below Auto DX crop in **Image area**. It defaults to On (`0x06001E7A`, 0 for On and 1 for Off). For eligible RAW and RAW+JPEG/HEIF shots, the capture snapshot stores FX while framing stays cropped. The firmware saves the selected area in two lookup tables with 480 and 140 entries. The XMP writer can include Adobe `crs:` crop bounds and `zfraw:SelectedArea` / `zfraw:CropRect` when space permits. The separate HEIF XMP reader uses Nikon’s original parser. Companion images and previews remain cropped. JPEG/HEIF-only shots, FX, Movie, high-speed frame capture and Pixel Shift are excluded from the normal Retain path.
 
@@ -70,7 +112,7 @@ The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for
 
 - The alternate AF tables at `0x0A02B6C24C` and `0x0A02B716F4` still have the stock slot-5 rows. Check the effective electronic VR state when tracing dispatch.
 - The six playback class calls are `0x407DC260`, `0x407DCB00`, `0x407DDB40`, `0x407E8A94`, `0x407EC60C` and `0x407EEA78`. The preview path runs through `0x407E38E8`–`0x407E3B48`. PTP reads the live area at `0x407F6D74` through `0x40827040`.
-- The Photo-only switch was called **Retain full RAW image when cropped** before v0.4.0. Reset all settings restores On. The normal shot hook at `0x40E8E648` stores FX at `M+0x26C` for eligible `ft < 2` shots and leaves the selected area setting `0x00001F24` intact. The tables at `0xA04D82400` and `0xA04D83380` use the low 32 bits of the shot pointer. The replacement index wraps at 620. The Adobe crop coordinates use the 6048 × 4032 active area.
+- The Photo-only switch was called **Retain full RAW image when cropped** before v0.4.0. Reset photo shooting menu and Reset all settings restore On. The normal shot hook at `0x40E8E648` stores FX at `M+0x26C` for eligible `ft < 2` shots and leaves the selected area setting `0x00001F24` intact. The tables at `0xA04D82400` and `0xA04D83380` use the low 32 bits of the shot pointer. The replacement index wraps at 620. The Adobe crop coordinates use the 6048 × 4032 active area.
 
 **C15/C30 crop selection.** C15 and C30 offer only the FX and DX image areas. The Image area menu, the i menu and the Fn bar grey out the other areas, and the Retain full RAW in crop row is greyed too. A crop that was set before falls back to FX, and comes back when you leave C15/C30. In C15/C30, DX frames carry the DX crop as an instruction in the RAW, like Retain on. The grey rows in the i menu and Fn bar are not yet tested on a camera.
 
@@ -91,19 +133,19 @@ Computer tests checked:
 - NEF and companion MakerNote writers, selected crop codes and XMP parsing with synthetic records.
 - The six slot-5 playback readers on both sides of the 3000 threshold, plus preview sizes with the switch in both positions.
 
-On a camera (build 03.01.02), checked from the files:
+On a camera (v0.5.5 or earlier), checked from the files:
 
 - With Retain on, the RAW is 6064 × 4040 and carries the crop in its tags and XMP. JPEG and HEIF are cropped, and so are their previews.
-- With Retain off, the RAW has the size of the crop.
+- With Retain off, the RAW has the size of the crop (up to v0.5.6). The full RAW files of v0.5.7 are not yet tested on a camera.
 - The vignette data for 2.39:1, 4:3 and 65:24 matches the exact circle for each crop.
 - In C15 and C30, every frame is FX or DX.
 
 ## Still unknown
 
 - Movie-mode behaviour of HX, 2.39:1, and 65:24 is unverified; the alternate “fine” AF banks for Photo 4:3 remain stock and unverified.
-- Real LCD and EVF framing, playback rendering, thumbnails, AF coverage/corner brackets/point illumination, and EXIF tags still need a physical Zf.
+- Framing on the real rear screen and in the viewfinder, playback on the camera, and AF coverage, corner brackets and point illumination still need a test on a physical Zf.
 - Compare 4:3 stills and Movie DX clips with the switch in both positions, including a standalone NEF and a RAW pair after a power cycle.
-- Editors can interpret the stored crop and XMP differently. Check the initial view and the available area after resetting the crop in NX Studio, Lightroom/ACR, Capture One, LibRaw, darktable and Apple CIRAWFilter.
+- Editors can interpret the stored crop and XMP differently. Lightroom Classic 15.2.1 and Apple's software show the right crop for files taken with Retain on. NX Studio, Capture One and darktable still need a check, as do the new files of v0.5.7 from a camera.
 - DX-lens corner corrections and sustained burst write times still need camera tests.
 
 ---

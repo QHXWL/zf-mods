@@ -186,10 +186,10 @@ BANK_DEFS: list[dict[str, object]] = [
     {
         "id": "shutter-shield",
         "name": "Shutter Shield (Power-Off & Lens Change)",
-        "tagline": "Setup menu toggles below Clean image sensor: late Phase-3 Power-Off & electronic lens-change Rear curtain shield with motion interlock",
+        "tagline": "Setup menu toggles above Battery info: late Phase-3 Power-Off & electronic lens-change Rear curtain shield with motion interlock",
         "description": (
             "Independent hardware-safety bank (Rev-6.1, 17 hooks) adding two default-OFF Setup (Wrench) menu toggles "
-            "directly below Clean image sensor: Power-off shutter shield (zero-cost stock bypass when OFF; when ON, "
+            "directly above Battery info: Power-off shutter shield (zero-cost stock bypass when OFF; when ON, "
             "closes Rear curtain at late Phase-3 PoNR using a positive power-off allowlist that rejects Standby Timer "
             "App=3/SysC=2 and Switch-OFF battery/card boots, non-blocking rapid OFF->ON cancel, skips Dead Battery/"
             "Overtemp, restores native 0x40F26C8C TG completion, serializes against 12 HW motion flags, and always "
@@ -205,10 +205,10 @@ BANK_DEFS: list[dict[str, object]] = [
     {
         "id": "focus-spoof",
         "name": "Photo LV 60 Hz & Z8 Lens Body ID",
-        "tagline": "a12 Focus peaking toggles: unconditional 60 Hz Photo Live View (idle/Rear LCD) & 13-hook session-latched Z8 Z-mount Body ID",
+        "tagline": "Setup menu toggles above Battery info: unconditional 60 Hz Photo Live View (idle/Rear LCD) & 13-hook session-latched Z8 Z-mount Body ID",
         "description": (
-            "Independent selectable focus/lens boost bank adding two default-OFF inline toggles in Custom Settings "
-            "a12 Focus peaking: Photo live view 60 Hz (keeps Rear LCD and Stage-1 idle Photo LV at 59.94 Hz with an "
+            "Independent selectable focus/lens boost bank adding two default-OFF toggles in the Setup menu, "
+            "above Battery info: Photo live view 60 Hz (keeps Rear LCD and Stage-1 idle Photo LV at 59.94 Hz with an "
             "unconditional Movie-mode guard while keeping Stage-2 Deep Eco 7.493 Hz, Starlight min-FPS floor, and HSFC "
             "pre-capture stock) and Z8 lens body ID (replaces Zf 0x6F with Z8 0x6C across all 7 SPI1 TX/RX sites with an "
             "acquire/release atomic 4-hook mount-session lifecycle latch, leaving USB/PTP/EXIF and hotshoe Speedlight untouched)."
@@ -224,7 +224,7 @@ BANK_DEFS: list[dict[str, object]] = [
         "description": (
             "Pure-additive keyboard upgrade converting Nikon's ABCD uppercase and lowercase on-screen keyboards to "
             "standard 4x10 QWERTY (Row 0: 1–9, 0, Row 1: QWERTYUIOP, Row 2: ASDFGHJKL_, Row 3: ZXCVBNM + Space + Aa&) "
-            "across text-entry modes 1–4 while keeping 3/10-char folder codes, IPv6 hex, IPv4 digits, and symbols untouched."
+            "across text-entry modes 1–4 while keeping file names (Nikon's order), IPv6 hex, IPv4 digits, and symbols untouched."
         ),
         "required": False,
         "glue_bit": None,
@@ -688,7 +688,8 @@ def _compose_mask_worker(task: tuple[int, str, list[str], bool]) -> tuple[int, l
     os.environ.update(zf_config.env())
     from zfbuild import context as zf_context
     stock_eg = zf_config.STOCK_EG.read_bytes()
-    link81_data = zf_config.LINK81_PINNED.read_bytes()
+    from zfbuild import donor as zf_donor
+    link81_data = zf_donor.link81()
     recs, raw_w2, eg_sha = run_compose(
         zf_context,
         zf_config,
@@ -987,6 +988,23 @@ def reconstruct_eg_from_banks(
     return data, sha256_hex(data)
 
 
+def _atomic_write_bytes(path: Path, data: bytes) -> None:
+    tmp = path.with_name(f".{path.name}.tmp")
+    try:
+        with tmp.open("wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+        raise
+
+
 def sync_library(zf_mods: Path, library_dir: Path, tag: str | None, out_dir: Path, sappled: Path | None = None) -> None:
     """End-to-end sync driver: prove bank/AF orthogonality, pack `zf-mods-library.zfm`, and sync SAPP tools."""
     index_path = library_dir / "library.json"
@@ -1012,7 +1030,7 @@ def sync_library(zf_mods: Path, library_dir: Path, tag: str | None, out_dir: Pat
         if not p.is_file():
             raise FileNotFoundError(f"missing required zf-mods file: {p}")
 
-    index_raw = index_path.read_bytes()
+    index_raw = index_path.read_bytes().replace(b"\r\n", b"\n")
     index_sha = sha256_hex(index_raw)
     index = json.loads(index_raw.decode("utf-8"))
     if index.get("schema") != "zf-mod-library/v2":
@@ -1193,12 +1211,14 @@ def sync_library(zf_mods: Path, library_dir: Path, tag: str | None, out_dir: Pat
     )
 
     # =========================================================================
-    # Run live zfbuild.context.compose on all 64 glue masks (+ check_flow on 10 key corners) + additive banks
+    # Run live zfbuild.context.compose on all 64 glue masks (+ check_flow on 16 key corners) + additive banks
     # =========================================================================
-    # 10 key corners cover all solo/paired interactions including shutter-shield (bit 4=16) & focus-spoof (bit 5=32):
+    # 16 key corners cover all solo/paired interactions including shutter-shield (bit 4=16) & focus-spoof (bit 5=32):
     # 0 (min), 1 (photo), 2 (video), 3 (photo+video), 16 (shield), 31 (all except spoof),
     # 32 (spoof), 47 (all except shield), 48 (shield+spoof), 63 (all 6 glue banks).
-    check_flow_masks = {0, 1, 2, 3, 16, 31, 32, 47, 48, full_glue_mask}
+    # The Setup rows depend on focus-lens (4), shield and spoof: 4, 20, 36, 52. The button functions on
+    # controls-picctrl (8) with and without photo: 8, 9.
+    check_flow_masks = {0, 1, 2, 3, 4, 8, 9, 16, 20, 31, 32, 36, 47, 48, 52, full_glue_mask}
     print(
         f"Composing {num_glue_masks} glue masks (00..{full_glue_mask:02d}, base-essentials [{len(base_def['features'])} features] ALWAYS present; "
         f"check_flow on {sorted(check_flow_masks)})..."
@@ -1210,7 +1230,8 @@ def sync_library(zf_mods: Path, library_dir: Path, tag: str | None, out_dir: Pat
 
     # Load & SHA-verify pinned link81 once (same check as zfbuild/compose.py) so all 64 masks reuse it cleanly.
     from mods.base_essentials import LINK81 as LINK81_SHA
-    link81_data = zf_config.LINK81_PINNED.read_bytes()
+    from zfbuild import donor as zf_donor
+    link81_data = zf_donor.link81()
     if sha256_hex(link81_data) != LINK81_SHA:
         raise ValueError("pinned link81 SHA-256 mismatch vs mods.base_essentials.LINK81")
 
@@ -1653,7 +1674,7 @@ def sync_library(zf_mods: Path, library_dir: Path, tag: str | None, out_dir: Pat
     out_dir.mkdir(parents=True, exist_ok=True)
     container_path = out_dir / "zf-mods-library.zfm"
     container_bytes = bytes(buf)
-    container_path.write_bytes(container_bytes)
+    _atomic_write_bytes(container_path, container_bytes)
     container_sha = sha256_hex(container_bytes)
 
     # =========================================================================
@@ -1740,7 +1761,7 @@ def sync_library(zf_mods: Path, library_dir: Path, tag: str | None, out_dir: Pat
         "w2_limit": hex(W2_LIMIT),
     }
     meta_path = out_dir / "library-meta.json"
-    meta_path.write_text(json.dumps(meta_obj, indent=2) + "\n", encoding="utf-8")
+    _atomic_write_bytes(meta_path, (json.dumps(meta_obj, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
     non_af_json_banks = sum(1 for b in BANK_DEFS if b["id"] != AF_BANK_ID)
     print(f"\nSynced ZFMLIB02 Minimum-Base ({len(base_def['features'])}) + {num_selectable}-Bank + {total_af_variants}-AF-Variant library {effective_tag}")

@@ -25,8 +25,7 @@
 | [Windows app](windows-app.md) | Requirements, first start, saved files |
 | **About the mods** | |
 | [Features and menus](features-and-menus.md) | Every option, where it is, what was tested, all sizes |
-| [Known limits](known-limits.md) | What does not work or is not tested, and which card is fast enough |
-| [Known issues](known-issues.md) | Faults, workarounds and how far each fix is |
+| [Known limits and issues](known-limits.md) | What does not work or is not tested, card speeds, known faults, workarounds and fix progress |
 | [Mod groups and AF models](modular-banks.md) | What you can choose in the app |
 | [How it works](how-it-works.md) | Common questions, saving, playback, card modules |
 | **More** | |
@@ -76,8 +75,7 @@
 | [Windows 版应用](windows-app.zh-CN.md) | 系统要求、首次启动、保存的文件 |
 | **关于模组** | |
 | [功能与菜单](features-and-menus.zh-CN.md) | 所有选项、位置、测试情况与全部尺寸 |
-| [已知限制](known-limits.zh-CN.md) | 哪些不可用或未测试，以及需要多快的存储卡 |
-| [已知问题](known-issues.zh-CN.md) | 故障、临时办法与各项修复进展 |
+| [已知限制与问题](known-limits.zh-CN.md) | 哪些不可用或未测试、存储卡速度要求，以及已知故障、临时办法与修复进展 |
 | [功能组与 AF 模型](modular-banks.zh-CN.md) | 在应用中可以选择什么 |
 | [工作原理](how-it-works.zh-CN.md) | 常见问题、保存、回放与存储卡模块 |
 | **更多** | |
@@ -88,8 +86,8 @@
 
 | | |
 | --- | --- |
-| 🎬 视频 | [N-RAW 12 位](features/nraw.zh-CN.md) · [5.4K 与 4.8K 片门全开](features/video-5k4.zh-CN.md) · [3:2 片门全开](features/opengate-dx.zh-CN.md) · [ProRes 422](features/prores.zh-CN.md) · [ProRes RAW](features/prores-raw.zh-CN.md) · [S-Log3 与 Log3G10](features/log.zh-CN.md) · [H.265 码率](features/h265-quality.zh-CN.md) · [变形镜头反挤压](features/anamorphic.zh-CN.md) |
-| 📷 照片 | [新影像区域](features/crop.zh-CN.md) · [自动 DX 裁切](features/auto-dx-crop.zh-CN.md) · [C15/C30 RAW](features/burst.zh-CN.md) · [更快的 H+](features/hplus-fps.zh-CN.md) · [像素位移合并](features/pixelshift.zh-CN.md) · [短间隔定时](features/interval.zh-CN.md) · [调用拍摄功能](features/recall-shooting.zh-CN.md) |
+| 🎬 视频 | [N-RAW 12 位](features/nraw.zh-CN.md) · [5.4K 与 4.8K 片门全开](features/video-5k4.zh-CN.md) · [3:2 片门全开](features/opengate-dx.zh-CN.md) · [ProRes 422](features/prores.zh-CN.md) · [ProRes RAW](features/prores-raw.zh-CN.md) · [S-Log3 与 Log3G10](features/log.zh-CN.md) · [H.265 码率](features/h265-quality.zh-CN.md) · [变形镜头画面展宽](features/anamorphic.zh-CN.md) |
+| 📷 照片 | [新图像区域](features/crop.zh-CN.md) · [自动 DX 裁切](features/auto-dx-crop.zh-CN.md) · [C15/C30 RAW](features/burst.zh-CN.md) · [更快的 H+](features/hplus-fps.zh-CN.md) · [像素位移合成](features/pixelshift.zh-CN.md) · [短间隔拍摄](features/interval.zh-CN.md) · [调用拍摄功能](features/recall-shooting.zh-CN.md) |
 | 🎯 对焦 | [更好的主体侦测](features/subject-models.zh-CN.md) · [手动镜头辅助](features/noncpu-mf-assist.zh-CN.md) · [对焦点颜色](features/focus-box-color.zh-CN.md) · [60 Hz 取景与 Z8 镜头 ID](features/focus-spoof.zh-CN.md) |
 | 🎛 操控 | [快门保护](features/shutter-shield.zh-CN.md) · [QWERTY 键盘](features/qwerty-keyboard.zh-CN.md) · [删除按钮](features/delete-button.zh-CN.md) · [云端优化校准](features/cloud-slots.zh-CN.md) · [隐藏创意优化校准 1–20](features/hide-creative20.zh-CN.md) · [AUTO 模式更多控制](features/auto-unlock.zh-CN.md) |
 | 🔋 显示、声音与 Wi-Fi | [电量百分比](features/battery.zh-CN.md) · [焦距显示](features/focal-length.zh-CN.md) · [快门声](features/shutter-sound.zh-CN.md) · [29 种语言](features/localization.zh-CN.md) · [Wi-Fi 区域](features/wifi-region.zh-CN.md) |

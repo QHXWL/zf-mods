@@ -2,14 +2,14 @@
 
 # zf-topscreen compatibility matrix
 
-<p align="center"><img src="../../../docs/images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk."></p>
+<p align="center"><img src="../../../docs/images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
 
 > [!CAUTION]
-> **High risk. Proceed at your own risk.** The author is not responsible for anything that happens. Read the [full disclaimer](../../../README.md) before you do anything.
+> **Important: [Read before you start](../../../README.md#read-before-you-start)**
 
 Target: Nikon Zf C 3.01 top display. This document separates **source/host-test behaviour** from
-camera or QEMU runtime evidence. The matrix below is host-test behaviour; the QEMU run for the
-current artifact is recorded in [qemu-validation-2026-12-08.md](qemu-validation-2026-12-08.md).
+camera or QEMU runtime evidence. The matrix below is host-test behaviour; an older
+file was run in QEMU on 8 December 2026.
 The host suite in `tests/test_display.c` exercises the numeric, fallback and gate rows (video
 formats share the photo/movie gate rather than a per-codec test).
 
@@ -94,8 +94,7 @@ A translation failure is recorded as `UINT32_MAX`; the address is **not** passed
 
 ## What is not claimed
 
-- The top-only QEMU run is recorded in [qemu-validation-2026-12-08.md](qemu-validation-2026-12-08.md):
-  no `CALL SETUP` panic, top LCD frames/writes grow and the native menu opens. The four-module
+- QEMU run of an older file on 8 December 2026, with only this module on the card: no `CALL SETUP` panic, top LCD frames/writes grow and the native menu opens. The four-module
   card is blocked by the runtime's first-worker continuation deadline (the first module in
   filename order panics, including the old `ad7767ba…` WLM and the official `demo-zf.wlm`), not by
   this module. No camera run was made for this change.

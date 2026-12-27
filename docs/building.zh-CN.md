@@ -41,7 +41,7 @@ shasum -a 256 -c RELEASE-HASHES.txt
 .\scripts\build-windows.ps1 -Stock Z_f_0301.bin -All -KeyJson C:\keys\your-key.json
 ```
 
-第一条命令把两个目标分别构建到 `build/03.01.00` 和 `build/03.01.02`。`python3 scripts/merge.py --check-hashes`（全平台通用）或 `shasum -a 256 -c RELEASE-HASHES.txt`（Linux 用 `sha256sum -c`）用 [RELEASE-HASHES.txt](../RELEASE-HASHES.txt) 核对尼康原始文件和两个结果。每一行都必须显示 `OK`，这就是全部检查，无需其他测试。只构建一个目标时，使用 `--version`：
+第一条命令把两个目标分别构建到 `build/03.01.00` 和 `build/03.01.02`。`python3 scripts/merge.py --check-hashes`（全平台通用）或 `shasum -a 256 -c RELEASE-HASHES.txt`（Linux 用 `sha256sum -c`）用 [RELEASE-HASHES.txt](../RELEASE-HASHES.txt) 核对尼康原始文件和两个结果。每一行都必须显示 `OK`，这就是对构建结果的全部检查，但不能说明模组本身没有问题。只构建一个目标时，使用 `--version`：
 
 ```sh
 python3 scripts/merge.py Z_f_0301.bin --version 03.01.02 --key-json /path/to/your-key.json
@@ -62,8 +62,8 @@ python3 scripts/merge.py /path/to/Z_f_0301.bin --version 03.01.02 --key-json /pa
 
 <!-- zf:output -->
 ```text
-Nikon Zf C3.01 | v0.5.5 | 03.01.02 | 33 features
-SHA-256 d8eafa5cb41a3efd3f19b15eb2d64ebed650841db6aa520aa7eac1d735a58fee
+Nikon Zf C3.01 | v0.5.7 | 03.01.02 | 33 features
+SHA-256 5e7b90459a9c85087b9047d59d5d8f3f71f259004d65204b5aaaeeb44f9a265b
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 Check the result: shasum -a 256 -c RELEASE-HASHES.txt
@@ -77,10 +77,10 @@ Check the result: shasum -a 256 -c RELEASE-HASHES.txt
 
 ## 选择目标
 
-两个目标的功能完全相同，只有版本号不同。`03.01.02` 是常规选择；`03.01.00` 用于覆盖安装到已经运行 `03.01.02` 的相机上（机主的 Zf 接受了较低的版本号）。尼康更新菜单如何对待与相机当前版本号相同的文件，目前未经证实，这里不作任何断言。
+两个目标的功能完全相同，只有版本号不同。`03.01.02` 是常规选择；`03.01.00` 与尼康原厂的版本号相同。从固件代码看，存储卡更新不比较版本号；但在 v0.5.7 上安装相同或更低编号的版本尚未在相机上测试。
 
 - **相机运行尼康原厂 `03.01.00`：** 构建 `03.01.02`。
-- **相机已运行 `03.01.02` 构建：** 构建 `03.01.00`，用于覆盖安装。
+- **相机已运行 `03.01.02` 构建：** 通过 USB 安装，或在应用中构建更高的编号，例如 `03.01.03`。安装 v0.5.5 或更早版本时，机主的 Zf 也接受过存储卡上的 `03.01.00`；v0.5.7 尚未测试。
 
 ```sh
 python3 scripts/merge.py Z_f_0301.bin --version 03.01.00 --key-json /path/to/your-key.json
@@ -102,7 +102,7 @@ python3 scripts/merge.py Z_f_0301.bin --version 03.01.00 --key-json /path/to/you
 8. **读回。** 写入后，`merge.py` 会从磁盘读回文件并再次核对哈希，然后才写出 `receipt.json`。
 
 <!-- zf:counts -->
-本版本包含 3,228 条改动记录、共 6,362,216 字节，分布在 33 个功能文件中。
+本版本包含 3,401 条改动记录、共 6,377,897 字节，分布在 33 个功能文件中。
 <!-- /zf:counts -->
 
 ## 核对结果
@@ -113,8 +113,8 @@ python3 scripts/merge.py Z_f_0301.bin --version 03.01.00 --key-json /path/to/you
 | 文件 | SHA-256 |
 | --- | --- |
 | 尼康的 `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `d4fc09e63fb785f1e3b011b3a6fd2846b9b5f487ceb03dae8e5190a91f566c37` |
-| `build/03.01.02/Z_f_0301.bin` | `d8eafa5cb41a3efd3f19b15eb2d64ebed650841db6aa520aa7eac1d735a58fee` |
+| `build/03.01.00/Z_f_0301.bin` | `7f13839b313f26727ac105f255abf92f40a373a23acf4914850cf18b0b5a48b5` |
+| `build/03.01.02/Z_f_0301.bin` | `5e7b90459a9c85087b9047d59d5d8f3f71f259004d65204b5aaaeeb44f9a265b` |
 <!-- /zf:hashes -->
 
 核对单个文件：
@@ -185,4 +185,4 @@ find /Volumes/YOURCARD -name '._*' -delete
 | `No AES library found ...` | 这不是错误。构建会用纯 Python 继续，需要几分钟。如需加快，请安装 `cryptography`：`python3 -m pip install cryptography`。 |
 | Windows：`running scripts is disabled on this system` | 请改用 `scripts\build-windows.bat`（选项相同），或直接运行 `py -3 scripts\merge.py`。 |
 | `file readback failed, discard this output` | 写出的文件读回后不一致。请删除输出文件夹并检查磁盘。 |
-| `overlapping patch ranges` 或 `update hash mismatch` | 内部检查失败。请勿使用输出，重新解压干净的发布包后再试。本仓库不提供任何支持。 |
+| `overlapping patch ranges` 或 `update hash mismatch` | 内部检查失败。请勿使用输出，重新解压干净的发布包后再试。 |

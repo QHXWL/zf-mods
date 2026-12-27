@@ -1,10 +1,12 @@
 """Pack small fixture trees without touching a card or running a compiler."""
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
+sys.dont_write_bytecode = True
 import desktop
 import icons
 

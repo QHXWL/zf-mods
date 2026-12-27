@@ -16,13 +16,18 @@
 The **Delete** button on the back gets its own function while you shoot. It offers the same choices as the Fn button.
 
 - Photo and video have separate settings, and the Fn button keeps its own.
-- In playback, in menus and on the keyboard, the button works as before.
+- In playback, in menus, in the i menu and during text entry, Delete keeps its normal job. Your chosen function works only while you shoot, in photo or video, with live view on or off.
 - The default is **Zoom on/off**. Resetting the custom controls also brings this back.
 
 ## How you use it
 
 - **Photo:** Custom Settings → **f2 Custom controls (shooting)** → Delete button.
 - **Video:** Custom Settings → **g2 Custom controls** → Delete button.
+
+## New in v0.5.7
+
+- **Playback** and **Record videos** on the Delete button now work. Up to v0.5.6 they did nothing.
+- The chosen function no longer runs inside menus.
 
 ## Not yet tested on a camera
 
@@ -41,7 +46,7 @@ Adds the rear **Delete** button as an independent customizable shooting control 
 - **Independent sub-settings:** Zoom magnification (`0x02001454` / `0x0200148C`), AF-area (`0x02001450`), AF-area + AF-ON (`0x02001451`), Preset focus point (`0x0200144F`), Save focus position (`0x17DF` / `0x17EB`), and sync (`0x02001452` / `0x02001453`) stay decoupled from **Fn**.
 - **Native UI & lens-ring layout:** Uses stock trash-can cap icon `0x0090`, text ID `308`, and a dedicated Delete rear-camera diagram (`0x7490`, keeping stock Play `0x1789` intact). Handles hidden control ring, variant A, and variant B layouts cleanly without changing saved assignments.
 - **Custom-controls reset:** Resets each mode's Delete assignment independently to its ROM default (Zoom on/off, role 25) via shooting reset slot 2 without altering Fn or the other mode. Existing saved `0` remains selectable as None.
-- **Other modes unchanged:** Playback deletion, instant review, menus, keyboard editing, and stock button chords stay untouched.
+- **Other modes unchanged:** Playback deletion, instant review, menus, keyboard editing, and stock button chords stay untouched. Zoom on Delete is refused in the same situations as zoom on Fn.
 
 ### Tested so far
 

@@ -21,9 +21,9 @@ The setting is **On** by default.
 
 <p align="center"><img src="../images/menu-setup-display.png" width="420" alt="Setup menu with Focal length display and Battery info"></p>
 
-<p align="center"><sub>Emulator screenshot of the current firmware.</sub></p>
+<p align="center"><sub>Emulator screenshot of v0.5.6. In v0.5.7, more added rows stand between Focal length display and Battery info.</sub></p>
 
-Turn it on or off under **Setup menu → Focal length display**. It sits just above **Battery info** and can be added to **My Menu**.
+Turn it on or off under **Setup menu → Focal length display**. It is the first of the added rows above **Battery info** and can be added to **My Menu**.
 
 It applies to Live View in both photo and movie modes. As with Nikon's own power-zoom indicator, it is hidden while a movie is recording and returns afterwards, and it does not show on a movie DISP page that Nikon displays clean. On genuine Power Zoom (PZ) lenses, Nikon's native power-zoom indicator always takes precedence.
 
@@ -31,7 +31,7 @@ For a manual lens that has not been registered, no focal length is made up. Regi
 
 ## Design notes
 
-Only the focal-length display in Live View is changed (the same display position Nikon uses for power-zoom lenses in movie standby). It reads the focal length to a tenth of a millimetre, up to 9999.0 mm, and redraws the display when the value changes. Nikon's shared lens information and the power-zoom (W/T) timer are left unchanged.
+Only the focal-length display in Live View is changed (the same display position Nikon uses for power-zoom lenses in movie standby). Below 1000 mm it shows tenths where the lens has them. From 1000 mm on, it shows whole millimetres (for example `1043mm`). It redraws the display when the value changes. Nikon's shared lens information and the power-zoom (W/T) timer are left unchanged.
 
 Your choice is saved with your other settings when you turn the camera off normally. **Reset all settings** puts it back to **On**. Saving or loading menu settings (NCSET) does not include it.
 
@@ -44,6 +44,7 @@ Your choice is saved with your other settings when you turn the camera off norma
 
 - How real zoom, prime, FTZ, Power Zoom and non-CPU lenses behave on a real Zf.
 - How the reading renders in Live View, photo and movie, on the rear screen and in the viewfinder, and where it sits against the movie timecode and audio meters. HDMI output is untested.
+- Whether the number includes a teleconverter or the DX crop.
 - Whether the choice is still there after a cold start on real hardware.
 
 ---

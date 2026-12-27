@@ -25,7 +25,9 @@
 | 自动模式：动物 | `QDATA_ANI` V2 | [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) |
 | 自动模式：车辆与飞机 | `QDATA_VEH` V2 | [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) |
 
-在 `ZfFirmwareRepacker.app` 图形界面中，还可以按槽位自由混搭全部 **16 个内置变体 + 原厂**（鸟类可在 `E7.5-preview`、`V4`、`V3_CAL`、`V3`、`V2` 之间自由选择）。
+在应用中，可以为 7 个检测器分别选择模型，也可以选择尼康原厂模型。总共有 16 个模型，其中 5 个用于鸟类（`E7.5-preview`、`V4`、`V3_CAL`、`V3` 和 `V2`）。
+
+默认的鸟类模型（`E7.5-preview`）有自己的许可：[NOTICE](../../NOTICE.md) 写明不允许商业使用。在应用中可以选择其他鸟类模型。
 
 菜单与识别模式仍是尼康原有的。
 

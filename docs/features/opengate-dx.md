@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 Open gate recording is tested on the owner's Zf (build 03.01.02): clips in N-RAW, ProRes RAW, H.265 and ProRes 422, and RAW DX 3:2 live view and recording work. The 4800×3200 rows (new in v0.5.0) record and play back on the owner's Zf in H.265 10-bit and ProRes 422 LT (see [5.4K video and 4800×3200 open gate](video-5k4.md)). The greyed electronic VR and image area, the DX lens fallback and the lens, focus and metering settings still need a camera test (🟡).
+> **Status** &nbsp;🟢 Open gate recording is tested on the owner's Zf (v0.5.5 or earlier): clips in N-RAW, ProRes RAW, H.265 and ProRes 422, and RAW DX 3:2 live view and recording work. The 4800×3200 rows (new in v0.5.0) record and play back on the owner's Zf in H.265 10-bit and ProRes 422 LT (see [5.4K video and 4800×3200 open gate](video-5k4.md)). The greyed electronic VR and image area, the DX lens fallback and the lens, focus and metering settings still need a camera test (🟡).
 
 > [!IMPORTANT]
 > **A fast card is needed.** See [Card speed](../known-limits.md#card-speed).
@@ -28,7 +28,11 @@ New 3:2 Open Gate rows are added across five codecs. Every one is at 30p, 25p or
 | H.265 10-bit | [FX 3:2] 4800×3200, [FX 3:2] 3840×2560 | 30p, 25p, 24p |
 | H.265 8-bit | [FX 3:2] 4800×3200, [FX 3:2] 3840×2560 | 30p, 25p, 24p |
 
-H.265 and ProRes 422 have FX 3:2 rows only. For RAW, FX and DX are listed as separate frame sizes. With a DX lens mounted and **Auto DX crop** on, the RAW FX rows record DX 3:2 (3984×2656), and the H.265 and ProRes 422 rows record Nikon's own DX 4K instead. This is not yet tested on a camera.
+H.265 and ProRes 422 have FX 3:2 rows only. For RAW, FX and DX are listed as separate frame sizes.
+
+**With a DX lens and [Auto DX crop](auto-dx-crop.md) on**, the 3:2 and 5.4K rows of H.265 and ProRes 422 are grey. If you chose one of them before, the camera records Nikon's own DX 4K instead. The badge and the i menu show the size that is recorded. The menu row still shows your choice, which comes back with an FX lens. A RAW FX row chosen before records DX 3:2 (3984×2656). This is not yet tested on a camera.
+
+**One choice for all file types.** H.265, ProRes 422, ProRes RAW and N-RAW share one 3:2 or 5.4K choice. If you choose such a size in one file type, another file type goes back to 16:9 without 5.4K.
 
 ## How you use it
 
@@ -37,13 +41,15 @@ Start with **Video recording menu → Video file type**, then choose the frame s
 - **N-RAW and ProRes RAW:** choose the `[FX 3:2]` or `[DX 3:2]` entry directly in **Frame size/frame rate**.
 - **H.265 8-bit, H.265 10-bit and ProRes 422:** choose the `[FX 3:2] 4800×3200` or `[FX 3:2] 3840×2560` entry in **Frame size/frame rate**. These rows have their own 4.8K and 3.8K open gate badges, in two forms (OG and O★) at 30p, 25p and 24p, in the menu, live view and tile sizes.
 
-**Electronic VR and image area are greyed on the 3:2 H.265 and ProRes 422 rows.** A 3:2 row records with electronic VR off, even if electronic VR was stored as On, and a stored DX image area records FX. Switching between the 16:9 and 3:2 rows with electronic VR on changes the settings at once. RAW open gate does not have this electronic VR rule. Not yet tested on a camera.
+**Electronic VR and image area are greyed on the 3:2 H.265 and ProRes 422 rows.** A 3:2 row records with electronic VR off, even if electronic VR was stored as On, and a stored DX image area records FX. Switching between the 16:9 and 3:2 rows with electronic VR on changes the settings at once. A button set to **Choose image area** is locked for video on these rows, too. In [N-RAW](nraw.md#how-you-use-it) and ProRes RAW both items are always grey, in 16:9 as well. Not yet tested on a camera.
+
+**USB programs** can read a 3:2 or 5.4K size but cannot choose one. Choose it on the camera. Choosing 3840×2160 over USB selects the normal 16:9 size. With the lever on photo, a program sees the movie size that will be recorded, and writing it back does not change your choice. Checked in simulation, not yet on a camera.
 
 **Lens, focus and metering.** In 3:2 video, lens correction follows the recorded size, straight lines near the top and bottom edges stay straight, the focus area layout allows the largest FX custom area (21×13), and metering covers the full frame. Not yet tested on a camera.
 
 The 4800×3200 rows use the same open gate front end as the 3840×2560 rows, with the recording back end of [5.4K video](video-5k4.md).
 
-Open gate combines with [anamorphic desqueeze](anamorphic.md). For H.265, see the bitrate tiers in [H.265 bitrate tiers](h265-quality.md).
+Open gate combines with [anamorphic desqueeze](anamorphic.md). For H.265, see the bitrate tiers in [H.265 bitrate tiers](h265-quality.md). H.265 `3840×2560` clips recorded up to v0.5.6 have a fault at the bottom edge: see [Clips made before v0.5.7](../known-limits.md#clips-made-before-v057).
 
 ## Design notes
 
@@ -53,7 +59,7 @@ Playback decides how to show a clip from the clip's own recorded dimensions, not
 
 ## Tested so far
 
-- On the owner's Zf (build 03.01.02): open gate clips recorded in N-RAW, ProRes RAW, H.265 and ProRes 422, checked from the card files. 4800×3200 clips recorded in H.265 10-bit and ProRes 422 LT at 30p.
+- On the owner's Zf (v0.5.5 or earlier): open gate clips recorded in N-RAW, ProRes RAW, H.265 and ProRes 422, checked from the card files. 4800×3200 clips recorded in H.265 10-bit and ProRes 422 LT at 30p.
 - In simulation and host test suites: the frame-size matrix, and the playback check that reads a clip's recorded size.
 
 ## Still unknown

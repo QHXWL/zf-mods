@@ -8,7 +8,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
+sys.dont_write_bytecode = True
 SCRIPTS = Path(__file__).resolve().parents[2]
 ROOT = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
@@ -220,6 +222,84 @@ class Release(unittest.TestCase):
             r = pkg_mod.validate_key_entry_bytes(pkg_ctr, key_json_text=bad_json, **common_ctr)
             self.assertFalse(r['passed'], label)
             self.assertEqual(r['status'], 'KEY FAIL', label)
+
+    def test_conflicting_key_flags_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for extra in (('--stream', 's.bin'), ('--k8', 'k.bin'), ('--stream', 's.bin', '--k8', 'k.bin')):
+                r = self.invoke(tmp, '--key-json', 'k.json', *extra)
+                self.assertEqual(r.returncode, 2, extra)
+                self.assertIn('not both', r.stderr)
+                self.assertNotIn('Traceback', r.stderr)
+
+    def test_atomic_cleanup_on_readback_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            out = base / 'out_fail'
+            existing = base / 'keep_existing'
+            existing.mkdir()
+            marker = existing / 'stay.txt'
+            marker.write_text('keep', encoding='utf-8')
+            fake_receipt = dict(release=merge.RELEASE, version=merge.VERSIONS[0],
+                                stock_sha256=merge.package.PACKAGE_SHA,
+                                package_sha256='0' * 64, bytes=4, features=[], camera_tested=False)
+            with patch.object(merge, 'merge', return_value=(b'data', fake_receipt)), \
+                 patch.object(merge, 'sha_file', return_value='f' * 64):
+                with self.assertRaisesRegex(ValueError, 'readback failed'):
+                    merge.build(base / 'unused.bin', {}, merge.VERSIONS[0], out, stock=b'x', eg=b'y')
+            self.assertFalse(out.exists())
+            with self.assertRaisesRegex(ValueError, 'already exists'):
+                merge.build(base / 'unused.bin', {}, merge.VERSIONS[0], existing, stock=b'x', eg=b'y')
+            self.assertTrue(marker.is_file())
+
+    def test_all_prechecks_both_dirs_and_decodes_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            second = base / 'build' / merge.VERSIONS[1]
+            second.mkdir(parents=True)
+            r = self.invoke(tmp, '--all', '--key-json', 'k.json')
+            self.assertEqual(r.returncode, 2)
+            self.assertIn('already exists', r.stderr)
+            self.assertFalse((base / 'build' / merge.VERSIONS[0]).exists())
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            stock_path = base / merge.FILENAME
+            stock_path.write_bytes(b's')
+            decode_calls = []
+            build_calls = []
+            old_cwd = Path.cwd()
+            try:
+                os.chdir(base)
+                with patch.object(merge.package, 'PACKAGE_SIZE', 1), \
+                     patch.object(merge.package, 'stock_eg',
+                                  side_effect=lambda s, **k: decode_calls.append(s) or b'eg'), \
+                     patch.object(merge, 'build',
+                                  side_effect=lambda *a, **k: build_calls.append((a[2], k.get('stock'), k.get('eg')))):
+                    merge.main([str(stock_path), '--all', '--key-json', 'k.json'])
+            finally:
+                os.chdir(old_cwd)
+            self.assertEqual(len(decode_calls), 1)
+            self.assertEqual([v for v, _, _ in build_calls], list(merge.VERSIONS))
+            self.assertTrue(all(s == b's' and e == b'eg' for _, s, e in build_calls))
+
+    def test_package_py_isolated_mode(self):
+        r = subprocess.run([sys.executable, '-I', '-B', str(SCRIPTS / 'library' / 'package.py'), '--help'],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('KEY FAIL', r.stdout)
+
+    @unittest.skipUnless({'ZF_STOCK_PACKAGE', 'ZF_KEY_JSON'} <= os.environ.keys(), 'set ZF_STOCK_PACKAGE and ZF_KEY_JSON')
+    def test_all_real_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            source = base / merge.FILENAME
+            shutil.copyfile(os.environ['ZF_STOCK_PACKAGE'], source)
+            r = self.invoke(tmp, str(source), '--all', '--key-json', os.environ['ZF_KEY_JSON'])
+            self.assertEqual(r.returncode, 0, r.stderr)
+            index = merge.load_index(merge.LIB)
+            for version in merge.VERSIONS:
+                expected = index['versions'][version]['package_sha256']
+                self.assertEqual(merge.sha_file(base / 'build' / version / merge.FILENAME), expected)
 
 
 if __name__ == '__main__':

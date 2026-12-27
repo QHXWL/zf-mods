@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -17,6 +18,7 @@ import tempfile
 import time
 import zipfile
 
+sys.dont_write_bytecode = True
 import icons
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +32,32 @@ RESOURCES = ("constants.py", "rev43_usb.py", "zf_sapp_usb.py", "eg-references.js
 
 
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 21), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+@contextmanager
+def _temp_dir(dir=None, prefix=None):
+    """Temporary directory with Windows retry loop on cleanup (Python 3.9 compatible)."""
+    path = Path(tempfile.mkdtemp(dir=dir, prefix=prefix))
+    try:
+        yield path
+    finally:
+        for wait in (0.2, 0.5, 1.0, 2.0, 4.0):
+            try:
+                shutil.rmtree(path)
+                break
+            except FileNotFoundError:
+                break
+            except PermissionError:
+                if os.name != "nt":
+                    raise
+                time.sleep(wait)
+        else:
+            shutil.rmtree(path, ignore_errors=(os.name == "nt"))
 
 
 def run(*cmd, cwd=ROOT):
@@ -208,16 +235,16 @@ def package(target, binaries=None):
     if binaries is None:
         if target != HOST:
             raise ValueError("Supply --binaries for a cross-compiled target")
-        run(sys.executable, ROOT / "scripts/build-release.py")
+        run(sys.executable, "-B", ROOT / "scripts/build-release.py")
         binaries = ROOT / "target/release"
     dest = ROOT / "dist" / ("macOS" if target == "macos" else target)
     dest.mkdir(parents=True, exist_ok=True)
     final = dest / (APP + (".app" if target == "macos" else ""))
-    with tempfile.TemporaryDirectory(dir=dest, prefix="stage ") as tmp:
-        app = Path(tmp) / final.name
+    with _temp_dir(dir=dest, prefix="stage ") as tmp:
+        app = tmp / final.name
         assemble(app, target, binaries.resolve())
         smoke(app, target)
-        previous = Path(tmp) / "previous"
+        previous = tmp / "previous"
         if final.exists():
             move(final, previous)
         try:
@@ -258,8 +285,7 @@ def check_archive_paths(path):
 
 def archive(app, target, output):
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=output.parent, prefix="Verify 作品 ") as temp:
-        temp = Path(temp)
+    with _temp_dir(dir=output.parent, prefix="Verify 作品 ") as temp:
         path = temp / output.name
         if target == "macos":
             # Without ._ files, plain unzip keeps the signature valid, too.

@@ -250,8 +250,8 @@ class WindowsPorts(unittest.TestCase):
 
 class MacPorts(unittest.TestCase):
     def find(self, listing, present=("/dev/cu.usbmodem1", "/dev/cu.usbmodem2")):
-        with (patch.object(usb.glob, "glob", return_value=list(present)),
-              patch.object(usb.subprocess, "run", **listing)):
+        with patch.object(usb.glob, "glob", return_value=list(present)), \
+             patch.object(usb.subprocess, "run", **listing):
             return usb._mac_sapp_ports()
 
     def test_only_the_camera_is_taken_also_behind_a_hub(self):
@@ -327,7 +327,11 @@ for number, command in enumerate(commands):
         self.tool.write_text(self.TOOL)
         # Windows cannot start a script by its first line, so Python starts it on every system.
         command = usb._sapp_command
-        for name, value in (("zf_sapp_usb._sapp_command", lambda *a: [sys.executable, *command(*a)]), ("time.sleep", lambda _: None), ("sys.stderr", open(os.devnull, "w"))):
+        devnull = open(os.devnull, "w")
+        self.addCleanup(devnull.close)
+        for name, value in (("zf_sapp_usb._sapp_command", lambda *a: [sys.executable, *command(*a)]),
+                            ("time.sleep", lambda _: None),
+                            ("sys.stderr", devnull)):
             patcher = patch(name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -1812,7 +1816,7 @@ class Faults(unittest.TestCase):
         self.assertTrue(camera.nor[E:E + len(self.new)] == self.new)
 
     def test_bundled_sapp_can_write_single_blocks(self):
-        image = (Path(usb.__file__).parent / "SAPPLED.BIN").read_bytes()
+        image = usb._bundled_file("SAPPLED.BIN").read_bytes()
         self.assertEqual(hashlib.sha256(image).hexdigest(), usb.SAPPLED_SHA256)
         # The table of commands that SAPP announces when it connects, 32 bytes.
         start = image.index(bytes.fromhex("1e00ff01ff03ff"))

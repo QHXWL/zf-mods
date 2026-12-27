@@ -38,7 +38,9 @@ Open Gate 的标称预算（30p / 25p / 24p）约为：FX 3:2 HQ 为 2,647 / 2,2
 2. 用**画面尺寸/帧频**选择 FX 或 DX 尺寸，可选 16:9 或 3:2 Open Gate。`[FX 3:2]` 和 `[DX 3:2]` 条目直接列在画面尺寸列表中。
 3. 用**视频品质**选择 ProRes RAW HQ（`HQ`）或 ProRes RAW Standard（`STD`）。Standard 要求的码率较低；HQ 对存储卡的负担更大。
 
-Open Gate 条目在不同格式中的用法见[3:2 Open Gate 与 DX 取景](opengate-dx.zh-CN.md)，ProRes 422 见[ProRes 422](prores.zh-CN.md)，6K 或 DX 16:9、50p/60p 见[N-RAW 12 位](nraw.zh-CN.md)。
+**在 ProRes RAW 中，电子减震与选择图像区域始终为灰色**，与 [N-RAW](nraw.zh-CN.md#如何使用) 相同。
+
+Open Gate 条目在不同格式中的用法见[3:2 Open Gate 与 DX 取景](opengate-dx.zh-CN.md)，ProRes 422 见[ProRes 422](prores.zh-CN.md)，6K（最高 30p）或 DX 16:9 的 50p 与 60p 见[N-RAW 12 位](nraw.zh-CN.md)。
 
 ## 设计说明
 
@@ -58,9 +60,9 @@ ProRes RAW 使用自己的一组传感器和前端表格，与 N-RAW 分开设�
 ## 仍未知晓
 
 - [尺寸表](../features-and-menus.zh-CN.md)中标有 `†` 的 16:9 尺寸，以及连续录制多段。
-- 持续录制所需的真实存储卡带宽。
 - 基底、色彩和曝光准确度。
-- 真实硬件上的回放和代理文件行为。
+- 真实硬件上的回放，以及相机是否为每段 ProRes RAW 视频都写入小的 MP4 代理文件。如果有，请与原片放在一起。
+- 剪辑软件、长时间录制及其他未确认之处：见[视频：尚未测试](../known-limits.zh-CN.md#视频尚未测试)。
 
 ---
 

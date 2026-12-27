@@ -2,10 +2,10 @@
 
 # Nikon Zf C 3.01 top display: how it is driven
 
-<p align="center"><img src="../../../docs/images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk."></p>
+<p align="center"><img src="../../../docs/images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
 
 > [!CAUTION]
-> **High risk. Proceed at your own risk.** The author is not responsible for anything that happens. Read the [full disclaimer](../../../README.md) before you do anything.
+> **Important: [Read before you start](../../../README.md#read-before-you-start)**
 
 Notes behind zf-topscreen (module id `zf-topscreen`, formerly `zf-topbatt`). Addresses are EXPEED virtual addresses in the C 3.01 EG image (load base
 `0x40160000`) and body-MCU (ExMCU, Cortex-M4, flash base `0x08000000`) addresses. They were found

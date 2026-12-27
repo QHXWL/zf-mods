@@ -11,11 +11,11 @@ This directory contains source code **only for the 2 optional standalone Fenestr
 
 | Directory | Module | What it does | Docs |
 | --- | --- | --- | --- |
-| `zf-topscreen/` | `zf-topscreen.wlm` | Shows battery %, burst speed, shots left (K), or RAW depth on the top monochrome LCD | **[Download](https://github.com/QHXWL/zf-topscreen/releases)** · [zf-topscreen/README.md](zf-topscreen/README.md) · [topscreen.md](../docs/features/topscreen.md) ([中文](../docs/features/topscreen.zh-CN.md)) |
-| `zf-overheat/` | `zf-overheat.wlm` | Raises thermal warning thresholds to 80 °C *(use with caution)* | **[Download](https://github.com/QHXWL/zf-overheat/releases)** · [overheat.md](../docs/features/overheat.md) ([中文](../docs/features/overheat.zh-CN.md)) |
+| `zf-topscreen/` | `zf-topscreen.wlm` | Shows battery %, burst speed or shots left (K) on the top monochrome LCD. The source code here also has RAW depth. The released file (v0.5.2) does not have it and can show a wrong speed in C15/C30 | **[Download](https://github.com/QHXWL/zf-topscreen/releases)** · [zf-topscreen/README.md](zf-topscreen/README.md) · [topscreen.md](../docs/features/topscreen.md) ([中文](../docs/features/topscreen.zh-CN.md)) |
+| `zf-overheat/` | `zf-overheat.wlm` | Sets most heat limits to 80 °C. Three limits of the main board get lower, not higher, so a recording can also stop earlier *(use with caution)* | **[Download](https://github.com/QHXWL/zf-overheat/releases)** · [overheat.md](../docs/features/overheat.md) ([中文](../docs/features/overheat.zh-CN.md)) |
 
 ## Built-In Duplicates Removed
 
-All 9+ legacy modules whose features are now built directly into `zf-mods` were removed from `modules/` to prevent duplicate-hook conflicts. Before running `zf-mods`, delete any legacy duplicates from `FENESTRA/` on your SD card:
+The older modules whose features are now built directly into `zf-mods` were removed from `modules/` to prevent duplicate-hook conflicts. Before running `zf-mods`, delete any legacy duplicates from `FENESTRA/` on your SD card:
 
 `zf-afmodels.wlm`, `zf-battery.wlm`, `zf-anamorphic.wlm`, `zf-crop.wlm`, `zf-burst.wlm`, `zf-nraw.wlm`, `zf-prores.wlm`, `zf-prores-raw.wlm`, `zf-log.wlm`, `zf-focus-spoof.wlm`, `zf-shutter-shield.wlm`, `zf-shield.wlm`, and `zf-keyboard.wlm`.

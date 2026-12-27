@@ -19,7 +19,9 @@ Only the resting focus point changes, in photo and video. While the camera searc
 
 ## How you use it
 
-Open **Custom Settings → a10 Focus point display → Focus point color** and choose **Red** (default) or **White**. **Reset all settings** goes back to Red.
+Open **Custom Settings → a10 Focus point display → Focus point color** and choose **Red** (default) or **White**. **Reset custom settings** (new in v0.5.7) and **Reset all settings** go back to Red.
+
+You can add Focus point color to **My Menu** (new in v0.5.7).
 
 ## Not yet tested on a camera
 
@@ -32,7 +34,7 @@ How it looks on the real screen and in the viewfinder.
 
 ### What it does
 
-Appends a persistent **Focus point color** row (`Red` default / `White`) to **Custom Settings → `a` Focus → `a10 Focus point display`** (`PT[0x18E]` → picker `PT[0x199]`), stored in Store B (`0x06000E1F`) and enrolled in **Setup → Reset all settings**.
+Appends a persistent **Focus point color** row (`Red` default / `White`) to **Custom Settings → `a` Focus → `a10 Focus point display`** (`PT[0x18E]` → picker `PT[0x199]`), stored in Store B (`0x06000E1F`) and enrolled in **Reset custom settings** and **Setup → Reset all settings**.
 
 - **`Red` (`R`, default):** 100% stock Nikon Zf focus-box rendering.
 - **`White` (`W`):** draws the idle focus box, the one you see before you start focusing, in high-contrast OLED white in photo and movie modes. Black inner and outer 1-pixel borders keep it legible against both bright highlights and dark scenes. Every other box stays as Nikon draws it: red while the camera is still searching for focus, green when in focus, and the AF-error and tracking indicators.

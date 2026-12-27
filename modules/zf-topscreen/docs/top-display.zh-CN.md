@@ -4,10 +4,10 @@
 
 # 尼康 Zf C 3.01 顶部显示屏的驱动方式
 
-<p align="center"><img src="../../../docs/images/disclaimer.zh-CN.svg" width="900" alt="高风险，风险自负"></p>
+<p align="center"><img src="../../../docs/images/disclaimer.zh-CN.svg" width="900" alt="高风险，后果自负。此模组可能使您的相机变砖。作者不对任何后果负责。本仓库不提供任何支持。代码和指南 100% 由 AI 生成，可能有错误。对于变砖或损坏的相机，作者不以任何方式或形式提供任何支持。凡涉及相机损坏、但未被证明由具体错误造成的 Issue，都会被移除。作者不会提供任何解密后的尼康代码或任何密钥。下载、构建、安装或使用即表示您同意以上内容。"></p>
 
 > [!CAUTION]
-> **高风险，风险自负。** 作者对任何后果概不负责。继续操作前，请阅读[完整免责声明](../../../README.zh-CN.md)。
+> **重要：[开始前必读](../../../README.zh-CN.md#开始前必读)**
 
 zf-topscreen（模块 id `zf-topscreen`，原名 `zf-topbatt`）背后的技术笔记。地址为 C 3.01 EG 镜像中的 EXPEED 虚拟地址（加载基址
 `0x40160000`），以及机身 MCU（ExMCU，Cortex-M4，闪存基址 `0x08000000`）地址。

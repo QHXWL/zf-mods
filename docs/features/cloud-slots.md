@@ -16,8 +16,10 @@
 Picture Controls from Nikon Imaging Cloud sit in slots 1 to 9. With this mod you can manage them in the camera, next to your own C-1 to C-9: **save or edit, rename, delete** and **copy to a card**.
 
 - The cloud symbol marks a cloud slot. Cloud `1` and custom `C-1` are two different slots.
-- Photo, video and retouch share the cloud slots.
+- Photo, video and retouch share the cloud slots. If you delete or overwrite a slot that the other mode uses (photo, the B&W position, or video's own choice), the camera says that it is in use. If video is set to **Same as photo settings**, only the photo choice counts.
 - If you delete a slot that is in use, the camera also resets that choice in your saved shooting settings.
+- If you replace a cloud Picture Control used by the B&W position with a colour one, the B&W position changes to **Monochrome**.
+- A deleted cloud recipe comes back only after the set on Nikon Imaging Cloud changes.
 - Nikon's 20 Creative Picture Controls stay as they are.
 
 ## How you use it

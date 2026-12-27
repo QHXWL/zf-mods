@@ -15,13 +15,23 @@
 
 In AUTO mode, Nikon locks the Picture Controls and the shutter type. This mod unlocks both.
 
-- **Picture Controls** work in AUTO for photo and video: in the menus, in the i menu and on the Fn button. This includes the [Cloud slots 1–9](cloud-slots.md).
+- **Picture Controls** work in AUTO for photo and video: in the menus, in the i menu, and with a button and the dial. This includes the [Cloud slots 1–9](cloud-slots.md).
 - **d6 Shutter type** works in AUTO: Auto, mechanical, or electronic front-curtain. AUTO and P, S, A and M share one setting.
 - Nikon's other rules stay. Silent mode, C15/C30, interval shooting and some lenses still decide the shutter themselves.
 
 ## How you use it
 
 There is nothing to switch on. Turn the mode dial to AUTO and choose a Picture Control or **Custom Settings → d6 Shutter type** as usual.
+
+To use a button, set it to **Set Picture Control**. Then hold it and turn the dial.
+
+**After installing, check d6.** If the mode dial was on AUTO, d6 may show Auto even if you had chosen another type in P, S, A or M. The shutter follows what d6 shows. If you want Mechanical or Electronic front-curtain, choose it again.
+
+## New in v0.5.7
+
+- In AUTO, a button and the dial can now change the Picture Control, too.
+- In AUTO, **HLG quality** can now also be set in the i menu.
+- The shutter now always follows the type that d6 shows.
 
 ## Not yet tested on a camera
 
@@ -34,15 +44,15 @@ The pictures and videos themselves, the real shutter at every speed, flash, and 
 
 ### What it does
 
-Removes Nikon's AUTO-mode-only lockouts on **Picture Controls** (Photo, B&W, Video SDR/HLG) and **Shutter type (`d6`)** with **22 in-place patches (67 bytes total, zero code cave)**.
+Removes Nikon's AUTO-mode-only lockouts on **Picture Controls** (Photo, B&W, Video SDR/HLG) and **Shutter type (`d6`)** with **24 in-place patches (79 bytes total, zero code cave)**.
 
-#### Part A — Picture Controls in AUTO (11 patches, 23 bytes)
+#### Part A — Picture Controls in AUTO (13 patches, 31 bytes)
 
-- **Menu, i menu & Fn access:** Unlocks Photo **Set Picture Control** (SDR and HLG), Video **Set Picture Control**, Video **HLG quality**, and the matching Photo/Video i-menu and Fn controls in AUTO mode.
+- **Menu, i menu & Fn access:** Unlocks Photo **Set Picture Control** (SDR and HLG), Video **Set Picture Control**, Video **HLG quality**, and the matching Photo/Video i-menu and Fn controls in AUTO mode. This includes the lists that a button with the dial uses and the i-menu HLG quality tile.
 - **Runtime activation & `*` indicator:** Lets AUTO mode enter the same `PictureControlService` Photo Colour, Video (SDR, Same as photo, HLG `0x01000F1F`, N-Log / `f15` S-Log3 & Log3G10), and modified-parameter (`*`) paths as P/S/A/M. Works seamlessly with `35-picctrl` Cloud slots 1–9.
 - **Stock vetoes preserved:** Photo SDR/HLG cross-vetoes, Video Log/HLG/RAW tone vetoes, and active-recording vetoes remain unchanged.
 
-#### Part B — Shutter type (`d6`) in AUTO (11 patches, 44 bytes)
+#### Part B — Shutter type (`d6`) in AUTO (11 patches, 48 bytes)
 
 - **Menu access & arbitration:** Unlocks **d6 Shutter type** in AUTO mode so **Auto**, **Mechanical shutter**, and **Electronic front-curtain shutter** take effect instead of falling back to Auto.
 - **Global shared setting (Option B):** Removes secondary shutter DSID `0x06001501` from the per-mode `CapModeBank` copy list (updating all 6 firmware count sites from `225` → `224` entries / `0x384` → `0x380` bytes) so `0x0600049A` and `0x06001501` stay synchronized globally across P/S/A/M and AUTO, boot upgrades, resets, and `NCSET013.BIN` save/load.
@@ -50,7 +60,7 @@ Removes Nikon's AUTO-mode-only lockouts on **Picture Controls** (Photo, B&W, Vid
 
 ### Tested so far
 
-- **Static & Unicorn (`f37_verify`):** All 22 patched VAs and trace ownership (`67` bytes, `0` cave, `0` collisions across all 27 features); Unicorn ARM64 execution of all 7 Picture Control rules across Photo/Video SDR/HLG/Log/RAW in AUTO vs P/S/A/M, `0x41072390` runtime activator, `0x4107308C`/`0x4107310C` `*` modified checks, `Cap 0x199`, `0x40E9BC34` shutter arbitration (Mechanical, EFCS, Auto, lens restriction, Silent, HSFC), and the `0x410AA204` 224-entry `CapModeBank` copy loop + `0x410A9A00` membership test.
+- **Static & Unicorn (`f37_verify`):** Patched VAs and trace ownership (`0` cave, `0` collisions with the other mods); Unicorn ARM64 execution of all 7 Picture Control rules across Photo/Video SDR/HLG/Log/RAW in AUTO vs P/S/A/M, `0x41072390` runtime activator, `0x4107308C`/`0x4107310C` `*` modified checks, `Cap 0x199`, `0x40E9BC34` shutter arbitration (Mechanical, EFCS, Auto, lens restriction, Silent, HSFC), and the `0x410AA204` 224-entry `CapModeBank` copy loop + `0x410A9A00` membership test.
 
 ### Still unknown
 

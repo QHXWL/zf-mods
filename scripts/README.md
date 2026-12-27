@@ -13,10 +13,10 @@ All scripts in `scripts/` need **Python 3.9 or newer** (and Windows PowerShell 5
 
 | Path | Purpose |
 | --- | --- |
-| `merge.py` | Offline full 33-feature `Z_f_0301.bin` builder, with your own keys (`--version 03.01.02` / `03.01.00`, `--all`) and cross-platform SHA-256 manifest verifier (`--check-hashes` against [RELEASE-HASHES.txt](../RELEASE-HASHES.txt)) |
+| `merge.py` | Offline builder for `Z_f_0301.bin` with all mods, with your own keys (`--version 03.01.02` / `03.01.00`, `--all`) and cross-platform SHA-256 manifest verifier (`--check-hashes` against [RELEASE-HASHES.txt](../RELEASE-HASHES.txt)) |
 | `build-windows.ps1` / `build-windows.bat` | Native Windows wrapper for `merge.py`, `test_merge.py` (`-RunTests`), zero-secret key check (`-ValidateKey`), SD staging (`-StageSappled`), and USB SAPP (`-ProbeCamera`, `-BackupCamera`) |
 | `library/` | Stock-relative XOR patch library (`library.json`, `features/*.json`, `layout.json`), `package.py` (with zero-secret `KEY PASS`/`KEY FAIL` validator), `zflib.py`, and `tests/test_merge.py` — see [scripts/library/README.md](library/README.md) |
-| `sapp/` | Keyless USB SAPP flasher & 128 MiB NOR backup/validator (`zf_sapp_usb.py`, `rev43_usb.py`, `constants.py`, `eg-references.json`, and clean upstream `AnyZcam/ZFlashCore v0.2.1` `--dev-extract` `SAPPLED.BIN`) |
+| `sapp/` | Keyless USB SAPP flasher & 128 MiB NOR backup/validator (`zf_sapp_usb.py`, `rev43_usb.py`, `constants.py`, `eg-references.json`; clean upstream `AnyZcam/ZFlashCore v0.2.1` `--dev-extract` `SAPPLED.BIN` lives in `app/embedded/sapp/`) |
 
 ## Common Commands (Run from Repository Root)
 
@@ -33,11 +33,14 @@ python3 scripts/sapp/zf_sapp_usb.py stage-sappled /Volumes/<SD>
 python3 scripts/sapp/zf_sapp_usb.py probe
 python3 scripts/sapp/zf_sapp_usb.py backup --backup-dir ~/Documents/ZfSappBackups
 python3 scripts/sapp/zf_sapp_usb.py verify-backup --backup-session ~/Documents/ZfSappBackups/<BACKUP>
-python3 scripts/sapp/zf_sapp_usb.py flash-eg --eg <target.eg.bin> --backup-dir ~/Documents/ZfSappBackups --backup-session ~/Documents/ZfSappBackups/<BACKUP> --apply
-# Recovery only, without a backup:
-python3 scripts/sapp/zf_sapp_usb.py flash-eg --skip-backup --eg <backup.bin> --backup-dir ~/Documents/ZfSappBackups --apply
-python3 scripts/sapp/zf_sapp_usb.py restore-stock --backup-dir ~/Documents/ZfSappBackups --apply
+python3 scripts/sapp/zf_sapp_usb.py flash-eg --eg <target.eg.bin> --backup-dir ~/Documents/ZfSappBackups --backup-session ~/Documents/ZfSappBackups/<BACKUP>
+# Recovery only, without a backup. Use this for a half-written camera:
+python3 scripts/sapp/zf_sapp_usb.py flash-eg --skip-backup --eg <backup.bin> --backup-dir ~/Documents/ZfSappBackups
+# Back to Nikon's firmware. Makes a new backup first, so do not use it for a half-written camera:
+python3 scripts/sapp/zf_sapp_usb.py restore-stock --backup-dir ~/Documents/ZfSappBackups
 ```
+
+`flash-eg` and `restore-stock` only check as shown. Add `--apply` to write. Never press Ctrl+C during a write: the camera is then half-written, see [Recovery](../docs/recovery.md#the-write-stopped-halfway).
 
 On Windows PowerShell:
 

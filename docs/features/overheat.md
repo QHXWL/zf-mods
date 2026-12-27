@@ -1,6 +1,6 @@
 <p align="right"><b>English</b> | <a href="overheat.zh-CN.md">简体中文</a></p>
 
-# Overheat control: uniform 80 °C thermal limit
+# Overheat control: 80 °C heat limits
 
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
@@ -23,13 +23,26 @@
 
 On a long recording, the Zf stops when its temperature limits are reached. Different parts of the camera have different limits, and Nikon also has an **Auto temperature cutout** setting in the Setup menu that changes which limits apply.
 
-This module raises the camera's thermal limits to a uniform **80 °C**. You choose how it behaves:
+This module sets several of these limits to about **80 °C**. Some go up and three go **down**:
+
+| Part of the camera | Nikon's limit | With this module |
+| --- | --- | --- |
+| Image sensor, **Auto temperature cutout** on High | 73 °C | **80 °C** (higher) |
+| Image sensor, **Auto temperature cutout** on Standard | 68 °C | **80 °C** (higher), only in the mode **All** |
+| Wi-Fi | about 74 °C | about **80 °C** (higher) |
+| Main board, in use | about 84 °C | about **80 °C** (lower) |
+| Main board, in standby | about 84 °C | about **80 °C** (lower) |
+| Main board, when you switch on | about 78 °C | **75 °C** (lower) |
+
+So a recording can run longer when the image sensor is the hottest part, but it can stop **earlier** when the main board is the hottest part.
+
+You choose how it behaves:
 
 | Mode | What happens |
 | --- | --- |
 | **Off (Stock)** | Nikon stock limits, unchanged |
-| **High: 80C Limit** | 80 °C limit applies only while Nikon's own **Auto temperature cutout** is set to High; with that setting on Standard, stock limits are restored |
-| **All: 80C Limit** | 80 °C limit applies regardless of Nikon's **Auto temperature cutout** setting |
+| **High: 80C Limit** | The module's limits apply only while Nikon's own **Auto temperature cutout** is set to High; with that setting on Standard, stock limits are restored |
+| **All: 80C Limit** | The module's limits apply regardless of Nikon's **Auto temperature cutout** setting |
 
 If no saved choice is found, the module starts in **High: 80C Limit**. Check the setting after installing it.
 
@@ -42,26 +55,28 @@ COPYFILE_DISABLE=1 cp -X zf-overheat.wlm "/Volumes/<card>/FENESTRA/"
 find "/Volumes/<card>/FENESTRA" -name '._*' -delete
 ```
 
-Then open **Setup → Fenestra → Overheat 80C → Mode** and choose a mode as described above. The **Status** and **Guard** rows on the same page show the temperatures the module is reading. Your choice is saved in `FENESTRA/zfoh.sel` and remembered across power-off.
+Then open **Setup → Fenestra → Overheat 80C → Mode** and choose a mode as described above. On the same page, **Status** shows the temperature of the image sensor (`SZ`) and the main board (`M`). **Guard** shows the battery. Its `70C` is Nikon's own battery limit and never changes. Your choice is saved in `FENESTRA/zfoh.sel` and remembered across power-off.
 
-Set **Mode** to **Off (Stock)** to go back to Nikon's limits. Removing the module also restores the stock limits.
+To go back to Nikon's limits, set **Mode** to **Off (Stock)**, or remove the module and restart the camera. If you only pull the card out, the module's limits stay until a restart.
+
+Load only one card module at a time. See [Card modules](../how-it-works.md#card-modules).
 
 ## Design notes
 
-The module waits until the camera's temperature service has loaded its factory values, saves a copy of them, and only then applies the 80 °C values in memory. It changes the temperature threshold values only — it does not modify the camera's firmware code, and it never touches the battery's own thermal protection, which keeps its stock limit.
+The module waits until the camera's temperature service has loaded its factory values, saves a copy of them, and only then writes its own values in memory. It changes the temperature threshold values only — it does not modify the camera's firmware code, and it never touches the battery's own thermal protection, which keeps its stock limit.
 
 Turning the mode off, or stopping the module, writes the saved factory values back. Before changing anything, the module checks that the camera firmware is the one it was built for; if the check fails, the stock limits stay in place.
 
 ## Tested so far
 
 - **Host tests** (no camera needed): the mode logic, the saved-choice file, saving and restoring the factory values, and the checks that keep the stock limits when the firmware does not match.
-- **Not yet on a camera**: no run on a real Zf is claimed for this module, and it has not been tested alongside the integrated firmware on a real body. There is therefore no real-world evidence yet about how much longer recordings run, or how hot the camera actually gets.
+- **Not yet on a camera**: no run on a real Zf is claimed for this module, and it has not been tested alongside the integrated firmware on a real body. There is therefore no real-world evidence yet about how much longer or shorter recordings run, or how hot the camera actually gets.
 
 ## Still unknown
 
 - Whether it works alongside the integrated firmware on a real body. The integrated build includes the Fenestra runtime the module needs, but the combination has not been tested on hardware.
 - How hot the camera really gets at the 80 °C limit during long recordings, and whether any part of the camera is damaged or degraded by sustained use at these temperatures.
-- How the raised limits interact with the camera's own temperature warnings and shutdown behaviour over a full recording session.
+- How the changed limits interact with the camera's own temperature warnings and shutdown behaviour over a full recording session.
 
 See [Known limits](../known-limits.md) and [How the patch behaves](../how-it-works.md).
 

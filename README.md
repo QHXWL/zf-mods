@@ -44,7 +44,7 @@ The new options sit in the Zf's normal menus and stay after power-off. You choos
 | 📷 **Photo** | [Image areas HX, 4:3, 2.39:1, 65:24](docs/features/crop.md) · [RAW in C15 and C30](docs/features/burst.md) · [Faster H+](docs/features/hplus-fps.md) · [Pixel Shift merge](docs/features/pixelshift.md) · [Auto DX crop](docs/features/auto-dx-crop.md) · [Short intervals](docs/features/interval.md) · [Recall shooting functions](docs/features/recall-shooting.md) |
 | 🎯 **Focus** | [Better subject detection](docs/features/subject-models.md) · [Manual lens assist](docs/features/noncpu-mf-assist.md) · [Focus point color](docs/features/focus-box-color.md) · [60 Hz live view and Z8 lens ID](docs/features/focus-spoof.md) |
 | 🎛 **Controls** | [Shutter Shield](docs/features/shutter-shield.md) · [QWERTY keyboard](docs/features/qwerty-keyboard.md) · [Delete button](docs/features/delete-button.md) · [Cloud Picture Controls](docs/features/cloud-slots.md) · [Hide Creative 1–20](docs/features/hide-creative20.md) · [More control in AUTO](docs/features/auto-unlock.md) |
-| 🔋 **Display and sound** | [Battery percentage](docs/features/battery.md) · [Focal length](docs/features/focal-length.md) · [Shutter sound](docs/features/shutter-sound.md) · [29 languages](docs/features/localization.md) |
+| 🔋 **Display and sound** | [Battery percentage](docs/features/battery.md) · [Focal length](docs/features/focal-length.md) · [Shutter sound](docs/features/shutter-sound.md) · [29 languages](docs/features/localization.md) · [Wi-Fi region](docs/features/wifi-region.md) |
 
 **[See every feature, where it is and what was tested →](docs/features-and-menus.md)**
 
@@ -69,6 +69,8 @@ The new options sit in the Zf's normal menus and stay after power-off. You choos
 🟢 &nbsp;tested, or partly tested, on the owner's Zf<br>
 🟡 &nbsp;checked in simulation only, **not** on a camera<br>
 📦 &nbsp;optional module that you copy to the memory card
+
+The tests on the owner's Zf ran with v0.5.5 or earlier. **v0.5.7 has not run on a camera yet.**
 
 The [feature list](docs/features-and-menus.md) shows the sign for each feature. Each feature page says what is still open.
 
@@ -106,8 +108,7 @@ This project contains **no Nikon firmware and no keys**. Installing over USB nee
 | know what the app needs and saves | **[Mac app](docs/macos-app.md)** · **[Windows app](docs/windows-app.md)** |
 | bring back a camera that does not start, or return to Nikon's firmware | **[Recovery](docs/recovery.md)** |
 | find an option, a video size or a photo size | **[Features and menus](docs/features-and-menus.md)** |
-| see what does not work or is not tested | **[Known limits](docs/known-limits.md)** |
-| see known faults, workarounds and fix progress | **[Known issues](docs/known-issues.md)** |
+| see what does not work, what is untested, known faults and fix progress | **[Known limits and issues](docs/known-limits.md)** |
 | choose what goes into my firmware | [Mod groups and AF models](docs/modular-banks.md) |
 | understand saving, playback and card modules | [How it works](docs/how-it-works.md) |
 | build the update file myself | [Building](docs/building.md) |
@@ -142,4 +143,4 @@ This project builds on the work of others. See [Credits](docs/credits.md) and [N
 
 ---
 
-<p align="center"><sub>By <b>QHXWL</b>, under <a href="LICENSE">CC BY-NC-SA 4.0</a> with a <a href="EXCEPTIONS.md">permission for commercial photography</a>.<br>Not affiliated with or endorsed by Nikon, AnyZcam, WonderLantern, Sony, RED, Apple or Adobe.</sub></p>
+<p align="center"><sub>By <b>QHXWL</b>, under <a href="LICENSE">CC BY-NC-SA 4.0</a> with a <a href="EXCEPTIONS.md">permission for commercial photography</a>.<br>The default Bird model (E7.5-preview) has its own licence: <a href="NOTICE.md">NOTICE</a> says commercial use is not permitted. Another Bird model can be chosen in the app.<br>Not affiliated with or endorsed by Nikon, AnyZcam, WonderLantern, Sony, RED, Apple or Adobe.</sub></p>

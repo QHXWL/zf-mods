@@ -11,21 +11,29 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-The app sorts all 33 mods into groups. **The essentials are always included.** You switch the other eight on or off in step 1, in any combination. Every combination was built and checked on the computer. On the owner's Zf, eleven of them were written and read back.
+The app sorts all 33 mods into groups. **The essentials are always included.** You switch the other eight on or off in step 1, in any combination. Every combination was built and checked on the computer. On the owner's Zf, eleven of them were written and read back with v0.5.5.
 
 ## The groups
 
 | Group in the app | What is inside | Name for the command line |
 | --- | --- | --- |
-| **Essentials + Fenestra** | **Always included.** 29 languages, battery percentage, focal length, Pixel Shift merge, shutter sound, menus, saved settings, and Fenestra for card modules | `base-essentials` |
+| **Essentials + Fenestra** | **Always included.** All 29 languages, battery percentage, focal length, Pixel Shift merge, shutter sound, menus, saved settings, and Fenestra for card modules | `base-essentials` |
 | **Photo & Stills** | New image areas, Auto DX crop, full RAW in crop, RAW in C15 and C30, Recall shooting functions, faster H+, short intervals | `photo-shooting` |
 | **Video & Log** | N-RAW, ProRes RAW, ProRes 422, open gate, 5.4K, H.265 bitrate, S-Log3 and Log3G10, noise reduction in Log, anamorphic desqueeze | `video-log` |
 | **Focus Assist** | Manual lens assist, focus point color | `focus-lens` |
 | **Controls & PicCtrl** | Cloud Picture Controls, hide Creative 1–20, Delete button, more control in AUTO | `controls-picctrl` |
-| **Shutter Shield** | Closes the shutter at power-off or lens change. Both switches are off in the camera until you turn them on | `shutter-shield` |
-| **LV 60 Hz & Z8 ID** | 60 Hz live view for photos, Z8 lens ID. Both switches are off in the camera until you turn them on | `focus-spoof` |
-| **QWERTY Keyboard** | QWERTY layout for every text field with letters | `qwerty-keyboard` |
+| **Shutter Shield** | Closes the shutter at power-off or lens change. Both switches start at Off | `shutter-shield` |
+| **LV 60 Hz & Z8 ID** | 60 Hz live view for photos, Z8 lens ID. Both switches start at Off | `focus-spoof` |
+| **QWERTY Keyboard** | QWERTY layout when you enter text, except for file names | `qwerty-keyboard` |
 | **AF Models** | Better subject detection. You choose the data in step 2 of the app | `af-models` |
+
+**Good to know**
+
+- **Delete or Fn set to Choose image area** reaches the new image areas only if **Photo & Stills** is installed, too.
+- **The added rows in the Setup menu** come from several groups. You see only the rows of the groups that you installed.
+- **Reset photo shooting menu, Reset video recording menu and Reset custom settings** cover the added settings of the installed groups.
+- **If you remove a group and add it again later,** its switches are as you left them, because the camera keeps the saved values. This follows from the code and was not tested.
+- **Check My Menu after you change the groups.** A saved row of a group can turn into another added row or disappear. Remove a wrong row and add the right one again. With the same groups, your rows stay as they are.
 
 **Wi-Fi region** is not a group. It has its own switch below the groups, is off by default, and **All banks** does not include it. Read [Wi-Fi region](features/wifi-region.md) first.
 

@@ -25,15 +25,6 @@ fn bank_category_badge(bank_id: &str) -> (&'static str, StatusTone) {
     }
 }
 
-fn bank_version_badge(bank_id: &str) -> Option<&'static str> {
-    match bank_id {
-        "shutter-shield" | "focus-spoof" => Some("v0.5.4"),
-        "qwerty-keyboard" | "video-log" => Some("v0.5.2"),
-        "focus-lens" | "controls-picctrl" => Some("v0.5.1"),
-        _ => None,
-    }
-}
-
 pub fn render(app: &mut RepackerApp, ui: &mut Ui) {
     let library = Rc::clone(&app.lib_info);
     let banks = &library.banks;
@@ -310,12 +301,9 @@ fn render_optional_bank_card(app: &mut RepackerApp, ui: &mut Ui, bank: &FeatureB
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
 
-            // Row 1: Category pill + version badge + right-aligned Toggle
+            // Row 1: Category pill + right-aligned Toggle
             ui.horizontal_wrapped(|ui| {
                 widgets::status_pill(ui, cat_label, cat_tone);
-                if let Some(vbadge) = bank_version_badge(&bank.id) {
-                    widgets::status_pill(ui, vbadge, StatusTone::Pass);
-                }
                 let count_lbl = if bank.features.len() == 1 {
                     t("1 mod").to_string()
                 } else {

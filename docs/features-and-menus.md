@@ -11,9 +11,11 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-All options are in the Zf's normal menus. They stay after power-off and go back to their defaults with **Setup menu → Reset all settings**.
+Almost all options are in the Zf's normal menus. You choose the Wi-Fi region and the detection data in the app, and only a new installation changes them. The menu options stay after power-off and go back to their defaults with **Setup menu → Reset all settings**. The resets of the photo, video and custom settings menus also cover the options added there.
 
 🟢 tested or partly tested on the owner's Zf &nbsp;·&nbsp; 🟡 checked in simulation only &nbsp;·&nbsp; 📦 optional card module
+
+The tests on the owner's Zf ran with v0.5.5 or earlier. v0.5.7 changes many of these mods, and no build of it has run on a camera yet.
 
 **Jump to:** [🎬 Video](#-video) · [📷 Photo](#-photo) · [🎯 Focus](#-focus) · [🎛 Controls](#-controls) · [🔋 Display and sound](#-display-and-sound) · [📦 Card modules](#-card-modules) · [Find it by menu](#find-it-by-menu)
 
@@ -81,24 +83,24 @@ All options are in the Zf's normal menus. They stay after power-off and go back 
 | 🟢 | **[New image areas](features/crop.md)** | HX, 4:3, 2.39:1 and 65:24. Optionally keep the full RAW | Image area | Partly tested. Crops and full RAW tested |
 | 🟡 | **[Auto DX crop](features/auto-dx-crop.md)** | Choose whether a DX lens switches to DX | Image area → Auto DX crop | Simulation only |
 | 🟢 | **[RAW in C15 and C30](features/burst.md)** | RAW or RAW+JPEG bursts, six speed pairs, pre-release capture | C15/C30 speeds, Custom Settings d3 | Partly tested. RAW+JPEG bursts tested |
-| 🟢 | **[Faster H+](features/hplus-fps.md)** | 14, 15, 16 or 17 fps with 12-bit RAW | H+ fps | Partly tested. 12-bit H+ reached 16.8 fps in one test |
-| 🟡 | **[Pixel Shift merge](features/pixelshift.md)** | Merge 4, 8, 16 or 32 shots in the camera | Pixel shift merge | Simulation only |
-| 🟡 | **[Short intervals](features/interval.md)** | Interval timer from 0.1 to 0.9 seconds | Interval timer shooting → Interval | Simulation only |
+| 🟢 | **[Faster H+](features/hplus-fps.md)** | 14, 15, 16 or 17 fps with 12-bit read-out | H+ fps | Partly tested. 12-bit H+ reached 16.8 fps in one test |
+| 🟢 | **[Pixel Shift merge](features/pixelshift.md)** | Merge 4, 8, 16 or 32 shots in the camera | Pixel shift merge | Partly tested. An early version merged two sets |
+| 🟡 | **[Short intervals](features/interval.md)** | Adds 0.1 to 0.4 and 0.6 to 0.9 seconds to the interval timer | Interval timer shooting → Interval | Simulation only |
 | 🟡 | **[Recall shooting functions](features/recall-shooting.md)** | Load saved settings with one button | Custom Settings f2 | Simulation only |
 
 <details>
 <summary><b>Exact photo image areas &amp; pixel dimensions</b></summary>
 
-With **Retain full RAW in crop** OFF, RAW uses the column below. With it ON, every area records the full `6064×4040` RAW with crop tags while JPEG/HEIF keep the cropped sizes. A `†` marks a size not yet inspected from a camera file.
+With **Retain full RAW in crop** OFF, RAW uses the column below. With it ON, every area records the full `6064×4040` RAW. HX, 4:3, 2.39:1 and 65:24 always do so from v0.5.7 on, with the crop noted in the file. JPEG/HEIF keep the cropped sizes. A `†` marks a size not yet inspected from a camera file.
 
 | Image area | Aspect | RAW | JPEG / HEIF L | M | S |
 | --- | --- | --- | --- | --- | --- |
 | FX (Nikon) | 3:2 | 6064×4040 | 6048×4032 | 4528×3024 | 3024×2016 |
 | DX (Nikon) | 3:2 | 4000×2672 | 3984×2656 | 2976×1992 | 1984×1328 |
-| HX (28×18) | 3:2 | 4672×3120 | 4656×3104 | 3488×2328 † | 2320×1552 |
-| 4:3 (32×24) | 4:3 | 5392×4040 | 5376×4032 | 4032×3024 † | 2688×2016 |
-| 2.39:1 (36×15) | 2.39:1 | 6064×2536 | 6048×2528 | 4528×1896 † | 3024×1264 |
-| 65:24 (36×13) | 65:24 | 6064×2240 | 6048×2232 | 4528×1672 † | 3024×1104 |
+| HX (28×18) | 3:2 | 6064×4040 † | 4656×3104 | 3488×2328 † | 2320×1552 |
+| 4:3 (32×24) | 4:3 | 6064×4040 † | 5376×4032 | 4032×3024 † | 2688×2016 |
+| 2.39:1 (36×15) | 2.39:1 | 6064×4040 † | 6048×2528 | 4528×1896 † | 3024×1264 |
+| 65:24 (36×13) | 65:24 | 6064×4040 † | 6048×2232 | 4528×1672 † | 3024×1104 |
 
 </details>
 
@@ -111,7 +113,7 @@ With **Retain full RAW in crop** OFF, RAW uses the column below. With it ON, eve
 | 🟡 | **[Better subject detection](features/subject-models.md)** | New detection data for people, animals, birds, vehicles and aircraft | AF subject detection options | Simulation only. Earlier models, except the Bird model, ran as a card module on the owner's Zf |
 | 🟡 | **[Manual lens assist](features/noncpu-mf-assist.md)** | Focus arrows and green frame for lenses without contacts | Setup → Focus assist for non-CPU lens | Simulation only |
 | 🟡 | **[Focus point color](features/focus-box-color.md)** | Red or white focus frame | Custom Settings a10 | Simulation only |
-| 🟡 | **[60 Hz live view, Z8 lens ID](features/focus-spoof.md)** | Two switches, both off by default | Custom Settings a12 | Simulation only |
+| 🟡 | **[60 Hz live view, Z8 lens ID](features/focus-spoof.md)** | Two switches, both off by default | Setup, above Battery info | Simulation only |
 
 ---
 
@@ -119,8 +121,8 @@ With **Retain full RAW in crop** OFF, RAW uses the column below. With it ON, eve
 
 | | Feature | What it does | Where in the camera | Tested? |
 | :---: | --- | --- | --- | --- |
-| 🟢 | **[Shutter Shield](features/shutter-shield.md)** | Close the shutter at power-off or while you change lenses. Off by default | Setup, below Clean image sensor | Tested on the owner's Zf |
-| 🟡 | **[QWERTY keyboard](features/qwerty-keyboard.md)** | For every text field with letters | Automatic | Simulation only |
+| 🟢 | **[Shutter Shield](features/shutter-shield.md)** | Close the shutter at power-off or while you change lenses. Off by default | Setup, above Battery info | Tested on the owner's Zf |
+| 🟡 | **[QWERTY keyboard](features/qwerty-keyboard.md)** | For text, except file names and IP addresses | Automatic | Simulation only |
 | 🟡 | **[Delete button](features/delete-button.md)** | Give the Delete button its own function while shooting | Custom Settings f2 and g2 | Simulation only |
 | 🟡 | **[Cloud Picture Controls](features/cloud-slots.md)** | Manage cloud slots 1 to 9 in the camera | Manage Picture Control | Simulation only |
 | 🟡 | **[Hide Creative 1–20](features/hide-creative20.md)** | Shorter Picture Control lists | Manage Picture Control | Simulation only |
@@ -148,8 +150,8 @@ These are not part of the firmware. Copy the `.wlm` file to the `FENESTRA` folde
 
 | | Module | What it does | Tested? |
 | :---: | --- | --- | --- |
-| 📦 | **[Top display](features/topscreen.md)** | Battery, burst counter or remaining shots on the small top display | Battery mode tested on the owner's Zf |
-| 📦 | **[Overheat 80 °C](features/overheat.md)** | Raises the camera's heat warning to 80 °C | Simulation only |
+| 📦 | **[Top display](features/topscreen.md)** | Battery, burst speed or remaining shots on the small top display | Battery mode tested on the owner's Zf |
+| 📦 | **[Overheat 80 °C](features/overheat.md)** | Sets several heat limits to 80 °C. Three go down | Tests on a computer only |
 
 ---
 
@@ -159,15 +161,15 @@ These are not part of the firmware. Copy the `.wlm` file to the `FENESTRA` folde
 | --- | --- |
 | **Photo shooting menu** | Image area → Choose image area (HX, 4:3, 2.39:1, 65:24), Auto DX crop, Retain full RAW in crop<br>C15/C30 speeds<br>H+ fps (14–17 fps)<br>Pixel shift merge<br>Interval timer shooting → Interval (0.1–0.9 s)<br>Manage Picture Control (Cloud 1–9 & Hide Creative 1-20)<br>Set Picture Control (unlocked in AUTO) |
 | **Video recording menu** | Video file type (N-RAW, ProRes RAW, ProRes 422, per-format Tone mode: S-Log3 / Log3G10)<br>Frame size/frame rate (5.4K, 4800×3200, 3:2 Open Gate)<br>Video quality / Video bitrate (H.265) (100%–20%)<br>Anamorphic desqueeze (1.25x–2.00x)<br>Image area → Auto DX crop<br>High ISO NR (in Log)<br>Manage Picture Control (Cloud 1–9 & Hide Creative 1-20) |
-| **Custom Settings menu** | a10 Focus point display → Focus point color (Red/White)<br>a12 Focus peaking → Photo live view 60 Hz & Z8 lens body ID<br>d3 Pre-release capture options (works with C15/C30 RAW)<br>d6 Shutter type (unlocked in AUTO)<br>f2 Custom controls (independent Delete button & Recall shooting functions)<br>g2 Custom controls (independent Delete button)<br>g13 View assist (supports S-Log3 & Log3G10) |
-| **Setup menu** | Language (all 29 languages)<br>Camera sounds → Shutter sound source (Default / From card)<br>Clean image sensor → below it: Power-off shutter shield & Close shutter on lens change<br>Focus assist for non-CPU lens (above Non-CPU lens data)<br>Focal length display<br>Battery info → Battery percentage<br>Fenestra (SD .wlm loader) |
-| **Automatic / Global** | QWERTY on-screen keyboard in all text inputs<br>new detection data in AF subject detection options<br>settings stay after power-off<br>Reset all settings |
+| **Custom Settings menu** | a10 Focus point display → Focus point color (Red/White)<br>d3 Pre-release capture options (works with C15/C30 RAW)<br>d6 Shutter type (unlocked in AUTO)<br>f2 Custom controls (independent Delete button & Recall shooting functions)<br>g2 Custom controls (independent Delete button)<br>g13 View assist (supports S-Log3 & Log3G10) |
+| **Setup menu** | Language (all 29 languages)<br>Camera sounds → Shutter sound source (Default / From card)<br>Above Battery info: Focal length display, Focus assist for non-CPU lens, Z8 lens body ID, Photo live view 60 Hz, Power-off shutter shield, Close shutter on lens change (the rows of the groups you installed)<br>Battery info → Battery percentage<br>Fenestra (SD .wlm loader) |
+| **Automatic / Global** | QWERTY on-screen keyboard for text, except file names and IP addresses<br>new detection data in AF subject detection options<br>settings stay after power-off<br>Reset all settings |
 
 ---
 
 ## Pictures of the menus
 
-Emulator screenshots of the current firmware.
+Emulator screenshots. Some are from v0.5.6: in v0.5.7, the added rows of the Setup menu are directly above Battery info.
 
 <table>
   <tr>

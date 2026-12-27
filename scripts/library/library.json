@@ -1,164 +1,164 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "cde00caa5da709191f3f777c1a561cd1a34e5f607c4e009216def98d856b6781",
+ "layout_sha256": "0d170616a66bc5a22388b55eb77393f1a6f9161c811af6ea6e0a1505c582a22a",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "c80bed94f9b7b9283edd9144789825974df49f73c7592211aa2ccd2a8d11ceb2",
+ "reference_sha256": "3ba0958b11d0705c7a96d34fc4cf4b6a3edb8e430682f24c0f7c22542f1997c5",
  "reference_version": "03.01.00",
  "features": [
   {
    "id": "00-platform",
    "title": "Fenestra link81 and update version checks",
-   "records": 22,
-   "bytes": 238500,
-   "sha256": "411609961c13a8153729d4ed720ecb445067db209584c168bd05325dd22accde"
+   "records": 20,
+   "bytes": 239344,
+   "sha256": "3d278eb064ed122eb5c77ff49ce7aace7dac25b5852ba7cab8613183483079b0"
   },
   {
    "id": "01-language",
    "title": "All menu languages",
    "records": 2,
-   "bytes": 9,
-   "sha256": "7db82feb1b5896bfe75df31c983b6de1dcd5cbccc99a2221616c9a03d6a8492d"
+   "bytes": 11,
+   "sha256": "368685535903da519e945d3a57d4bdfd7a14bd9aca5da8fa67743b3e2eb0d730"
   },
   {
    "id": "16-image-area",
    "title": "Photo image areas and Auto DX crop",
-   "records": 781,
-   "bytes": 29892,
-   "sha256": "d99d3488dc3a52c030d90454a13fc04f8e2188a997621c58dd00feaeed120519"
+   "records": 855,
+   "bytes": 34949,
+   "sha256": "96cac77555aa02ad413b14e1031bf6955fc8a11da300626f2b0d3c03557f7f47"
   },
   {
    "id": "22-battery",
    "title": "Battery percentage",
    "records": 19,
-   "bytes": 8572,
-   "sha256": "7dc53f6eaeccc54fd9ba69ad84d24c9cdf631148592b0b55bf4def6cbcb6bc23"
+   "bytes": 8800,
+   "sha256": "a69f25f4357eed2765b4fecf56bceb42a0296f1c845da663c1a727f0253fe8ff"
   },
   {
    "id": "29-focal-length",
    "title": "Live focal length",
    "records": 5,
-   "bytes": 814,
-   "sha256": "e1e4218a96edf0f4be36af4cb8756cebccf5b59298ad7dadd4590d3974412fdb"
+   "bytes": 1137,
+   "sha256": "a03108868c3c80753afb4655da1ef34f52b979b6cf87805d3bd7a53a48d47738"
   },
   {
    "id": "17-burst",
    "title": "High-speed capture and RAW pre-capture",
    "records": 387,
-   "bytes": 69956,
-   "sha256": "19fd81e7c9a41ac7fdb3bc62717c06be2528ce3d697cbeece55540c74425a216"
+   "bytes": 71154,
+   "sha256": "363c8bf6ab1c63efa047cefac73ea17cd2f8f1f2bbccb3fd639ac484e481c03c"
   },
   {
    "id": "18-hplus-fps",
    "title": "Continuous H+ frame rate",
-   "records": 20,
-   "bytes": 2943,
-   "sha256": "e91117a1d49da526e3aa4231dfa4bd91bf72084c804818b043d54360afe6be84"
+   "records": 30,
+   "bytes": 3228,
+   "sha256": "d5564fd4aa0f4545f5bb6497500bcd86c2bf2c7b1baf5915aa0362f97025c4b3"
   },
   {
    "id": "19-pixel-shift",
    "title": "Pixel Shift merge",
    "records": 13,
-   "bytes": 51555,
-   "sha256": "963660269ab242b5726cf5e1aa322ff192a7905121fd4adb264fe732cf73ddb8"
+   "bytes": 52060,
+   "sha256": "a6976355f11742f020ad5c6066c2d33b3eeb1282dfe1dd6ea398b40b8ec1c5b8"
   },
   {
    "id": "26-shutter-sound",
    "title": "Custom shutter sound",
-   "records": 21,
-   "bytes": 2572,
-   "sha256": "8f1011503246674f8bdc1135683a8df56133a57eb531d378a782120e064eeb6e"
+   "records": 23,
+   "bytes": 2701,
+   "sha256": "15c4d5643ea902bee520659fb21d79b027fb88f64030fae398e3956a61024fce"
   },
   {
    "id": "27-sub1s-interval",
    "title": "Subsecond intervals",
    "records": 8,
-   "bytes": 161,
-   "sha256": "c8b63277da3988817cb39c3c2b806fff451ecfda7fa3614f28aab2ef622a4624"
+   "bytes": 204,
+   "sha256": "522e3670ace3aed1e891314af0e5641d6b7752ce5b8b3383da44cd37a891107f"
   },
   {
    "id": "10-video-core",
    "title": "Movie file types, sizes and frame rates",
-   "records": 718,
-   "bytes": 106438,
-   "sha256": "1412cae05ede1c1719d4855ace5f5a94340cbb4282aef01ce067d300f2bce7e5"
+   "records": 726,
+   "bytes": 106690,
+   "sha256": "fbeee64777d3d7ccca076cc283befbcc73101e9c1bc3cd0cfd69a2f7b182b9f2"
   },
   {
    "id": "11-nraw",
    "title": "N-RAW recording and playback",
-   "records": 154,
-   "bytes": 7257,
-   "sha256": "cb2456baf89afa98d94893bf082121eae13151145b3e87c52b4223dac0597644"
+   "records": 153,
+   "bytes": 7253,
+   "sha256": "c6ad4732fd21007b7a848f69845db052e7cb0ad918d86a5493dd7da883ff43d9"
   },
   {
    "id": "12-open-gate",
    "title": "3:2 Open Gate and DX framing",
-   "records": 106,
-   "bytes": 6252,
-   "sha256": "88171e300b4ea3984544afe91513dea22c0c84d4117cb98f51fa55398d2ac6c3"
+   "records": 109,
+   "bytes": 6572,
+   "sha256": "09481974b0db7a251ffde0ea94258f1c9f3db687b1d1d1e3070def4889b970f8"
   },
   {
    "id": "13-prores",
    "title": "ProRes 422 and ProRes RAW",
    "records": 67,
    "bytes": 5133,
-   "sha256": "ffa207ccef387921de81c475646bbf8376fa5596ebe6a76afa4039aa28dc0d3e"
+   "sha256": "f74a0a3163657f46ce6a5b886dbfa4c81819f33328ff845ad16a157996eaaae6"
   },
   {
    "id": "14-video-quality",
    "title": "N-RAW, ProRes and H.265 quality controls",
-   "records": 24,
-   "bytes": 1312,
-   "sha256": "ff3651757078f37c4706d61699a33158ce950e34b88729695e7a6ffd225d5749"
+   "records": 26,
+   "bytes": 1336,
+   "sha256": "8684dea5f875662e069e2c78fbbe6acc4d06b6117aad78e454f0899c08d1dd76"
   },
   {
    "id": "15-log",
    "title": "S-Log3 and Log3G10",
-   "records": 85,
-   "bytes": 13686,
-   "sha256": "fea27d496a879b0025a5be7df8c2c21ac668d8211eb34135d16f9b6c8d9f77ee"
+   "records": 83,
+   "bytes": 13470,
+   "sha256": "d2cbe4b6788458f8a1476bfb56612da11a534d74a3eb8f6c7558ab1edb5d5df7"
   },
   {
    "id": "23-log-nr",
    "title": "High ISO noise reduction in Log",
-   "records": 2,
-   "bytes": 2,
-   "sha256": "2e1484905085a80e0803ee12e71325e0690527bcdc3d3caaca99c2e44cc43b7a"
+   "records": 12,
+   "bytes": 235,
+   "sha256": "887f48ac3d42bc015a8094faeb78a2dd6b40616b6e108471ea6f888047681ed5"
   },
   {
    "id": "21-desqueeze",
    "title": "Anamorphic desqueeze and aspect metadata",
-   "records": 30,
-   "bytes": 2273,
-   "sha256": "b907e457a5c67eba58fb5183a20a64fb69e11c691dafff98be08b147bb72c93c"
+   "records": 31,
+   "bytes": 2392,
+   "sha256": "d5f11eca7f4860c7757df65bb25adf1261c0af4c36cfc65c843be0c273372701"
   },
   {
    "id": "28-localization",
    "title": "Localized labels and language fallback",
    "records": 15,
-   "bytes": 7026,
-   "sha256": "42f1d46ce470932efce1c41b7fee2328978e40733944d309851e70a235bed964"
+   "bytes": 7018,
+   "sha256": "c3ed225c95f8df439b90252a2ca6f11b613dab3fe30f284cbd158d5d700007ff"
   },
   {
    "id": "30-menus",
    "title": "Native menus, icons and My Menu",
-   "records": 48,
-   "bytes": 10183,
-   "sha256": "51903339b9dc7d0622ecb557ba856d0602af96f070dd1f60fb547a6977384246"
+   "records": 65,
+   "bytes": 11714,
+   "sha256": "6129989747afb854912df0341deac2ea68e892424f05ced9cdd4da4ca8b0bf2f"
   },
   {
    "id": "31-settings",
    "title": "Settings storage and reset",
-   "records": 8,
-   "bytes": 79,
-   "sha256": "3f8e99bedc834f7eca5c8a0f1c46ed807f6a0d36de7a710e18e9958e9cd1c20a"
+   "records": 36,
+   "bytes": 2725,
+   "sha256": "903b7f6d55e8f30437c18a38fa736ea60b7dbd6e38e83a1077676ba6df70271c"
   },
   {
    "id": "32-runtime",
    "title": "Shared runtime fixes",
    "records": 4,
    "bytes": 971,
-   "sha256": "eaa6eef06451ee1cdd08dcd3f0dd2419335ab5ea8a281e4d775f4d04fc099626"
+   "sha256": "84271264dd4282c28710f25e942b5d3fda6dd4a8b6c4d25be687cec98091001b"
   },
   {
    "id": "33-afmodels",
@@ -172,63 +172,63 @@
    "title": "5.4K video: H.265 and ProRes 422 5376x3024",
    "records": 91,
    "bytes": 3694,
-   "sha256": "cde7928fd5a1f286a65b0e59168181ab6dcaad8f53632fb3c4aee0148c7e1929"
+   "sha256": "c8d289ff4b6d6e4c9ce3fe13cc335ca6e6165057a1bf606d465594b5dd4073df"
   },
   {
    "id": "35-picctrl",
    "title": "Manage Picture Control: expose Cloud slots 1..9 with stock logos and names",
-   "records": 167,
-   "bytes": 5596,
-   "sha256": "a999419c422212943cd153445ceec3cb2893226f3d0ecaf6c1dc17bacae812bd"
+   "records": 174,
+   "bytes": 5992,
+   "sha256": "ff7da9461de7c9b6a87728d12e1ad0028040907c33f7dc6382a203ea3f56bd94"
   },
   {
    "id": "36-delete-button",
    "title": "Custom controls (f2/g2): Delete button customization in photo and movie shooting",
-   "records": 250,
-   "bytes": 11362,
-   "sha256": "0cf3ac864e3b04db2b236cf0fa4a0666c503f324309fe3242590fef451c66a95"
+   "records": 263,
+   "bytes": 11552,
+   "sha256": "f5d4208a02baac0b00e925a73524ae81caff1c6e5a2f2bed7d90713f2e011090"
   },
   {
    "id": "37-auto-unlock",
    "title": "AUTO mode: unlock Picture Controls (photo/video/HLG) and Shutter type (d6)",
-   "records": 22,
-   "bytes": 30,
-   "sha256": "46de0d2c3d7aa2ebea8826da4cbb2d8971d0528ffcde56ebf9b142f780ec2b75"
+   "records": 24,
+   "bytes": 38,
+   "sha256": "8f31267c1cf54436cb369da9bc90727907aae83a14e562a155f0475e8612bc4e"
   },
   {
    "id": "38-noncpu-mf-assist",
    "title": "Non-CPU lens manual-focus assist: electronic rangefinder and green focus confirmation",
-   "records": 4,
-   "bytes": 371,
-   "sha256": "c49ffbf7142ea67969363c1b01e0467310024cbe623e6daf73612a84f40c9e51"
+   "records": 7,
+   "bytes": 868,
+   "sha256": "599019e69c4f89af396c34cf4825a1e40fbcd91f52b6be4146f503148fda27cb"
   },
   {
    "id": "39-hide-creative20",
    "title": "Manage Picture Control: runtime toggle to hide all 20 Creative Picture Controls",
-   "records": 50,
-   "bytes": 2111,
-   "sha256": "8f88b9ab47d39d0106a4b9a02f297848a1df476f64a2c6971aab49e7522c7a05"
+   "records": 52,
+   "bytes": 2192,
+   "sha256": "c101420919ddc2d9ef0b28b8d3d6fea50f5acbf13cc229818b44322ea8c70742"
   },
   {
    "id": "40-focus-box-color",
    "title": "Focus point color (a10): idle OLED-white focus box with inner/outer black borders",
    "records": 17,
    "bytes": 1290,
-   "sha256": "e60db874182b7cc9b7a30bededf3f342f01fcd2ae7ac000d2dfbb26cb7133ca5"
+   "sha256": "4082c0d252f4897105f341d188d86c23d0836042a6757b4fcf8a5ce9e8a78719"
   },
   {
    "id": "41-focus-spoof",
-   "title": "Photo live view 60 Hz and Z8 lens body ID spoof (a12)",
-   "records": 21,
-   "bytes": 1283,
-   "sha256": "975099ff9ca11ef705c51fd153e11fff5b8bf5ba648a8d608a25c665cf305bf2"
+   "title": "Photo live view 60 Hz and Z8 lens body ID spoof (Setup menu)",
+   "records": 17,
+   "bytes": 1644,
+   "sha256": "8796cf23db83b661bb723260c9bda6034e5565972752444943457e43e412bdf7"
   },
   {
    "id": "42-shutter-shield",
    "title": "Power-off and electronic lens-change shutter shield (Setup)",
    "records": 22,
-   "bytes": 7742,
-   "sha256": "4778bb3a5b7f0a22553b38b5b546f02cf227a2eaef932f8bffde002b6d8766a8"
+   "bytes": 8379,
+   "sha256": "e9ab63c3057d75b051a96903677e97b17d0dae82257b77235503fef43cbc6ea7"
   },
   {
    "id": "43-qwerty-keyboard",
@@ -240,26 +240,26 @@
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "c80bed94f9b7b9283edd9144789825974df49f73c7592211aa2ccd2a8d11ceb2",
-   "package_sha256": "d4fc09e63fb785f1e3b011b3a6fd2846b9b5f487ceb03dae8e5190a91f566c37",
+   "eg_sha256": "3ba0958b11d0705c7a96d34fc4cf4b6a3edb8e430682f24c0f7c22542f1997c5",
+   "package_sha256": "7f13839b313f26727ac105f255abf92f40a373a23acf4914850cf18b0b5a48b5",
    "fields": [
     [
      576,
-     "389d2f2310593b4c42fbdbfa72a95e87c64f4cfbdc387f55d8ab27235808388e"
+     "290e7bfd5cd9e2f354acf0c9cc214b6ae9124775bd2e05580590937cd1786603"
     ],
     [
      79726793,
-     "b68d"
+     "1be2"
     ]
    ]
   },
   "03.01.02": {
-   "eg_sha256": "26c2351bca17680711da763c28b2b19b9518de23a71ad615a1a27db3c7bb010f",
-   "package_sha256": "d8eafa5cb41a3efd3f19b15eb2d64ebed650841db6aa520aa7eac1d735a58fee",
+   "eg_sha256": "d175742eeea3ddddfe8fdb522c72220825de9cf1579c218463ce5c28770c59a0",
+   "package_sha256": "5e7b90459a9c85087b9047d59d5d8f3f71f259004d65204b5aaaeeb44f9a265b",
    "fields": [
     [
      576,
-     "c3d12fcb25f25ef4b030babe2f9da8dff2bfc5e51a458894502d349853d4fc02"
+     "e692f77e796fc77a2e61d370231bd6a3d6f7d181fcc0ed48eef4f4d8e41d4116"
     ],
     [
      720,
@@ -279,7 +279,7 @@
     ],
     [
      79726793,
-     "4cc2"
+     "e1ad"
     ],
     [
      107820245,
@@ -288,6 +288,6 @@
    ]
   }
  },
- "hook_targets": 665,
+ "hook_targets": 756,
  "pngs": 168
 }

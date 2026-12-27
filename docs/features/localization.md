@@ -13,29 +13,36 @@
 
 ## What it does
 
-Under **Setup menu → Language**, the camera now offers all **29** of its interface languages, on every body. The regional restrictions on which language a body may offer are removed.
+Under **Setup menu → Language**, you can choose any of the **29** languages, on every Zf, whatever region it was sold in.
 
-Some cameras still show only a few languages. See [Known issues](../known-issues.md#not-all-menu-languages-appear-issue-15).
+Up to v0.5.6, many cameras, for example from mainland China, still showed Nikon's shorter list. This is fixed in v0.5.7. It is checked in simulation, not yet on a camera from another market.
 
-Menu rows added by this firmware are in English in every language, except a few that also have Simplified and Traditional Chinese text: Auto DX crop, Shutter sound source, Anamorphic desqueeze, H+ fps, the Pixel shift merge page and its status messages, and the Retain full RAW row. The **Recall shooting functions** rows use Nikon's own Z8 text in all 29 languages, and the image area names use Nikon's own text for each language. English text is checked against the characters the camera can show.
+Most rows that this firmware adds, and their help, have Simplified and Traditional Chinese text. In the other languages they are in English. [Card modules](../how-it-works.md#card-modules) are always in English. The **Recall shooting functions** rows use Nikon's own Z8 text in all 29 languages, and the image area names use Nikon's own text for each language. English text is checked against the characters the camera can show.
 
 Image area names (HX, 4:3, 2.39:1 and 65:24) are shown in each language with Nikon's spacing. Not yet tested on a camera.
 
 ## How you use it
 
-Open **Setup menu → Language** and pick any of the 29 camera languages.
+After installing, the camera keeps its language. To change it, open **Setup menu → Language**. In Chinese the row is called **语言(Language)**.
+
+Only the menu language changes. The [Wi-Fi region](wifi-region.md) is a separate number: neither one changes the other.
+
+### If you go back to Nikon's firmware
+
+Nikon's firmware accepts only the languages of your camera's market. If you have set another one, it should change to English at the next start, and on cameras for mainland China to Simplified Chinese. This was read in Nikon's code and not tried on a camera.
 
 <p align="center"><img src="../images/menu-languages.png" width="420" alt="The unlocked list of 29 languages"></p>
 
 ## Design notes
 
-Nikon already has the page that shows all languages. This turns that page on for every body, and leaves Nikon's own language tables unchanged.
+Nikon already has the page that shows all languages. This firmware always uses that view, and leaves Nikon's own language and region tables unchanged.
 
 Every added label and message is checked character by character against the characters available in each language, so boxes for missing characters do not appear. Japanese and Korean use wording that fits their characters on a couple of rows, such as `Video Quality` and `Anamorphic view`. Status messages added by this firmware, such as Pixel Shift progress, are in English, Simplified Chinese and Traditional Chinese, with checked English in other languages.
 
 ## Tested so far
 
 - In the emulator (QEMU), the unlocked list of 29 languages showed under **Setup menu → Language**.
+- In simulation, the page showed all 29 languages with every region number that Nikon's code knows.
 - Static checks compared every added label and message with the characters available in all 29 languages.
 
 ## Still unknown

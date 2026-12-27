@@ -41,7 +41,7 @@ On Windows PowerShell (or via `scripts\build-windows.bat`):
 .\scripts\build-windows.ps1 -Stock Z_f_0301.bin -All -KeyJson C:\keys\your-key.json
 ```
 
-The first command builds both targets into `build/03.01.00` and `build/03.01.02`. `python3 scripts/merge.py --check-hashes` (cross-platform) or `shasum -a 256 -c RELEASE-HASHES.txt` checks Nikon's file and both results against [RELEASE-HASHES.txt](../RELEASE-HASHES.txt) (use `sha256sum -c` on Linux). Every line must say `OK`; that is the whole check, and nothing else needs to be tested. To build only one target, pass `--version`:
+The first command builds both targets into `build/03.01.00` and `build/03.01.02`. `python3 scripts/merge.py --check-hashes` (cross-platform) or `shasum -a 256 -c RELEASE-HASHES.txt` checks Nikon's file and both results against [RELEASE-HASHES.txt](../RELEASE-HASHES.txt) (use `sha256sum -c` on Linux). Every line must say `OK`; that is the whole check of the build. It says nothing about the mods themselves. To build only one target, pass `--version`:
 
 ```sh
 python3 scripts/merge.py Z_f_0301.bin --version 03.01.02 --key-json /path/to/your-key.json
@@ -62,8 +62,8 @@ When the build works, `merge.py` prints a short summary and writes two files:
 
 <!-- zf:output -->
 ```text
-Nikon Zf C3.01 | v0.5.5 | 03.01.02 | 33 features
-SHA-256 d8eafa5cb41a3efd3f19b15eb2d64ebed650841db6aa520aa7eac1d735a58fee
+Nikon Zf C3.01 | v0.5.7 | 03.01.02 | 33 features
+SHA-256 5e7b90459a9c85087b9047d59d5d8f3f71f259004d65204b5aaaeeb44f9a265b
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 Check the result: shasum -a 256 -c RELEASE-HASHES.txt
@@ -77,10 +77,10 @@ Check the result: shasum -a 256 -c RELEASE-HASHES.txt
 
 ## Choose the target
 
-Both targets have identical features and differ only in the version number. `03.01.02` is the normal choice. `03.01.00` exists for installing over a camera that is already on `03.01.02` (the owner's Zf accepted an older version number). Nothing here claims how Nikon's update menu treats a file with the same version number as the one on the camera; that is unproven.
+Both targets have identical features and differ only in the version number. `03.01.02` is the normal choice. `03.01.00` has the same number as Nikon's original. In the firmware's code, the card update does not compare version numbers, but installing the same or a lower number over v0.5.7 has not been tested on a camera.
 
 - **Camera on Nikon's stock `03.01.00`:** build `03.01.02`.
-- **Camera already on a `03.01.02` build:** build `03.01.00`, to install over it.
+- **Camera already on a `03.01.02` build:** install over USB, or build a higher number, such as `03.01.03`, in the app. With v0.5.5 or earlier installed, the owner's Zf also accepted `03.01.00` from a card. This is not tested with v0.5.7.
 
 ```sh
 python3 scripts/merge.py Z_f_0301.bin --version 03.01.00 --key-json /path/to/your-key.json
@@ -102,7 +102,7 @@ Every build has the same file name, `Z_f_0301.bin`. Keep Nikon's original, the `
 8. **Readback.** After writing, `merge.py` reads the file back from disk and checks its hash again before it writes `receipt.json`.
 
 <!-- zf:counts -->
-The release has 3,228 changed records and 6,362,216 changed bytes, in 33 feature files.
+The release has 3,401 changed records and 6,377,897 changed bytes, in 33 feature files.
 <!-- /zf:counts -->
 
 ## Check your result
@@ -113,8 +113,8 @@ The same input always gives the same output, on any computer. From Nikon's origi
 | File | SHA-256 |
 | --- | --- |
 | Nikon's `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `d4fc09e63fb785f1e3b011b3a6fd2846b9b5f487ceb03dae8e5190a91f566c37` |
-| `build/03.01.02/Z_f_0301.bin` | `d8eafa5cb41a3efd3f19b15eb2d64ebed650841db6aa520aa7eac1d735a58fee` |
+| `build/03.01.00/Z_f_0301.bin` | `7f13839b313f26727ac105f255abf92f40a373a23acf4914850cf18b0b5a48b5` |
+| `build/03.01.02/Z_f_0301.bin` | `5e7b90459a9c85087b9047d59d5d8f3f71f259004d65204b5aaaeeb44f9a265b` |
 <!-- /zf:hashes -->
 
 To check one file:
@@ -185,4 +185,4 @@ Going back this way has not been tested on a camera.
 | `No AES library found ...` | Not an error. The build goes on in plain Python and takes some minutes. To make it faster, install `cryptography`: `python3 -m pip install cryptography`. |
 | Windows: `running scripts is disabled on this system` | Use `scripts\build-windows.bat` with the same options, or run `py -3 scripts\merge.py` directly. |
 | `file readback failed, discard this output` | The written file did not match when read back. Delete the output folder and check your disk. |
-| `overlapping patch ranges` or `update hash mismatch` | An internal check failed. Do not use the output. Extract a clean copy of the release and try again. Support is not available for this repository. |
+| `overlapping patch ranges` or `update hash mismatch` | An internal check failed. Do not use the output. Extract a clean copy of the release and try again. |

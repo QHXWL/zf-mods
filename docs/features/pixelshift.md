@@ -9,23 +9,52 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 Merging and the new keep-awake rule are built and checked in simulation, with a camera test pending. The shutter click fix that came with this feature is tested on the owner's Zf (see below).
+> **Status** &nbsp;🟡 An early version merged two sets into complete `.NEFX` files on the owner's Zf (December 2026). Alignment, colour and speed were not checked, and the version in v0.5.7 with its new keep-awake rule is only checked in simulation. The shutter click fix that came with this feature is tested on the owner's Zf (see below).
 
 ## What it does
 
-Adds an in-camera **Pixel shift merge** page right below Nikon's **Pixel shift shooting** menu, so you can merge eligible 4-, 8-, 16- or 32-shot Pixel Shift sequences directly on the camera into a `.NEFX` file, with live progress display and sleep keep-alive while merging.
+Adds an in-camera **Pixel shift merge** page right below Nikon's **Pixel shift shooting** menu, so you can merge 4-, 8-, 16- or 32-shot Pixel Shift sequences directly on the camera into a `.NEFX` file, with live progress display and sleep keep-alive while merging.
 
 Pixel Shift **shooting** itself stays Nikon's stock sequence. During capture, the shared custom features defer to Nikon: [custom shutter sound](shutter-sound.md) falls back to Nikon's native audio path, [H+ fps](hplus-fps.md) restores stock 14-bit depth/pacing/flicker, and [C15/C30 burst](burst.md) does not claim Pixel Shift RAW buffers. While Pixel Shift is on, the photo features of this project that could disturb it (for example Retain full RAW in crop and the H+ speed) are switched off and greyed. This is not yet tested on a camera.
 
 ## How you use it
 
+- Before you shoot, set **Image area** to **FX** and **RAW recording** to **Lossless compression**. The camera can merge only such sets. It does not warn you before you shoot.
+- In every other image area, Pixel Shift RAW files are saved cropped, whatever **Retain full RAW in crop** says. The camera cannot merge them, and Adobe programs refuse HX, 2.39:1 and 65:24. Shoot in FX and crop later.
+- Keep all pictures of a set on the same card.
 - Shoot your Pixel Shift sequence normally using Nikon's **Photo shooting menu → Pixel shift shooting** (4, 8, 16 or 32 shots). During capture, Nikon's sequence controls take priority over custom shutter sound, H+ fps and HSFC RAW handling.
 - Open **Photo shooting menu → Pixel shift merge**, directly below **Pixel shift shooting** (not in Setup):
-  - **Scan cards**: scans for eligible, unmerged Pixel Shift groups.
+  - **Scan cards**: looks for Pixel Shift sets that are not merged yet.
   - **Merge all groups**: merges the discovered groups into long-name `.NEFX` files (`_NZF..._MERGED.NEFX`) while showing live progress.
   - **Cancel merge**: cancels an active merge cleanly, without leaving partial output files.
 
-**exFAT memory card required:** because `.NEFX` uses long filenames, merging requires an **exFAT** card. On a **FAT32** card, the pre-merge filename check fails fast with a write-error notice and leaves all source NEFs untouched.
+Switching the camera off cancels a running merge. The camera normally waits until the merge has stopped using the card, so switching off can take longer. It is still safer to let a merge finish before you switch off. Your original files are not changed. Start the merge again later.
+
+**exFAT memory card required:** because `.NEFX` uses long filenames, merging requires an **exFAT** card. On a **FAT32** card, the pre-merge filename check fails fast with a write-error notice and leaves all source NEFs untouched. Cards of 32 GB or less that were formatted in the camera are normally FAT32. Format the card on a computer as exFAT, or use a larger card. Formatting erases the card, so copy your files first.
+
+**Do not delete a set because the camera shows "Corrupt NEF".** Up to v0.5.6 the camera also shows this for a set that was shot in another image area than FX, although the files are fine. v0.5.7 shows **Unsupported crop** for such a set. Copy the files to a computer and check them there.
+
+### What the status line means
+
+| Status | Meaning | What to do |
+| --- | --- | --- |
+| Ready: 2/3 grp | 2 of the 3 sets found can be merged | Choose **Merge all groups** |
+| Scan cards first | Nothing has been scanned yet | Choose **Scan cards** |
+| No memory card | No card was found | Insert a card and scan again |
+| No PS files | No Pixel Shift pictures were found | Shoot a set, then scan again |
+| Need Lossless RAW | The set was shot in High efficiency | Shoot the next set in Lossless compression |
+| Unsupported crop | The set was not shot in FX. The files are fine | Shoot the next set in FX |
+| Corrupt NEF | A file could not be read as expected. Up to v0.5.6 also shown for a set that was not shot in FX | Keep the files and check them on a computer |
+| Incomplete grp | Pictures of the set are missing on this card | Put all pictures of the set on one card |
+| Duplicate frame | The same picture of a set is on the card twice | Copy the card to a computer, then keep only one copy on the card |
+| Bad shift lattice | The position data in the files is not as expected | This set cannot be merged in the camera |
+| Already merged | Every set found has a merged file | Nothing to do |
+| Folder limit exceeded | Too much on the cards for one scan: more than 512 sets or 4,096 Pixel Shift pictures, or more than 1,000 picture folders on a card | Use a card with fewer pictures |
+| Card read error | A file could not be read from the card | Copy the files to a computer and check the card |
+| Card full/write err | The merged file could not be written: the card is full or FAT32 | Use an exFAT card with enough free space |
+| Scan err or Merge err, with a number | The scan or merge stopped for another reason | Your original files are not changed |
+
+If the cards hold several sets with different problems, the line names only one of them.
 
 ## Shutter click and power-off
 
@@ -42,7 +71,7 @@ Real Zf Pixel Shift NEFs write constant MakerNote `0x0054 = (0, 256, 0, 256)` (z
 
 While a merge is running, the camera does not go to sleep or switch off by itself, even if the **Power off delay** for **Menus** (custom setting c3, 1 minute) runs out. Normal sleep resumes about a minute after the merge ends or is cancelled. Not yet tested on a camera.
 
-Capture-time isolation checks all Pixel Shift lifecycle signals, so custom shutter sound falls back to Nikon's native audio path, H+ fps restores stock depth/pacing/flicker, and C15/C30 burst never claims Pixel Shift RAW buffers. The `f26` stop/rearm hooks above additionally target Pixel Shift capture-service teardown; time-lapse video remains cleanly separated.
+Capture-time isolation checks all Pixel Shift lifecycle signals, so custom shutter sound falls back to Nikon's native audio path, H+ fps restores stock depth/pacing/flicker, and C15/C30 burst never claims Pixel Shift RAW buffers.
 
 </details>
 

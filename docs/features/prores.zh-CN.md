@@ -41,7 +41,7 @@
 2. 打开**视频品质**，选择 HQ、422、LT 或 PRXY。主菜单会显示所选档位的缩写。这里的 Proxy 是主录文件的品质档位，不会额外生成一份剪辑副本。
 3. 在**画面尺寸/帧频**中选择画面尺寸。
 
-5.4K 与 Open Gate 条目只有 FX。电子减震与图像区域在这些条目上为灰色，装 DX 镜头时回落到尼康的 DX 4K。见[3:2 Open Gate 与 DX 取景](opengate-dx.zh-CN.md)与 [5.4K 视频与 4800×3200 片门全开](video-5k4.zh-CN.md)。12 位 ProRes 见[ProRes RAW](prores-raw.zh-CN.md)。
+5.4K 与 Open Gate 条目只有 FX。电子减震与图像区域在这些条目上为灰色；使用 DX 镜头并开启自动 DX 裁切时，这些条目本身也为灰色。见[3:2 Open Gate 与 DX 取景](opengate-dx.zh-CN.md)与 [5.4K 视频与 4800×3200 片门全开](video-5k4.zh-CN.md)。12 位 ProRes 见[ProRes RAW](prores-raw.zh-CN.md)。
 
 <p align="center"><img src="../images/menu-file-types.png" alt="视频文件类型列表，显示 ProRes 422 10-bit (MOV) 和 H.265 选项"></p>
 
@@ -68,7 +68,8 @@
 
 - 422 档位、其他尺寸的 Proxy，以及 5.4K 与 4800×3200 的 HQ。
 - 真实码率、文件封口和音频同步情况。
-- 实体相机上 Proxy 短片的回放，以及存储卡的持续写入速度。
+- 实体相机上 Proxy 短片的回放。
+- 剪辑软件、长时间录制及其他未确认之处：见[视频：尚未测试](../known-limits.zh-CN.md#视频尚未测试)。
 
 ---
 

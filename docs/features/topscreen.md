@@ -14,7 +14,7 @@
 
 > **Status** &nbsp;📦 Separate Fenestra card module (not in the integrated firmware build). Battery mode is tested on the owner's Zf; whether it works alongside the integrated firmware on a real body has not been tested yet.
 
-**[Download zf-topscreen.wlm](https://github.com/QHXWL/zf-topscreen/releases)** (v0.5.2, 17,444 bytes, SHA-256 `a17ca3bc0ab6ca934196695de800ff60176712ea0a80ed8cff62f18136a38362`). This download is older than the source code in this project and does not have the RAW depth display yet.
+**[Download zf-topscreen.wlm](https://github.com/QHXWL/zf-topscreen/releases)** (v0.5.2, 17,444 bytes, SHA-256 `a17ca3bc0ab6ca934196695de800ff60176712ea0a80ed8cff62f18136a38362`). This download is older than the source code in this project and does not have the RAW depth display yet. If you change **C15/C30 speeds** in the camera, it can show a wrong burst speed in C15 and C30.
 
 ## What it does
 
@@ -25,7 +25,7 @@ The Zf's small two-digit top display normally shows the aperture. This module le
 | **Battery %** (default) | Battery level | `84`; `FL` means 100% |
 | **Burst speed** | Frames per second for the current release mode and settings; the self-timer delay flashes instead | `7.8`, `14`, `15`, `30` |
 | **Shots left (K)** | Shots left on the card, in thousands; the buffer while the shutter button is half-pressed | `1.2`, `12`; `43` |
-| **RAW depth (12/14)** | Effective RAW bit depth for H/H+ shooting, when the camera reports it | `12`, `14`, `--` |
+| **RAW depth (12/14)** | Bit depth of the next RAW file. Always `--` in C15 and C30. Not in the released file yet | `12`, `14`, `--` |
 | **Aperture (stock)** | The camera's own aperture readout, unchanged | `5.6` |
 
 <p align="center"><img src="../images/zf-top-display-84.webp" width="420" alt="Nikon Zf top display showing 84, the battery level, with zf-topscreen"></p>
@@ -47,7 +47,7 @@ Then open **Setup → Fenestra → Top screen → Top display** and choose what 
 
 Your choice is saved in `FENESTRA/zfts.sel` and remembered after power-off. To disable the module, remove the `.wlm` file from the card, rename it to `zf-topscreen.wlm.disabled`, or use Fenestra's module manager.
 
-It can work alongside the integrated firmware because it includes the Fenestra `link81` runtime. That combination has not been tested on a real body yet, so treat it as unproven on your camera.
+It can work alongside the integrated firmware because it includes the Fenestra `link81` runtime. That combination has not been tested on a real body yet, so treat it as unproven on your camera. Load only one card module at a time. See [Card modules](../how-it-works.md#card-modules).
 
 ## Design notes
 
@@ -58,8 +58,8 @@ The module only reads values the camera already knows — battery level, release
 
 - **Battery %**: 100% shows `FL`, 10–99% shows two digits, below 10% shows a blank and a digit, and no reading yet shows `--`.
 - **Burst speed**: follows the rates in Nikon's manual for the current release mode, shutter type and file type — single frame shows `--`, CL shows your CL speed, and rates below 10 fps use the decimal point (`7.8`). Where the firmware reports a different live frame interval or RAW depth (for example 12-bit H/H+), the display follows that. With the self-timer selected, the display flashes the delay instead of a rate. These are maximum rates; the real rate can be lower at slow shutter speeds or when the buffer fills.
-- **Shots left (K)**: the same count as the rear screen's counter, rounded down to thousands (`1,234` shows `1.2`, `12,345` shows `12`, and a full card flashes `0.0`). While the shutter button is half-pressed, it shows the buffer count instead, one digit per shot.
-- **RAW depth (12/14)**: shows `12` or `14` when the camera reports an effective depth, and `--` when it does not.
+- **Shots left (K)**: the same count as the rear screen's counter, rounded down to thousands (`1,234` shows `1.2`, `12,345` shows `12`). From 1 to 199 shots it shows `0.1`. A flashing `0.0` means that the card is full. While the shutter button is half-pressed, it shows the buffer count instead, one digit per shot.
+- **RAW depth (12/14)** (not in the released file yet): shows `12` or `14` for the next RAW picture. At the 14 to 17 fps speeds of H+ it shows `12`, the read-out, although the file is saved as 14-bit from v0.5.7 on. It shows `--` when no RAW is recorded, and always in C15 and C30.
 
 If a value the module expects is missing or does not make sense, it falls back to `--` or the stock readout rather than guessing a number. Before changing anything, it checks that the camera firmware is the one it was built for; if the check fails, the Status row says the stock display is kept and the camera is left untouched.
 

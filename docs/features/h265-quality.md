@@ -23,6 +23,16 @@ H.265 on the Zf gives each size and frame rate a single stock bitrate. This adds
 | 40% | 40% of stock |
 | 20% | 20% of stock |
 
+The target rates in Mbps, at 100% and at 20%:
+
+| Frame size | 10-bit | 8-bit |
+| --- | ---: | ---: |
+| 3840×2160 at 60p and 50p | 400 / 80 | 360 / 72 |
+| 3840×2160 and 3840×2560 at 30p, 25p and 24p | 225 / 45 | 180 / 36 |
+| 5376×3024 and 4800×3200 | 400 / 80 | 350 / 70 |
+
+The setting does not change H.264 clips.
+
 ## How you use it
 
 With **H.265 8-bit (MOV)** or **H.265 10-bit (MOV)** selected as the file type, the quality row in the Video recording menu changes its name to **Video bitrate (H.265)** and shows the active percentage beside it. Choose the percentage there.
@@ -52,8 +62,8 @@ The emulator and host suites check the menus and the bitrate arithmetic. They ca
 ## Still unknown
 
 - Actual achieved output bitrates and picture quality on a real Zf, especially at 40% and 20%.
-- Long recordings at the lower tiers.
 - Remaining-time accuracy and cold-boot persistence on hardware.
+- Long recordings and other open points: see [Video: not tested](../known-limits.md#video-not-tested).
 
 ---
 

@@ -23,7 +23,9 @@ The Zf's only stock Log option is **N-Log** with BT.2020. This adds two more Log
 
 This lets Zf footage drop into workflows and LUTs built for those formats, and match other cameras on the same shoot.
 
-It also unlocks Nikon's stock **High ISO NR** (High / Normal / Low / Off) for Log video in **H.265 10-bit** and **ProRes 422**. ProRes RAW and N-RAW stay excluded.
+**The colours of S-Log3 and Log3G10 change in v0.5.7** in H.265 10-bit and ProRes 422. Up to v0.5.6 a colour table made for them was never used. Greys stay the same. New clips do not match older ones exactly, so check your grade. The new colours are calculated, not measured on a camera.
+
+Log also gets its own **High ISO NR** level (High / Normal / Low / Off) in **H.265 10-bit** and **ProRes 422**. ProRes RAW and N-RAW stay excluded.
 
 ## How you use it
 
@@ -39,11 +41,15 @@ It also unlocks Nikon's stock **High ISO NR** (High / Normal / Low / Off) for Lo
 
 <p align="center"><img src="../images/menu-tone-mode.png" width="420" alt="Tone mode page with SDR, HLG, N-Log, S-Log3 and Log3G10"></p>
 
-*The Tone mode page. Entries that do not fit the current settings are grey.*
+*The Tone mode page. Emulator screenshot of v0.5.7.*
 
-Each of the four supported formats remembers its own Log choice. The default for every format is **N-Log**. Switching a format to SDR or HLG keeps your remembered Log choice for next time, and you cannot commit a change while recording.
+Each of the four supported formats remembers its own Log choice. The default for every format is **N-Log**. Switching a format to SDR or HLG keeps your remembered Log choice for next time, and you cannot commit a change while recording. H.265 8-bit and H.264 have no Log.
 
-The active profile is shown by badges on the **Video file type** row in the Video recording menu (next to the codec icon), in the Video file type submenu, on the Live View display, on the disabled Picture Control tile in the movie *i* menu, and in playback labels. With a non-RAW Log format selected, **High ISO NR** in the Video recording menu can be set to High, Normal, Low, or Off as usual.
+A tone set to Log from outside the camera (a USB program, or loaded menu settings) uses the Log type you chose last, for example S-Log3, not always N-Log.
+
+The active profile is shown by badges on the **Video file type** row in the Video recording menu (next to the codec icon), in the Video file type submenu, on the Live View display, on the disabled Picture Control tile in the movie *i* menu, and in playback labels.
+
+**High ISO NR in Log.** New in v0.5.7: with Log in H.265 10-bit or ProRes 422, **High ISO NR** in the Video recording menu sets a level that only Log uses. It is **Off** until you choose one, as Nikon records N-Log. The level for SDR and HLG is separate. If you had set a level for Log in an older version, set it again. USB programs see the SDR level while Log is active. This is checked in simulation, not yet on a camera.
 
 ## Design notes
 
@@ -52,27 +58,27 @@ The active profile is shown by badges on the **Video file type** row in the Vide
 
 Each profile swaps in its own curve and colour conversion at recording time, without rewriting Nikon's own tables. N-Log leaves Nikon's own settings untouched.
 
-**Gamut, curve & cache architecture (`v0.5.2` `LOG-R10 + C8`).** Each profile runs a dedicated linear gamut matrix (`M1`) after Nikon's per-unit `SNOR_USER` factory calibration trim (`0x1170B2` / `0x1170C4`), followed by its 229-knot transfer LUT, custom BT.709 packing matrix (`M2`), and flat inverse 32-sector `CPXS` table:
+**Gamut, curve & cache architecture (`v0.5.2` `LOG-R10 + C8`).** Each profile runs a dedicated linear gamut matrix (`M1`) after Nikon's per-unit `SNOR_USER` factory calibration trim (`0x1170B2` / `0x1170C4`), followed by its 229-knot transfer LUT, custom BT.709 packing matrix (`M2`), and, new in v0.5.7, a flat 32-sector `CPXS` table:
 - **Log3G10 / REDWideGamutRGB (`C1 + C8`):** all 229 curve knots match the official RED Log3G10 Rev C formula (`2997..26894`, `~93.66..840.44` 10-bit codes, removing the earlier 24-knot `24693` plateau while retaining Zf's knot-400 middle-grey anchor at `~340.94` codes). The linear `M1` (`791, 244, -11 / -34, 1085, -27 / 7, 18, 999`, exact `1024/1024/1024` neutral row sums) transfers Nikon ZR `C 2.00`'s dedicated tone-3 RED camera-to-XYZ reference onto the Zf IMX410 sensor while preserving every individual Zf body's runtime `SNOR_USER` factory trim.
 - **S-Log3 / S-Gamut3.Cine (`B`):** all 229 curve knots match the Sony S-Log3 specification (`3040..31775`), and `v0.5.2` upgrades `M1` to the analytical Zf `D65` `S-Gamut3.Cine` fit (`996, 207, -179 / 12, 1152, -140 / 37, -130, 1117`, exact `1024/1024/1024` neutral row sums, reducing peak reference residual from `19.75` to `0.46` Q10 steps).
-- **CPXS sector-cache & Movie-lever hardening (`A1`):** fixes warm `PC35` sector-cache transitions across `N-Log ↔ S-Log3 / Log3G10`, prevents the `+0x40` fixed-sector branch (`0xA029C7EE0`) from overriding custom flat `CPXS`, forces a dirty sector rebuild when returning from `+0x40` fixed mode, and gates all live ISP table overrides strictly to Movie mode.
+- **CPXS sector table, corrected in v0.5.7:** the ISP converts with BT.601 coefficients, while the clip uses BT.709. The flat table cancels this difference. Up to v0.5.6 the code tested Picture Control row 35, which is HLG Standard. N-Log, S-Log3 and Log3G10 use row 0 (ID `0x8001`), so both added profiles kept Nikon's N-Log sector table. The swap is limited to Movie mode (`A1`).
 - **View Assist slots & shared hardware-state coordination (`A2.1`):** Sony S-Log3 adapts both Zf display slots closely to Nikon's native N-Log View Assist response (slot 0: ~1.80% / 44.78% / 79.48%; slot 1: ~7.90% / 51.71% / 81.50%), while RED Log3G10 reuses Nikon ZR `C 2.00`'s native RED View Assist curves across both slots (~1.81% / 45.18% / 79.23%). `v0.5.2` tracks the actually uploaded hardware tables on the shared `0xA02F84A88` display cache with 4-slot CAS concurrency protection and overflow recovery.
 
-**View Assist.** With S-Log3 or Log3G10 selected, View Assist switches to that profile's conversion, both in Live View and for playback of each clip, in the same way as the camera's own N-Log View Assist.
+**View Assist.** In live view, View Assist follows the Log type you selected, in the same way as the camera's own N-Log View Assist. In playback it follows the Log type of the clip, whatever is selected in the camera. An SDR clip stays SDR even if its Picture Control is named S-LOG3. The playback rule is new in v0.5.7 and checked in simulation, not yet on a camera.
 
 **Metadata & container signaling (`C5.1`, `D1`, `D2.1`).**
-- **H.265 10-bit Log3G10 (`C5.1`):** emits Nikon ZR `C 2.00`-style `2/2/1` (`Unspecified / Unspecified / BT.709`) full-range (`video_full_range_flag = 1`) container `colr` (`nclc`) and HEVC/AVC SPS VUI signaling when incoming color index is `0`, while leaving `S-Log3` (`1/1/1`), `N-Log` (`9/1/9`), `SDR`, `HLG`, and RAW proxy streams untouched.
+- **H.265 10-bit Log3G10 (`C5.1`):** emits Nikon ZR `C 2.00`-style `2/2/1` (`Unspecified / Unspecified / BT.709`) full-range (`video_full_range_flag = 1`) container `colr` (`nclc`) and HEVC/AVC SPS VUI signaling when incoming color index is `0`, while leaving `S-Log3` (`1/1/1`), `N-Log`, `SDR`, `HLG`, and RAW proxy streams untouched. Nikon's selector for the container tag gives only `1/1/1` or `9/18/9`.
 - **QuickTime & NCTG tags (`D1`, `D2.1`):** rendered `H.265 10-bit` and `ProRes 422` clips recorded in S-Log3 carry `com.sony.s-log3-cine` plus Nikon's ISO/WB keys (`ProRes RAW` and `N-RAW` are isolated from Sony rendered-video customcolor metadata in `v0.5.2`), while `Log3G10` writes Nikon's keys plus ZR-style NCTG tone (`0x0079 = 3`) and Picture Control names (`S-LOG3` / `RWGLOG3G10`). All muxer, NCTG, and encoder tags read a monotonic-generation clip-open snapshot (`D2.1`) synchronized with the live ISP producer anchor. For 12-bit RAW formats (`N-RAW` and `ProRes RAW`), linear RAW sensor data is untouched and the Picture Control name identifies the chosen Log mode. Check the input profile in your editor before applying a transform.
 
-**High ISO NR.** Only the Log lockout is lifted, and only in the non-RAW codecs (H.265 10-bit and ProRes 422). It uses Nikon's built-in Zf noise-reduction tables, unchanged.
+**High ISO NR.** The Log level is stored apart from Nikon's own level and works only in the non-RAW codecs (H.265 10-bit and ProRes 422). It uses Nikon's built-in Zf noise-reduction tables, unchanged.
 
-Settings are stored in Nikon's own settings store. They are saved when the camera powers off normally, are cleared by **Reset all settings**, and are not included in NCSET exports.
+Settings are stored in Nikon's own settings store. They are saved when the camera powers off normally, are cleared by **Reset video recording menu** and **Reset all settings** (High ISO NR for Log goes back to Off), and are not included in NCSET exports.
 
 </details>
 
 ## Updated in v0.5.2
 
-- **Hardened ISP color pipeline (`A1`, `B`, `C1`, `C8`):** warm `PC35` and `+0x40` fixed-mode `CPXS` cache fixes with Movie-lever isolation, analytical Zf `S-Gamut3.Cine` `M1`, unclamped 229-knot RED `Log3G10` curve, and ZR `C 2.00` tone-3 RED camera-to-XYZ calibration transferred to Zf IMX410 while preserving per-unit `SNOR_USER` factory trim.
+- **Hardened ISP color pipeline (`A1`, `B`, `C1`, `C8`):** Movie-lever isolation, analytical Zf `S-Gamut3.Cine` `M1`, unclamped 229-knot RED `Log3G10` curve, and ZR `C 2.00` tone-3 RED camera-to-XYZ calibration transferred to Zf IMX410 while preserving per-unit `SNOR_USER` factory trim.
 - **View Assist & clip metadata hardening (`A2.1`, `C5.1`, `D1`, `D2.1`):** shared `0xA02F84A88` hardware-table state tracking with 4-slot CAS concurrency, ZR-style `2/2/1` full-range BT.709 `colr` + HEVC/AVC SPS VUI on `H.265 10-bit Log3G10`, ProRes RAW Sony customcolor isolation, and monotonic-generation recording lifecycle snapshots.
 - **Earlier v0.4.0 additions preserved:** S-Log3 QuickTime colour tag on rendered H.265 10-bit and ProRes 422 (retaining Nikon ISO and white balance entries), S-Log3 dot badge and text picker row, full-height tone/file-type lists, and per-clip playback badges and View Assist.
 
@@ -88,9 +94,8 @@ Computer tests covered every combination of file type and Log profile:
 ## Still unknown
 
 - Colour accuracy on a real camera. It should be checked against a chart under several white balances and exposures before anyone relies on it.
-- Whether editing software picks up the QuickTime and Nikon metadata tags.
-- HDMI tone signalling.
 - RAW proxy behaviour.
+- Editing programs, HDMI and external recorders: see [Video: not tested](../known-limits.md#video-not-tested).
 - How much difference High ISO NR makes in real footage.
 - Whether the stored choices survive a cold start on real hardware.
 

@@ -26,7 +26,7 @@ Take your time. The mods never change the camera's bootloader, so you can normal
 > **Recovery only works if you already have a backup, or a dump of the EG firmware, from this Zf or from another Zf with the same firmware version.** It makes no backup and installs no mods.
 
 > [!TIP]
-> **If this app fails, use the [ZFlashKit app](#recover-with-zflashkit).** Leave the camera in SAPP mode until then, and do not start it normally after an unfinished write. ZFlashKit writes your saved `eg-live-before.bin` back.
+> **If this app fails, use the [ZFlashKit app](#recover-with-zflashkit).** Leave the camera in SAPP mode until then, and do not start it normally after an unfinished write. ZFlashKit writes a saved firmware file back.
 
 ## What is happening?
 
@@ -74,6 +74,7 @@ No blinking, or a long blink with many short ones? See [SAPP: lamp codes and err
    - **Choose EG / NOR File…** opens a file: `nor-full-128m.bin` or `eg-live-before.bin` from a backup folder, or a stock EG.
    - If the file holds mods, the app asks what should go back: **This version, with its mods**, or **Nikon's original, rebuilt from it**. For the original, the app takes the mods out of a copy and checks that the SHA-256 is exactly Nikon's.
    - **This version, with its mods** is offered only for a file that the app read from a camera, in its own backup folder with the receipt beside it. From any other file with mods, for example a build, only Nikon's original can go back. Recovery never installs mods.
+   - The checksum at the end of a backup can be missing, for example if the firmware came from an SD card through the camera's own update menu. The app lists such a backup too. If it holds mods of an unknown version, the app restores Nikon's original, rebuilt from it.
 
 <p align="center"><img src="images/guide/15-recovery.png" width="760" alt="The Recovery page with a red arrow at the button Choose EG / NOR File"></p>
 
@@ -90,7 +91,7 @@ No blinking, or a long blink with many short ones? See [SAPP: lamp codes and err
 
 ### 3. Restart
 
-Unplug USB-C, take the battery out, put it back and switch the camera on without any buttons. Check **Setup menu → Firmware version**.
+Unplug USB-C, take the battery out, put it back and switch the camera on without any buttons. Check **Setup menu → Firmware version**. Did you write a version with mods back while the mode dial was on AUTO? Then check **d6 Shutter type** and choose your type again if it shows Auto.
 
 ---
 
@@ -100,9 +101,9 @@ Unplug USB-C, take the battery out, put it back and switch the camera on without
 
 The camera may now hold parts of the old and the new firmware. That can be repaired.
 
-**Did the USB cable only come loose?** During an install or a recovery, plug it back in **within 25 seconds**. The app finds the camera again, also in another USB socket, checks that it is the same camera and continues. After that time it stops with a message. Then restart SAPP and run the job again. Blocks already written are skipped. If a different camera is connected, or the app cannot tell whether it is the same one, it stops and writes nothing more. It tries this a few times. A backup or a comparison continues only if you use the **same** USB socket.
+**Did the USB cable only come loose?** During an install or a recovery, plug it back in **within 25 seconds**. The app finds the camera again, also in another USB socket, checks that it is the same camera and continues. After that time it stops with a message. Then [restart SAPP](sapp-error-codes.md#restart-sapp-or-leave-it-on) and follow points 3 to 5 below. Do not start the installation again, and do not make a new backup. If a different camera is connected, or the app cannot tell whether it is the same one, it stops and writes nothing more. It tries this a few times. A backup or a comparison continues only if you use the **same** USB socket.
 
-**Did the drive with the backup folder disappear?** The app has read the whole backup into memory and checked it before the first write. It finishes the write without the drive and compares the camera with checksums at the end. It then says that it saved no files of this check. If the write stops anyway, connect the drive again and run the job again.
+**Did the drive with the backup folder disappear?** The app has read the whole backup into memory and checked it before the first write. It finishes the write without the drive and compares the camera with checksums at the end. It then says that it saved no files of this check. If the write stops anyway, connect the drive again and follow points 3 to 5 below.
 
 > [!TIP]
 > **After a confirmed fault it is safe to unplug USB, take the battery out and restart into SAPP.** Confirmed means: one long blink and many short ones, seen at least twice in a row. It is **not** safe while the lamp shows 5 blinks. See [When is it safe to unplug and restart?](sapp-error-codes.md#when-is-it-safe-to-unplug-and-restart)
@@ -119,17 +120,17 @@ The camera may now hold parts of the old and the new firmware. That can be repai
 | **1 long and 17 short** (also 18–22, 24, 25, 29) | 🔄 Restart it | SAPP stopped after a USB fault. Nothing is being written any more |
 | **1 long and 23 short** | 🔄 Restart it | No computer was connected for 30 seconds. Connect the cable sooner |
 | **1 long and 10–16 or 30 short** | 🔄 Restart it | SAPP could not start USB. Use a full battery |
-| `no_hello`, or "The camera stopped answering over USB" | 🔄 Restart it | First try another cable or port if the lamp looks normal |
+| `no_hello`, or "The camera stopped answering over USB", with **2 or 3 blinks** | 🔄 Restart it | First try another cable or port. With **5 blinks**, leave it on and wait |
 | The camera is off, or the battery is empty | 🔄 Restart it | Use a full battery |
-| "Another program, or a write that still runs in the background, is using the camera's USB port" | 🟢 Leave it on | A write can continue in the background after the window is closed. Wait a few minutes |
+| "Another program, or a write that still runs in the background, is using the camera's USB port" | 🟢 Leave it on | A write can continue after the window is closed. If all blocks must be written, it takes more than half an hour (calculated). Open the app and click **Check connection**. As long as this message comes back, keep waiting |
 
    **To restart SAPP:** unplug USB, take the battery out for 10 seconds, insert a **fully charged** battery, then [start SAPP](#1-start-sapp) again. All codes are in [SAPP: lamp codes and errors](sapp-error-codes.md).
 
-3. Open the app again if you closed it and choose the same folder. It shows **The last write was not confirmed**.
-4. **Do you see Check again?** Then every block was already written, and only the last comparison is missing. Click it, connect and run **Check without writing**. It only reads. **Done** means that the new firmware is complete.
-5. Otherwise click **Start recovery**, or choose **Tools → Recovery · Restore firmware (EG)…**. Choose the **Before write** entry of the session that stopped, then follow [Write a good firmware back](#2-write-a-good-firmware-back) from step 3.
+3. Open the app again if you closed it and choose the same folder. It shows **The last write was not confirmed**. Click **Open Recovery**. Click **The camera already works** only if the camera has already started normally since that write. It deletes the note about the unfinished write. Do not start the camera just to find out.
+4. **Was the app still open, and do you see Check again?** Then every block was already written, and only the last comparison is missing. Click it, connect and run **Check without writing**. It only reads. **Done** means that the new firmware is complete.
+5. Otherwise click **Start recovery**, or choose **Tools → Recovery · Restore firmware (EG)…**. Choose the **Before write** entry of the session that stopped, then follow [Write a good firmware back](#2-write-a-good-firmware-back) from step 3. **Was it an advanced recovery?** Then the app opens the [advanced recovery](#advanced-recovery-snor--eg) again and asks for both files. Choose the same two again.
 
-If it stops again, repeat from point 2. Blocks that are already correct are skipped. **If this app fails again, use [ZFlashKit](#recover-with-zflashkit).**
+If it stops again, repeat from point 2. Blocks that are already correct are skipped. **If this app fails again, use [ZFlashKit](#recover-with-zflashkit).** Not for an advanced recovery that stopped: ZFlashKit writes only the firmware, not the settings. In that case, use our app on another computer.
 
 ### Common questions
 
@@ -151,8 +152,14 @@ No. An install and the normal recovery only write the firmware area. The app als
 **Do I need a new backup now?**<br>
 No. A backup of a half-written camera is no use for recovery. Keep the one from before the write, and copy it to a second place.
 
+**Can I use a backup folder that I copied or moved?**<br>
+Yes, for recovery. A new installation needs a new backup.
+
+**Can I use a backup from another Zf?**<br>
+Only its firmware (EG), never its settings (SNOR).
+
 **Can I use a backup from v0.5.5?**<br>
-Yes. v0.5.6 lists the backup folders of v0.5.5 and restores from them. Tested with v0.5.5's own backup code and a simulated camera that was half written: the firmware came back byte for byte.
+Yes. The app lists the backup folders of v0.5.5 and v0.5.6 and restores from them. v0.5.6 was tested with the backup code of v0.5.5 and a simulated camera that was half written: the firmware came back byte for byte. v0.5.7: tested on a Mac with the app and simulated cameras, including restoring backups after interrupted writes and verifying byte-for-byte readback; not yet tested on a physical camera or a Windows PC.
 
 ### Recovery in v0.5.5
 
@@ -173,20 +180,26 @@ The v0.5.5 guide says that the lamp stays lit. That is wrong: it blinks, as in t
 
 [ZFlashKit](https://github.com/AnyZcam/ZFlashKit) is the app of our **parent project**, AnyZcam. The USB part of zf-mods is built on it. **Use it if our app fails** or does not run on your computer. It can also write a saved firmware back. It runs on macOS 12 or later and on Windows 11.
 
-You do not need our app or a new firmware file for this. Give the ZFlashKit app your saved `eg-live-before.bin` as it is.
+You do not need our app or a new firmware file for this. Give the ZFlashKit app a saved firmware file as it is.
 
 > [!NOTE]
 > We read ZFlashKit 0.2.2 and ZFlashCore 0.2.1 in the source code for this section. We did **not** try this way on a camera. AnyZcam's own warnings and terms apply.
 
-**You need** `eg-live-before.bin` from a backup folder: the one our app marks **Stock**, or one of a version that worked.
+**You need one of these files,** with Nikon's firmware or a version that worked:
+
+- `eg-live-after.bin` from a `zf-nor-backup-…` folder, but only from an installation after which the camera worked. Never take it from the installation after which the camera stopped starting,
+- `target-recovery.eg.bin` from a `zf-recovery-…` folder,
+- `eg-live-before.bin` from a `zf-nor-backup-…` folder.
+
+**ZFlashKit refuses a file whose checksum is missing.** This can happen with `eg-live-before.bin` if the firmware was installed from an SD card with the camera's own update menu. ZFlashKit checks the file before it writes, so nothing has changed on the camera. Then choose one of the other two files, under the same condition. If you have none, use our app on another computer: it repairs the checksum in a copy.
 
 1. Download ZFlashKit from [anyz.cam](https://anyz.cam) or its [releases page](https://github.com/AnyZcam/ZFlashKit/releases).
 2. Follow its setup and choose **Zf**. It prepares the card, copies its own SAPP to it and shows the buttons to hold. The card goes in the **SD slot**, with a full battery.
 
-   **Is the camera still in SAPP with our card?** Wait until the lamp no longer shows 5 blinks. Unplug USB, take the battery out, change the card, and start SAPP again with the buttons. This is safe, because the camera does not start its normal firmware in between. The only exception: the app said [The bootloader has changed](sapp-error-codes.md#the-bootloader-has-changed).
+   **Is the camera still in SAPP with our card?** Wait until the lamp no longer shows 5 blinks. Unplug USB, take the battery out, change the card, and start SAPP again with the buttons. This is safe as long as the camera does not start its normal firmware in between. So check the new card on the computer first: **Master Boot Record**, and exactly one `SAPPLED….BIN`. Hold the three buttons **before** you switch on. If the screen shows a picture, take the battery out at once and try again. Best use a second card and keep ours unchanged. Do not restart at all if the app said [The bootloader has changed](sapp-error-codes.md#the-bootloader-has-changed).
 
 3. When the camera is connected, choose **Flash** under **Firmware** on the left.
-4. For **Main firmware (EG)**, choose your `eg-live-before.bin`. Leave **NAND firmware (LI) empty**.
+4. For **Main firmware (EG)**, choose your file. Leave **NAND firmware (LI) empty**.
 5. Click **Start Flash** and wait for **Firmware Written**. Do not touch the battery or the cable.
 6. Unplug USB, take the battery out, put it back and switch on without any buttons.
 
@@ -207,7 +220,7 @@ You do not need our app or a new firmware file for this. Give the ZFlashKit app 
 
 > 📘 **AnyZcam guides:** [Protected areas](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUIDE-DEV.md#71-nor-danger-unit-map) · [Read and write blocks](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUIDE-DEV.md#4-nor-observation-backup-and-mutation-verbs)
 
-Use this only if the normal recovery did not help, for example because the settings area is damaged. It writes the firmware **and** the settings and factory calibration.
+Use this only if the normal recovery did not help, for example because a small part of the settings area is damaged. It writes the firmware **and** the settings and factory calibration.
 
 > [!CAUTION]
 > SNOR holds the calibration of **one single camera**. Data from another camera, or a damaged file, can potentially brick it. You need a backup of **this exact camera**, made while it was working.
@@ -223,7 +236,9 @@ Use this only if the normal recovery did not help, for example because the setti
 
 4. Click **Check without writing**, then **Restore to camera…**. Confirm the summary, that the backup works, and the last warning.
 
-The app compares the SNOR file with the camera. Nine backups of the owner's Zf and one older dump, taken over three weeks, agreed in at least 578 of 616 blocks. If fewer than 500 match, the app refuses the file, because it looks like another camera. Restoring SNOR in this app was tested with a simulated camera only.
+The app compares the SNOR file with the camera. Nine backups of the owner's Zf and one older dump, taken over three weeks, agreed in at least 578 of 616 blocks. If fewer than 500 match, the app refuses the file, because it looks like another camera. A badly damaged settings area is refused for the same reason. Restoring SNOR in this app was tested with a simulated camera only.
+
+**If an advanced recovery stops,** start SAPP again if needed and open the app. **Choose the same backup folder as before:** the note about the stopped write is in it, and the app cannot warn you from a new folder. It then opens the advanced recovery again and asks for both files. Choose the same two and finish it. Never choose a settings file that was saved after the write stopped, also not `nor-postverify-128m.bin`: it can hold the half-written settings. The app refuses a backup that was clearly made after that write began. If the dates leave it unclear, for example for a file you moved to another folder, it asks you to confirm before it uses the file. It does not notice a wrong computer clock. Do not use the normal recovery instead: it restores only the firmware and does not see half-written settings.
 
 ---
 
@@ -231,17 +246,22 @@ The app compares the SNOR file with the camera. Nine backups of the owner's Zf a
 
 > 📘 **AnyZcam guides:** [ZFlashKit](https://github.com/AnyZcam/ZFlashKit#readme) · [Flash with ZFlashCore](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUIDE-PRODUCTION.md#8-the-flash-verb-contract-eg-li-both---check---force)
 
+**First, while the mods are still installed:** set **Image area** to FX in the photo and in the video menu, and **Video file type** to H.264 or H.265, then switch the camera off normally. Nikon's firmware does not know the added image areas, ProRes and RAW video, but your last choice stays saved. If the camera does not start, skip this step.
+
 **With USB:** follow [Write a good firmware back](#2-write-a-good-firmware-back) and pick the entry marked **Stock**. No such entry? Pick any backup with mods and choose **Nikon's original, rebuilt from it**.
 
 **With an SD card (the camera must still start):**
 
 1. Put Nikon's unmodified `Z_f_0301.bin` (107,820,261 bytes) in the top folder of a card formatted on the computer as exFAT with Master Boot Record. On a Mac, delete `._Z_f_0301.bin` if it appears.
 2. Fully charge the battery, unplug USB and insert the card.
-3. Choose **Setup menu → Firmware version → Update** and wait until the camera says it is finished.
+3. Choose **Setup menu → Firmware version → Update** and wait until the camera says it is finished. Until then, do not switch it off, do not open the battery or card door.
+4. Switch the camera off, then delete `Z_f_0301.bin` from the card.
 
-The owner's Zf accepted a build with a lower version number. Going back to Nikon's original file through this menu has not been tested. If your camera refuses the file, use USB.
+The owner's Zf accepted a build with a lower version number, with v0.5.5 or earlier installed. Going back to Nikon's original file through this menu has not been tested. If your camera refuses the file, use USB.
 
-**Before you go back,** set **Image area** to FX and **Video file type** to H.264 or H.265, then switch the camera off normally. Nikon's firmware does not know the added image areas, ProRes and RAW video, but your last choice stays saved. Already went back? Turn the lever to **photo** before you switch the camera on, then choose **Setup menu → Reset all settings**. If the screen stays black or the camera restarts again and again, take the battery out, turn the lever to photo and try again. With RAW video still stored, a start with the lever on video can end in endless restarts. One Zf user reported this with a RAW video module on the card. This advice was not tested on our camera.
+**The screen stays black, or the camera restarts again and again after going back?** Take the battery out, turn the lever to **photo**, put the battery back and switch on. If RAW video is still stored as Video file type, starting with the lever on video can cause this. One Zf user reported it with a RAW video module on the card, and the camera started again with the lever on photo. We have not tried it on a camera.
+
+**Already went back without the first step?** Turn the lever to **photo** before you switch the camera on. On Nikon's firmware, run **Reset photo shooting menu** (it covers Image area) and **Reset video recording menu** (it covers Video file type and the video image area). Both also reset your other settings in those menus. Settings that only the mods add stay saved, but Nikon's firmware does not read them. If the resets do not help, install the mods again, do the first step, and go back once more. If the camera does not start, use SAPP to write the version that worked back. All this comes from the firmware code and was not tested on a camera.
 
 ---
 
@@ -277,7 +297,7 @@ Each backup is a folder named `zf-nor-backup-YYYYMMDD-HHMMSS`.
 | `SHA256.json` | Name, size, SHA-256 and purpose of every file. The app uses it to check a file you choose | | For checking |
 | `backup-receipt.json`, `backup-validation.json`, `SHA256SUMS.txt` | Check results | | For checking |
 
-Folders named `zf-recovery-…` belong to a recovery. The file `camera-before-recovery-UNVERIFIED.bin` in them is **not** a backup.
+Folders named `zf-recovery-…` belong to a recovery. `target-recovery.eg.bin` in them is the firmware that the recovery was to write, with a correct checksum. The file `camera-before-recovery-UNVERIFIED.bin` in them is **not** a backup.
 
 To check a backup yourself, use **Tools → Check a file (SHA-256)…**, or open a terminal in its folder:
 

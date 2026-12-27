@@ -18,7 +18,7 @@
 
 N-RAW records 12-bit RAW video in standard `.NEV` files. R3D NE is not included; N-RAW here uses the standard `.NEV` form. 20 frame-size and frame-rate rows are available:
 
-| Menu entry | Recorded size | Frame rates |
+| Menu entry | Picture | Frame rates |
 | --- | --- | --- |
 | [FX] 6048×3402 | 6K 16:9 | 30p, 25p, 24p (actual ~29.97p, 25p, 23.976p) |
 | [FX 3:2] 6048×4032 | 6K Open Gate | 30p, 25p, 24p |
@@ -28,6 +28,8 @@ N-RAW records 12-bit RAW video in standard `.NEV` files. R3D NE is not included;
 | [DX 3:2] 3984×2656 | 4K DX Open Gate | 30p, 25p, 24p |
 
 The DX 3984×2240 row is the only 50p/60p RAW choice. There is no 6K 50p/60p and no DX 3:2 50p/60p.
+
+The file holds a few more pixels at the edges than the menu says, for example 6060×3410 for 6048×3402. Some programs show that number.
 
 Four quality tiers are offered under **Video quality**, in this order:
 
@@ -53,6 +55,10 @@ Open Gate and Fine/Basic rates scale from the coded area, the bits per pixel and
 1. Choose **Video recording menu → Video file type → N-RAW 12-bit (NEV)**.
 2. Use **Frame size/frame rate** to choose the framing from the table above.
 3. Use **Video quality** to choose High★, Fine★, Normal or Basic. The menu shows them in that order.
+
+**Electronic VR and Choose image area are always grey in N-RAW**, in 16:9 and in 3:2. This is Nikon's rule for RAW video. Choose an `[FX]` or `[DX]` frame size instead.
+
+**Two files for each clip.** Next to each `.NEV` file the camera writes a small MP4 proxy (1920×1080, H.264). Keep both files together. In 3:2 the proxy holds the 3:2 picture in a 16:9 frame, with a tag that gives the right shape. A program that ignores this tag shows the proxy too wide.
 
 <p align="center"><img src="../images/menu-nraw-sizes.png" alt="Frame size/frame rate page for N-RAW 12-bit (NEV), showing [FX] 4032x2268 and [DX] 3984x2240 entries"></p>
 
@@ -91,8 +97,8 @@ The emulator stands in for the sensor and the RAW encoder, so these checks canno
 
 - The sizes and frame rates marked `†` in the [size table](../features-and-menus.md).
 - Real compressed bitrates and image quality, especially at Basic.
-- Sustained card write speed and heat on long recordings.
 - File closure, proxy playback and remaining-time accuracy on real hardware.
+- Editing programs, long recordings and other open points: see [Video: not tested](../known-limits.md#video-not-tested).
 
 ---
 

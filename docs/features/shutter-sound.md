@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 The shutter click fixes (no endless click after a Pixel Shift set at 1/50 s and faster, even C15 and C30 bursts, working sleep and power-off after a set) are tested on the owner's Zf. The custom `SHUTTER.WAV` is built and checked in simulation (🟡); sound from the real speaker is not verified.
+> **Status** &nbsp;🟢 The shutter click fixes (no endless click after a Pixel Shift set at 1/50 s and faster, even C15 and C30 bursts, working sleep and power-off after a set) are tested on the owner's Zf. The custom `SHUTTER.WAV` is built and checked in simulation (🟡); sound from the real speaker is not verified. The rules for each shot below are new in v0.5.7 and also checked in simulation only.
 
 ## What it does
 
@@ -26,6 +26,14 @@ Prepare a WAV file named **`SHUTTER.WAV`** in the root folder of your memory car
 Then enable it under **Setup menu → Camera sounds → Shutter sound source → From card**. Choose **Default** to use Nikon's built-in sound instead.
 
 The first file that loads correctly is kept for that power cycle. If loading fails because the file is missing or not valid, putting the card back in or choosing **From card** again tries again.
+
+What you hear:
+
+- Each shot plays your sound from the start. If the file is longer than the time between shots, the next shot cuts it off.
+- C15 plays only the first 0.066 seconds of the file. C30 always uses Nikon's sound, and so do shutter speeds of about 1/45 s and slower.
+- With 20 or 25 fps in C15 or C30, Nikon's shutter sound keeps the rhythm of C15 or C30. It does not follow the 20 or 25 fps. The pictures are not affected.
+- If the card is slow the first time, that shot uses Nikon's sound and the next one uses yours.
+- Choosing **Default** takes effect from the next shot, also in C15.
 
 ## Design notes
 

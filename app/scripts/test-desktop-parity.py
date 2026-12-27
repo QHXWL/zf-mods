@@ -6,8 +6,10 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
+sys.dont_write_bytecode = True
 import desktop
 
 COMMANDS = ["inspect", "verify-pair", "build-eg", "repack", "validate-key", "check-sd",
@@ -22,7 +24,8 @@ def digest(value):
 
 def collect(app):
     gui, cli, tools = desktop.paths(app.resolve(), desktop.HOST)
-    python = tools / ("runtime/python.exe" if gui.suffix else "runtime/bin/python3")
+    bundled_py = tools / ("runtime/python.exe" if gui.suffix else "runtime/bin/python3")
+    python = bundled_py if bundled_py.is_file() else Path(sys.executable)
     helper = [python, "-I", "-B", "-X", "utf8", tools / "zf_sapp_usb.py"]
     # Run the shipped modules under the shipped interpreter, without a camera
     # or any user captures. The real-backup replay stays a local opt-in.
@@ -96,7 +99,8 @@ if __name__ == "__main__":
         print(f"All {len(a)} portable comparisons matched.")
     else:
         mac = desktop.HOST == "macos"
-        app = args.app or desktop.ROOT / "dist" / ("macOS" if mac else "windows") / (desktop.APP + (".app" if mac else ""))
+        dist_dir = "macOS" if mac else desktop.HOST
+        app = args.app or desktop.ROOT / "dist" / dist_dir / (desktop.APP + (".app" if mac else ""))
         output = desktop.ROOT / "target" / ("parity-" + desktop.HOST + ".json")
         output.parent.mkdir(exist_ok=True)
         output.write_text(json.dumps(collect(app), indent=2, sort_keys=True) + "\n", encoding="utf-8")

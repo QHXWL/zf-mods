@@ -25,7 +25,9 @@ The camera's own subject-detection models are replaced by the default optimized 
 | Auto mode, animals | `QDATA_ANI` V2 | [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) |
 | Auto mode, vehicles and airplanes | `QDATA_VEH` V2 | [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) |
 
-In `ZfFirmwareRepacker.app`, you can also mix and match all **16 embedded variants + Stock** per slot (including Bird `E7.5-preview`, `V4`, `V3_CAL`, `V3`, and `V2`).
+In the app you can choose a model for each of the 7 detectors, or Nikon's own. There are 16 models in total, 5 of them for Bird (`E7.5-preview`, `V4`, `V3_CAL`, `V3` and `V2`).
+
+The default Bird model (`E7.5-preview`) has its own licence: [NOTICE](../../NOTICE.md) says commercial use is not permitted. Another Bird model can be chosen in the app.
 
 The menus and detection modes stay Nikon's own.
 

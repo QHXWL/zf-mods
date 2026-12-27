@@ -5,6 +5,94 @@
 > [!CAUTION]
 > **Important: [Read before you start](README.md#read-before-you-start)**
 
+## v0.5.7
+
+**This version changes the firmware.** It corrects more than 60 faults in the mods, found by checking every mod against the others. The fixes were checked with tests on a computer and partly in an emulator. **They were not tested on a camera.** It adds no new mod, but some files and colours change. You can install it over any earlier version, see [Update from an earlier version](docs/install-and-flash.md#update-from-an-earlier-version).
+
+**What you may notice after updating**
+- **RAW files of HX, 4:3, 2.39:1 and 65:24 are now always full size**, about 31 MB, also with **Retain full RAW in crop** off. The crop is noted in the file. Before, Adobe programs refused these files or showed 4:3 as a square. Fewer fit on the card, and bursts are shorter. Pixel Shift pictures stay cropped.
+- **H+ at 14 to 17 fps saves 14-bit RAW files.** They hold the 12-bit data, and Lossless stays lossless. Adobe programs should be able to read them; this is not yet proven with a file from a camera. Lossless files are about 27% larger, and the longest burst is a little shorter. Take a test picture first.
+- **High ISO NR in Log has its own setting now.** It is Off until you choose a level.
+- **The two switches Photo live view 60 Hz and Z8 lens ID are now in the Setup menu**, directly above Battery info, no longer under a12.
+- **Reset photo shooting menu, Reset video recording menu and Reset custom settings also reset the added settings** of these menus. Before, only Reset all settings did.
+- Photos and clips that you made before are not changed. How to correct the faults below in an editor is in [Known limits](docs/known-limits.md).
+
+**Language and Wi-Fi**
+- **All 29 menu languages can be chosen on every Zf.** Before, many cameras, for example from mainland China, still showed Nikon's short list.
+- The optional **Wi-Fi region** also works on cameras with a stored region number that the option ignored before.
+
+**Video**
+- **H.265 at 3840x2560:** the bottom 16 lines no longer repeat.
+- **1080p H.264 clips trimmed in the camera** keep their picture shape.
+- **With a DX lens and Auto DX crop,** the 3:2 and 5.4K rows of H.265 and ProRes 422 are grey, and the badge shows the size that is really recorded.
+- **S-Log3 and Log3G10 colours are corrected** in H.265 10-bit and ProRes 422. A colour table that was meant for them was never used. Greys stay the same. Skin and orange get a little more saturated, purple and magenta less, blue lighter. New clips do not match older ones exactly, so check your grade. This is calculated, not measured on a camera.
+- **View Assist in playback** follows the clip, not the current Log setting. An SDR clip is no longer named S-Log3.
+- **Anamorphic desqueeze:** all subject and focus boxes match the picture on the rear screen and in the viewfinder. HDMI gets them without desqueeze.
+- Over USB, the camera no longer offers N-RAW sizes that it cannot record. Choosing 3840x2160 selects exactly that size.
+- **HLG quality** can be set in the i menu in AUTO.
+- **Changing from video to photo** with an Open Gate video size could freeze the camera so that only taking the battery out helped (Issue 17). The Open Gate code set up the live view again while the camera was closing it. It now leaves the live view alone, as Nikon's firmware does. Tested in the emulator, not on a camera.
+
+**Photo**
+- **Choose image area on the Delete or Fn button** steps through all eight areas. Before, it skipped 4:3, HX, 2.39:1 and 65:24.
+- **d8 Limit selectable image area** now lists all 8 image areas (`FX`, `HX`, `DX`, `4:3`, `1:1`, `16:9`, `2.39:1`, `65:24`), with **Reset custom settings** and changed-setting asterisk support (untested on camera).
+- **Retain full RAW in crop** with a DX lens and **Auto DX crop** on now greys out in the same camera states as with an FX lens.
+- **4:3, 2.39:1 and 65:24 no longer depend on the photo/video lever** when you edit pictures, process RAW files in the camera or save lens correction data.
+- **Multiple exposure and HDR overlay:** the single RAW files now follow **Retain full RAW in crop** and no longer take the crop of an earlier shot. Before, they were always cropped.
+- **C15/C30 RAW files carry Nikon's lens correction data.** DX files should now show as DX in Apple programs.
+- **Zoom in playback shows the crop** of HLG RAW files in HX, 4:3, 2.39:1 and 65:24. Before, with Retain on, it showed the whole 3:2 frame.
+- **Interval timer with time-lapse video:** the video has the right framing in DX and 16:9. A RAW in these areas is saved cropped, also with Retain on, as on Nikon's firmware.
+- **Trim** of a RAW-only picture taken with Retain on cuts the part you framed. Copies edited in the camera in 2.39:1 and 65:24 no longer look stretched in the list.
+- Framing guides, focus area marks and the zoom overview follow the added areas.
+- With a DX lens and Retain full RAW, the JPEG gets the right lens correction.
+- **C15/C30:** JPEGs still being saved are no longer lost and keep their own quality and size, the first burst no longer waits for the card sound, and the quality or size dial is no longer locked right after switching.
+- **C15/C30:** Image quality and Image size are no longer grey while Hi-Res Zoom is ON. Before, only Normal JPEGs were saved.
+- Focus shift with a custom H+ speed is planned in the right bit depth.
+- **Intervals of 0.1 to 0.4 and 0.6 to 0.9 seconds:** with Focus before each shot, the camera also refocuses before a late shot.
+- The number of shots left is right at once after switching to C15 or C30. After a change of RAW recording inside C15 or C30 it is still updated late.
+- **Pixel Shift:** a set shot in another image area is now called **Unsupported crop**. Before, it was called Corrupt NEF, although the files are fine.
+- Pixel Shift merge: after a cancel, pressing Merge again no longer saves a finished set a second time.
+- **Switching off during a Pixel Shift merge** cancels the merge, and the camera waits until the card is no longer used. Read in the code and checked in the emulator, not on a camera.
+- **The image area badge** in photo live view no longer stays on DX or 4:3 after you change between these two areas.
+- **After an Open Gate recording,** photo live view no longer uses the video layout while the clip is still being saved.
+
+**Lenses**
+- **Lenses without contacts:** the focus point turns green and stays green while the picture is in focus. With such a lens on the FTZ, the in-focus range now follows the aperture.
+- Focal lengths of 1000 mm and more with a decimal place no longer stop live view.
+- The white focus box sits exactly on the focus point.
+
+**Controls**
+- **Delete button:** Playback and Record videos work, it no longer does its shooting job inside menus, and its settings no longer end up on the Fn button.
+- **Set Picture Control on a button** works in AUTO.
+- **Set Picture Control no longer freezes** when a Cloud Picture Control is stored but no own control, or with Hide Creative on.
+- **Hide Creative Picture Control** also hides the title of the group, and loaded settings no longer bring back a hidden one.
+- **Imaging Cloud slots** and the B&W lever position are no longer mixed up. The camera warns when the other mode uses a slot.
+- d6 Shutter type shows the type that is really used.
+- **My Menu** accepts Auto DX crop, Retain full RAW in crop, Focus point color and Video bitrate (H.265) / Video quality. With an H.264 file type that last row is grey there.
+
+**Shutter Shield**
+- The shutter opens at power-on in two rare cases in which it stayed closed.
+- If the shutter stays closed after an error, pressing the shutter button opens it in more cases than before. It can still refuse during a battery or temperature lock, while the camera switches off, and after certain shutter faults. Up to v0.5.6 the camera could ignore that press until it was restarted.
+- If the shutter fails to close, the camera waits before it uses the sensor again.
+- With **Power-off shutter shield** on, switching the camera off no longer starts it a second time. Checked in the emulator, not on a camera.
+
+**Display, sound and system**
+- Battery digits no longer cover the shots counter or the zoom display.
+- An open Setup menu shows changes at once.
+- Automatic power-off is no longer left blocked after a Pixel Shift merge that ends while another screen covers its page. Read in the code and checked in simulation, not on a camera.
+- **Sounds from the card** play on every shot of a fast burst (C30 always uses Nikon's sound), stop when you choose Default, and are no longer lost after a slow card read or after something else used the speaker.
+- Shutter sound from the card: a shot during a menu or touch sound no longer makes the following burst silent.
+- The camera's own check of the version number for online updates is Nikon's again.
+- **Card modules (Fenestra):** badly named or macOS `._*` files in `FENESTRA/` are skipped instead of stopping module loading, **Clear abnormal flag** can clear a damaged `boot-zf.flag`, and the first-start time limit counts the module's own run instead of wall time (untested on camera).
+
+**App**
+- **After a recovery with settings that stopped, the app remembers that the settings are not finished.** Before, a later check of the firmware alone could say that everything is fine. It also refuses settings from a backup that was clearly made after that write began, because they can be half-written, and asks you to confirm a backup whose date is unclear. A wrong computer clock is not noticed.
+- **The same file can be chosen again after a write that stopped at the final comparison.** Before, the app only compared it again and offered no write.
+- **A camera backup without its 2 checksum bytes is no longer refused in Recovery** when it holds your own choice of mods. The camera's update menu can leave them empty. The app restores Nikon's original, rebuilt from it. An unknown AF model from such a backup is not kept, because nobody can say whether it is complete.
+- The app recognises v0.5.7 in a backup, like all earlier versions.
+
+**Guides**
+- All guides were read again and corrected in English and Chinese: installing, updating, going back to Nikon's firmware, card speeds, limits and menu names.
+
 ## v0.5.6 · December 23, 2026
 
 **This is an update of the app and the guides only.** The mods are the same as in v0.5.5, and the finished firmware is identical, byte for byte. If v0.5.5 is already installed in your camera, you do not need to install it again.
@@ -194,11 +282,11 @@ Built strictly on official `v0.5.1` (`6134486`), `v0.5.2` hardens **S-Log3 and L
 ### Log Color Science & Nikon ZR Parity (`15-log`)
 
 - 🟢/🟡 **Hardened S-Log3 & Log3G10 pipeline (`15-log`, `85` records, `13,686` B — `LOG-R10` with `C8=1, C5=1`):**
-  - **`A1` — `CPXS` 32-sector chroma-cache & Movie-lever isolation:** fixes warm `PC35` profile transitions (`N-Log ↔ S-Log3 / Log3G10` at `0x410E5300`), prevents Nikon's `+0x40` fixed-sector branch (`0x410E57FC` → `0xA029C7EE0`) from overriding custom flat `CPXS`, forces a dirty sector rebuild when returning from `+0x40` fixed mode (`0x410E57F0`), and gates all live ISP table overrides strictly to Movie mode.
+  - **`A1` — `CPXS` 32-sector chroma-cache & Movie-lever isolation:** fixes warm `PC35` profile transitions (`N-Log ↔ S-Log3 / Log3G10` at `0x410E5300`), prevents Nikon's `+0x40` fixed-sector branch (`0x410E57FC` → `0xA029C7EE0`) from overriding custom flat `CPXS`, forces a dirty sector rebuild when returning from `+0x40` fixed mode (`0x410E57F0`), and gates all live ISP table overrides strictly to Movie mode. *Correction, December 24, 2026: N-Log is row 0, not row 35, so the flat `CPXS` table was not applied before v0.5.7. See [Log](docs/features/log.md).*
   - **`B` — Analytical Zf `S-Gamut3.Cine` linear matrix (`M1`):** upgrades Sony `S-Log3` `M1` to the analytical Zf `D65` camera-to-XYZ fit (`996, 207, -179 / 12, 1152, -140 / 37, -130, 1117`, exact `1024/1024/1024` neutral row sums, reducing peak Q10 reference residual by `97.7%` from `19.75` to `0.46`).
   - **`C1` — Unclamped 229-knot RED `Log3G10` highlight curve:** removes the 24-knot `24693` (`~771.66` 10-bit code) upper plateau so all `229/229` recording (`2997..26894`, `~93.66..840.44` codes) and preview NLG (`375..3362`) knots follow the official RED Log3G10 Rev C formula, matching Nikon ZR `C 2.00`'s dynamic ceiling convention while preserving the Zf knot-400 middle-grey anchor (`~340.94` codes).
   - **`C8` — Nikon ZR `C 2.00` tone-3 RED calibration adapted to Zf IMX410:** transfers Nikon ZR `C 2.00`'s dedicated tone-3 RED camera-to-XYZ reference (`0x412A08C0`) across the Zf IMX410 standard reference (`791, 244, -11 / -34, 1085, -27 / 7, 18, 999`, exact `1024/1024/1024` neutral row sums) while leaving Nikon's runtime per-unit `SNOR_USER` factory trim (`0x1170B2` / `0x1170C4` @ `0x41133B38`) completely intact across individual Zf bodies.
-  - **`C5.1` — Native ZR `2/2/1` full-range BT.709 `H.265 10-bit Log3G10` signaling:** emits ZR-style `2/2/1` (`Unspecified / Unspecified / BT.709`) full-range (`video_full_range_flag = 1`) container `colr` (`nclc`) and HEVC/AVC SPS VUI signaling when incoming color index is `0`, leaving `S-Log3` (`1/1/1`), `N-Log` (`9/1/9`), `SDR`, `HLG`, and RAW proxy streams untouched.
+  - **`C5.1` — Native ZR `2/2/1` full-range BT.709 `H.265 10-bit Log3G10` signaling:** emits ZR-style `2/2/1` (`Unspecified / Unspecified / BT.709`) full-range (`video_full_range_flag = 1`) container `colr` (`nclc`) and HEVC/AVC SPS VUI signaling when incoming color index is `0`, leaving `S-Log3` (`1/1/1`), `N-Log`, `SDR`, `HLG`, and RAW proxy streams untouched.
   - **`A2.1`, `D1`, `D2.1` — View Assist concurrency & clip metadata lifecycle:** tracks actually uploaded hardware tables on the shared `0xA02F84A88` display cache with 4-slot CAS concurrency and overflow recovery (`A2.1`), excludes `ProRes RAW` from Sony rendered-video `com.sony.s-log3-cine` customcolor metadata (`D1`), and synchronizes muxer, NCTG, and encoder tags via a monotonic-generation clip-open snapshot and ISP producer anchor (`D2.1`).
   - **Verification:** flashed to physical Nikon Zf NOR with Round-2 full 128 MiB byte-for-byte readback pass (🟢), full-system `zf-qemu` live HUD / *i*-Menu / `A2.1` closed-loop UI verification, and 354-case Unicorn + fault-injection suites (`f15_verify` + `test_f15_extended`); physical colour-chart accuracy and external NLE auto-detection checks remain pending (🟡).
 

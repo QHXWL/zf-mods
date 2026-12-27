@@ -39,13 +39,17 @@
 
 - [ ] The camera is **fully working**: it starts, takes pictures and shows its menus. If not, go to [Recovery](recovery.md).
 - [ ] The camera runs Nikon's **C 3.01** (**Setup menu → Firmware version**) or an earlier zf-mods version, see [Update from an earlier version](#update-from-an-earlier-version). If not, update it with Nikon's own file first. (A backup alone works with any valid firmware version.)
+- [ ] The computer is a **Mac with Apple silicon** and macOS 13 or later, or a PC with **64-bit Windows 10 or 11**. There is no version for Macs with an Intel processor or for Windows on ARM.
+- [ ] The mode dial is on **P, S, A or M**. On AUTO, **d6 Shutter type** may show Auto after the installation, even if you had chosen another type. Then choose it again.
 - [ ] The battery (EN-EL15c) is **fully charged**. If the camera loses power during the write, it may not start until you finish a recovery.
 - [ ] The USB-C cable carries **data** and goes straight into the computer, without a hub.
 - [ ] You have an SD card whose photos and videos are **copied to the computer**. It will be erased.
 - [ ] The computer has **2 GB** of free space. A laptop stays open and on its charger.
 - [ ] Old `zf-*.wlm` card modules from [this list](#old-card-modules-to-delete) are deleted.
 
-**Time:** the backup and its comparison read the camera twice, about 41 seconds each on the owner's Mac. The app **reads** the whole firmware, but **writes only the blocks that differ**: 339 of 1,208 for a first install with all mods. On the owner's camera a block takes about 1.5 seconds, so that is about 9 minutes.
+**Your settings and photos:** an installation writes only the firmware. Your camera settings and the calibration stay. Only the card you format is erased.
+
+**Time:** the backup and its comparison read the camera twice, about 41 seconds each on the owner's Mac. The app **reads** the whole firmware, but **writes only the blocks that differ**: 339 of 1,208 for a first install with all mods of v0.5.5. On the owner's camera a block takes about 1.5 seconds, so that is about 9 minutes. v0.5.7 has been checked in simulated USB writes on a Mac, not timed or written on a physical camera or tested on a Windows PC yet.
 
 ---
 
@@ -59,10 +63,9 @@ The numbers match the top bar of the app: **1 Select Mods · 2 AF Models · 3 Pr
 
 ### Start: one folder for everything
 
-1. Download the app from [Releases](https://github.com/QHXWL/zf-mods/releases) and unzip it.
-   - **Mac (Apple silicon):** open `ZfFirmwareRepacker.app`. If macOS blocks it, right-click it and choose **Open**.
-   - **Windows (x64):** keep the whole folder together and run `ZfFirmwareRepacker.exe`.
-   Details for each system: [Mac](macos-app.md) · [Windows](windows-app.md).
+1. Download the app from [Releases](https://github.com/QHXWL/zf-mods/releases). Compare the SHA-256 of the ZIP with the release page: [on a Mac](macos-app.md#install) · [on Windows](windows-app.md#install). Then extract the **whole** ZIP.
+   - **Mac:** open `ZfFirmwareRepacker.app`. If macOS blocks it, open **System Settings → Privacy & Security** and choose **Open Anyway**.
+   - **Windows:** keep the whole folder together and run `ZfFirmwareRepacker.exe`. Windows may warn about an unknown publisher.
 2. Read the red page. Continue only if you agree.
 3. Choose **one folder** for backups, builds, settings and temporary files. The app saves nothing anywhere else on the computer. Use a folder on the computer or on a drive you keep, **not** the memory card, and choose the same one every time.
 
@@ -160,7 +163,7 @@ If the two are **not** identical, check the cable and click **Back up again**.
 ### 5. Build / Flash
 
 1. The app finds the starting firmware by itself: a backup with Nikon's firmware, or else the backup you just made. To use a different one, click **Choose another file…** and pick `nor-full-128m.bin` from a backup with C 3.01. It may already hold mods. Nikon's download `Z_f_0301.bin` does **not** work here, because it is encrypted.
-2. There is nothing to set for the write. The app always writes only the blocks that differ, and checks every block right after writing it.
+2. **Version number shown by the camera:** `03.01.00` is preselected, the same number as Nikon's. `03.01.02` is the other choice. Both hold the same mods, so you can leave it. The app always writes only the blocks that differ, and checks every block right after writing it.
 3. Click **Check without writing**. The app builds the firmware and compares it with the camera. **Ready to build** means that every changed place, the code around it and every hook passed the check.
 
 <p align="center"><img src="images/guide/11-check.png" width="760" alt="The Build / Flash step with a red arrow at the button Check without writing"></p>
@@ -190,7 +193,10 @@ If the two are **not** identical, check the cable and click **Back up again**.
 
 1. Unplug USB-C.
 2. Take the battery **out**, put it back in, and switch the camera on **without** holding any buttons.
-3. Test the camera before you use it for anything important.
+3. **Did it work?** Open the **Setup menu** and look for **Fenestra**. It is part of every installation, and Nikon's firmware does not have it. The version number alone does not tell you, because `03.01.00` is also Nikon's number. **After an update** from an earlier version, Fenestra was there before. Look at the Setup menu instead: in v0.5.7, the added switches are together directly above **Battery info**.
+4. Test the camera before you use it for anything important: take a photo, record a short clip, play both back, focus with each of your lenses, and switch the camera off and on.
+
+Do you want Nikon's firmware back later? See [Go back to Nikon's firmware](recovery.md#go-back-to-nikons-firmware).
 
 `SAPPLED.BIN` can stay on the card. The camera only starts it while you hold the three buttons. Keep this card as your **recovery card**. Formatting it erases `SAPPLED.BIN`: use another card for pictures, or copy SAPP to it again before you need it.
 
@@ -200,14 +206,40 @@ If the two are **not** identical, check the cable and click **Back up again**.
 
 > 📘 **AnyZcam guides:** [ZFlashKit](https://github.com/AnyZcam/ZFlashKit#readme) · [Read and write blocks](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUIDE-DEV.md#4-nor-observation-backup-and-mutation-verbs)
 
-A camera that already runs mods works too. You do not need Nikon's original firmware, and you do not need to go back to it first. Follow [Install over USB](#install-over-usb).
+A camera that already runs mods works too. You do not need Nikon's original firmware, and you do not need to go back to it first. Installing a firmware file from Nikon removes the mods.
+
+1. Get the new app and choose the **same folder** as before. The app remembers your mods from v0.5.6. After v0.5.5 or older, choose them again.
+2. Coming from v0.5.1 to v0.5.6: if **Power-off shutter shield** is on, switch it off in the Setup menu before you update. It can make the camera start a second time after switch-off (seen in the emulator, not on a camera).
+3. Make a **new backup** and keep the old ones, above all the first.
+4. Go on as in [Install over USB](#install-over-usb).
+
+### What changes for you in v0.5.7
+
+These changes were checked in simulation, not yet on a camera.
+
+- **High ISO NR for Log** is now a separate setting and starts at **Off**. If you had chosen a level for Log, choose it again.
+- **d6 Shutter type:** the shutter now follows what d6 shows. If it shows Auto and you want another type, choose it again.
+- **Setup menu:** all added switches are now together, directly above **Battery info**. The two switches from the **a12 Focus peaking** page moved there too. **Z8 lens body ID** and **Photo live view 60 Hz** keep your choice from v0.5.5.
+- **Resets:** **Reset photo shooting menu**, **Reset video recording menu** and **Reset custom settings** now also reset the added settings of their menu.
+- **Buttons:** open **f2** and **g2** once and check the **Fn** and **Delete** rows. v0.5.5 could save a Delete function on the Fn button.
+- **Languages:** all 29 are offered whatever region the camera was sold in. In v0.5.5, many cameras still showed Nikon's short list.
+- **Version number:** it does not show the difference. v0.5.5 and v0.5.7 can have the same one, `03.01.00` or `03.01.02`.
+- **Back to the mods you had before:** open **Recovery** and pick the backup marked **Before write** from the day you installed v0.5.7. The new app installs only the v0.5.7 mods.
+- **From v0.3.0 only:** check **Retain full RAW in crop** once. Its saved value has had the opposite meaning since v0.3.1.
+- **RAW files of HX, 4:3, 2.39:1 and 65:24** are now always full size, about 31 MB, also with **Retain full RAW in crop** off. The crop is noted in the file.
+- **Lossless RAW files of H+ at 14 to 17 fps** are now 14-bit files and about 27% larger. The longest burst is a little shorter.
+- **S-Log3 and Log3G10** clips in H.265 10-bit and ProRes 422 have other colours than before. Check your grade.
+
+More: [Features](features-and-menus.md) · [Known limits](known-limits.md).
+
+### How the app checks your file
 
 The app looks at the starting file and checks it in one of two ways:
 
 | Your file | Check | Then |
 | --- | --- | --- |
 | **Unmodified C 3.01** | Its SHA-256 must be exactly Nikon's | The mods are added |
-| **With mods** | It must be a published zf-mods release (known SHA-256), or have a correct checksum | The app takes the mods out of a copy and rebuilds Nikon's original. Only if that has Nikon's exact SHA-256, the new mods are added |
+| **With mods** | It must be a published zf-mods release (known SHA-256), or have a correct or an erased checksum. The camera's own update menu can leave it erased | The app takes the mods out of a copy and rebuilds Nikon's original. Only if that has Nikon's exact SHA-256, the new mods are added |
 
 - **Every published zf-mods version works, from v0.2.0 on**, with any selection of mods and AF models.
 - **Mods from other authors work too** if they use the empty areas of the firmware and small changes (hooks), like zf-mods does.
@@ -220,13 +252,13 @@ If the camera holds an AF model that is not from zf-mods, the app shows a warnin
 | Choice | Result |
 | --- | --- |
 | **Overwrite it with the AF models of this app** (preselected) | The app writes the model you chose in step 2. If you chose Nikon's there, or no AF models at all, Nikon's original comes back |
-| **Do not touch it** | It stays exactly as it is. The author of zf-mods has not tested it. All other mods are installed |
+| **Do not touch it** | It stays exactly as it is. The author of zf-mods has not tested it. All other mods are installed. The app does not offer this if the backup has an erased checksum, because nobody can say whether the model is complete |
 
 <p align="center"><img src="images/guide/21-af-model.png" width="760" alt="The warning about an unknown AF model, with a red arrow at the two buttons Overwrite it with the AF models of this app and Do not touch it"></p>
 
 A model that zf-mods offers, but that was edited afterwards, also counts as unknown. No internet is needed.
 
-**If Nikon's AF model cannot be restored,** the app writes nothing and shows what you can do: switch to **Do not touch it**, install Nikon's C 3.01 first, or choose a file with the original C 3.01 EG. The app's own AF models are based on Nikon's, so they cannot be written in that case either. This did not happen in any test with a complete backup.
+**If Nikon's AF model cannot be restored,** the app writes nothing and shows what you can do: switch to **Do not touch it** if the app offers it, install Nikon's C 3.01 first, or choose a file with the original C 3.01 EG. The app's own AF models are based on Nikon's, so they cannot be written in that case either. This did not happen in any test with a complete backup.
 
 ### No usable EG file
 
@@ -235,7 +267,7 @@ Some mods change too much, and a damaged file cannot be used either. Then the ap
 1. **Reinstall Nikon's C 3.01.** Do this if you have **no EG file and no keys**. You only need Nikon's own update file and an SD card: follow [Go back to Nikon's firmware](recovery.md#go-back-to-nikons-firmware). Then start again with [Install over USB](#install-over-usb). The new backup is your starting file.
 2. **Choose a file with the original C 3.01 EG:** `eg2110_030100.bi`, or `nor-full-128m.bin` from a backup made with Nikon's firmware. The app accepts it only with this SHA-256: `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8`.
 
-Tested on the computer: all 16 published versions, real backups of the owner's modded Zf, and test files with made-up mods and AF models. The rebuilt firmware was Nikon's original, byte for byte. On the owner's Zf, eleven selections of the v0.5.5 mods and Nikon's original were written over each other with changed blocks only. The app then read the whole camera back, and it was identical to the built file every time.
+Tested on the computer: all 17 published versions, real backups of the owner's modded Zf, and test files with made-up mods and AF models. The rebuilt firmware was Nikon's original, byte for byte. On the owner's Zf, eleven selections of the v0.5.5 mods and Nikon's original were written over each other with changed blocks only. The app then read the whole camera back, and it was identical to the built file every time. v0.5.7: stock reconstruction, changed-block writing and readback were checked on a Mac with the app and simulated cameras, including v0.5.7 itself; v0.5.7 has not been written to a physical camera or tested on a Windows PC yet.
 
 ---
 
@@ -249,6 +281,7 @@ Tested on the computer: all 16 published versions, real backups of the owner's m
 | The app finds no camera | The lamp must blink. Try another cable or port without a hub, then click **Refresh USB SAPP Ports** |
 | "The USB connection broke off" | The app already tried three times. Plug the cable directly into the computer, without a hub, and repeat the step. A backup or a check only reads, so nothing has changed on the camera |
 | "The camera stopped answering over USB", or the lamp repeats **one long blink and many short ones** | SAPP stops itself after a USB fault and does not come back by itself. The number of short blinks is an [error code](sapp-error-codes.md#error-codes). Once the signal repeats, it is safe to unplug USB, take the battery out for 10 seconds and start SAPP again. See [When is it safe?](sapp-error-codes.md#when-is-it-safe-to-unplug-and-restart) If this happened during a write, follow [The write stopped halfway](recovery.md#the-write-stopped-halfway) |
+| "The camera reports that a flash operation failed earlier" | Restart SAPP once and repeat the step. If the message comes back, do not write to this camera. This guide has no further step for that |
 | "The SAPP on this card cannot read and write single blocks" | The card holds another SAPP. Copy the one from this app: step 3, **Copy SAPPLED.BIN…** |
 | "More than one USB port found" | Unplug the other USB devices, or click the port of the camera |
 | "Another program, or a write that still runs in the background, is using the camera's USB port" | Close other programs that use the camera, or an earlier copy of the app that is still writing |
@@ -257,7 +290,7 @@ Tested on the computer: all 16 published versions, real backups of the owner's m
 | The backup differs from the camera | Do not use it. Change the cable or port and click **Back up again** |
 | "No starting firmware found" | Choose `nor-full-128m.bin` from any backup with C 3.01, with or without mods |
 | "The app needs Nikon's original C 3.01" | The mods in this file cannot be taken out, or the file is damaged. [Install Nikon's C 3.01 first](#no-usable-eg-file), or choose a file with the original EG |
-| "Nikon's AF model cannot be restored" | Switch to **Do not touch it**, install Nikon's C 3.01 first, or choose a file with the original EG. See [An AF model from someone else](#an-af-model-from-someone-else) |
+| "Nikon's AF model cannot be restored" | Switch to **Do not touch it** if the app offers it, install Nikon's C 3.01 first, or choose a file with the original EG. See [An AF model from someone else](#an-af-model-from-someone-else) |
 | "Nothing was written to the camera." | A last check found a difference, for example a backup file or a camera that changed. The line below says which one. Repeat the step it names |
 | "Another copy of this app … is using the camera" | Only one job can use the camera at a time. Wait until the other one is done |
 | A folder is named `INCOMPLETE-do-not-use-…` | That backup failed. Never use its files |
@@ -275,10 +308,10 @@ This uses the camera's own update menu. You need Nikon's unmodified `Z_f_0301.bi
 
 1. Choose your mods, then open **3 Prepare** and choose **SD Card FW Build**. The app asks you to make a backup first, in step **4 Back up** over USB: at least SNOR, because it holds the settings and the factory calibration of your camera. **Go to the backup (step 4)** takes you there. If the camera is not connected yet, you first prepare the card and start SAPP. You can also continue without one.
 2. Add `Z_f_0301.bin` and your key, then click **Validate Key**. Keys are never saved.
-3. Pick a version number. `03.01.02` is the normal choice for a camera on Nikon's `03.01.00`.
+3. Pick a version number. `03.01.02` is the normal choice for a camera on Nikon's `03.01.00`. If your camera already shows `03.01.02`, take a higher number, such as `03.01.03`. Every number holds the same mods.
 4. Click **Build Firmware**. To copy the file in one step, choose your card and confirm it, hold **Build & copy to SD** and confirm the last warning.
 5. If you copy the file yourself, put `Z_f_0301.bin` in the top folder of a card formatted on the computer as exFAT with Master Boot Record. On a Mac, delete `._Z_f_0301.bin` if it appears.
-6. Fully charge the battery, unplug USB and insert the card. Choose **Setup menu → Firmware version → Update** and wait until the camera says it is finished.
+6. Fully charge the battery, unplug USB and insert the card. Choose **Setup menu → Firmware version → Update** and wait until the camera says it is finished. Until then, do not switch it off, do not open the battery or card door.
 7. Switch the camera off, then delete `Z_f_0301.bin` from the card.
 
 ---
@@ -320,7 +353,7 @@ To build the SD card file, run `python3 scripts/merge.py Z_f_0301.bin --all --ke
 **Recommended: exFAT with Master Boot Record (MBR), formatted on the computer.** Do not format the card in the camera before you copy SAPP or firmware to it.
 
 - MBR partition table, first partition, exFAT (FAT32 also works), 512-byte sectors, up to 2 TB. The owner's working card is MBR with exFAT.
-- After installing, format the card again before you take pictures, in the camera or with another tool as exFAT. [Pixel Shift merge](features/pixelshift.md) needs an exFAT card.
+- Better keep the install card as your recovery card. If you want to take pictures with it, format it first, in the camera or with another tool as exFAT. This removes `SAPPLED.BIN`. [Pixel Shift merge](features/pixelshift.md) needs an exFAT card.
 - To give a card a GPT partition table again for other devices, use **Tools → Format a card back to GPT…** (GPT with exFAT). It erases the card and warns twice. If it fails, finish in Disk Utility (**ExFAT**, **GUID Partition Map**) or in Windows Disk Management.
 - With a **GPT** partition table the camera starts normally and shows **no message**. Some computers create GPT when they format a card.
 - For recording the new video formats you need a much faster card than for installing. See [Card speed](known-limits.md#card-speed).

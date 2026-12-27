@@ -1,5 +1,5 @@
-//! The Wi-Fi region patch: one instruction that sends the chosen Nikon Wi-Fi region instead of the
-//! camera's own number. It is not a mod bank, so no preset and no full release ever turns it on.
+//! The Wi-Fi region patch: two instructions that send the chosen Nikon Wi-Fi region, with the country
+//! letters "AA", instead of the camera's own number and letters. It is not a mod bank, so no preset and no full release ever turns it on.
 
 use std::sync::OnceLock;
 
@@ -12,6 +12,15 @@ use crate::modlib::{va_to_eg_offset, XorRecord};
 pub const WIFI_REGION_ID: &str = "44-wifi-region";
 /// Copied from `scripts/library/options/44-wifi-region.json` by `sync-zf-mods.py`.
 const DATA: &str = include_str!("../../../embedded/wifi-region.json");
+
+/// The place of the three instructions `mov w10, #0x4141`, one that stays Nikon's, `mov w8, #N`.
+const AT: u64 = 0x4076_2B18;
+pub(crate) const SIZE: usize = 12;
+
+fn instructions(number: u32) -> [u8; SIZE] {
+    let words = [0x5288_282A, 0xF2A0_8FA9, 0x5280_0008 | number << 5];
+    std::array::from_fn(|i| words[i / 4].to_le_bytes()[i % 4])
+}
 
 #[derive(Deserialize)]
 struct Option44 {
@@ -30,7 +39,8 @@ fn data() -> &'static Option44 {
     static CELL: OnceLock<Option44> = OnceLock::new();
     CELL.get_or_init(|| {
         let data: Option44 = serde_json::from_str(DATA).expect("built-in Wi-Fi region data");
-        assert!(data.schema == "zf-mod-option/v1" && data.id == WIFI_REGION_ID && data.size == 4);
+        assert!(data.schema == "zf-mod-option/v1" && data.id == WIFI_REGION_ID);
+        assert!(data.size == SIZE && data.va == format!("{AT:#x}"));
         assert_eq!(data.stock_eg_sha256, STOCK_EG_SHA256);
         data
     })
@@ -64,11 +74,10 @@ pub(crate) fn record(region: &str) -> Result<XorRecord, RepackError> {
     Ok((data.va.clone(), data.size, data.stock_sha16.clone(), choice.2.clone()))
 }
 
-/// The finished EG must hold `mov w8, #N` with the number of this region.
+/// The finished EG must send the letters and the number of this region.
 pub(crate) fn check_written(eg: &[u8], region: &str) -> Result<(), RepackError> {
-    let at = va_to_eg_offset(0x4076_2B20)?;
-    let want = 0x5280_0008 | choice(region)?.1 << 5;
-    if eg[at..at + 4] != want.to_le_bytes() {
+    let at = va_to_eg_offset(AT)?;
+    if eg[at..at + SIZE] != instructions(choice(region)?.1) {
         return Err(RepackError::VerificationFailed(format!(
             "Wi-Fi region {region} was not written correctly"
         )));
@@ -88,8 +97,10 @@ mod tests {
         for (name, number, mask) in &data().choices {
             // The highest number of the group is sent.
             assert_eq!(name.rsplit('-').next().unwrap(), number.to_string());
-            let mask = u32::from_le_bytes(hex::decode(mask).unwrap().try_into().unwrap());
-            assert_eq!(0xB940_0FE8 ^ mask, 0x5280_0008 | number << 5, "{name}");
+            let nikon = [0x7940_13EA_u32, 0xF2A0_8FA9, 0xB940_0FE8].map(u32::to_le_bytes).concat();
+            let mask = hex::decode(mask).unwrap();
+            let sent: Vec<_> = nikon.iter().zip(&mask).map(|(a, b)| a ^ b).collect();
+            assert_eq!((sent.as_slice(), mask.len()), (&instructions(*number)[..], SIZE), "{name}");
         }
         for bad in ["", "6", "11-13", "26-28", "4-6 "] {
             assert!(validate_wifi_region(bad).is_err(), "{bad:?}");
@@ -104,7 +115,7 @@ mod tests {
         assert!(without.all_banks_selected && without.wifi_region.is_none());
         let with = without.clone().with_wifi_region(Some("4-6")).unwrap();
         assert!(!with.all_banks_selected && !with.official_hash_applicable);
-        assert_eq!(with.total_changed_bytes, without.total_changed_bytes + 4);
+        assert_eq!(with.total_changed_bytes, without.total_changed_bytes + SIZE);
         assert_eq!(with.resolved_features.last().unwrap(), WIFI_REGION_ID);
         assert!(without.with_wifi_region(Some("11-13")).is_err());
     }
@@ -117,7 +128,7 @@ mod tests {
         let stock = std::fs::read(&stock_path).unwrap();
         let dir = std::env::temp_dir().join(format!("zf-wifi-region-{}", std::process::id()));
         std::fs::create_dir(&dir).unwrap();
-        let at = va_to_eg_offset(0x4076_2B20).unwrap();
+        let at = va_to_eg_offset(AT).unwrap();
         let build = |region: Option<&str>| {
             let out = dir.join(format!("{}.eg.bin", region.unwrap_or("none")));
             let receipt = build_eg_from_stock_eg(&KeylessEgRequest {
@@ -136,13 +147,13 @@ mod tests {
             built
         };
         let plain = build(None);
-        assert_eq!(plain[at..at + 4], stock[at..at + 4]);
+        assert_eq!(plain[at..at + SIZE], stock[at..at + SIZE]);
         for region in wifi_regions() {
             let built = build(Some(region));
             check_written(&built, region).unwrap();
-            // Only the instruction and the CRC at the end differ from a build without it.
+            // Only the instructions and the CRC at the end differ from a build without it.
             let changed: Vec<_> = (0..built.len()).filter(|&i| built[i] != plain[i]).collect();
-            assert!(changed.iter().all(|i| (at..at + 4).contains(i) || *i >= built.len() - 2));
+            assert!(changed.iter().all(|i| (at..at + SIZE).contains(i) || *i >= built.len() - 2));
             assert!(crate::stock_repair::clean_eg(built).unwrap().eg == stock, "{region}");
         }
         std::fs::remove_dir(dir).unwrap();

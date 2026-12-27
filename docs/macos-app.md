@@ -13,7 +13,7 @@
 
 ## Install
 
-You need a Mac with Apple silicon and macOS 13 or later. **Any such Mac is enough**: the app needs no fast graphics, no fast processor and little memory. Python and all tools are included.
+You need a Mac with Apple silicon and macOS 13 or later. There is no version for Macs with an Intel processor. **Any Mac with Apple silicon is enough**: the app needs no fast graphics, no fast processor and little memory. Python and all tools are included.
 
 1. Download `ZfFirmwareRepacker-<version>-macOS-arm64.zip` from [Releases](https://github.com/QHXWL/zf-mods/releases).
 2. Check the ZIP in Terminal and compare the result with the SHA-256 on the release page:
@@ -23,7 +23,12 @@ You need a Mac with Apple silicon and macOS 13 or later. **Any such Mac is enoug
    ```
 
 3. Unzip it and move `ZfFirmwareRepacker.app` to **Applications**.
-4. Open it. The app is not notarized by Apple, so macOS blocks it the first time. If the SHA-256 is correct, right-click the app and choose **Open**. On newer macOS versions, open **System Settings → Privacy & Security** and choose **Open Anyway**.
+4. Open it. The app is not notarized by Apple, so macOS blocks it the first time. Continue only if the SHA-256 is correct:
+   1. Close the message.
+   2. Open **System Settings → Privacy & Security** and scroll down to the line about `ZfFirmwareRepacker`.
+   3. Click **Open Anyway** and confirm.
+
+   On macOS 13 and 14 you can also right-click the app and choose **Open**.
 
 ## Different on a Mac
 
@@ -57,5 +62,5 @@ macOS itself may remember things like the last folder of a file window.
 
 ## Update or remove the app
 
-- **Update:** replace the app in Applications with the new one. Choose the same folder for your files again. Your backups stay as they are.
+- **Update:** replace the app in Applications with the new one. Choose the same folder for your files again. Your backups stay as they are. For the camera, see [Update from an earlier version](install-and-flash.md#update-from-an-earlier-version).
 - **Remove:** delete the app. It has no installer. Keep your backups.

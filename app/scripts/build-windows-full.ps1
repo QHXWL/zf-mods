@@ -11,7 +11,7 @@
       4. Portable Windows bundle build (remapped paths, embedded CPython 3.13.18 + pySerial + sapp.exe + SAPPLED.BIN),
          --check-bundle verification, zero-developer-path archive check, and ZIP + LF SHA-256 output
       5. Production GUI window launch & responsive close test (skip with -SkipWindowTest on headless hosts)
-      6. Native 24-frame renderer test (4 languages x 6 views) and 25-entry desktop parity report
+      6. Native 44-frame renderer test (4 languages x 11 views) and 25-entry desktop parity report
       7. Independent PowerShell Get-FileHash verification of the generated .zip.sha256 manifest
 .EXAMPLE
     .\scripts\build-windows-full.ps1
@@ -29,7 +29,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$RootDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$RootDir = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).ProviderPath
 $env:PYTHONUTF8 = "1"
 $env:PYTHONDONTWRITEBYTECODE = "1"
 $env:CARGO_TERM_COLOR = "never"
@@ -40,7 +40,7 @@ function Invoke-Checked {
         [string[]]$Arguments = @(),
         [string]$WorkingDir = $RootDir
     )
-    Push-Location $WorkingDir
+    Push-Location -LiteralPath $WorkingDir
     try {
         & $FilePath @Arguments
         if ($LASTEXITCODE -ne 0) {
@@ -51,25 +51,39 @@ function Invoke-Checked {
     }
 }
 
+function Test-Python {
+    param([string]$Command, [string[]]$Before = @())
+    $ErrorActionPreference = "SilentlyContinue"
+    $code = "import sys; print(sys.executable if sys.version_info >= (3, 9) else '')"
+    $global:LASTEXITCODE = 1
+    try { $found = & $Command @Before -I -B -X utf8 -c $code 2>$null } catch { return "" }
+    if ($LASTEXITCODE -ne 0 -or -not $found) { return "" }
+    return ([string]($found | Select-Object -Last 1)).Trim()
+}
+
 function Resolve-Python {
     param([string]$Explicit)
     if ($Explicit) {
-        if (-not (Test-Path $Explicit -PathType Leaf)) {
+        if (-not (Test-Path -LiteralPath $Explicit -PathType Leaf)) {
             throw "Specified -PythonExe not found: $Explicit"
         }
-        return (Resolve-Path $Explicit).Path
+        $exe = Test-Python -Command (Resolve-Path -LiteralPath $Explicit).ProviderPath
+        if (-not $exe) {
+            throw "Python 3.9 or newer is needed: $Explicit"
+        }
+        return $exe
     }
-    # "python" can be a placeholder of the Microsoft Store that only prints an error. Windows
-    # PowerShell 5.1 would stop there with "Stop", so errors only skip to the next one here.
-    $ErrorActionPreference = "SilentlyContinue"
-    $Probe = "import sys; sys.exit(1) if sys.version_info < (3, 11) else print(sys.executable)"
-    foreach ($cand in @("py", "python", "python3")) {
-        if (-not (Get-Command $cand)) { continue }
-        $global:LASTEXITCODE = 1
-        $Found = if ($cand -eq "py") { & py -3 -c $Probe 2>$null } else { & $cand -c $Probe 2>$null }
-        if ($LASTEXITCODE -eq 0 -and $Found) { return "$Found".Trim() }
+    if (Get-Command "py" -ErrorAction SilentlyContinue) {
+        $exe = Test-Python -Command "py" -Before @("-3")
+        if ($exe) { return $exe }
     }
-    throw "Python 3.11+ (recommended 3.13) not found on PATH. Install Python or pass -PythonExe."
+    foreach ($cand in @("python", "python3")) {
+        foreach ($cmd in @(Get-Command $cand -CommandType Application -All -ErrorAction SilentlyContinue)) {
+            $exe = Test-Python -Command $cmd.Path
+            if ($exe) { return $exe }
+        }
+    }
+    throw "Python 3.9 or newer not found on PATH. Install Python or pass -PythonExe."
 }
 
 Write-Host "==> [1/7] Checking native Windows x64 MSVC toolchain..."
@@ -92,15 +106,36 @@ Invoke-Checked $Python @("-B", (Join-Path $RootDir "scripts\check-ui-ownership.p
 Invoke-Checked $Python @("-B", (Join-Path $RootDir "scripts\test-release-layout.py"))
 Invoke-Checked $Python @("-B", (Join-Path $RootDir "scripts\test-sapp-recovery.py"))
 
-Write-Host "==> [3/7] Running Cargo Clippy (-D warnings) & release workspace tests..."
-Invoke-Checked "cargo" @("clippy", "--release", "--locked", "--workspace", "--all-targets", "--", "-D", "warnings")
-Invoke-Checked "cargo" @("test", "--release", "--locked", "--workspace")
+$RustFlags = & $Python -B (Join-Path $RootDir "scripts\build-release.py") --print-rustflags
+if ($LASTEXITCODE -ne 0 -or -not $RustFlags) {
+    throw "Failed to compute CARGO_ENCODED_RUSTFLAGS from scripts\build-release.py"
+}
+$OldEncodedRustFlags = $env:CARGO_ENCODED_RUSTFLAGS
+$OldRustFlags = $env:RUSTFLAGS
+$env:CARGO_ENCODED_RUSTFLAGS = ([string]($RustFlags | Select-Object -Last 1)).Trim()
+Remove-Item Env:RUSTFLAGS -ErrorAction SilentlyContinue
+try {
+    Write-Host "==> [3/7] Running Cargo Clippy (-D warnings) & release workspace tests..."
+    Invoke-Checked "cargo" @("clippy", "--release", "--locked", "--workspace", "--all-targets", "--", "-D", "warnings")
+    Invoke-Checked "cargo" @("test", "--release", "--locked", "--workspace")
 
-Write-Host "==> [4/7] Building, verifying & archiving self-contained Windows x64 package..."
-Invoke-Checked $Python @("-B", (Join-Path $RootDir "scripts\desktop.py"), "--target", "windows")
+    Write-Host "==> [4/7] Building, verifying & archiving self-contained Windows x64 package..."
+    Invoke-Checked $Python @("-B", (Join-Path $RootDir "scripts\desktop.py"), "--target", "windows")
+} finally {
+    if ($null -eq $OldEncodedRustFlags) {
+        Remove-Item Env:CARGO_ENCODED_RUSTFLAGS -ErrorAction SilentlyContinue
+    } else {
+        $env:CARGO_ENCODED_RUSTFLAGS = $OldEncodedRustFlags
+    }
+    if ($null -eq $OldRustFlags) {
+        Remove-Item Env:RUSTFLAGS -ErrorAction SilentlyContinue
+    } else {
+        $env:RUSTFLAGS = $OldRustFlags
+    }
+}
 
 $AppExe = Join-Path $RootDir "dist\windows\ZfFirmwareRepacker\ZfFirmwareRepacker.exe"
-if (-not (Test-Path $AppExe -PathType Leaf)) {
+if (-not (Test-Path -LiteralPath $AppExe -PathType Leaf)) {
     throw "Expected packaged executable missing: $AppExe"
 }
 
@@ -139,20 +174,20 @@ if (-not $SkipWindowTest) {
             }
         } finally {
             if (-not $Proc.HasExited) { $Proc.Kill() }
-            if (Test-Path $ErrLog) {
-                $ErrText = Get-Content $ErrLog -Raw
+            if (Test-Path -LiteralPath $ErrLog) {
+                $ErrText = Get-Content -LiteralPath $ErrLog -Raw -Encoding UTF8
                 if ($ErrText) { Write-Host $ErrText }
             }
         }
     } finally {
         $env:APPDATA = $OldAppData
-        Remove-Item -Path $TempRoot -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath $TempRoot -Recurse -Force -ErrorAction SilentlyContinue
     }
 } else {
     Write-Host "    Skipped interactive window launch (-SkipWindowTest)."
 }
 
-Write-Host "==> [6/7] Running native 24-frame renderer test & 25-entry desktop parity check..."
+Write-Host "==> [6/7] Running native 44-frame renderer test (4 languages x 11 views) & 25-entry desktop parity check..."
 if (-not $SkipNativeFrames) {
     Invoke-Checked $Python @("-B", (Join-Path $RootDir "scripts\test-native-window.py"))
 } else {
@@ -165,20 +200,22 @@ if (-not $SkipParity) {
 }
 
 Write-Host "==> [7/7] Verifying Windows release ZIP checksum..."
-$CargoToml = Get-Content (Join-Path $RootDir "Cargo.toml") -Raw
+$CargoToml = Get-Content -LiteralPath (Join-Path $RootDir "Cargo.toml") -Raw -Encoding UTF8
 if ($CargoToml -notmatch '(?ms)^\[workspace\.package\].*?^version\s*=\s*"([^"]+)"') {
     throw "No version found in Cargo.toml"
 }
 $Version = $Matches[1]
-$ZipPath = Join-Path $RootDir "dist\desktop\ZfFirmwareRepacker-v$Version-Windows-x64.zip"
+# desktop.py puts a test build into another folder.
+$ZipName = if ($env:ZF_TEST_BUILD) { "test-next\ZfFirmwareRepacker-TEST" } else { "desktop\ZfFirmwareRepacker" }
+$ZipPath = Join-Path $RootDir "dist\$ZipName-v$Version-Windows-x64.zip"
 $ShaPath = "$ZipPath.sha256"
-if (-not (Test-Path $ZipPath -PathType Leaf) -or -not (Test-Path $ShaPath -PathType Leaf)) {
+if (-not (Test-Path -LiteralPath $ZipPath -PathType Leaf) -or -not (Test-Path -LiteralPath $ShaPath -PathType Leaf)) {
     throw "Expected release artifact missing: $ZipPath or $ShaPath"
 }
-$ShaLine = (Get-Content $ShaPath -Raw).Trim()
+$ShaLine = (Get-Content -LiteralPath $ShaPath -Raw -Encoding UTF8).Trim()
 $Parts = $ShaLine -split "\s+", 2
 $ExpectedHash = $Parts[0].ToLowerInvariant()
-$ActualHash = (Get-FileHash -Path $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+$ActualHash = (Get-FileHash -LiteralPath $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($ActualHash -ne $ExpectedHash) {
     throw "SHA-256 mismatch for ${ZipPath}: got $ActualHash != expected $ExpectedHash"
 }

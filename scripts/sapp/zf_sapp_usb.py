@@ -35,6 +35,21 @@ import threading
 import time
 import zlib
 
+if sys.version_info < (3, 9):
+    sys.exit("Python 3.9 or newer is needed, this is " + sys.version.split()[0])
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(errors="backslashreplace")
+
+
+def _zip_exact(a, b):
+    """Python 3.9-compatible equivalent of `zip(a, b, strict=True)`."""
+    a_seq = list(a)
+    b_seq = list(b)
+    if len(a_seq) != len(b_seq):
+        raise ValueError(f"length mismatch: {len(a_seq)} != {len(b_seq)}")
+    return zip(a_seq, b_seq)
+
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
@@ -939,7 +954,7 @@ def _run_sap1_hw_anchor_checks(sapp_bin: Path, tty: str, raw: bytes, label: str)
     answers = run_sapp_chain(
         sapp_bin, tty, [["nor-hash", f"0x{unit * EG_UNIT:x}", f"0x{EG_UNIT:x}"] for _, unit in anchors]
     )
-    for (name, unit_idx), answer in zip(anchors, answers, strict=True):
+    for (name, unit_idx), answer in _zip_exact(anchors, answers):
         off = unit_idx * EG_UNIT
         disk_crc = f"{zlib.crc32(memoryview(raw)[off : off + EG_UNIT]) & 0xFFFFFFFF:08x}"
         hw_crc = _parse_sapp_crc32(answer)
@@ -1816,7 +1831,7 @@ def _push_blocks(
     if not _Folder.lost:
         files = [session_dir / f".sap1-unit-{number}.tmp" for number in range(len(group))]
         try:
-            for path, u in zip(files, group, strict=True):
+            for path, u in _zip_exact(files, group):
                 patiently(lambda path=path, data=u["data"]: path.write_bytes(data))
             _send_blocks(sapp_bin, tty, group, files, written, total, guard, allow_snor)
             return
@@ -1843,7 +1858,7 @@ def _send_blocks(
 ) -> None:
     """Send blocks over one connection. Each comes from a file, or a single one from `stdin`."""
     commands, start = [], len(written)
-    for u, source in zip(group, sources, strict=True):
+    for u, source in _zip_exact(group, sources):
         off = u["offset_int"]
         refuse_other_areas(off, allow_snor)
         look = ["nor-hash", f"0x{off:x}", f"0x{EG_UNIT:x}"]
@@ -1989,7 +2004,7 @@ def _blocks_after_dropout(
         sapp_bin, tty, [["nor-hash", f"0x{u['offset_int']:x}", f"0x{EG_UNIT:x}"] for u in group]
     )
     rest = []
-    for u, answer in zip(group, answers, strict=True):
+    for u, answer in _zip_exact(group, answers):
         live = _parse_sapp_crc32(answer)
         if live == u["new_crc32"] and not rest:
             _record(written, u, live)
@@ -2038,7 +2053,7 @@ def _check_without_folder(sapp_bin: Path, status: dict, backup: dict) -> dict:
         sapp_bin, tty, [["nor-hash", f"0x{off:x}", f"0x{HASH_PIECE:x}"] for off, _ in _Folder.after_write]
     )
     differs = [
-        f"0x{off:08x}" for (off, crc), answer in zip(_Folder.after_write, answers, strict=True)
+        f"0x{off:08x}" for (off, crc), answer in _zip_exact(_Folder.after_write, answers)
         if _parse_sapp_crc32(answer) != crc
     ]
     if differs:
@@ -2356,7 +2371,7 @@ def _prepare_explicit_recovery_eg(
         if ref is None and expected_payload_sha256 is None:
             raise ValueError("EG CRC missing or invalid and payload unverified. Recovery blocked.")
         raw = raw[:EG_PAYLOAD_SIZE] + int(meta["eg_computed_crc16"], 16).to_bytes(2, "big")
-        print(f"[RECOVERY] Verified payload. CRC {meta['eg_crc16_trailer_status']} → "
+        print(f"[RECOVERY] Verified payload. CRC {meta['eg_crc16_trailer_status']} -> "
               f"{meta['eg_computed_crc16']} on copy only.", flush=True)
     if binascii.crc_hqx(raw, 0) or (ref and sha256_bytes(raw) != ref["member"]):
         raise ValueError("Recovery copy failed reference verification")
@@ -2576,7 +2591,9 @@ def _stage_sappled(args: argparse.Namespace) -> int:
     src = _expand_path(args.sappled) or _bundled_file("SAPPLED.BIN")
     if not src.is_file():
         raise FileNotFoundError(f"SAPPLED.BIN not found: {src}")
-    if args.sappled is None and sha256_file(src) != SAPPLED_SHA256:
+    src_bytes = src.read_bytes()
+    src_sha = sha256_bytes(src_bytes)
+    if args.sappled is None and src_sha != SAPPLED_SHA256:
         raise RuntimeError("The SAPPLED.BIN of this app is damaged or was replaced. Download the app again.")
     dst = card / "SAPPLED.BIN"
     others = sorted(
@@ -2586,16 +2603,21 @@ def _stage_sappled(args: argparse.Namespace) -> int:
     if others:
         raise RuntimeError(
             "The card holds another SAPP file and the camera could start that one: "
-            + ", ".join(others) + ". Format the card in the camera, in this app or with another tool, or remove the file. Then try again."
+            + ", ".join(others)
+            + ". Format the card in this app, or on the computer as exFAT with Master Boot Record, or remove the file. Then try again."
         )
-    with dst.open("wb") as out:
-        out.write(src.read_bytes())
-        out.flush()
-        os.fsync(out.fileno())
-    src_sha = sha256_file(src)
-    dst_sha = sha256_file(dst)
-    if src_sha != dst_sha:
-        raise RuntimeError(f"SAPPLED.BIN SHA-256 mismatch after copy: {dst_sha} != {src_sha}")
+    try:
+        with dst.open("wb") as out:
+            out.write(src_bytes)
+            out.flush()
+            os.fsync(out.fileno())
+        dst_sha = sha256_file(dst)
+        if src_sha != dst_sha:
+            raise RuntimeError(f"SAPPLED.BIN SHA-256 mismatch after copy: {dst_sha} != {src_sha}")
+    except BaseException:
+        with suppress(OSError):
+            dst.unlink(missing_ok=True)
+        raise
 
     cleaned = []
     for entry in sorted(card.iterdir()):

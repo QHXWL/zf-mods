@@ -17,7 +17,7 @@ The Zf firmware contains a button function called **Recall shooting functions**,
 
 You can assign it to the Fn button, to AE-L/AF-L and to the record button, in a normal and a hold version. When you press the button, the camera switches to a set of shooting settings that you saved on its settings page: the release mode, the shutter speed, the ISO and more.
 
-The release mode choices are Single, CL, CH, H+, C15 and C30. C15 and C30 follow your active speed pair from [C15 and C30 bursts](burst.md), and H+ uses the speed you set in [Continuous H+ speed](hplus-fps.md).
+The release mode choices are Single, CL, CH, H+, C15 and C30. C15 and C30 follow your active speed pair from [C15 and C30 bursts](burst.md), and H+ uses the speed you set in [Continuous H+ speed](hplus-fps.md). These speeds are not saved with the recall set: the camera uses the ones set in the menu at that moment.
 
 ## How you use it
 

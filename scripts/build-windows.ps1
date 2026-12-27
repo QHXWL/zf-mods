@@ -43,9 +43,28 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $ScriptsDir = $PSScriptRoot
-$ModsRoot = Split-Path -Parent $ScriptsDir
 $env:PYTHONUTF8 = "1"
 $env:PYTHONDONTWRITEBYTECODE = "1"
+
+function Resolve-ExistingFile {
+    param(
+        [Parameter(Mandatory = $true)][string]$Path,
+        [string]$Label = "File"
+    )
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw "$Label not found: $Path"
+    }
+    return (Resolve-Path -LiteralPath $Path).ProviderPath
+}
+
+function Trim-DirPath {
+    param([string]$Path)
+    if (-not $Path) { return $Path }
+    $trimmed = $Path.TrimEnd('\', '/')
+    if ($trimmed -match '^[A-Za-z]:$') { return "$trimmed\" }
+    if (-not $trimmed) { return $Path }
+    return $trimmed
+}
 
 # Runs a candidate and returns the full path of its Python, or nothing if it is missing or older than 3.9.
 # Windows PowerShell 5.1 turns a program's error output into a terminating error while $ErrorActionPreference is
@@ -54,7 +73,8 @@ function Test-Python {
     param([string]$Command, [string[]]$Before = @())
     $ErrorActionPreference = "SilentlyContinue"
     $code = "import sys; print(sys.executable if sys.version_info >= (3, 9) else '')"
-    try { $found = & $Command @Before -I -c $code 2>$null } catch { return "" }
+    $global:LASTEXITCODE = 1
+    try { $found = & $Command @Before -I -B -X utf8 -c $code 2>$null } catch { return "" }
     if ($LASTEXITCODE -ne 0 -or -not $found) { return "" }
     return ([string]($found | Select-Object -Last 1)).Trim()
 }
@@ -88,76 +108,103 @@ $SappPy = Join-Path $ScriptsDir "sapp\zf_sapp_usb.py"
 
 if ($RunTests) {
     Write-Host "==> Running zf-mods public test suite (test_merge.py)..."
-    if (Test-Path -LiteralPath $Stock -PathType Leaf) {
-        $env:ZF_STOCK_PACKAGE = (Resolve-Path -LiteralPath $Stock).ProviderPath
-        if ($KeyJson.Count -gt 0) { $env:ZF_KEY_JSON = (Resolve-Path -LiteralPath $KeyJson[0]).ProviderPath }
+    $OldStockEnv = $env:ZF_STOCK_PACKAGE
+    $OldKeyEnv = $env:ZF_KEY_JSON
+    try {
+        if (Test-Path -LiteralPath $Stock -PathType Leaf) {
+            $env:ZF_STOCK_PACKAGE = Resolve-ExistingFile -Path $Stock -Label "Stock Nikon Z_f_0301.bin"
+            if ($KeyJson.Count -gt 0) {
+                $env:ZF_KEY_JSON = Resolve-ExistingFile -Path $KeyJson[0] -Label "Key JSON file"
+            }
+        }
+        & $Python -I -B -X utf8 $TestMergePy -v
+        exit $LASTEXITCODE
+    } finally {
+        if ($null -eq $OldStockEnv) {
+            Remove-Item Env:ZF_STOCK_PACKAGE -ErrorAction SilentlyContinue
+        } else {
+            $env:ZF_STOCK_PACKAGE = $OldStockEnv
+        }
+        if ($null -eq $OldKeyEnv) {
+            Remove-Item Env:ZF_KEY_JSON -ErrorAction SilentlyContinue
+        } else {
+            $env:ZF_KEY_JSON = $OldKeyEnv
+        }
     }
-    & $Python -I -B $TestMergePy -v
-    exit $LASTEXITCODE
 }
 
 if ($ValidateKey) {
     Write-Host "==> Running zero-secret key validation..."
-    if (-not (Test-Path -LiteralPath $Stock -PathType Leaf)) {
-        throw "KEY FAIL: stock Nikon Z_f_0301.bin not found at $Stock"
-    }
-    $valArgs = @("-B", $PackagePy, "--stock", (Resolve-Path -LiteralPath $Stock).ProviderPath)
+    $StockFull = Resolve-ExistingFile -Path $Stock -Label "KEY FAIL: stock Nikon Z_f_0301.bin"
+    $valArgs = @("-I", "-B", "-X", "utf8", $PackagePy, "--stock", $StockFull)
     foreach ($kj in $KeyJson) {
-        $valArgs += @("--key-json", (Resolve-Path -LiteralPath $kj).ProviderPath)
+        $valArgs += @("--key-json", (Resolve-ExistingFile -Path $kj -Label "KEY FAIL: key JSON file"))
     }
     if ($Stream -or $K8) {
-        $valArgs += @("--stream", (Resolve-Path -LiteralPath $Stream).ProviderPath, "--k8", (Resolve-Path -LiteralPath $K8).ProviderPath)
+        if (-not $Stream -or -not $K8) {
+            throw "KEY FAIL: both -Stream and -K8 are required together."
+        }
+        $valArgs += @(
+            "--stream", (Resolve-ExistingFile -Path $Stream -Label "KEY FAIL: XOR stream file"),
+            "--k8", (Resolve-ExistingFile -Path $K8 -Label "KEY FAIL: K8 digest suffix file")
+        )
     }
     & $Python @valArgs
     exit $LASTEXITCODE
 }
 
 if ($StageSappled) {
-    $stageArgs = @("-B", $SappPy, "stage-sappled", $StageSappled)
-    if ($SappledBin) { $stageArgs += @("--sappled", $SappledBin) }
+    $stageArgs = @("-I", "-B", "-X", "utf8", $SappPy, "stage-sappled", (Trim-DirPath $StageSappled))
+    if ($SappledBin) { $stageArgs += @("--sappled", (Resolve-ExistingFile -Path $SappledBin -Label "SAPPLED.BIN")) }
     & $Python @stageArgs
     exit $LASTEXITCODE
 }
 
 if ($ProbeCamera) {
-    $probeArgs = @("-B", $SappPy, "probe")
+    $probeArgs = @("-I", "-B", "-X", "utf8", $SappPy, "probe")
     if ($ComPort) { $probeArgs += @("--tty", $ComPort) }
-    if ($SappExe) { $probeArgs += @("--sapp", $SappExe) }
+    if ($SappExe) { $probeArgs += @("--sapp", (Resolve-ExistingFile -Path $SappExe -Label "sapp executable")) }
     & $Python @probeArgs
     exit $LASTEXITCODE
 }
 
 if ($BackupCamera) {
-    $bkArgs = @("-B", $SappPy, "backup", "--backup-dir", $BackupCamera)
+    $bkArgs = @("-I", "-B", "-X", "utf8", $SappPy, "backup", "--backup-dir", (Trim-DirPath $BackupCamera))
     if ($ComPort) { $bkArgs += @("--tty", $ComPort) }
-    if ($SappExe) { $bkArgs += @("--sapp", $SappExe) }
+    if ($SappExe) { $bkArgs += @("--sapp", (Resolve-ExistingFile -Path $SappExe -Label "sapp executable")) }
     & $Python @bkArgs
     exit $LASTEXITCODE
 }
 
 # Default action: build firmware update package(s) from official stock Z_f_0301.bin
-if (-not (Test-Path -LiteralPath $Stock -PathType Leaf)) {
-    throw "Original Nikon Z_f_0301.bin not found at '$Stock'. Place Z_f_0301.bin in the current folder or pass -Stock PATH."
+if ($All -and $OutDir) {
+    throw "-All writes build/<version>; do not combine it with -OutDir."
 }
-$StockFull = (Resolve-Path -LiteralPath $Stock).ProviderPath
+$StockFull = Resolve-ExistingFile -Path $Stock -Label "Original Nikon Z_f_0301.bin"
+if ($KeyJson.Count -gt 0 -and ($Stream -or $K8)) {
+    throw "Use either -KeyJson or -Stream with -K8, not both."
+}
 if ($KeyJson.Count -gt 0) {
-    $KeyArgs = @("--key-json", (Resolve-Path -LiteralPath $KeyJson[0]).ProviderPath)
+    $KeyArgs = @("--key-json", (Resolve-ExistingFile -Path $KeyJson[0] -Label "Key JSON file"))
 } elseif ($Stream -and $K8) {
-    $KeyArgs = @("--stream", (Resolve-Path -LiteralPath $Stream).ProviderPath, "--k8", (Resolve-Path -LiteralPath $K8).ProviderPath)
+    $KeyArgs = @(
+        "--stream", (Resolve-ExistingFile -Path $Stream -Label "XOR stream file"),
+        "--k8", (Resolve-ExistingFile -Path $K8 -Label "K8 digest suffix file")
+    )
 } else {
     throw "Your own keys are required to build an update file: -KeyJson FILE, or -Stream FILE -K8 FILE."
 }
 
 if ($All -or (-not $OutDir -and -not $PSBoundParameters.ContainsKey("Version"))) {
     Write-Host "==> Building both 03.01.02 and 03.01.00 from $StockFull..."
-    & $Python -I -B $MergePy $StockFull --all @KeyArgs
+    & $Python -I -B -X utf8 $MergePy $StockFull --all @KeyArgs
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     Write-Host "==> Verifying outputs against RELEASE-HASHES.txt..."
-    & $Python -I -B $MergePy $StockFull --check-hashes
+    & $Python -I -B -X utf8 $MergePy $StockFull --check-hashes
     exit $LASTEXITCODE
 } else {
-    $buildArgs = @("-I", "-B", $MergePy, $StockFull, "--version", $Version) + $KeyArgs
-    if ($OutDir) { $buildArgs += @("--out", $OutDir) }
+    $buildArgs = @("-I", "-B", "-X", "utf8", $MergePy, $StockFull, "--version", $Version) + $KeyArgs
+    if ($OutDir) { $buildArgs += @("--out", (Trim-DirPath $OutDir)) }
     & $Python @buildArgs
     exit $LASTEXITCODE
 }

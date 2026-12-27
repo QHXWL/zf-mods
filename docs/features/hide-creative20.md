@@ -17,7 +17,8 @@ Hides Nikon's 20 Creative Picture Controls (01 Dream to 20 Carbon), so the lists
 
 - They disappear at once from the menus, the i menu, the button and dial selection and RAW processing. No restart is needed.
 - Nikon's basic Picture Controls, black and white, HLG, your own C-1 to C-9 and the [Cloud slots](cloud-slots.md) stay.
-- If a Creative Picture Control is active, the camera changes it to **Standard**.
+- Their group title is hidden, too. Up to v0.5.6 it stayed in the list.
+- If a Creative Picture Control is active, the camera changes it to **Standard**. It does the same if you load saved settings that use a hidden one.
 - Pictures you already took do not change.
 
 ## How you use it

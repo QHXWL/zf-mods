@@ -88,6 +88,32 @@ class Launcher(unittest.TestCase):
                            errors='replace', timeout=300)
         self.assertNotEqual(r.returncode, 0)
 
+    def test_rejects_partial_stream_k8_and_all_with_outdir(self):
+        stream = self.place / 'stream.bin'
+        stream.write_bytes(b's')
+        k8 = self.place / 'k8.bin'
+        k8.write_bytes(b'k')
+        key = self.place / 'key.json'
+        key.write_text('{}')
+        for shell in SHELLS:
+            with self.subTest(shell=shell):
+                r = self.ps(shell, '-Stock', self.stock, '-ValidateKey', '-Stream', stream)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn('KEY FAIL', r.stdout + r.stderr)
+                r = self.ps(shell, '-Stock', self.stock, '-ValidateKey', '-K8', k8)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn('KEY FAIL', r.stdout + r.stderr)
+                r = self.ps(shell, '-Stock', self.stock, '-All', '-OutDir', str(self.place / 'out') + '\\', '-KeyJson', key)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn('-OutDir', r.stdout + r.stderr)
+                r = self.ps(shell, '-Stock', self.stock, '-KeyJson', key, '-Stream', stream, '-K8', k8)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn('not both', r.stdout + r.stderr)
+                r = self.ps(shell, '-Stock', self.stock, '-Version', '03.01.00', '-KeyJson', key,
+                            '-OutDir', str(self.place / 'out dir') + '\\')
+                self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+                self.assertIn('expected the original', r.stdout + r.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

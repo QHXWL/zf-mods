@@ -15,12 +15,18 @@
 
 Helps you focus with manual lenses that have **no electronic contacts**. The camera shows Nikon's focus arrows and dot, and the focus point turns green when the subject is sharp.
 
-Lenses with contacts, also on an FTZ adapter, work as before.
+Z-mount and F-mount lenses with contacts keep Nikon's behavior.
 
 ## How you use it
 
-1. Open **Setup menu → Non-CPU lens data** and set the **focal length** of your lens. Without it, nothing changes.
-2. Leave **Focus assist for non-CPU lens** switched on. It is directly above **Non-CPU lens data**, is on by default, and can be added to **My Menu**.
+1. Open **Setup menu → Non-CPU lens data** and set the **focal length** of your lens. Without it, the assist stays off.
+2. Set the **aperture** for this lens in the camera to the same value as on the lens ring.
+3. Leave **Focus assist for non-CPU lens** switched on. In v0.5.7 it is in the Setup menu above **Battery info**, below **Focal length display**. It is on by default and can be added to **My Menu**.
+4. Set **Custom Settings → a10 Focus point display → Manual focus mode** to **On**, so that the focus point is shown while you focus by hand.
+
+**The in-focus range follows the aperture you set in the camera.** If the camera has a larger f-number than the lens really uses, the dot also appears slightly out of focus. This also applies to a lens without contacts on the FTZ. If you set no aperture, the range stays at 20 µm (0.02 mm) in the image center.
+
+The eye box turns green only when the subject detection area for manual focus is on.
 
 ## Not yet tested on a camera
 
@@ -35,16 +41,16 @@ The assist with a real manual lens.
 
 Enables Nikon's native PDAF-backed manual-focus electronic rangefinder (triangle/circle focus indicator) and in-focus green Focus Box / MF Subject Box confirmation for unchipped non-CPU manual lenses.
 
-- Adds a Setup menu switch **Focus assist for non-CPU lens** directly above **Non-CPU lens data** (also available in My Menu and enrolled in **Reset all settings**, default **ON**).
+- Adds a Setup menu switch **Focus assist for non-CPU lens** above **Battery info**, below **Focal length display** (also available in My Menu and enrolled in **Reset all settings**, default **ON**).
 - Activates automatically for unchipped non-CPU lenses (`proto ∈ {0, 2}`) whenever:
   1. **Focus assist for non-CPU lens** is **ON**, and
   2. The currently selected **Non-CPU lens data** slot (`1..20`) has a non-zero focal length configured.
 - When the selected Non-CPU lens slot has no focal length configured (`0 mm`), or when the toggle is **OFF**, stock Nikon behavior applies unchanged (preventing spurious focus confirmation with no lens attached).
-- Chipped Z-mount and FTZ lenses keep stock Nikon behavior unchanged.
+- With the FTZ and a lens without contacts, the in-focus range is as wide as Nikon's for an F-mount lens with contacts at the same aperture.
 
 ### Where to find it
 
-- **Setup menu → Focus assist for non-CPU lens** (immediately above **Non-CPU lens data**): `ON` (default) / `OFF`.
+- **Setup menu → Focus assist for non-CPU lens** (above **Battery info**, below **Focal length display**): `ON` (default) / `OFF`.
 - **Setup menu → Non-CPU lens data**: set a focal length for the lens slot you are using.
 
 ### Technical summary

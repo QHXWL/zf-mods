@@ -323,7 +323,7 @@ impl ResolvedBankSelection {
             self.resolved_features.push(WIFI_REGION_ID.into());
             self.total_features += 1;
             self.total_records += 1;
-            self.total_changed_bytes += 4;
+            self.total_changed_bytes += wifi_region::SIZE;
         }
         Ok(self)
     }
@@ -708,7 +708,7 @@ fn feature_metadata(id: &str, title: &str) -> (FeatureCategory, String) {
     match id {
         "00-platform" => (
             FeatureCategory::Platform,
-            "Installs Fenestra link81 runtime loader and enables safe version-agnostic update checks."
+            "Installs the Fenestra link81 runtime loader for card modules."
                 .to_string(),
         ),
         "01-language" => (
@@ -846,12 +846,12 @@ fn feature_metadata(id: &str, title: &str) -> (FeatureCategory, String) {
         ),
         "41-focus-spoof" => (
             FeatureCategory::MenusAndControls,
-            "Adds Custom Settings a12 Focus peaking toggles for unconditional 60 Hz Photo Live View (Movie-guarded) and 13-hook session-latched Z8 Z-mount lens body ID spoof."
+            "Adds Setup menu toggles above Battery info for unconditional 60 Hz Photo Live View (Movie-guarded) and 13-hook session-latched Z8 Z-mount lens body ID spoof."
                 .to_string(),
         ),
         "42-shutter-shield" => (
             FeatureCategory::MenusAndControls,
-            "Adds Setup menu toggles below Clean image sensor to close the Rear shutter curtain on Power-Off (never Sleep/Standby) and electronic lens removal."
+            "Adds Setup menu toggles above Battery info to close the Rear shutter curtain on Power-Off (never Sleep/Standby) and electronic lens removal."
                 .to_string(),
         ),
         "43-qwerty-keyboard" => (

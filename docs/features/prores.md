@@ -41,7 +41,7 @@ The Zf has no ProRes of its own. This adds **ProRes 422 10-bit (MOV)** as a vide
 2. Open **Video quality** and choose HQ, 422, LT or PRXY. The main menu shows the short name of the grade you picked. Proxy here is the grade of the main recording, not an extra editing copy.
 3. Choose the frame size in **Frame size/frame rate**.
 
-The 5.4K and open gate rows are FX only. Electronic VR and the image area are greyed on them, and a DX lens falls back to Nikon's DX 4K. See [3:2 Open Gate and DX framing](opengate-dx.md) and [5.4K video and 4800×3200 open gate](video-5k4.md). For 12-bit ProRes, see [ProRes RAW](prores-raw.md).
+The 5.4K and open gate rows are FX only. Electronic VR and the image area are greyed on them, and with a DX lens and Auto DX crop on the rows themselves are grey. See [3:2 Open Gate and DX framing](opengate-dx.md) and [5.4K video and 4800×3200 open gate](video-5k4.md). For 12-bit ProRes, see [ProRes RAW](prores-raw.md).
 
 <p align="center"><img src="../images/menu-file-types.png" alt="Video file type list showing ProRes 422 10-bit (MOV) and the H.265 choices"></p>
 
@@ -68,7 +68,8 @@ On the host-machine test suites, because the emulator cannot record ProRes:
 
 - The 422 grade, Proxy at other sizes, and HQ at 5.4K and 4800×3200.
 - Real bitrates, file closure and audio sync.
-- Playback of Proxy clips, and sustained card speeds, on a physical camera.
+- Playback of Proxy clips on a physical camera.
+- Editing programs, long recordings and other open points: see [Video: not tested](../known-limits.md#video-not-tested).
 
 ---
 
