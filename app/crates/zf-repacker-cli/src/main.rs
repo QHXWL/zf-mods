@@ -112,7 +112,7 @@ enum Commands {
         #[command(flatten)]
         keys: KeyArgs,
 
-        /// Verify against all 8 selectable banks (full 33-feature release)
+        /// Verify against all 8 selectable banks (full 40-feature release)
         #[arg(long, conflicts_with_all = ["banks", "minimum"])]
         all: bool,
 
@@ -260,7 +260,7 @@ enum ModsCommands {
         json: bool,
     },
 
-    /// List all 33 embedded features with their parent bank
+    /// List all 40 embedded features with their parent bank
     List {
         /// Output feature descriptors as JSON
         #[arg(long)]
@@ -280,7 +280,7 @@ enum ModsCommands {
         #[arg(long)]
         stock: PathBuf,
 
-        /// Build all banks (base-essentials + all 8 selectable banks = full 33-feature release)
+        /// Build all banks (base-essentials + all 8 selectable banks = full 40-feature release)
         #[arg(long, conflicts_with_all = ["banks", "minimum"])]
         all: bool,
 

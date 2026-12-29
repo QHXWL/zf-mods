@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 The shutter click fixes (no endless click after a Pixel Shift set at 1/50 s and faster, even C15 and C30 bursts, working sleep and power-off after a set) are tested on the owner's Zf. The custom `SHUTTER.WAV` is built and checked in simulation (🟡); sound from the real speaker is not verified. The rules for each shot below are new in v0.5.7 and also checked in simulation only.
+> **Status** &nbsp;🟢 The shutter click fixes (no endless click after a Pixel Shift set at 1/50 s and faster, even C15 and C30 bursts, working sleep and power-off after a set) are tested on the owner's Zf. The custom `SHUTTER.WAV` is built and checked in simulation (🟡); sound from the real speaker is not verified. The per-shot rules and burst/timeout fixes below (v0.5.7 / v0.5.8) are also checked in simulation only.
 
 ## What it does
 
@@ -38,6 +38,12 @@ What you hear:
 ## Design notes
 
 Only Nikon's standard shutter sound is replaced, and only outside Pixel Shift. Other camera sounds stay as Nikon made them. Every stage of Pixel Shift shooting is checked, from getting the sound to how long it plays and finishing playback, so Pixel Shift always uses Nikon's native sound path without being disturbed.
+
+Concurrency and burst safeguards (v0.5.7 / v0.5.8, checked in simulation):
+- **Overlapping CH/H+ clean restart:** `shot_restart` cleanly restarts the active custom WAV on overlapping CH/H+ shots when the request owner latch is custom (`1`).
+- **C15 nonblocking check:** when a C15/C30 loop is still ending (`ps_fcb1 != 0`), `shot_restart` yields immediately to Nikon's native sound path without blocking.
+- **Timeout WAV retention:** card-read waits are bounded to 64 yields (64 ms); on timeout, the current shot falls back to Nikon's sound and marks the load cancelled (`4`), while a read that still finishes successfully later retains its loaded WAV buffer for subsequent shots.
+- **Loop-end owner reset:** `loop_end` (like `drain` and non-ID-0 first lengths) clears the request-owner latch so a completed playback never leaves a stale custom/native owner behind.
 
 Your choice is saved with your other settings when you turn the camera off normally. It defaults to **Default**. **Reset all settings** puts it back to **Default**, and saving menu settings (NCSET) does not include it.
 

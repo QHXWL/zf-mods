@@ -5,10 +5,10 @@
 //!   `00-platform` (Fenestra), `01-language`, `22-battery`, `29-focal-length`, `19-pixel-shift`,
 //!   `26-shutter-sound`, `28-localization`, `30-menus`, `31-settings`, `32-runtime`.
 //! - 8 cohesive zero-conflict selectable banks (toggle ANY `0..=8` on top of `base-essentials` -> 256 valid builds, 64 glue masks `00..63`):
-//!   1. `photo-shooting`    (`glue_bit = Some(0)`): `16-image-area`, `17-burst`, `18-hplus-fps`, `27-sub1s-interval`
-//!   2. `video-log`         (`glue_bit = Some(1)`): `10-video-core`, `11-nraw`, `12-open-gate`, `13-prores`, `14-video-quality`, `15-log`, `23-log-nr`, `21-desqueeze`, `34-5k4`
-//!   3. `focus-lens`        (`glue_bit = Some(2)`): `38-noncpu-mf-assist`, `40-focus-box-color`
-//!   4. `controls-picctrl`  (`glue_bit = Some(3)`): `35-picctrl`, `36-delete-button`, `37-auto-unlock`, `39-hide-creative20`
+//!   1. `photo-shooting`    (`glue_bit = Some(0)`): `16-image-area`, `17-burst`, `18-hplus-fps`, `27-sub1s-interval`, `48-date-stamp`
+//!   2. `video-log`         (`glue_bit = Some(1)`): `10-video-core`, `11-nraw`, `12-open-gate`, `13-prores`, `14-video-quality`, `15-log`, `23-log-nr`, `21-desqueeze`, `34-5k4`, `46-vertical-video`
+//!   3. `focus-lens`        (`glue_bit = Some(2)`): `38-noncpu-mf-assist`, `40-focus-box-color`, `47-spaf-subject-detection`, `50-face-priority`, `51-ai-af`
+//!   4. `controls-picctrl`  (`glue_bit = Some(3)`): `35-picctrl`, `36-delete-button`, `37-auto-unlock`, `39-hide-creative20`, `45-clean-nef-grain`, `49-imenu-page2`
 //!   5. `shutter-shield`    (`glue_bit = Some(4)`): `42-shutter-shield`
 //!   6. `focus-spoof`       (`glue_bit = Some(5)`): `41-focus-spoof`
 //!   7. `qwerty-keyboard`   (pure additive): `43-qwerty-keyboard`
@@ -415,7 +415,7 @@ pub struct VerifyPairRequest {
     pub candidate_package_path: PathBuf,
     pub key_material: Option<KeyMaterialInput>,
     /// Optional bank selection (`0..=8` selectable banks; `base-essentials` is always implied).
-    /// When `None` without key material, defaults to all 8 selectable banks (full 33-feature release).
+    /// When `None` without key material, defaults to all 8 selectable banks (full 40-feature release).
     pub expected_banks: Option<Vec<String>>,
     /// Optional AF model variant selection (defaults to `AfModelSelection::default_recommended()`).
     pub expected_af_selection: Option<AfModelSelection>,
@@ -857,6 +857,41 @@ fn feature_metadata(id: &str, title: &str) -> (FeatureCategory, String) {
         "43-qwerty-keyboard" => (
             FeatureCategory::MenusAndControls,
             "Converts uppercase and lowercase on-screen keyboards (Image Comment, Copyright, Picture Control, Wi-Fi/FTP & IPTC) from ABCD to standard QWERTY."
+                .to_string(),
+        ),
+        "45-clean-nef-grain" => (
+            FeatureCategory::Photo,
+            "Adds a Save grain in RAW toggle under Film grain options for clean NEF metadata."
+                .to_string(),
+        ),
+        "46-vertical-video" => (
+            FeatureCategory::Video,
+            "Adds a 6-mode vertical and manual MP4 rotation metadata option in the Video recording menu."
+                .to_string(),
+        ),
+        "47-spaf-subject-detection" => (
+            FeatureCategory::MenusAndControls,
+            "Adds Single-point AF subject detection (Off/On) under Custom Settings a Focus (a8)."
+                .to_string(),
+        ),
+        "48-date-stamp" => (
+            FeatureCategory::Photo,
+            "Adds a film-style 7-segment LED date stamp option for JPEGs only in the Photo shooting menu (6 formats, stamp color & film glow)."
+                .to_string(),
+        ),
+        "49-imenu-page2" => (
+            FeatureCategory::MenusAndControls,
+            "Expands the Photo and Video i-Menu to two pages (24 customizable slots) with Store-B persistence."
+                .to_string(),
+        ),
+        "50-face-priority" => (
+            FeatureCategory::MenusAndControls,
+            "Adds Face priority (Left/Right/Largest) and registered VIP face AF under Custom Settings a Focus (a8)."
+                .to_string(),
+        ),
+        "51-ai-af" => (
+            FeatureCategory::MenusAndControls,
+            "Adds AI AF tracking policy, hysteresis, and detection threshold tuning under Custom Settings a Focus (a3)."
                 .to_string(),
         ),
         _ => (FeatureCategory::Platform, title.to_string()),

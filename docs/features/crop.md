@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 Files shot on the owner's Zf (v0.5.5 or earlier) check out: RAW, JPEG, HEIF, previews and lens correction data for the new areas. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced and corrected. It has not come back in hundreds of shots in those areas with those versions, in RAW, RAW+JPEG, HEIF and bursts. The renamed Retain full RAW in crop row, the 4:3 size rows, the per-language area names and everything marked "new in v0.5.7" are checked in simulation, not yet on a camera (🟡).
+> **Status** &nbsp;🟢 Files shot on the owner's Zf (v0.5.5 or earlier) check out: RAW, JPEG, HEIF, previews and lens correction data for the new areas. A lock-up after a shot in 2.39:1, 4:3 and 65:24 was traced and corrected. It has not come back in hundreds of shots in those areas with those versions, in RAW, RAW+JPEG, HEIF and bursts. The renamed Retain full RAW in crop row, the 4:3 size rows, the per-language area names and everything introduced in v0.5.7 and v0.5.8 are checked in simulation, not yet on a camera (🟡).
 
 ## What it does
 
@@ -63,9 +63,9 @@ The reason: Adobe programs refused the small files of HX, 2.39:1 and 65:24 and s
 
 The switch works for RAW and RAW+JPEG/HEIF pictures. It does nothing for JPEG or HEIF alone, FX, video and Pixel Shift. C15 and C30 always save the full RAW. New in v0.5.7: the single RAW pictures that a multiple exposure or an HDR overlay saves follow the same rules as normal RAW pictures. Up to v0.5.6 they were always cropped. If you choose a new full RAW as the first picture of a multiple exposure, the result is an FX picture. This is checked in simulation, not yet on a camera.
 
-**Zoom in playback shows the crop (new in v0.5.7).** This concerns HX, 4:3, 2.39:1 and 65:24. Up to v0.5.6, zooming into an HLG RAW taken with Retain on showed the whole 3:2 frame. Now it shows the crop, with Retain on or off. The RAW of a RAW+JPEG or RAW+HEIF pair does the same when the camera zooms into the RAW. The whole frame is still in the file. This is checked in simulation, not yet on a camera.
+**Zoom in playback shows the crop (v0.5.7 / v0.5.8).** This concerns HX, 4:3, 2.39:1 and 65:24. Up to v0.5.6, zooming into an HLG RAW taken with Retain on showed the whole 3:2 frame. Now it shows the crop, with Retain on or off, across all card ordinals (including cached entries from either card or the last-shot slot), and in-camera **RAW processing**, **Trim**, and **Overlay** follow the selected crop consistently. The RAW of a RAW+JPEG or RAW+HEIF pair does the same when the camera zooms into the RAW. The zoom overview (PiP navigator) matches the true aspect ratio of the framed area. The whole frame is still in the file. This is checked in simulation, not yet on a camera.
 
-You can add the switch to **My Menu**. There it is grey in the same cases as on its own page. **Reset photo shooting menu** and **Reset all settings** put it back to On.
+You can add **Auto DX crop** and **Retain full RAW in crop** to **My Menu**. There each switch is grey in the same cases as on the Image area page. **Reset photo shooting menu** and **Reset all settings** put Retain full RAW in crop back to On.
 
 If you update from v0.3.0, check this switch once: its stored value has the opposite meaning since v0.3.1.
 
@@ -87,7 +87,7 @@ With Retain on, the JPEG of a DX lens in the DX area is corrected for distortion
 <details>
 <summary><b>Show the technical details</b></summary>
 
-The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for example, EVF 1136 × 852 for 4:3, 1280 × 852 for HX, 1280 × 536 for 2.39:1, and 1280 × 472 for 65:24), playback, the overview frame shown while you zoom in live view, and thumbnail sizes — 65:24 thumbnails are raised to 352 × 130 so they stay above the minimum height. The four new areas also have 12 dedicated icons across the menus, Live View, and playback.
+The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for example, EVF 1136 × 852 for 4:3, 1280 × 852 for HX, 1280 × 536 for 2.39:1, and 1280 × 472 for 65:24), playback, the true-aspect PiP zoom navigator shown while you zoom in live view or playback, and thumbnail sizes — 65:24 thumbnails are raised to 352 × 130 so they stay above the minimum height. The four new areas also have 12 dedicated icons across the menus, Live View, and playback.
 
 **4:3 is photo-only.** In Movie mode, the camera falls back cleanly to Nikon's stock Movie DX area.
 
@@ -101,8 +101,9 @@ The new areas update the RAW and JPEG sizing, the Live View and EVF framing (for
 - `AF_MULTI_0` (primary 77-set custom wide-area bank): 70 of 77 sets have a private 4:3 record with maximum 19 × 13; the trim rule reproduces the native stock 1:1 column 77/77 exactly before it is applied to 4:3.
 - `LIT_AF_MAP[slot 5]` and `AF_GUI_MAP_RW[slot 5]` stay `5` for Movie-DX and resolve to class `0` only in Photo mode at all three real readers. Class `0` is the same full-height class used for APS-H, and maps to `AF_GUI_IDX` 0. Nikon has no stock 4:3 AF GUI class/template, so GUI point masks still use the stock full-frame class-0 pattern.
 - The alternate AF tables retain the Movie DX rows for slot 5. The AF reader uses the effective electronic VR value. When the mode rule resolves Photo, it clears that value even if the saved preference is On.
+- **DX-lens distortion solver.** With Retain on and a DX lens in the DX area, a dedicated solver recalculates the distortion parameters for the retained full-frame strip so the companion JPEG and Nikon-aware RAW editors stay within a few pixels of stock DX correction (weaker only on lenses with very strong distortion).
 
-**Cross-mode playback.** Photo 4:3 and Movie DX share slot 5. Six playback readers select class 3 when the stored crop height exceeds 3000 and class 1 otherwise. This field can differ from the output height of a Small JPEG. Preview sizing also uses stored dimensions and aspect information. Live device properties such as PTP dimensions follow a separate path. In a RAW pair, a lookup can prefer the JPEG or HEIF companion.
+**Cross-mode playback.** Photo 4:3 and Movie DX share slot 5. Six playback readers select class 3 when the stored crop height exceeds 3000 and class 1 otherwise. This field can differ from the output height of a Small JPEG. Preview sizing also uses stored dimensions and aspect information. For full-size Retain-off RAW files in HX, 4:3, 2.39:1 and 65:24, playback zoom and in-camera RAW processing / Trim / Overlay recover the crop slot from the stored rectangle (`0x0045`) and validate cached strip entries across all card ordinals (re-querying the file when a cached viewer vs non-viewer strip disagrees). Live device properties such as PTP dimensions follow a separate path. In a RAW pair, a lookup can prefer the JPEG or HEIF companion.
 
 **Crop metadata.** With Retain enabled, the NEF records the full sensor in MakerNote `0x001B` (CropHiSpeed code `11`) and the selected crop in `0x0045` (CropArea). For example, a retained 65:24 NEF uses `(11,6064,4040,6064,4040,0,0)` and `(8,904,6048,2232)`. With Retain off, the full RAW files of HX, 4:3, 2.39:1 and 65:24 carry the crop window in the free values of `0x001B`, for example `(11,6064,4040,6064,2240,0,900)` for 65:24 (v0.5.7). In the same host test, JPEG and HEIF used crop code `13` and kept the input FX rectangle `(8,4,6048,4032)` in `0x0045`.
 

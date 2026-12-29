@@ -11,61 +11,65 @@
 
 > 📘 **SAPP 与 USB 部分的父项目（AnyZcam）：** [ZFlashKit 应用](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-应用将全部 33 项模组分为若干组。**基础功能始终包含。** 其余八组可在第 1 步中任意组合，打开或关闭。所有组合都已在电脑上构建并检查。其中十一种已用 v0.5.5 写入机主的 Zf 并回读核对。
+**`zf-mods v0.5.8（测试版）`** 将 **40 项内置功能划分为 9 个内聚功能组** —— 1 个必选基础组加 8 个独立可选组，共支持 **256 种零冲突组合**（`2^8`）。所有组合均已通过静态与宿主机校验，确认无补丁、菜单、RAM 或设置键冲突；`v0.5.8（测试版）` 的真机测试尚未进行（此前机主 Zf 上的真机测试基于 v0.5.5 或更早版本）。
 
-## 功能组
+## 9 个功能组（40 项功能）
 
-| 应用中的名称 | 包含内容 | 命令行名称 |
-| --- | --- | --- |
-| **基础功能 + Fenestra** | **始终包含。** 全部 29 种语言、电池电量(%)、焦距显示、像素位移合成、快门声、菜单、设置保存，以及用于存储卡模块的 Fenestra | `base-essentials` |
-| **照片拍摄** | 新图像区域、自动 DX 裁切、裁切时保留完整 RAW、C15/C30 RAW、调用拍摄功能、更快的 H+、短间隔拍摄 | `photo-shooting` |
-| **视频与 Log** | N-RAW、ProRes RAW、ProRes 422、片门全开、5.4K、H.265 比特率、S-Log3 与 Log3G10、Log 降噪、变形镜头画面展宽 | `video-log` |
-| **对焦辅助** | 手动镜头辅助、对焦点颜色 | `focus-lens` |
-| **操控与优化校准** | 云端优化校准、隐藏创意优化校准 1–20、删除按钮、AUTO 模式更多控制 | `controls-picctrl` |
-| **快门保护** | 关机或更换镜头时关闭快门。两个开关的初始状态均为关闭 | `shutter-shield` |
-| **60 Hz 取景与 Z8 ID** | 照片 60 Hz 实时取景、Z8 镜头 ID。两个开关的初始状态均为关闭 | `focus-spoof` |
-| **QWERTY 键盘** | 输入文字时使用 QWERTY 布局（文件名除外） | `qwerty-keyboard` |
-| **AF 模型** | 更好的主体侦测。在应用的第 2 步中选择数据 | `af-models` |
+| 命令行功能组 ID | 类型与数量 | 包含的功能 |
+| --- | :---: | --- |
+| **`base-essentials`** | 必选 · 10 | `00-platform`、`01-language`（全部 13 个销售地区解锁）、`22-battery`（闪光图标闪烁防抖与重叠隐藏）、`29-focal-length`（`>=1000 mm` 整数安全显示）、`19-pixel-shift`（分组标记、I/O 报错、1 秒空闲释放待机、关机取消）、`26-shutter-sound`（CH/H+ 干净重触发、C15 非阻塞、超时保留）、`28-localization`、`30-menus`、`31-settings`（45 个“重设所有设定”键 + 照片/视频/自定义菜单各自重设）、`32-runtime`（Fenestra 加载器） |
+| **`photo-shooting`** | 可选 · 5 | `16-image-area`（8 种照片裁切、关闭“保留完整 RAW”时的标准 FX NEF 兼容性、机内 RAW 处理/修剪/叠加、8 行 `d8 限制可选择的图像区域`、DX 镜头畸变解算、回放放大修复、真实比例画中画导览）、`17-burst`（6-SubIFD 对齐 NEF、原厂镜头/尾部记录、`MN 0x0045` 裁切框、双卡剩余张数）、`18-hplus-fps`（加速 H+ 下 14 位无损 RAW 显影、焦距变化拍摄排除）、`27-sub1s-interval`（迟到节拍半按 AF 修复）、**`48-date-stamp`**（仅限 JPEG 的 7 段胶片日期打印） |
+| **`video-log`** | 可选 · 10 | `10-video-core`、`11-nraw`、`12-open-gate`、`13-prores`、`14-video-quality`、`15-log`、`23-log-nr`（独立 Log 高 ISO 降噪）、`21-desqueeze`（排除 HDMI、EVF 偏移、角标跟随）、`34-5k4`、**`46-vertical-video`**（6 模式 MOV 视频旋转） |
+| **`focus-lens`** | 可选 · 5 | `38-noncpu-mf-assist`（按光圈自适应的 PDAF 合焦点容差）、`40-focus-box-color`（`CSM a10`）、**`47-spaf-subject-detection`**（`CSM a 对焦` 中位于 `a8` 下方）、**`50-face-priority`**（`CSM a 对焦` 中位于 `a8` 下方）、**`51-ai-af`**（`CSM a 对焦` 中位于 `a3` 下方） |
+| **`controls-picctrl`** | 可选 · 6 | `35-picctrl`（跨模式云端槽位保护、黑白拨杆校验、空“自定义”标题防卡死修复）、`36-delete-button`（二级选择器差一修复、回放修复、录制视频修复）、`37-auto-unlock`（优化校准按钮+拨盘、HLG `i` 菜单、`d6` 修复）、`39-hide-creative20`（隐藏标题 + 载入设定钳制）、**`45-clean-nef-grain`**（`胶片颗粒选项 → 在 RAW 中保存颗粒`）、**`49-imenu-page2`**（24 槽位双页照片/视频 `i` 菜单） |
+| **`shutter-shield`** | 可选 · 1 | `42-shutter-shield`（开关位于设定菜单“电池信息”正上方；仅开“更换镜头”时的冷启动重开、S2 手动恢复修复、Phase-3 唤醒回弹修复） |
+| **`focus-spoof`** | 可选 · 1 | `41-focus-spoof`（从 `CSM a12` 迁至设定菜单“电池信息”正上方，并支持加入我的菜单） |
+| **`qwerty-keyboard`** | 可选 · 1 | `43-qwerty-keyboard` |
+| **`af-models`** | 可选 · 1 | `33-afmodels`（7 个 NOR 槽位，16 个可选变体） |
 
 **请注意**
 
-- **将删除按钮或 Fn 按钮设为“选择图像区域”时，** 只有同时安装了**照片拍摄**，才能选择新增的图像区域。
-- **设定菜单中的新增选项**来自多个功能组，只会显示已安装功能组的选项。
-- **重设照片拍摄菜单、重设视频拍摄菜单和重设自定义设定**会重设已安装功能组的新增设定。
-- **去掉某个功能组后再重新添加，** 其开关仍保持以前的状态，因为相机会保留已保存的值。这是从代码得出的结论，尚未测试。
-- **更改功能组后，请检查我的菜单。** 其中已保存的功能组选项可能会变成另一个新增选项，或者消失。请移除错误的选项，再重新添加正确的选项。功能组不变时，已保存的选项保持不变。
+- **设定菜单排列：** 6 个自定义开关（焦距显示、非CPU镜头对焦辅助、Z8 镜头机身 ID、照片即时取景 60 Hz、关机时关闭快门、更换镜头时关闭快门）集中在**电池信息**正上方，仅显示已安装功能组对应的行。
+- **将删除按钮或 Fn 按钮设为“选择图像区域”时，** 同时安装 `photo-shooting` 才能切换到新增的图像区域（`HX`、`4:3`、`2.39:1`、`65:24`）。
+- **重设行为：** **重设所有设定**覆盖全部 45 个新增设置键；**重设照片拍摄菜单**、**重设视频拍摄菜单**和**重设自定义设定**分别重设各菜单中已安装功能组的新增设定。
+- **我的菜单：** 全部四个分类（照片拍摄、视频拍摄、自定义设定、设定）均可正常加入新增功能。如果之后增减了功能组，请检查“我的菜单”并重新添加有变化的项目。
+- **移除后重新安装某功能组：** 相机保留已保存的值，重新安装后通常会恢复此前的开关状态。
+- **人脸优先 VIP 模型权重：** `50-face-priority`（位于 `focus-lens` 组）在常规模式下无需额外文件；使用**已注册 VIP 人脸**模式时，需要在存储卡上放置可选的 SD 模型权重文件。详见[人脸优先 AF](features/face-priority.zh-CN.md)。
 
-**Wi-Fi 区域**不是功能组。它在功能组下方有单独的开关，默认关闭，**全部模组**也不包含它。请先阅读 [Wi-Fi 区域](features/wifi-region.zh-CN.md)。
+### 可选 Wi-Fi 区域（`44-wifi-region`）
 
-## AF 模型
+`44-wifi-region` **不属于**上述 9 个功能组。它在功能组列表下方有独立开关，默认**关闭**，选择**全部功能组**时也**不会**开启它。启用前请阅读 [Wi-Fi 区域](features/wifi-region.zh-CN.md)。
 
-尼康固件包含七组主体侦测数据。在第 2 步中，可以为每一组选择尼康原厂数据或重新训练的数据。
+## AF 模型（`33-afmodels`）
+
+尼康固件在 NOR 中包含 7 个主体侦测模型槽位。在应用第 2 步中，可为每个槽位保留尼康原厂数据，或从共 **16 个可选优化变体**中选择：
 
 | 槽位 | 主体 | 推荐 | 其他可选 | 作者 |
 | :---: | --- | --- | --- | --- |
-| 1 | 人物 | 优化版 | – | [YCX81](https://github.com/YCX81/expeed7-models) |
-| 2 | 动物 | 优化版 | – | [YCX81](https://github.com/YCX81/expeed7-models) |
-| 3 | 鸟类 | E7.5-preview | V4、V3 CAL、V3、V2 | [NNIIYYYX](https://github.com/NNIIYYYX/e7.5-preview)（E7.5）、[YCX81](https://github.com/YCX81/expeed7-models) |
-| 4 | 交通工具 | 优化版 | CAL | [YCX81](https://github.com/YCX81/expeed7-models) |
-| 5 | 飞机 | 优化版 | – | [YCX81](https://github.com/YCX81/expeed7-models) |
-| 6 | 自动 · 动物 | V2 | V1、CAL | [YCX81](https://github.com/YCX81/expeed7-models) |
-| 7 | 自动 · 交通工具和飞机 | V2 | V1、CAL | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 1 | 人物 | 优化版 | 原厂 | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 2 | 动物 | 优化版 | 原厂 | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 3 | 鸟类 | E7.5-preview | V4、V3 CAL、V3、V2、原厂 | [NNIIYYYX](https://github.com/NNIIYYYX/e7.5-preview)（E7.5）、[YCX81](https://github.com/YCX81/expeed7-models) |
+| 4 | 交通工具 | 优化版 | CAL、原厂 | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 5 | 飞机 | 优化版 | 原厂 | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 6 | 自动 · 动物 | V2 | V1、CAL、原厂 | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 7 | 自动 · 交通工具和飞机 | V2 | V1、CAL、原厂 | [YCX81](https://github.com/YCX81/expeed7-models) |
 
-不确定时请保留推荐项。相机中没有开关：如需更换模型，请重新安装。见[更好的主体侦测](features/subject-models.zh-CN.md)。
+不确定时请保留推荐项。相机内没有切换开关：如需更换模型，请重新安装。见[更好的主体侦测](features/subject-models.zh-CN.md)。
 
 ## 各方式可以选择什么
 
 | | 应用 · USB | 应用 · SD 卡 | [`scripts/merge.py`](building.zh-CN.md) |
 | --- | :---: | :---: | :---: |
-| 选择功能组 | ✅ | ✅ | 全部模组 |
-| 选择 AF 模型 | ✅ | ✅ | 推荐模型 |
+| 选择功能组（256 种组合） | ✅ | ✅ | 全部 40 项 |
+| 选择 AF 模型（7 槽位 / 16 变体） | ✅ | ✅ | 推荐模型 |
+| 可选 `44-wifi-region` | ✅ | ✅ | – |
 
 <details>
 <summary><b>命令行选项</b></summary>
 
-`scripts/sapp/zf_sapp_usb.py` 使用第一张表中的名称：
+`scripts/sapp/zf_sapp_usb.py` 使用上表中的功能组 ID：
 
-- `--banks all`、`--banks minimum`，或列表，例如 `--banks video-log,focus-lens`
-- `--af slot=variant` 用于单个 AF 模型
+- `--banks all`、`--banks minimum`，或逗号分隔列表，例如 `--banks video-log,focus-lens,controls-picctrl`
+- `--af slot=variant` 用于单个 AF 模型槽位
 
 </details>

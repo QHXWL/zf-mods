@@ -24,10 +24,11 @@ The **Delete** button on the back gets its own function while you shoot. It offe
 - **Photo:** Custom Settings → **f2 Custom controls (shooting)** → Delete button.
 - **Video:** Custom Settings → **g2 Custom controls** → Delete button.
 
-## New in v0.5.7
+## Fixes in v0.5.7 / v0.5.8
 
-- **Playback** and **Record videos** on the Delete button now work. Up to v0.5.6 they did nothing.
-- The chosen function no longer runs inside menus.
+- **Playback** (role `0x1E`) and **Record videos** on the Delete button now work. Up to v0.5.6 they did nothing.
+- Secondary sub-picker commits (AF-area, AF-area + AF-ON, Zoom) now write to Delete's own settings instead of ending up on **Fn**.
+- The chosen function no longer runs inside menus (playback/menu guard in `SwitchService`).
 
 ## Not yet tested on a camera
 
@@ -43,7 +44,8 @@ Pressing, holding and turning a dial with the real button, lenses with a control
 Adds the rear **Delete** button as an independent customizable shooting control in both **f2 Custom controls (shooting)** (Photo) and **g2 Custom controls** (Video), with full **Fn** role parity (including Recall shooting functions in Photo).
 
 - **Separate Photo and Video assignments:** Photo (`0x02001725`) and Video (`0x02001763`) store independent roles, separate from each other and from stock **Fn** (`0x02001446` / `0x02001488`).
-- **Independent sub-settings:** Zoom magnification (`0x02001454` / `0x0200148C`), AF-area (`0x02001450`), AF-area + AF-ON (`0x02001451`), Preset focus point (`0x0200144F`), Save focus position (`0x17DF` / `0x17EB`), and sync (`0x02001452` / `0x02001453`) stay decoupled from **Fn**.
+- **Independent sub-settings:** Zoom magnification (`0x02001454` / `0x0200148C`), AF-area (`0x02001450`), AF-area + AF-ON (`0x02001451`), Preset focus point (`0x0200144F`), Save focus position (`0x17DF` / `0x17EB`), and sync (`0x02001452` / `0x02001453`) stay decoupled from **Fn**. The secondary sub-picker commit hooks correct the list-row off-by-one (`w9 = row - 1`: Delete is row 13 → `w9 = 12` in `f2`, row 14 → `w9 = 13` in `g2`) so Delete's sub-settings never overwrite **Fn**.
+- **Playback role & Movie Record dispatch:** Photo and Video Playback mappings are aligned to role/big-ID `0x1E` across the dispatch tables, live-view filter, zoom checks, and WB bitmasks. In `SwitchService` (`#41`/`#43`/`#45`), Delete's Movie Record and shooting checks test SW1 bit `14` consistently (replacing mismatched photo bit `12` / movie bit `31`) and guard playback/menus so Delete keeps its normal role outside live shooting.
 - **Native UI & lens-ring layout:** Uses stock trash-can cap icon `0x0090`, text ID `308`, and a dedicated Delete rear-camera diagram (`0x7490`, keeping stock Play `0x1789` intact). Handles hidden control ring, variant A, and variant B layouts cleanly without changing saved assignments.
 - **Custom-controls reset:** Resets each mode's Delete assignment independently to its ROM default (Zoom on/off, role 25) via shooting reset slot 2 without altering Fn or the other mode. Existing saved `0` remains selectable as None.
 - **Other modes unchanged:** Playback deletion, instant review, menus, keyboard editing, and stock button chords stay untouched. Zoom on Delete is refused in the same situations as zoom on Fn.

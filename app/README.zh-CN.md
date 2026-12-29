@@ -13,11 +13,11 @@
 
 **只想安装 zf-mods？** 请从 [Releases](https://github.com/QHXWL/zf-mods/releases) 下载应用，并按照[安装指南](../docs/install-and-flash.zh-CN.md)操作。您不需要此文件夹。
 
-此文件夹包含应用 `ZfFirmwareRepacker` 的源代码。应用和其中的模组均为 v0.5.7。
+此文件夹包含应用 `ZfFirmwareRepacker` 的源代码，面向 **`zf-mods v0.5.8（测试版）`**（**40 项内置功能、9 个内聚功能组、256 种零冲突组合**、7 槽位 AF 模型 / 16 个可选变体及可选 Wi-Fi 区域设定）。
 
 ## 工作流程
 
-1. **选择模组：** 打开或关闭可选功能组，基础功能始终包含。见[功能组](../docs/modular-banks.zh-CN.md)。
+1. **选择模组：** 打开或关闭 8 个可选功能组（`base-essentials` 始终包含，共 256 种零冲突组合）。可选的 **Wi-Fi 区域**（`44-wifi-region`）位于功能组列表下方，默认关闭。见[功能组与 AF 模型](../docs/modular-banks.zh-CN.md)。
 2. **AF 模型：** 保留推荐的主体侦测数据，或按主体选择。
 3. **准备**，然后有两种方式：
    - **USB SAPP 刷写（无需密钥）：** 顶部栏依次引导**准备 → 备份 → 构建 / 刷写**。只有第二次读取相机与备份逐字节一致后，才会出现最后一步。备份包含 BL、EG 和 SNOR，绝不写入引导程序。每次清除和写入都会确认两次。

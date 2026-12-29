@@ -5,6 +5,42 @@
 > [!CAUTION]
 > **Important: [Read before you start](README.md#read-before-you-start)**
 
+## v0.5.8 (Beta)
+
+**40 integrated features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in `44-wifi-region`. Verified with static checks, host ASan/UBSan suites, Unicorn emulation, and `zf-qemu`. **Real-camera testing is pending for all 7 new features and the v0.5.7/v0.5.8 fixes.** See [Features and menus](docs/features-and-menus.md), [Mod banks](docs/modular-banks.md), and [Known limits](docs/known-limits.md).
+
+**7 new features**
+- **`45-clean-nef-grain` (`controls-picctrl`):** [Save grain in RAW](docs/features/clean-nef-grain.md) under **Photo shooting → Film grain options → Save grain in RAW**.
+- **`46-vertical-video` (`video-log`):** [Vertical video](docs/features/vertical-video.md) — 6-mode `.MOV` rotation metadata under **Video recording → Video rotation**.
+- **`47-spaf-subject-detection` (`focus-lens`):** [Single-point AF detection](docs/features/spaf-subject-detection.md) under **Custom Settings → `a Focus`**, directly under **`a8 Limit AF-area mode selection`**.
+- **`48-date-stamp` (`photo-shooting`):** [Date stamp](docs/features/date-stamp.md) — JPEG-only 7-segment film date stamp under **Photo shooting → Date stamp**.
+- **`49-imenu-page2` (`controls-picctrl`):** [2-page `i` menu](docs/features/imenu-page2.md) — 24-slot 2-page Photo/Video `i` menu under **Custom Settings → `f1` / `g1` Customize `i` menu** (Page 1/2 & Page 2/2).
+- **`50-face-priority` (`focus-lens`):** [Face priority AF](docs/features/face-priority.md) under **Custom Settings → `a Focus`**, directly under **`a8 Limit AF-area mode selection`** (optional SD model weights required for Registered VIP mode).
+- **`51-ai-af` (`focus-lens`):** [AI AF tuning](docs/features/ai-af.md) under **Custom Settings → `a Focus`**, directly under **`a3 Focus tracking with lock-on`**.
+
+**Menu layout & My Menu**
+- **Custom Settings `a10 Focus point display`:** now contains **`Focus point color` (`40`) ONLY**.
+- **Setup Menu:** **6 contiguous custom toggles directly above `Battery info`** (`Focal length display`, `Focus assist for non-CPU lens`, `Z8 lens body ID`, `Photo live view 60 Hz`, `Power-off shutter shield`, `Close shutter on lens change`), with Fenestra loader at top. `41-focus-spoof` relocated from `CSM a12` to Setup Menu + My Menu.
+- **My Menu:** all 4 categories (**Photo**, **Video**, **Custom Settings**, **Setup**) enroll all new features cleanly.
+- **Settings resets (`31-settings`):** 45 Reset All keys + per-menu Photo, Video and Custom resets.
+
+**Consolidated fixes across the 9 banks**
+- **`base-essentials` (10):** `01-language` unlocks all 13 sales regions (all 29 menu languages); `22-battery` flash-blink stability & overlap hide; `29-focal-length` `>=1000 mm` whole-mm safety; `19-pixel-shift` per-group mark, I/O error reporting, 1 s idle standby release & power-off cancel; `26-shutter-sound` clean CH/H+ restart, C15 nonblocking & timeout retention; `31-settings` 45 Reset All keys + per-menu resets.
+- **`photo-shooting` (5):** `16-image-area` 8 photo crops, Retain-Off standard FX NEF compatibility, in-camera RAW Processing/Trim/Overlay, 8-row `d8 Limit selectable image area`, DX-lens distortion solver, playback zoom fix & true-aspect PiP navigator; `17-burst` 6-SubIFD aligned NEF, stock C7D5 lens/tail records, `MN 0x0045` crop rect & dual-card remaining shots; `18-hplus-fps` 14-bit Lossless RAW development on accelerated H+ & Focus Shift exclusion; `27-sub1s-interval` late-beat half-press AF fix; new `48-date-stamp`.
+- **`video-log` (10):** `23-log-nr` independent High ISO Log NR; `21-desqueeze` HDMI exclude, EVF offset & corner brackets; new `46-vertical-video`.
+- **`focus-lens` (5):** `38-noncpu-mf-assist` aperture-aware PDAF dot tolerance; `40-focus-box-color` (`CSM a10`); new `47-spaf-subject-detection`, `50-face-priority`, `51-ai-af`.
+- **`controls-picctrl` (6):** `35-picctrl` cross-mode Cloud protection, B&W validation & empty Custom heading fix; `36-delete-button` secondary picker off-by-one fix, Playback `0x1E` fix & Movie Record bit-14 fix; `37-auto-unlock` PicCtrl button+dial, HLG `i` menu & `d6` `(0,2)` fix; `39-hide-creative20` heading hide + Load-settings clamp; new `45-clean-nef-grain`, `49-imenu-page2`.
+- **`shutter-shield` (1):** `42-shutter-shield` Lens-change single-toggle cold-boot reopen, `S2` manual recovery fix & Phase-3 wake-bounce fix.
+- **`focus-spoof` (1):** `41-focus-spoof` Setup Menu relocation + My Menu enrollment.
+- **`qwerty-keyboard` (1):** `43-qwerty-keyboard`.
+- **`af-models` (1):** `33-afmodels` (7 NOR slots, 16 selectable variants).
+
+**Credits**
+- Added attribution to **`BCLWC/Z502-Patch`** (Face Priority AF reference) and **`YCX81/z8-extended`** (Single-Point AF subject detection & AI AF tuning reference) in [Credits](docs/credits.md).
+
+**Documentation**
+- Rebuilt all hub, overview, menu-map, bank, known-limits, credits, app, and script docs in English and Simplified Chinese for **`v0.5.8 (Beta)`**.
+
 ## v0.5.7
 
 **This version changes the firmware.** It corrects more than 60 faults in the mods, found by checking every mod against the others. The fixes were checked with tests on a computer and partly in an emulator. **They were not tested on a camera.** It adds no new mod, but some files and colours change. You can install it over any earlier version, see [Update from an earlier version](docs/install-and-flash.md#update-from-an-earlier-version).

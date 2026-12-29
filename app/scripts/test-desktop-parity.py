@@ -52,7 +52,7 @@ def collect(app):
             text = run(*helper, name, "--help")
             assert "usage:" in text
             report["usb " + name] = digest(sorted(set(re.findall(r"--[a-z-]+", text))))
-        for name, size in (("info", None), ("list", 33), ("banks", 9), ("af-models", 7), ("verify", 91)):
+        for name, size in (("info", None), ("list", 40), ("banks", 9), ("af-models", 7), ("verify", 91)):
             data = json.loads(run(cli, "mods", name, "--json"))
             if size is not None:
                 assert len(data) == size, name

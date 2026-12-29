@@ -5,8 +5,8 @@
 <div align="center">
 
 ![适用固件 C 3.01](https://img.shields.io/badge/%E9%80%82%E7%94%A8%E4%BA%8E%E5%B0%BC%E5%BA%B7_Zf-C_3.01-111111?style=flat-square)
-[![最新版本](https://img.shields.io/github/v/release/QHXWL/zf-mods?style=flat-square&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=3F5A38)](https://github.com/QHXWL/zf-mods/releases/latest)
-![33 项功能](https://img.shields.io/badge/%E5%8A%9F%E8%83%BD-33_%E9%A1%B9-454A6B?style=flat-square)
+![版本 v0.5.8 测试版](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v0.5.8_(Beta)-4E5F8A?style=flat-square)
+![40 项功能 · 9 个功能组](https://img.shields.io/badge/%E5%8A%9F%E8%83%BD-40_%E9%A1%B9_%C2%B7_9_%E7%BB%84_(256_%E7%BB%84%E5%90%88)-454A6B?style=flat-square)
 ![高风险](https://img.shields.io/badge/%E9%AB%98%E9%A3%8E%E9%99%A9-%E5%90%8E%E6%9E%9C%E8%87%AA%E8%B4%9F-C61E1E?style=flat-square)
 [![AI 生成的代码](https://img.shields.io/badge/100%25_AI_生成-可能有错误-C61E1E?style=flat-square)](#开始前必读)
 
@@ -34,17 +34,17 @@
 
 <br>
 
-## 您将获得
+## v0.5.8（测试版）包含的内容
 
-新选项位于 Zf 的常规菜单中，关机后仍会保留。您可以选择将哪些功能装入相机。
+共 **40 项内置功能、9 个内聚功能组（256 种零冲突组合）**，另加 7 槽位 AF 模型（16 个可选变体）与可选 Wi-Fi 区域设定。所有新选项均融入 Zf 的常规菜单中，关机后保留，您可以自由选择要装入哪些功能组。
 
 | | |
 | --- | --- |
-| 🎬 **视频** | [N-RAW 12 位，最高 6K](docs/features/nraw.zh-CN.md) · [5.4K 视频](docs/features/video-5k4.zh-CN.md) · [3:2 片门全开](docs/features/opengate-dx.zh-CN.md) · [4.8K 片门全开](docs/features/video-5k4.zh-CN.md) · [ProRes 422 10 位](docs/features/prores.zh-CN.md) · [ProRes RAW 12 位](docs/features/prores-raw.zh-CN.md) · [S-Log3 与 Log3G10](docs/features/log.zh-CN.md) · [H.265 码率](docs/features/h265-quality.zh-CN.md) · [变形镜头画面展宽](docs/features/anamorphic.zh-CN.md) |
-| 📷 **照片** | [图像区域 HX、4:3、2.39:1、65:24](docs/features/crop.zh-CN.md) · [C15/C30 RAW](docs/features/burst.zh-CN.md) · [更快的 H+](docs/features/hplus-fps.zh-CN.md) · [像素位移合成](docs/features/pixelshift.zh-CN.md) · [自动 DX 裁切](docs/features/auto-dx-crop.zh-CN.md) · [短间隔拍摄](docs/features/interval.zh-CN.md) · [调用拍摄功能](docs/features/recall-shooting.zh-CN.md) |
-| 🎯 **对焦** | [更好的主体侦测](docs/features/subject-models.zh-CN.md) · [手动镜头辅助](docs/features/noncpu-mf-assist.zh-CN.md) · [对焦点颜色](docs/features/focus-box-color.zh-CN.md) · [60 Hz 取景与 Z8 镜头 ID](docs/features/focus-spoof.zh-CN.md) |
-| 🎛 **操控** | [快门保护](docs/features/shutter-shield.zh-CN.md) · [QWERTY 键盘](docs/features/qwerty-keyboard.zh-CN.md) · [删除按钮](docs/features/delete-button.zh-CN.md) · [云端优化校准](docs/features/cloud-slots.zh-CN.md) · [隐藏创意优化校准 1–20](docs/features/hide-creative20.zh-CN.md) · [AUTO 模式更多控制](docs/features/auto-unlock.zh-CN.md) |
-| 🔋 **显示与声音** | [电量百分比](docs/features/battery.zh-CN.md) · [焦距显示](docs/features/focal-length.zh-CN.md) · [快门声](docs/features/shutter-sound.zh-CN.md) · [29 种语言](docs/features/localization.zh-CN.md) · [Wi-Fi 区域](docs/features/wifi-region.zh-CN.md) |
+| 🎬 **视频** | [N-RAW 12 位，最高 6K](docs/features/nraw.zh-CN.md) · [5.4K 视频](docs/features/video-5k4.zh-CN.md) · [3:2 片门全开](docs/features/opengate-dx.zh-CN.md) · [4.8K 片门全开](docs/features/video-5k4.zh-CN.md) · [ProRes 422 10 位](docs/features/prores.zh-CN.md) · [ProRes RAW 12 位](docs/features/prores-raw.zh-CN.md) · [S-Log3 与 Log3G10](docs/features/log.zh-CN.md) · [Log 高 ISO 降噪](docs/features/log.zh-CN.md) · [H.265 码率](docs/features/h265-quality.zh-CN.md) · [变形镜头画面展宽](docs/features/anamorphic.zh-CN.md) · **[竖拍视频旋转（新增）](docs/features/vertical-video.zh-CN.md)** |
+| 📷 **照片** | [图像区域 HX、4:3、2.39:1、65:24](docs/features/crop.zh-CN.md) · [C15/C30 RAW](docs/features/burst.zh-CN.md) · [更快的 H+](docs/features/hplus-fps.zh-CN.md) · [像素位移合成](docs/features/pixelshift.zh-CN.md) · [自动 DX 裁切](docs/features/auto-dx-crop.zh-CN.md) · [短间隔拍摄](docs/features/interval.zh-CN.md) · [调用拍摄功能](docs/features/recall-shooting.zh-CN.md) · **[日期打印（新增）](docs/features/date-stamp.zh-CN.md)** |
+| 🎯 **对焦** | [更好的主体侦测](docs/features/subject-models.zh-CN.md) · [手动镜头辅助](docs/features/noncpu-mf-assist.zh-CN.md) · [对焦点颜色](docs/features/focus-box-color.zh-CN.md) · [60 Hz 取景与 Z8 镜头 ID](docs/features/focus-spoof.zh-CN.md) · **[单点 AF 对象侦测（新增）](docs/features/spaf-subject-detection.zh-CN.md)** · **[人脸优先 AF（新增）](docs/features/face-priority.zh-CN.md)** · **[AI AF 调优（新增）](docs/features/ai-af.zh-CN.md)** |
+| 🎛 **操控** | [快门保护](docs/features/shutter-shield.zh-CN.md) · [QWERTY 键盘](docs/features/qwerty-keyboard.zh-CN.md) · [删除按钮](docs/features/delete-button.zh-CN.md) · [云端优化校准](docs/features/cloud-slots.zh-CN.md) · [隐藏创意优化校准 1–20](docs/features/hide-creative20.zh-CN.md) · [AUTO 模式更多控制](docs/features/auto-unlock.zh-CN.md) · **[RAW 中保存胶片颗粒（新增）](docs/features/clean-nef-grain.zh-CN.md)** · **[双页 `i` 菜单（新增）](docs/features/imenu-page2.zh-CN.md)** |
+| 🔋 **显示、声音与区域** | [电量百分比](docs/features/battery.zh-CN.md) · [焦距显示](docs/features/focal-length.zh-CN.md) · [快门声](docs/features/shutter-sound.zh-CN.md) · [29 种语言（全部 13 个销售地区解锁）](docs/features/localization.zh-CN.md) · [Wi-Fi 区域（可选）](docs/features/wifi-region.zh-CN.md) |
 
 **[查看每项功能、菜单位置和测试情况 →](docs/features-and-menus.zh-CN.md)**
 
@@ -66,13 +66,13 @@
 
 ### 测试过什么？
 
-🟢 &nbsp;已在机主的 Zf 上测试或部分测试<br>
-🟡 &nbsp;仅通过模拟检查，**未**在相机上测试<br>
+🟢 &nbsp;已在机主的 Zf 上测试或部分测试（v0.5.5 或更早版本）<br>
+🟡 &nbsp;仅通过静态检查、宿主机 ASan/UBSan、Unicorn 及/或 `zf-qemu` 模拟验证，**尚未**在相机上测试<br>
 📦 &nbsp;需复制到存储卡的可选模块
 
-在机主的 Zf 上进行的测试使用的是 v0.5.5 或更早版本。**v0.5.7 尚未在相机上运行过。**
+机主 Zf 上的真机测试使用的是 v0.5.5 或更早版本。**`v0.5.8（测试版）`——包括全部 7 项新功能以及 v0.5.7/v0.5.8 修复——已通过静态检查、宿主机 ASan/UBSan、Unicorn 与 `zf-qemu` 验证，尚未在真实相机上运行。**
 
-[功能列表](docs/features-and-menus.zh-CN.md)为每项功能标出了对应符号，各功能页面写明了还有什么未确认。
+[功能列表](docs/features-and-menus.zh-CN.md)为每项功能标出了对应状态，各功能页面写明了仍待真机确认的细节。
 
 <br>
 
@@ -108,9 +108,9 @@
 | 了解应用的系统要求和保存的文件 | **[Mac 版应用](docs/macos-app.zh-CN.md)** · **[Windows 版应用](docs/windows-app.zh-CN.md)** |
 | 恢复无法启动的相机，或恢复尼康固件 | **[恢复](docs/recovery.zh-CN.md)** |
 | 查找选项、视频尺寸或照片尺寸 | **[功能与菜单](docs/features-and-menus.zh-CN.md)** |
-| 了解哪些不可用、未测试，以及已知故障、临时办法与修复进展 | **[已知限制与问题](docs/known-limits.zh-CN.md)** |
+| 了解哪些不可用、未测试以及当前已知限制 | **[已知限制](docs/known-limits.zh-CN.md)** |
 | 选择固件包含的内容 | [功能组与 AF 模型](docs/modular-banks.zh-CN.md) |
-| 了解保存、回放与存储卡模块 | [工作原理](docs/how-it-works.zh-CN.md) |
+| 了解保存、回放、重设与存储卡模块 | [工作原理](docs/how-it-works.zh-CN.md) |
 | 自行构建更新文件 | [构建](docs/building.zh-CN.md) |
 | 查看全部内容 | [全部文档](docs/README.md) · [更新记录](CHANGELOG.md) |
 
@@ -127,6 +127,8 @@
 | [WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu) | 模拟 |
 | [RdWing/z63patch](https://github.com/RdWing/z63patch)、[XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) | 视频与 Log 研究 |
 | [NNIIYYYX/e7.5-preview](https://github.com/NNIIYYYX/e7.5-preview)、[YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) | 主体侦测数据 |
+| [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch) | 人脸优先 AF 参考 |
+| [YCX81/z8-extended](https://github.com/YCX81/z8-extended) | 单点 AF 主体侦测与 AI AF 调优参考 |
 
 <details>
 <summary><b>项目文件夹</b></summary>

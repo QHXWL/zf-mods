@@ -392,13 +392,13 @@
   ],
   [
    1083015168,
-   1083039280,
+   1083045392,
    "17-burst",
    "HSFC .text"
   ],
   [
-   1083039280,
-   1083042048,
+   1083045392,
+   1083048832,
    "17-burst",
    "HSFC .rodata"
   ],
@@ -680,67 +680,67 @@
   ],
   [
    1083353344,
-   1083355632,
+   1083355744,
    "26-shutter-sound",
    "AudioApplicationService card WAV and Setup callbacks"
   ],
   [
-   1083355632,
-   1083356144,
+   1083355744,
+   1083356256,
    "26-shutter-sound",
    "Camera sounds Volume navigation to source"
   ],
   [
-   1083356144,
-   1083356416,
+   1083356256,
+   1083356528,
    "26-shutter-sound",
    "Camera sounds rows and source"
   ],
   [
-   1083356416,
-   1083356464,
+   1083356528,
+   1083356576,
    "26-shutter-sound",
    "Camera sounds events"
   ],
   [
-   1083356464,
-   1083356816,
+   1083356576,
+   1083356928,
    "26-shutter-sound",
    "Source picker title and controls"
   ],
   [
-   1083356816,
-   1083357328,
+   1083356928,
+   1083357440,
    "26-shutter-sound",
    "use_stock events"
   ],
   [
-   1083357328,
-   1083357840,
+   1083357440,
+   1083357952,
    "26-shutter-sound",
    "use_card events"
   ],
   [
-   1083357840,
-   1083357936,
+   1083357952,
+   1083358048,
    "26-shutter-sound",
    "Default and From card"
   ],
   [
-   1083357936,
-   1083357952,
+   1083358048,
+   1083358064,
    "26-shutter-sound",
    "Source choice events"
   ],
   [
-   1083357952,
-   1083358032,
+   1083358064,
+   1083358144,
    "26-shutter-sound",
    "Camera sounds source layout"
   ],
   [
-   1083358032,
-   1083358080,
+   1083358144,
+   1083358192,
    "26-shutter-sound",
    "Source picker callbacks"
   ],
@@ -2498,7 +2498,7 @@
   ],
   [
    1083973632,
-   1083974832,
+   1083974816,
    "14-video-quality",
    "quality handlers and rate scaler"
   ],
@@ -2528,7 +2528,7 @@
   ],
   [
    1075426304,
-   1075427680,
+   1075427696,
    "15-log",
    "View Assist hardware state and atomic cache wrappers"
   ],
@@ -2695,8 +2695,86 @@
    "Mode-gated QWERTY keyboard stubs and 3x39 character table"
   ],
   [
+   1083801600,
+   1083802656,
+   "45-clean-nef-grain",
+   "Film grain options Save grain in RAW rows, EVG and NEF metadata gates"
+  ],
+  [
+   1083805696,
+   1083805872,
+   "46-vertical-video",
+   "Movie recording-start rotation latch and manual rig lock"
+  ],
+  [
+   1083805872,
+   1083806144,
+   "46-vertical-video",
+   "Rotation selection, Video summary and recording guard"
+  ],
+  [
+   1083806144,
+   1083806592,
+   "46-vertical-video",
+   "Vertical video rotation choice events through 0x3dc"
+  ],
+  [
+   1083806592,
+   1083807136,
+   "46-vertical-video",
+   "Vertical video rotation page chrome and text choices"
+  ],
+  [
+   1083807136,
+   1083807184,
+   "46-vertical-video",
+   "Vertical video rotation choice event pointers"
+  ],
+  [
+   1083807184,
+   1083807264,
+   "46-vertical-video",
+   "Vertical video rotation page layout"
+  ],
+  [
+   1083807264,
+   1083807328,
+   "46-vertical-video",
+   "Vertical video rotation entry vector"
+  ],
+  [
+   1082998784,
+   1083004928,
+   "47-spaf-subject-detection",
+   "Single-point AF subject detection tables, EVGs and clean-room hooks"
+  ],
+  [
+   1083599232,
+   1083631808,
+   "48-date-stamp",
+   "48-date-stamp code, glyphs and PT[0x620] menu"
+  ],
+  [
+   1083441664,
+   1083445760,
+   "49-imenu-page2",
+   "2-page Photo and Video i-Menu hooks and Page-2 default tables"
+  ],
+  [
+   1083392256,
+   1083416032,
+   "50-face-priority",
+   "50-face-priority code, INT8 Re-ID engine, and PT[0x621]/CSM-a opener tables"
+  ],
+  [
+   1083463168,
+   1083513248,
+   "51-ai-af",
+   "51-ai-af SubjectPolicy v2, B1/L4 ROI, CVT1, PT[0x622] and PT[0x183] opener EVG"
+  ],
+  [
    1075740672,
-   1075748816,
+   1075748848,
    "11-nraw",
    "RAW plan, timing, TICO and NEV adapters"
   ],
@@ -2708,43 +2786,49 @@
   ],
   [
    1083920864,
-   1083922848,
+   1083921344,
+   "30-menus",
+   "Video opener for 0x628"
+  ],
+  [
+   1083921344,
+   1083923376,
    "30-menus",
    "Video menu rows in stock order with added choices"
   ],
   [
-   1083922848,
-   1083923216,
+   1083923376,
+   1083923744,
    "30-menus",
    "Video menu event pointers"
   ],
   [
-   1083923216,
-   1083925200,
+   1083923744,
+   1083925776,
    "30-menus",
    "Video menu rows in stock order with added choices"
   ],
   [
-   1083925200,
-   1083925568,
+   1083925776,
+   1083926144,
    "30-menus",
    "Video menu event pointers"
   ],
   [
    1083453440,
-   1083455728,
+   1083455776,
    "30-menus",
    "Photo rows"
   ],
   [
    1083456000,
-   1083456416,
+   1083456432,
    "30-menus",
    "Photo event pointers"
   ],
   [
    1083103744,
-   1083104192,
+   1083104736,
    "30-menus",
    "Photo summary"
   ],
@@ -2797,6 +2881,24 @@
    "My Menu Setup additions"
   ],
   [
+   1084162048,
+   1084166416,
+   "51-ai-af",
+   "PT[0x183] CSM a Focus extended rows"
+  ],
+  [
+   1084166656,
+   1084167456,
+   "51-ai-af",
+   "PT[0x183] CSM a Focus extended event pointers"
+  ],
+  [
+   1084173312,
+   1084175232,
+   "51-ai-af",
+   "CSM a Focus metadata table (relocated 0x42A0DB44)"
+  ],
+  [
    1083152896,
    1083156352,
    "00-platform",
@@ -2821,20 +2923,44 @@
    "Native type-5 PT[0x68d] for modes 4 and 5"
   ],
   [
+   42991708000,
+   42991708096,
+   "30-menus",
+   "Native type-5 PT[0x628] for modes 4 and 5"
+  ],
+  [
+   42991707232,
+   42991707328,
+   "30-menus",
+   "Native type-5 PT[0x620] for modes 4 and 5"
+  ],
+  [
+   42991707328,
+   42991707424,
+   "30-menus",
+   "Native type-5 PT[0x621] for modes 4 and 5"
+  ],
+  [
+   42991707424,
+   42991707520,
+   "30-menus",
+   "Native type-5 PT[0x622] for modes 4 and 5"
+  ],
+  [
    1083452928,
-   1083453056,
+   1083453152,
    "30-menus",
    "Native modal lookup"
   ],
   [
    1083449344,
-   1083451632,
+   1083451680,
    "30-menus",
    "Photo Add items rows"
   ],
   [
    1083451696,
-   1083452112,
+   1083452128,
    "30-menus",
    "Photo Add items events"
   ],
@@ -2875,8 +3001,20 @@
    "Add items events PT[0x3ea]"
   ],
   [
+   1084167680,
+   1084172080,
+   "30-menus",
+   "CSM a Focus Add items rows PT[0x3E9]"
+  ],
+  [
+   1084172416,
+   1084173216,
+   "30-menus",
+   "CSM a Focus Add items events PT[0x3E9]"
+  ],
+  [
    1083452160,
-   1083452832,
+   1083452848,
    "30-menus",
    "My Menu records of category 1, stock indices first"
   ],
@@ -2888,7 +3026,7 @@
   ],
   [
    1083929088,
-   1083930192,
+   1083930208,
    "30-menus",
    "My Menu records of category 3, stock indices first"
   ],
@@ -2912,31 +3050,31 @@
   ],
   [
    1083279360,
-   1083287440,
+   1083293472,
    "28-localization",
    "custom label dispatcher and strings"
   ],
   [
    1084036736,
-   1084036880,
+   1084036928,
    "31-settings",
    "Reset all settings list"
   ],
   [
-   1084037120,
-   1084037536,
+   1083320320,
+   1083320736,
    "31-settings",
    "Reset video recording menu list"
   ],
   [
    1084037536,
-   1084038624,
+   1084038640,
    "31-settings",
    "Reset photo shooting menu list"
   ],
   [
    1084039168,
-   1084041408,
+   1084041440,
    "31-settings",
    "Reset custom settings list"
   ],
@@ -3010,9 +3148,69 @@
   ],
   [
    "DSID",
+   100671005,
+   "47-spaf-subject-detection",
+   "Single-point AF subject detection (0=Off, 1=On)"
+  ],
+  [
+   "DSID",
+   100671007,
+   "50-face-priority",
+   "Face priority AF (mode [2:0], VIP slot [5:3])"
+  ],
+  [
+   "DSID",
+   100671009,
+   "45-clean-nef-grain",
+   "Save grain in RAW (bit 0: 0=ON stock, 1=OFF clean NEF)"
+  ],
+  [
+   "DSID",
+   100671014,
+   "46-vertical-video",
+   "Vertical video rotation mode, zero default"
+  ],
+  [
+   "DSID",
+   100671017,
+   "49-imenu-page2",
+   "Photo i-Menu Page 2 slots 0..3"
+  ],
+  [
+   "DSID",
+   100671019,
+   "49-imenu-page2",
+   "Photo i-Menu Page 2 slots 4..7"
+  ],
+  [
+   "DSID",
    100671021,
    "14-video-quality",
    "quality bytes +0 N-RAW, +1 422, +2 RAW is-HQ, +3 HEVC"
+  ],
+  [
+   "DSID",
+   100671023,
+   "49-imenu-page2",
+   "Photo i-Menu Page 2 slots 8..11"
+  ],
+  [
+   "DSID",
+   100671025,
+   "49-imenu-page2",
+   "Video i-Menu Page 2 slots 0..3"
+  ],
+  [
+   "DSID",
+   100671026,
+   "49-imenu-page2",
+   "Video i-Menu Page 2 slots 4..7"
+  ],
+  [
+   "DSID",
+   100671029,
+   "49-imenu-page2",
+   "Video i-Menu Page 2 slots 8..11"
   ],
   [
    "DSID",
@@ -3052,9 +3250,21 @@
   ],
   [
    "DSID",
+   100671091,
+   "51-ai-af",
+   "AI AF policy, B1/L4 ROI and CVT1 tuning bitfields"
+  ],
+  [
+   "DSID",
    100671098,
    "16-image-area",
    "Retain full RAW image when cropped (0 = on)"
+  ],
+  [
+   "DSID",
+   100671102,
+   "48-date-stamp",
+   "Film-style JPEG date stamp (fmt [2:0], color [4:3], glow [5])"
   ],
   [
    "DSID",
@@ -3079,6 +3289,12 @@
    103,
    "35-picctrl",
    "Photo Manage PC Delete (18 slots)"
+  ],
+  [
+   "PT",
+   121,
+   "45-clean-nef-grain",
+   "Photo Film grain options (4 rows)"
   ],
   [
    "PT",
@@ -3124,6 +3340,18 @@
   ],
   [
    "PT",
+   387,
+   "51-ai-af",
+   "CSM a Focus"
+  ],
+  [
+   "PT",
+   397,
+   "47-spaf-subject-detection",
+   "Single-point AF detection picker (repurposed from hidden Disable page)"
+  ],
+  [
+   "PT",
    398,
    "40-focus-box-color",
    "a10 Focus point display (6 rows)"
@@ -3166,6 +3394,12 @@
   ],
   [
    "PT",
+   1001,
+   "30-menus",
+   "CSM a Focus Add items"
+  ],
+  [
+   "PT",
    1002,
    "30-menus",
    "Add items of a page with added rows"
@@ -3199,6 +3433,30 @@
    1567,
    "19-pixel-shift",
    "Pixel shift merge"
+  ],
+  [
+   "PT",
+   1568,
+   "48-date-stamp",
+   "Date stamp"
+  ],
+  [
+   "PT",
+   1569,
+   "50-face-priority",
+   "Face priority AF"
+  ],
+  [
+   "PT",
+   1570,
+   "51-ai-af",
+   "AI AF tuning"
+  ],
+  [
+   "PT",
+   1576,
+   "46-vertical-video",
+   "Vertical video rotation"
   ],
   [
    "PT",
@@ -3238,6 +3496,30 @@
   ],
   [
    "RAM",
+   42991707232,
+   "30-menus",
+   "Native type-5 PT[0x620] for modes 4 and 5"
+  ],
+  [
+   "RAM",
+   42991707328,
+   "30-menus",
+   "Native type-5 PT[0x621] for modes 4 and 5"
+  ],
+  [
+   "RAM",
+   42991707424,
+   "30-menus",
+   "Native type-5 PT[0x622] for modes 4 and 5"
+  ],
+  [
+   "RAM",
+   42991708000,
+   "30-menus",
+   "Native type-5 PT[0x628] for modes 4 and 5"
+  ],
+  [
+   "RAM",
    42995572256,
    "17-burst",
    "HSFC native allocation pointer"
@@ -3271,6 +3553,12 @@
    42995572704,
    "12-open-gate",
    "Open Gate kind, frozen before MOVIE_WORK"
+  ],
+  [
+   "RAM",
+   43030939136,
+   "51-ai-af",
+   "AI AF policy, B1 ROI, L4 mailbox and CVT1 state"
   ],
   [
    "RAM",
@@ -3355,6 +3643,24 @@
    43030952256,
    "16-image-area",
    "Image area of the last badge pass of class 1"
+  ],
+  [
+   "RAM",
+   43030953088,
+   "50-face-priority",
+   "Face priority AF state and Re-ID control"
+  ],
+  [
+   "RAM",
+   43030953344,
+   "48-date-stamp",
+   "Film-style date stamp runtime telemetry BSS"
+  ],
+  [
+   "RAM",
+   43030953600,
+   "49-imenu-page2",
+   "i-Menu Page 2 page state and UTF-16LE dynamic title buffers (256 bytes)"
   ],
   [
    "event",
@@ -3757,6 +4063,174 @@
    23532,
    "16-image-area",
    "limit selectable image area: area 6"
+  ],
+  [
+   "event",
+   23552,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23553,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23554,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23555,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23556,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23557,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23558,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23559,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23560,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23561,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23584,
+   "51-ai-af",
+   "AI AF tuning menu"
+  ],
+  [
+   "event",
+   23585,
+   "51-ai-af",
+   "AI AF tuning menu"
+  ],
+  [
+   "event",
+   23586,
+   "51-ai-af",
+   "AI AF tuning menu"
+  ],
+  [
+   "event",
+   23587,
+   "51-ai-af",
+   "AI AF tuning menu"
+  ],
+  [
+   "event",
+   23588,
+   "51-ai-af",
+   "AI AF tuning menu"
+  ],
+  [
+   "event",
+   23589,
+   "51-ai-af",
+   "AI AF tuning menu"
+  ],
+  [
+   "event",
+   23590,
+   "51-ai-af",
+   "AI AF tuning menu"
+  ],
+  [
+   "event",
+   23591,
+   "51-ai-af",
+   "AI AF tuning menu"
+  ],
+  [
+   "event",
+   23592,
+   "51-ai-af",
+   "AI AF tuning menu"
+  ],
+  [
+   "event",
+   23616,
+   "48-date-stamp",
+   "Date stamp menu"
+  ],
+  [
+   "event",
+   23617,
+   "48-date-stamp",
+   "Date stamp menu"
+  ],
+  [
+   "event",
+   23618,
+   "48-date-stamp",
+   "Date stamp menu"
+  ],
+  [
+   "event",
+   23619,
+   "48-date-stamp",
+   "Date stamp menu"
+  ],
+  [
+   "event",
+   23620,
+   "48-date-stamp",
+   "Date stamp menu"
+  ],
+  [
+   "event",
+   23621,
+   "48-date-stamp",
+   "Date stamp menu"
+  ],
+  [
+   "event",
+   23622,
+   "48-date-stamp",
+   "Date stamp menu"
+  ],
+  [
+   "event",
+   23623,
+   "48-date-stamp",
+   "Date stamp menu"
+  ],
+  [
+   "event",
+   23624,
+   "48-date-stamp",
+   "Date stamp menu"
   ],
   [
    "event",
@@ -4387,6 +4861,78 @@
    24146,
    "40-focus-box-color",
    "Focus point color picker: White (black-bordered)"
+  ],
+  [
+   "event",
+   24160,
+   "47-spaf-subject-detection",
+   "CSM a Focus (under a8): Single-point AF detection row"
+  ],
+  [
+   "event",
+   24161,
+   "47-spaf-subject-detection",
+   "Single-point AF detection picker: Off (default)"
+  ],
+  [
+   "event",
+   24162,
+   "47-spaf-subject-detection",
+   "Single-point AF detection picker: On"
+  ],
+  [
+   "event",
+   24192,
+   "45-clean-nef-grain",
+   "Photo Film grain options: Save grain in RAW toggle"
+  ],
+  [
+   "event",
+   24208,
+   "46-vertical-video",
+   "Vertical video rotation menu"
+  ],
+  [
+   "event",
+   24209,
+   "46-vertical-video",
+   "Vertical video rotation menu"
+  ],
+  [
+   "event",
+   24210,
+   "46-vertical-video",
+   "Vertical video rotation menu"
+  ],
+  [
+   "event",
+   24211,
+   "46-vertical-video",
+   "Vertical video rotation menu"
+  ],
+  [
+   "event",
+   24212,
+   "46-vertical-video",
+   "Vertical video rotation menu"
+  ],
+  [
+   "event",
+   24213,
+   "46-vertical-video",
+   "Vertical video rotation menu"
+  ],
+  [
+   "event",
+   24214,
+   "46-vertical-video",
+   "Vertical video rotation menu"
+  ],
+  [
+   "event",
+   24215,
+   "46-vertical-video",
+   "Vertical video rotation menu"
   ],
   [
    "event",
@@ -5560,9 +6106,33 @@
   ],
   [
    "mymenu",
+   23582,
+   "30-menus",
+   "CSM a Focus enrollment proxy"
+  ],
+  [
+   "mymenu",
+   23614,
+   "30-menus",
+   "CSM a Focus enrollment proxy"
+  ],
+  [
+   "mymenu",
+   23632,
+   "30-menus",
+   "Photo enrollment proxy"
+  ],
+  [
+   "mymenu",
    24147,
    "30-menus",
    "Add items row of a page below a menu"
+  ],
+  [
+   "mymenu",
+   24164,
+   "30-menus",
+   "CSM a Focus enrollment proxy"
   ],
   [
    "string",
@@ -6430,6 +7000,42 @@
   ],
   [
    "string",
+   24786,
+   "47-spaf-subject-detection",
+   "Single-point AF detection"
+  ],
+  [
+   "string",
+   24787,
+   "47-spaf-subject-detection",
+   "Enable auto target detection in Single-point AF."
+  ],
+  [
+   "string",
+   24788,
+   "47-spaf-subject-detection",
+   "Off"
+  ],
+  [
+   "string",
+   24789,
+   "47-spaf-subject-detection",
+   "On"
+  ],
+  [
+   "string",
+   24791,
+   "47-spaf-subject-detection",
+   "OFF"
+  ],
+  [
+   "string",
+   24792,
+   "47-spaf-subject-detection",
+   "ON"
+  ],
+  [
+   "string",
    24832,
    "19-pixel-shift",
    "Pixel shift merge"
@@ -6516,13 +7122,13 @@
    "string",
    24986,
    "17-burst",
-   "dynamic text at 0x408ddbf0"
+   "dynamic text at 0x408db838"
   ],
   [
    "string",
    24987,
    "17-burst",
-   "dynamic text at 0x408ddbf0"
+   "dynamic text at 0x408db838"
   ],
   [
    "string",
@@ -6607,6 +7213,612 @@
    25050,
    "14-video-quality",
    "Basic"
+  ],
+  [
+   "string",
+   25088,
+   "50-face-priority",
+   "Face priority AF"
+  ],
+  [
+   "string",
+   25089,
+   "50-face-priority",
+   "Priority slot"
+  ],
+  [
+   "string",
+   25090,
+   "50-face-priority",
+   "OFF"
+  ],
+  [
+   "string",
+   25091,
+   "50-face-priority",
+   "Leftmost face"
+  ],
+  [
+   "string",
+   25092,
+   "50-face-priority",
+   "Rightmost face"
+  ],
+  [
+   "string",
+   25093,
+   "50-face-priority",
+   "Largest face"
+  ],
+  [
+   "string",
+   25094,
+   "50-face-priority",
+   "Registered face"
+  ],
+  [
+   "string",
+   25095,
+   "50-face-priority",
+   "Face registration"
+  ],
+  [
+   "string",
+   25096,
+   "50-face-priority",
+   "Idle"
+  ],
+  [
+   "string",
+   25097,
+   "50-face-priority",
+   "Clear current face"
+  ],
+  [
+   "string",
+   25098,
+   "50-face-priority",
+   "Cleared"
+  ],
+  [
+   "string",
+   25099,
+   "50-face-priority",
+   "Active"
+  ],
+  [
+   "string",
+   25100,
+   "50-face-priority",
+   "Prioritize leftmost, rightmost, largest, or registered faces in People AF."
+  ],
+  [
+   "string",
+   25101,
+   "50-face-priority",
+   "Clear all faces"
+  ],
+  [
+   "string",
+   25102,
+   "50-face-priority",
+   "OFF"
+  ],
+  [
+   "string",
+   25103,
+   "50-face-priority",
+   "Left"
+  ],
+  [
+   "string",
+   25104,
+   "50-face-priority",
+   "Right"
+  ],
+  [
+   "string",
+   25105,
+   "50-face-priority",
+   "Max"
+  ],
+  [
+   "string",
+   25106,
+   "50-face-priority",
+   "VIP"
+  ],
+  [
+   "string",
+   25107,
+   "50-face-priority",
+   "Face 1"
+  ],
+  [
+   "string",
+   25108,
+   "50-face-priority",
+   "Face 2"
+  ],
+  [
+   "string",
+   25109,
+   "50-face-priority",
+   "Face 3"
+  ],
+  [
+   "string",
+   25110,
+   "50-face-priority",
+   "Face 4"
+  ],
+  [
+   "string",
+   25111,
+   "50-face-priority",
+   "Face 5"
+  ],
+  [
+   "string",
+   25112,
+   "50-face-priority",
+   "Face 6"
+  ],
+  [
+   "string",
+   25113,
+   "50-face-priority",
+   "Face 7"
+  ],
+  [
+   "string",
+   25114,
+   "50-face-priority",
+   "Face 8"
+  ],
+  [
+   "string",
+   25115,
+   "50-face-priority",
+   "Face 1 *"
+  ],
+  [
+   "string",
+   25116,
+   "50-face-priority",
+   "Face 2 *"
+  ],
+  [
+   "string",
+   25117,
+   "50-face-priority",
+   "Face 3 *"
+  ],
+  [
+   "string",
+   25118,
+   "50-face-priority",
+   "Face 4 *"
+  ],
+  [
+   "string",
+   25119,
+   "50-face-priority",
+   "Face 5 *"
+  ],
+  [
+   "string",
+   25120,
+   "50-face-priority",
+   "Face 6 *"
+  ],
+  [
+   "string",
+   25121,
+   "50-face-priority",
+   "Face 7 *"
+  ],
+  [
+   "string",
+   25122,
+   "50-face-priority",
+   "Face 8 *"
+  ],
+  [
+   "string",
+   25123,
+   "50-face-priority",
+   "Ready"
+  ],
+  [
+   "string",
+   25124,
+   "50-face-priority",
+   "Saved"
+  ],
+  [
+   "string",
+   25125,
+   "50-face-priority",
+   "No card"
+  ],
+  [
+   "string",
+   25152,
+   "48-date-stamp",
+   "Date stamp"
+  ],
+  [
+   "string",
+   25153,
+   "48-date-stamp",
+   "OFF"
+  ],
+  [
+   "string",
+   25154,
+   "48-date-stamp",
+   "YY MM DD"
+  ],
+  [
+   "string",
+   25155,
+   "48-date-stamp",
+   "YY MM DD HH:MM"
+  ],
+  [
+   "string",
+   25156,
+   "48-date-stamp",
+   "MM DD YY"
+  ],
+  [
+   "string",
+   25157,
+   "48-date-stamp",
+   "DD MM YY"
+  ],
+  [
+   "string",
+   25158,
+   "48-date-stamp",
+   "DD HH:MM"
+  ],
+  [
+   "string",
+   25159,
+   "48-date-stamp",
+   "OFF"
+  ],
+  [
+   "string",
+   25160,
+   "48-date-stamp",
+   "YMD"
+  ],
+  [
+   "string",
+   25161,
+   "48-date-stamp",
+   "YMD+T"
+  ],
+  [
+   "string",
+   25162,
+   "48-date-stamp",
+   "MDY"
+  ],
+  [
+   "string",
+   25163,
+   "48-date-stamp",
+   "DMY"
+  ],
+  [
+   "string",
+   25164,
+   "48-date-stamp",
+   "D+T"
+  ],
+  [
+   "string",
+   25165,
+   "48-date-stamp",
+   "Stamp color"
+  ],
+  [
+   "string",
+   25166,
+   "48-date-stamp",
+   "Amber"
+  ],
+  [
+   "string",
+   25167,
+   "48-date-stamp",
+   "Red"
+  ],
+  [
+   "string",
+   25168,
+   "48-date-stamp",
+   "Yellow"
+  ],
+  [
+   "string",
+   25169,
+   "48-date-stamp",
+   "White"
+  ],
+  [
+   "string",
+   25170,
+   "48-date-stamp",
+   "Film glow"
+  ],
+  [
+   "string",
+   25171,
+   "48-date-stamp",
+   "ON"
+  ],
+  [
+   "string",
+   25200,
+   "51-ai-af",
+   "AI AF tuning"
+  ],
+  [
+   "string",
+   25201,
+   "51-ai-af",
+   "AI AF"
+  ],
+  [
+   "string",
+   25202,
+   "51-ai-af",
+   "OFF"
+  ],
+  [
+   "string",
+   25203,
+   "51-ai-af",
+   "ON"
+  ],
+  [
+   "string",
+   25204,
+   "51-ai-af",
+   "Tracking style"
+  ],
+  [
+   "string",
+   25205,
+   "51-ai-af",
+   "Standard"
+  ],
+  [
+   "string",
+   25206,
+   "51-ai-af",
+   "Locked-on"
+  ],
+  [
+   "string",
+   25207,
+   "51-ai-af",
+   "Responsive"
+  ],
+  [
+   "string",
+   25208,
+   "51-ai-af",
+   "Balanced"
+  ],
+  [
+   "string",
+   25209,
+   "51-ai-af",
+   "Scene preset"
+  ],
+  [
+   "string",
+   25210,
+   "51-ai-af",
+   "Auto"
+  ],
+  [
+   "string",
+   25211,
+   "51-ai-af",
+   "Animal"
+  ],
+  [
+   "string",
+   25212,
+   "51-ai-af",
+   "Portrait"
+  ],
+  [
+   "string",
+   25213,
+   "51-ai-af",
+   "Sports"
+  ],
+  [
+   "string",
+   25214,
+   "51-ai-af",
+   "Action"
+  ],
+  [
+   "string",
+   25215,
+   "51-ai-af",
+   "Occlusion hold"
+  ],
+  [
+   "string",
+   25216,
+   "51-ai-af",
+   "Part lock"
+  ],
+  [
+   "string",
+   25217,
+   "51-ai-af",
+   "Depth range"
+  ],
+  [
+   "string",
+   25218,
+   "51-ai-af",
+   "Detection level"
+  ],
+  [
+   "string",
+   25219,
+   "51-ai-af",
+   "Normal"
+  ],
+  [
+   "string",
+   25220,
+   "51-ai-af",
+   "High"
+  ],
+  [
+   "string",
+   25221,
+   "51-ai-af",
+   "Strict"
+  ],
+  [
+   "string",
+   25222,
+   "51-ai-af",
+   "Level 1"
+  ],
+  [
+   "string",
+   25223,
+   "51-ai-af",
+   "Level 2"
+  ],
+  [
+   "string",
+   25224,
+   "51-ai-af",
+   "Level 3"
+  ],
+  [
+   "string",
+   25225,
+   "51-ai-af",
+   "Level 4"
+  ],
+  [
+   "string",
+   25226,
+   "51-ai-af",
+   "Level 5"
+  ],
+  [
+   "string",
+   25227,
+   "51-ai-af",
+   "Tune AI AF tracking, scene preset, depth range, and detection threshold."
+  ],
+  [
+   "string",
+   25520,
+   "45-clean-nef-grain",
+   "Save grain in RAW"
+  ],
+  [
+   "string",
+   25521,
+   "45-clean-nef-grain",
+   "Select \"Off\" to keep RAW (NEF) files\nfree of film grain settings while\napplying film grain to JPEG and HEIF."
+  ],
+  [
+   "string",
+   25536,
+   "46-vertical-video",
+   "Vertical video rotation"
+  ],
+  [
+   "string",
+   25537,
+   "46-vertical-video",
+   "Off"
+  ],
+  [
+   "string",
+   25538,
+   "46-vertical-video",
+   "Auto (90\u00b0/270\u00b0)"
+  ],
+  [
+   "string",
+   25539,
+   "46-vertical-video",
+   "Auto (+180\u00b0)"
+  ],
+  [
+   "string",
+   25540,
+   "46-vertical-video",
+   "90\u00b0 (Grip down)"
+  ],
+  [
+   "string",
+   25541,
+   "46-vertical-video",
+   "270\u00b0 (Grip up)"
+  ],
+  [
+   "string",
+   25542,
+   "46-vertical-video",
+   "180\u00b0"
+  ],
+  [
+   "string",
+   25543,
+   "46-vertical-video",
+   "Off"
+  ],
+  [
+   "string",
+   25544,
+   "46-vertical-video",
+   "Auto"
+  ],
+  [
+   "string",
+   25545,
+   "46-vertical-video",
+   "Auto+"
+  ],
+  [
+   "string",
+   25546,
+   "46-vertical-video",
+   "90\u00b0"
+  ],
+  [
+   "string",
+   25547,
+   "46-vertical-video",
+   "270\u00b0"
+  ],
+  [
+   "string",
+   25548,
+   "46-vertical-video",
+   "180\u00b0"
   ],
   [
    "string",
@@ -7417,6 +8629,18 @@
    37147,
    "16-image-area",
    "image size menu slot 6 size 2"
+  ],
+  [
+   "string",
+   37248,
+   "49-imenu-page2",
+   "dynamic text at 0x40940200"
+  ],
+  [
+   "string",
+   37249,
+   "49-imenu-page2",
+   "dynamic text at 0x40940208"
   ]
  ],
  "code": [
@@ -7777,6 +9001,7 @@
   "0x4038d25c",
   "0x4065e5cc",
   "0x4069f2dc",
+  "0x4069f464",
   "0x40916000",
   "0x4042d314",
   "0x4042d3f8",
@@ -7788,6 +9013,9 @@
   "0x4044342c",
   "0x40428af4",
   "0x408d8000",
+  "0x4087d530",
+  "0x4087d540",
+  "0x4087d574",
   "0x409a34e0",
   "0x409a3508",
   "0x403adb30",
@@ -7817,6 +9045,7 @@
   "0x40e67cb4",
   "0x40f5aa70",
   "0x405e72b4",
+  "0x4087f00c",
   "0x409d8200",
   "0x40e9ab00",
   "0x4051d8d0",
@@ -8869,6 +10098,148 @@
   "0x4061e77c",
   "0x4061fa70",
   "0x4061fb38",
+  "0x409982d0",
+  "0x410db3fc",
+  "0x406ea5e4",
+  "0x406e9bac",
+  "0x40999000",
+  "0x407210a8",
+  "0x409990b0",
+  "0x408d4790",
+  "0x40edd118",
+  "0x40e00a78",
+  "0x4038b1a8",
+  "0x404399a4",
+  "0x40ef18d8",
+  "0x40fa0f9c",
+  "0x40ef2058",
+  "0x40ef23f8",
+  "0x40ef3a54",
+  "0x40ef4090",
+  "0x40ff8820",
+  "0x40da1500",
+  "0x40ef180c",
+  "0x40e28710",
+  "0x40966980",
+  "0x40e46170",
+  "0x41023994",
+  "0x40940200",
+  "0x404e4044",
+  "0x4052e9ec",
+  "0x4052eacc",
+  "0x40530688",
+  "0x40530764",
+  "0x4052e4f0",
+  "0x4045b7d4",
+  "0x4045ba24",
+  "0x40494f98",
+  "0x404950d0",
+  "0x4052e59c",
+  "0x404deb40",
+  "0x4052e55c",
+  "0x405370ec",
+  "0x40537130",
+  "0x405366d4",
+  "0x4053de48",
+  "0x40536718",
+  "0x4053675c",
+  "0x405367a0",
+  "0x40536828",
+  "0x4053686c",
+  "0x405368b0",
+  "0x405368f4",
+  "0x4053de8c",
+  "0x40536938",
+  "0x4053697c",
+  "0x405369c0",
+  "0x40536a04",
+  "0x40537350",
+  "0x40537394",
+  "0x40536a48",
+  "0x40536a8c",
+  "0x40536ad0",
+  "0x40537240",
+  "0x40536b14",
+  "0x40537284",
+  "0x405372c8",
+  "0x4053730c",
+  "0x40536b58",
+  "0x40536b9c",
+  "0x40536be0",
+  "0x40536c24",
+  "0x40536c68",
+  "0x40536cac",
+  "0x40536cf0",
+  "0x40536d34",
+  "0x40536d78",
+  "0x4053ded0",
+  "0x405371b8",
+  "0x405371fc",
+  "0x40536dbc",
+  "0x405373d8",
+  "0x40536e00",
+  "0x40536ecc",
+  "0x40536e44",
+  "0x40536e88",
+  "0x40536f10",
+  "0x40536f54",
+  "0x40536f98",
+  "0x40536fdc",
+  "0x40537020",
+  "0x40537064",
+  "0x40537174",
+  "0x405370a8",
+  "0x4053df14",
+  "0x4053741c",
+  "0x40537d14",
+  "0x40537d58",
+  "0x405376b4",
+  "0x40537670",
+  "0x405367e4",
+  "0x405376f8",
+  "0x4053773c",
+  "0x40537780",
+  "0x405377c4",
+  "0x40537de0",
+  "0x40537808",
+  "0x40537f34",
+  "0x40537f78",
+  "0x4053784c",
+  "0x40537890",
+  "0x405378d4",
+  "0x40537918",
+  "0x4053795c",
+  "0x405379a0",
+  "0x405379e4",
+  "0x40537a28",
+  "0x40537a6c",
+  "0x40537ab0",
+  "0x40537af4",
+  "0x40537b38",
+  "0x40537ef0",
+  "0x40537e24",
+  "0x40537b7c",
+  "0x40537bc0",
+  "0x40537c04",
+  "0x40537c48",
+  "0x40537c8c",
+  "0x40537e68",
+  "0x40537eac",
+  "0x40537fbc",
+  "0x40537d9c",
+  "0x40537cd0",
+  "0x4053df58",
+  "0x40538000",
+  "0x40934100",
+  "0x410b8090",
+  "0x410b7fa4",
+  "0x40fb0e4c",
+  "0x40945600",
+  "0x40fb0ee4",
+  "0x40fb67f8",
+  "0x40fb764c",
+  "0x410b7d44",
+  "0x40e00d28",
   "0x401e8000",
   "0x4102fdac",
   "0x4102ea2c",
@@ -8938,14 +10309,23 @@
   "0x40338aec",
   "0x4058d768",
   "0x4058d89c",
+  "0x40522f2c",
+  "0x40522f34",
+  "0x40522f4c",
+  "0x4053946c",
+  "0x40539470",
+  "0x405394a8",
+  "0x405394b8",
+  "0x405394bc",
+  "0x405394f0",
   "0x40942e00",
   "0x403e42b4",
   "0x4058d848",
-  "0x4058d740",
+  "0x4058d744",
   "0x4058d864",
   "0x4058d74c",
   "0x4058d880",
-  "0x4058d758",
+  "0x4058d75c",
   "0x4058c398",
   "0x4058c3ac",
   "0x401a0000",

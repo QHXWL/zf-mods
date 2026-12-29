@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "0d170616a66bc5a22388b55eb77393f1a6f9161c811af6ea6e0a1505c582a22a",
+ "layout_sha256": "967218c9dd679c6b3ab210ea74dd315a8e8a378f9406a524ad9c79e4efa8fb29",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "3ba0958b11d0705c7a96d34fc4cf4b6a3edb8e430682f24c0f7c22542f1997c5",
+ "reference_sha256": "3777fa0ed215505d9e708c6b88243d67d77dd7c1014183b7cd542fbbc3b356b0",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -23,9 +23,9 @@
   {
    "id": "16-image-area",
    "title": "Photo image areas and Auto DX crop",
-   "records": 855,
-   "bytes": 34949,
-   "sha256": "96cac77555aa02ad413b14e1031bf6955fc8a11da300626f2b0d3c03557f7f47"
+   "records": 856,
+   "bytes": 35200,
+   "sha256": "b7a6ca74ab36429402bb70e71d0255ab0e031374efd2bcd69d67e661462ccdf8"
   },
   {
    "id": "22-battery",
@@ -44,9 +44,9 @@
   {
    "id": "17-burst",
    "title": "High-speed capture and RAW pre-capture",
-   "records": 387,
-   "bytes": 71154,
-   "sha256": "363c8bf6ab1c63efa047cefac73ea17cd2f8f1f2bbccb3fd639ac484e481c03c"
+   "records": 391,
+   "bytes": 76908,
+   "sha256": "85973cc91adce76ce258845f5b5726804f0b93d80768c24eeb1d7ae39e45612e"
   },
   {
    "id": "18-hplus-fps",
@@ -66,8 +66,8 @@
    "id": "26-shutter-sound",
    "title": "Custom shutter sound",
    "records": 23,
-   "bytes": 2701,
-   "sha256": "15c4d5643ea902bee520659fb21d79b027fb88f64030fae398e3956a61024fce"
+   "bytes": 2795,
+   "sha256": "c7afcce29fa8887131b3ed2f538e21397fe4bc2456ffdad1fd9eb83e154290d7"
   },
   {
    "id": "27-sub1s-interval",
@@ -87,8 +87,8 @@
    "id": "11-nraw",
    "title": "N-RAW recording and playback",
    "records": 153,
-   "bytes": 7253,
-   "sha256": "c6ad4732fd21007b7a848f69845db052e7cb0ad918d86a5493dd7da883ff43d9"
+   "bytes": 7282,
+   "sha256": "60f3d86ca9bc38df33e3e4a08a07aa7ea8fe8c3aafd01725d995b5352fd2eb39"
   },
   {
    "id": "12-open-gate",
@@ -108,50 +108,50 @@
    "id": "14-video-quality",
    "title": "N-RAW, ProRes and H.265 quality controls",
    "records": 26,
-   "bytes": 1336,
-   "sha256": "8684dea5f875662e069e2c78fbbe6acc4d06b6117aad78e454f0899c08d1dd76"
+   "bytes": 1328,
+   "sha256": "8d76c3fab878e823eb722c86631ff2247df4e8c4cfb0d800ed965443e0cc7834"
   },
   {
    "id": "15-log",
    "title": "S-Log3 and Log3G10",
    "records": 83,
-   "bytes": 13470,
-   "sha256": "d2cbe4b6788458f8a1476bfb56612da11a534d74a3eb8f6c7558ab1edb5d5df7"
+   "bytes": 13488,
+   "sha256": "aec406c2aeecb88a8bcfa5ac7ff27fabf842043f7b2be87f0fbd81815f157fa2"
   },
   {
    "id": "23-log-nr",
    "title": "High ISO noise reduction in Log",
    "records": 12,
-   "bytes": 235,
-   "sha256": "887f48ac3d42bc015a8094faeb78a2dd6b40616b6e108471ea6f888047681ed5"
+   "bytes": 239,
+   "sha256": "f2bfd309883cced885d1a48e90a9852e60d75e4c1cd6572c947d883a932ada56"
   },
   {
    "id": "21-desqueeze",
    "title": "Anamorphic desqueeze and aspect metadata",
-   "records": 31,
-   "bytes": 2392,
-   "sha256": "d5f11eca7f4860c7757df65bb25adf1261c0af4c36cfc65c843be0c273372701"
+   "records": 30,
+   "bytes": 2389,
+   "sha256": "e1361f457065ef3fe73fd5c893e1f6ad03cd9d70e988fc3906435b46feed6f02"
   },
   {
    "id": "28-localization",
    "title": "Localized labels and language fallback",
    "records": 15,
-   "bytes": 7018,
-   "sha256": "c3ed225c95f8df439b90252a2ca6f11b613dab3fe30f284cbd158d5d700007ff"
+   "bytes": 10863,
+   "sha256": "e2ecf7d3880ca345e1c089afa416040567cf4506bb1fc9d814360e8e668d13f3"
   },
   {
    "id": "30-menus",
    "title": "Native menus, icons and My Menu",
-   "records": 65,
-   "bytes": 11714,
-   "sha256": "6129989747afb854912df0341deac2ea68e892424f05ced9cdd4da4ca8b0bf2f"
+   "records": 74,
+   "bytes": 15081,
+   "sha256": "b2f1ae11d0f6d01b7a8b4b5983ad4c39d77b94ac4deed349c095bf738b0536ac"
   },
   {
    "id": "31-settings",
    "title": "Settings storage and reset",
    "records": 36,
-   "bytes": 2725,
-   "sha256": "903b7f6d55e8f30437c18a38fa736ea60b7dbd6e38e83a1077676ba6df70271c"
+   "bytes": 2794,
+   "sha256": "ed0f1cbb4cf4971abc9fff87f8edab548359acd079d737f1bca8299911623b58"
   },
   {
    "id": "32-runtime",
@@ -172,7 +172,7 @@
    "title": "5.4K video: H.265 and ProRes 422 5376x3024",
    "records": 91,
    "bytes": 3694,
-   "sha256": "c8d289ff4b6d6e4c9ce3fe13cc335ca6e6165057a1bf606d465594b5dd4073df"
+   "sha256": "75819321594079867596e9797742793d440fa23a0ce610a9d6ec8ec51a9fbc7c"
   },
   {
    "id": "35-picctrl",
@@ -228,7 +228,7 @@
    "title": "Power-off and electronic lens-change shutter shield (Setup)",
    "records": 22,
    "bytes": 8379,
-   "sha256": "e9ab63c3057d75b051a96903677e97b17d0dae82257b77235503fef43cbc6ea7"
+   "sha256": "3867962765ae25570e17ad3fa53cb3a6c8194bd67279d6882b9c1da7f69e7e34"
   },
   {
    "id": "43-qwerty-keyboard",
@@ -236,30 +236,79 @@
    "records": 6,
    "bytes": 218,
    "sha256": "c89827cc146f2d4595c7b227c15ed89e11593c9baef49f7fe8713bc02f09b581"
+  },
+  {
+   "id": "45-clean-nef-grain",
+   "title": "Film grain options: Save grain in RAW toggle for clean NEF metadata",
+   "records": 9,
+   "bytes": 564,
+   "sha256": "7e2997c59c6c6532b7fc5081a8be45e92d37fe854542772a0002cc8fab12f379"
+  },
+  {
+   "id": "46-vertical-video",
+   "title": "Video recording menu: vertical and manual MP4 rotation metadata",
+   "records": 9,
+   "bytes": 793,
+   "sha256": "748a46a78308a0f3103800a03f93181a609c4bc78d78159aafda6abd29c198fd"
+  },
+  {
+   "id": "47-spaf-subject-detection",
+   "title": "Custom Settings a Focus (under a8): Single-point AF subject detection",
+   "records": 22,
+   "bytes": 2462,
+   "sha256": "29ab7fd2811f1fabb41f0f2161b455cdc3046269d7b7fa5776056a145fa0932c"
+  },
+  {
+   "id": "48-date-stamp",
+   "title": "Photo shooting menu: film-style 7-segment LED date stamp on JPEGs",
+   "records": 14,
+   "bytes": 17818,
+   "sha256": "51f9cf8ab350b32722f4f056e6e0f9e3eec220ff146273ae7528906dc86fce10"
+  },
+  {
+   "id": "49-imenu-page2",
+   "title": "Two-page 24-slot Photo and Video i-Menu with Store-B persistence",
+   "records": 108,
+   "bytes": 1895,
+   "sha256": "1346aa40d9d8cdf72aa0a7ccb93daeaf8103c293203df86bf902fd4472e36464"
+  },
+  {
+   "id": "50-face-priority",
+   "title": "Custom Settings a Focus (under a8): Face priority and registered VIP face AF",
+   "records": 17,
+   "bytes": 18665,
+   "sha256": "9adac34db7120b64c7bd7f6d75e64116b102a5a98144a2d2e4f8b8d25e3c54b7"
+  },
+  {
+   "id": "51-ai-af",
+   "title": "Custom Settings a Focus (under a3): AI AF tracking policy and threshold tuning",
+   "records": 30,
+   "bytes": 45147,
+   "sha256": "40b51a756f9ee909676d1a284b9967422550972c6893ad8ec67839a627aa8bfa"
   }
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "3ba0958b11d0705c7a96d34fc4cf4b6a3edb8e430682f24c0f7c22542f1997c5",
-   "package_sha256": "7f13839b313f26727ac105f255abf92f40a373a23acf4914850cf18b0b5a48b5",
+   "eg_sha256": "3777fa0ed215505d9e708c6b88243d67d77dd7c1014183b7cd542fbbc3b356b0",
+   "package_sha256": "e14ff7d3891f4e4912d6ffa8f092c940afd512d72d410519bc5c06245c93de93",
    "fields": [
     [
      576,
-     "290e7bfd5cd9e2f354acf0c9cc214b6ae9124775bd2e05580590937cd1786603"
+     "d0f824eb3359ac1467672f395319aec7f9a2c85feb4dbca41e42ce87c82244af"
     ],
     [
      79726793,
-     "1be2"
+     "40cd"
     ]
    ]
   },
   "03.01.02": {
-   "eg_sha256": "d175742eeea3ddddfe8fdb522c72220825de9cf1579c218463ce5c28770c59a0",
-   "package_sha256": "5e7b90459a9c85087b9047d59d5d8f3f71f259004d65204b5aaaeeb44f9a265b",
+   "eg_sha256": "d4c9c11ca553b3f1d89f1c1930cda0fcbc79f4007a83ef3769ff0c099455545e",
+   "package_sha256": "da51044e456cf96bb44f13ddec687de23a352bc4db2779b2bb63362ff91dec9d",
    "fields": [
     [
      576,
-     "e692f77e796fc77a2e61d370231bd6a3d6f7d181fcc0ed48eef4f4d8e41d4116"
+     "7e707e1bdc78ce5acaf83c6115eee430d3c5a53d69a2ab1a64156f19408a23c5"
     ],
     [
      720,
@@ -279,7 +328,7 @@
     ],
     [
      79726793,
-     "e1ad"
+     "ba82"
     ],
     [
      107820245,
@@ -288,6 +337,6 @@
    ]
   }
  },
- "hook_targets": 756,
+ "hook_targets": 892,
  "pngs": 168
 }

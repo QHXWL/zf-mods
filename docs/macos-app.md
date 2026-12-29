@@ -41,7 +41,7 @@ You need a Mac with Apple silicon and macOS 13 or later. There is no version for
 ## Use it
 
 1. Agree to the warning, then choose **one folder** for all files. Use a folder on the Mac or on a drive you keep, not a network folder and not the memory card.
-2. Follow the top bar from left to right: **Select Mods → AF Models → Prepare → Back up → Build / Flash**. The [install guide](install-and-flash.md) shows every step with pictures.
+2. Follow the top bar from left to right: **Select Mods → AF Models → Prepare → Back up → Build / Flash**. The app exposes all **9 cohesive banks (40 features, 256 zero-conflict combinations)**, 7-slot AF models (16 selectable variants), and the opt-in **Wi-Fi region** switch. The [install guide](install-and-flash.md) shows every step with pictures.
 3. While the app reads or writes, the page shows the live log and the progress bar. The log has one line for every block that was written.
 4. After a write, the app reads the whole camera again and compares it. Only then does it say **Done**.
 
@@ -62,5 +62,5 @@ macOS itself may remember things like the last folder of a file window.
 
 ## Update or remove the app
 
-- **Update:** replace the app in Applications with the new one. Choose the same folder for your files again. Your backups stay as they are. For the camera, see [Update from an earlier version](install-and-flash.md#update-from-an-earlier-version).
+- **Update:** replace the app in Applications with the new one (for **`zf-mods v0.5.8 (Beta)`**, choose the same folder for your files again). Your backups stay as they are. For the camera, see [Update from an earlier version](install-and-flash.md#update-from-an-earlier-version).
 - **Remove:** delete the app. It has no installer. Keep your backups.

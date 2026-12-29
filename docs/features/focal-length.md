@@ -21,7 +21,7 @@ The setting is **On** by default.
 
 <p align="center"><img src="../images/menu-setup-display.png" width="420" alt="Setup menu with Focal length display and Battery info"></p>
 
-<p align="center"><sub>Emulator screenshot of v0.5.6. In v0.5.7, more added rows stand between Focal length display and Battery info.</sub></p>
+<p align="center"><sub>Emulator screenshot of v0.5.6. In v0.5.7 / v0.5.8, more added rows stand between Focal length display and Battery info.</sub></p>
 
 Turn it on or off under **Setup menu → Focal length display**. It is the first of the added rows above **Battery info** and can be added to **My Menu**.
 
@@ -31,7 +31,7 @@ For a manual lens that has not been registered, no focal length is made up. Regi
 
 ## Design notes
 
-Only the focal-length display in Live View is changed (the same display position Nikon uses for power-zoom lenses in movie standby). Below 1000 mm it shows tenths where the lens has them. From 1000 mm on, it shows whole millimetres (for example `1043mm`). It redraws the display when the value changes. Nikon's shared lens information and the power-zoom (W/T) timer are left unchanged.
+Only the focal-length display in Live View is changed (the same display position Nikon uses for power-zoom lenses in movie standby). Below 1000 mm it shows tenths where the lens has them. From 1000 mm on (`>= 1000 mm`), it truncates to whole millimetres (for example `1043mm`) because the painter's 8-byte text buffer would overflow on values like `1043.7mm` and disrupt live view (v0.5.7 / v0.5.8, checked in simulation). It redraws the display when the value changes. Nikon's shared lens information and the power-zoom (W/T) timer are left unchanged.
 
 Your choice is saved with your other settings when you turn the camera off normally. **Reset all settings** puts it back to **On**. Saving or loading menu settings (NCSET) does not include it.
 

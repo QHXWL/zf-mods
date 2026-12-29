@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 Partly tested on the owner's Zf with an earlier version: one test reached 16.8 fps. The new 14-bit files of v0.5.7 and the rest are checked in simulation only (🟡).
+> **Status** &nbsp;🟢 Partly tested on the owner's Zf with an earlier version: one test reached 16.8 fps. The 14-bit Lossless RAW development on accelerated H+ (introduced in v0.5.7) and the v0.5.8 fixes are checked in simulation only (🟡).
 
 ## What it does
 
@@ -30,7 +30,7 @@ These are targets. One test on the owner's Zf reached 16.8 fps at 1/1000 s, and 
 - While a faster speed is active, **Photo flicker reduction** is off and grey. Your own setting comes back when you leave H+.
 - Single, CL, CH, self-timer, HDR overlay, video, Pixel Shift, interval timer, focus shift and time-lapse keep 14-bit and Nikon's speed.
 - With a faster speed, the single RAW pictures of a **multiple exposure** are saved as 14-bit files, too. Checked in simulation. How the combined picture looks has not been tested.
-- **The RAW files of 14 to 17 fps are new in v0.5.7:** they hold 12-bit data in a 14-bit file, so that Adobe programs should be able to read them. This is not yet proven with a file from a camera. Take one test picture and check its brightness before you rely on it.
+- **The RAW files of 14 to 17 fps (v0.5.7 / v0.5.8):** accelerated 12-bit H+ develops Lossless RAW into a 14-bit file (and writes HE/HE★ as 14-bit as well), so Adobe programs should be able to read them. This is not yet proven with a file from a camera. Take one test picture and check its brightness before you rely on it.
 - Lossless files are about 27% larger than before (one file converted on a computer). The longest Lossless burst is 16 instead of 18 pictures in RAW and 13 instead of 16 in RAW+JPEG (calculated).
 - ⚠️ **Files from v0.5.6 and older do not change.** Lightroom and Adobe DNG Converter show the Lossless ones almost black and refuse High Efficiency files marked 12-bit. NX Studio can open them, as one user reported.
 - **Reset photo shooting menu** and **Reset all settings** go back to **Standard (14-bit)**.
@@ -83,11 +83,11 @@ These are **requested scheduler periods**, not guaranteed physical frame rates. 
 
 ### Design notes
 
-The effective 12-bit depth is computed on the stack, and the three pacing cells in memory are updated with interrupts masked and an ordered store when H+ is active. The idle, already-active H+ pacing transition is reconciled synchronously in both directions (Standard ↔ custom); the dependent 040A/042F policies are also queued to Nikon's stock asynchronous arbiter refresh. The three-cell update is atomic against same-core interrupt/preemption readers; no global cross-core lock exists in the stock readers.
+The effective 12-bit depth is computed on the stack, and the three pacing cells in memory are updated with interrupts masked and an ordered store when H+ is active. For an idle, already-active H+ transition, **Standard → custom** reconciles pacing synchronously, while **custom → Standard** skips overwriting the pacing row early and lets Nikon's queued `040A` policy update the pacing row and 14-bit depth together (avoiding a race where a shot could see a stock pacing row with 12-bit depth still active). The dependent `040A`/`042F` policies are queued to Nikon's stock asynchronous arbiter refresh. The three-cell update is atomic against same-core interrupt/preemption readers; no global cross-core lock exists in the stock readers.
 
 All five picker labels are registered as custom TIDs (including 15 fps), so the menu is consistently localized in English/Simplified Chinese/Traditional Chinese and falls back to English for other languages instead of mixing one 29-language stock TID with custom labels. The Photo summary binds the selected label TID through Nikon's stock cell reset/init/bind helpers rather than writing cell metadata directly.
 
-During [Pixel Shift shooting](pixelshift.md), interval timer, focus shift and time-lapse sequences, the feature defers to Nikon's stock 14-bit depth, pacing and anti-flicker decisions. Persisted in Nikon's native settings store (reset by Reset photo shooting menu and Reset all settings; not in NCSET).
+During [Pixel Shift shooting](pixelshift.md), interval timer, **Focus shift shooting**, and time-lapse video sequences, the custom H+ guard excludes the feature so Nikon's stock 14-bit depth, pacing, and anti-flicker decisions apply throughout (including Focus Shift bit-depth planning). Persisted in Nikon's native settings store (reset by Reset photo shooting menu and Reset all settings; not in NCSET).
 
 ### Tested so far
 

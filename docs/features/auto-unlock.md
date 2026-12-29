@@ -27,11 +27,11 @@ To use a button, set it to **Set Picture Control**. Then hold it and turn the di
 
 **After installing, check d6.** If the mode dial was on AUTO, d6 may show Auto even if you had chosen another type in P, S, A or M. The shutter follows what d6 shows. If you want Mechanical or Electronic front-curtain, choose it again.
 
-## New in v0.5.7
+## Fixes in v0.5.7 / v0.5.8
 
 - In AUTO, a button and the dial can now change the Picture Control, too.
-- In AUTO, **HLG quality** can now also be set in the i menu.
-- The shutter now always follows the type that d6 shows.
+- In AUTO, Video **HLG quality** can now also be set in the *i* menu.
+- **d6 Shutter type** `(0, 2)` normalization: Nikon's stock `(0, 2)` state in AUTO is normalized as Auto across every dial setting (while `(1, 2)` keeps Mechanical/EFCS), so the shutter always follows the type that **d6** shows.
 
 ## Not yet tested on a camera
 
@@ -55,7 +55,7 @@ Removes Nikon's AUTO-mode-only lockouts on **Picture Controls** (Photo, B&W, Vid
 #### Part B — Shutter type (`d6`) in AUTO (11 patches, 48 bytes)
 
 - **Menu access & arbitration:** Unlocks **d6 Shutter type** in AUTO mode so **Auto**, **Mechanical shutter**, and **Electronic front-curtain shutter** take effect instead of falling back to Auto.
-- **Global shared setting (Option B):** Removes secondary shutter DSID `0x06001501` from the per-mode `CapModeBank` copy list (updating all 6 firmware count sites from `225` → `224` entries / `0x384` → `0x380` bytes) so `0x0600049A` and `0x06001501` stay synchronized globally across P/S/A/M and AUTO, boot upgrades, resets, and `NCSET013.BIN` save/load.
+- **Global shared setting (Option B) & `(0, 2)` normalization:** Removes secondary shutter DSID `0x06001501` from the per-mode `CapModeBank` copy list (updating all 6 firmware count sites from `225` → `224` entries / `0x384` → `0x380` bytes) so `0x0600049A` and `0x06001501` stay synchronized globally across P/S/A/M and AUTO, boot upgrades, resets, and `NCSET013.BIN` save/load. The stock `(0, 2)` shutter tuple written in AUTO is normalized as **Auto** on every dial setting, while explicit non-Auto selections (`(1, 2)`) carry across between P/S/A/M and AUTO unchanged.
 - **Stock safety interlocks preserved:** Silent mode (`(2, 0)`), High-Speed Frame Capture C15/C30 (`(2, 0)`), Interval/Time-lapse vetoes, and lens mechanical-shutter restrictions (`0x04002B2B`) remain intact.
 
 ### Tested so far

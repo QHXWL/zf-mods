@@ -1,6 +1,6 @@
 <p align="right"><b>English</b> | <a href="modular-banks.zh-CN.md">简体中文</a></p>
 
-# Mod groups and AF models
+# Mod banks and AF models
 
 [Home](../README.md) &nbsp;·&nbsp; [Install](install-and-flash.md) &nbsp;·&nbsp; [Recovery](recovery.md) &nbsp;·&nbsp; [Features](features-and-menus.md) &nbsp;·&nbsp; [Known limits](known-limits.md) &nbsp;·&nbsp; [All guides](README.md)
 
@@ -11,61 +11,65 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-The app sorts all 33 mods into groups. **The essentials are always included.** You switch the other eight on or off in step 1, in any combination. Every combination was built and checked on the computer. On the owner's Zf, eleven of them were written and read back with v0.5.5.
+**`zf-mods v0.5.8 (Beta)`** organizes **40 integrated features across 9 cohesive banks** — 1 required base bank plus 8 independently toggleable banks, giving **256 zero-conflict combinations** (`2^8`). Every combination is checked statically and in host tests for zero patch/menu/RAM/setting collisions; real-camera testing of `v0.5.8 (Beta)` is still pending (earlier camera tests on the owner's Zf ran with v0.5.5 or earlier).
 
-## The groups
+## The 9 banks (40 features)
 
-| Group in the app | What is inside | Name for the command line |
-| --- | --- | --- |
-| **Essentials + Fenestra** | **Always included.** All 29 languages, battery percentage, focal length, Pixel Shift merge, shutter sound, menus, saved settings, and Fenestra for card modules | `base-essentials` |
-| **Photo & Stills** | New image areas, Auto DX crop, full RAW in crop, RAW in C15 and C30, Recall shooting functions, faster H+, short intervals | `photo-shooting` |
-| **Video & Log** | N-RAW, ProRes RAW, ProRes 422, open gate, 5.4K, H.265 bitrate, S-Log3 and Log3G10, noise reduction in Log, anamorphic desqueeze | `video-log` |
-| **Focus Assist** | Manual lens assist, focus point color | `focus-lens` |
-| **Controls & PicCtrl** | Cloud Picture Controls, hide Creative 1–20, Delete button, more control in AUTO | `controls-picctrl` |
-| **Shutter Shield** | Closes the shutter at power-off or lens change. Both switches start at Off | `shutter-shield` |
-| **LV 60 Hz & Z8 ID** | 60 Hz live view for photos, Z8 lens ID. Both switches start at Off | `focus-spoof` |
-| **QWERTY Keyboard** | QWERTY layout when you enter text, except for file names | `qwerty-keyboard` |
-| **AF Models** | Better subject detection. You choose the data in step 2 of the app | `af-models` |
+| Bank ID | Requirement & count | Features included |
+| --- | :---: | --- |
+| **`base-essentials`** | Required · 10 | `00-platform`, `01-language` (all 13 sales regions unlocked), `22-battery` (flash-blink stability & overlap hide), `29-focal-length` (`>=1000 mm` whole-mm safety), `19-pixel-shift` (per-group mark, I/O error reporting, 1 s idle standby release, power-off cancel), `26-shutter-sound` (clean CH/H+ restart, C15 nonblocking, timeout retention), `28-localization`, `30-menus`, `31-settings` (45 Reset All keys + per-menu Photo/Video/Custom resets), `32-runtime` (Fenestra loader) |
+| **`photo-shooting`** | Optional · 5 | `16-image-area` (8 photo crops, Retain-Off standard FX NEF compatibility, in-camera RAW Processing/Trim/Overlay, 8-row `d8 Limit selectable image area`, DX-lens distortion solver, playback zoom fix, true-aspect PiP navigator), `17-burst` (6-SubIFD aligned NEF, stock lens/tail records, `MN 0x0045` crop rect, dual-card remaining shots), `18-hplus-fps` (14-bit Lossless RAW development on accelerated H+, Focus Shift exclusion), `27-sub1s-interval` (late-beat half-press AF fix), **`48-date-stamp`** (JPEG-only 7-segment film date stamp) |
+| **`video-log`** | Optional · 10 | `10-video-core`, `11-nraw`, `12-open-gate`, `13-prores`, `14-video-quality`, `15-log`, `23-log-nr` (independent High ISO Log NR), `21-desqueeze` (HDMI exclude, EVF offset, corner brackets), `34-5k4`, **`46-vertical-video`** (6-mode MOV rotation) |
+| **`focus-lens`** | Optional · 5 | `38-noncpu-mf-assist` (aperture-aware PDAF dot tolerance), `40-focus-box-color` (`CSM a10`), **`47-spaf-subject-detection`** (`CSM a Focus` under `a8`), **`50-face-priority`** (`CSM a Focus` under `a8`), **`51-ai-af`** (`CSM a Focus` under `a3`) |
+| **`controls-picctrl`** | Optional · 6 | `35-picctrl` (cross-mode Cloud protection, B&W validation, empty Custom heading fix), `36-delete-button` (secondary picker off-by-one fix, Playback fix, Movie Record fix), `37-auto-unlock` (PicCtrl button+dial, HLG i-Menu, `d6` fix), `39-hide-creative20` (heading hide + Load-settings clamp), **`45-clean-nef-grain`** (`Film grain options → Save grain in RAW`), **`49-imenu-page2`** (24-slot 2-page Photo/Video `i` menu) |
+| **`shutter-shield`** | Optional · 1 | `42-shutter-shield` (Setup toggles above Battery info; Lens-change single-toggle cold-boot reopen, `S2` manual recovery fix, Phase-3 wake-bounce fix) |
+| **`focus-spoof`** | Optional · 1 | `41-focus-spoof` (relocated from `CSM a12` to Setup Menu directly above Battery info + My Menu) |
+| **`qwerty-keyboard`** | Optional · 1 | `43-qwerty-keyboard` |
+| **`af-models`** | Optional · 1 | `33-afmodels` (7 NOR slots, 16 selectable variants) |
 
 **Good to know**
 
-- **Delete or Fn set to Choose image area** reaches the new image areas only if **Photo & Stills** is installed, too.
-- **The added rows in the Setup menu** come from several groups. You see only the rows of the groups that you installed.
-- **Reset photo shooting menu, Reset video recording menu and Reset custom settings** cover the added settings of the installed groups.
-- **If you remove a group and add it again later,** its switches are as you left them, because the camera keeps the saved values. This follows from the code and was not tested.
-- **Check My Menu after you change the groups.** A saved row of a group can turn into another added row or disappear. Remove a wrong row and add the right one again. With the same groups, your rows stay as they are.
+- **Setup menu grouping:** the 6 custom toggles (`Focal length display`, `Focus assist for non-CPU lens`, `Z8 lens body ID`, `Photo live view 60 Hz`, `Power-off shutter shield`, `Close shutter on lens change`) appear together directly above **Battery info**. Only the rows belonging to installed banks are shown.
+- **Delete or Fn set to Choose image area** reaches the added image areas (`HX`, `4:3`, `2.39:1`, `65:24`) when `photo-shooting` is installed.
+- **Resets:** **Reset all settings** resets all 45 added setting keys. **Reset photo shooting menu**, **Reset video recording menu** and **Reset custom settings** reset the added settings belonging to installed banks in each menu.
+- **My Menu:** all four categories (**Photo shooting**, **Video recording**, **Custom Settings** and **Setup**) accept the added features cleanly. If you later change which banks are installed, check **My Menu** and re-add any row whose bank changed.
+- **Removing and re-adding a bank:** saved settings remain in camera memory; when a bank is installed again, its prior values return.
+- **Registered VIP face weights:** `50-face-priority` (inside `focus-lens`) runs its general face-priority modes without extra card files; its **Registered VIP** mode requires optional SD model weights on the card. See [Face priority AF](features/face-priority.md).
 
-**Wi-Fi region** is not a group. It has its own switch below the groups, is off by default, and **All banks** does not include it. Read [Wi-Fi region](features/wifi-region.md) first.
+### Opt-in Wi-Fi region (`44-wifi-region`)
 
-## AF models
+`44-wifi-region` is **not** one of the 9 banks. It has its own switch below the bank list, defaults to **Off**, and is **not** turned on by **All banks**. Read [Wi-Fi region](features/wifi-region.md) before enabling it.
 
-Nikon's firmware holds seven sets of subject detection data. In step 2 you choose for each one: Nikon's original, or a retrained set.
+## AF models (`33-afmodels`)
 
-| Slot | Subject | Recommended | Also available | Made by |
+Nikon's firmware holds 7 subject-detection model slots in NOR. In step 2 of the app you can keep Nikon's original or pick from **16 selectable variants** across the 7 slots:
+
+| Slot | Subject | Recommended | Other variants | Source |
 | :---: | --- | --- | --- | --- |
-| 1 | People | Optimized | – | [YCX81](https://github.com/YCX81/expeed7-models) |
-| 2 | Animal | Optimized | – | [YCX81](https://github.com/YCX81/expeed7-models) |
-| 3 | Bird | E7.5-preview | V4, V3 CAL, V3, V2 | [NNIIYYYX](https://github.com/NNIIYYYX/e7.5-preview) (E7.5), [YCX81](https://github.com/YCX81/expeed7-models) |
-| 4 | Vehicle | Optimized | CAL | [YCX81](https://github.com/YCX81/expeed7-models) |
-| 5 | Airplane | Optimized | – | [YCX81](https://github.com/YCX81/expeed7-models) |
-| 6 | Auto · animals | V2 | V1, CAL | [YCX81](https://github.com/YCX81/expeed7-models) |
-| 7 | Auto · vehicles and airplanes | V2 | V1, CAL | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 1 | People | Optimized | Stock | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 2 | Animal | Optimized | Stock | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 3 | Bird | E7.5-preview | V4, V3 CAL, V3, V2, Stock | [NNIIYYYX](https://github.com/NNIIYYYX/e7.5-preview) (E7.5), [YCX81](https://github.com/YCX81/expeed7-models) |
+| 4 | Vehicle | Optimized | CAL, Stock | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 5 | Airplane | Optimized | Stock | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 6 | Auto · animals | V2 | V1, CAL, Stock | [YCX81](https://github.com/YCX81/expeed7-models) |
+| 7 | Auto · vehicles and airplanes | V2 | V1, CAL, Stock | [YCX81](https://github.com/YCX81/expeed7-models) |
 
-Not sure? Keep the recommended ones. There is no switch in the camera: to change a model, install again. See [Better subject detection](features/subject-models.md).
+*(Variants listed above count all 16 non-stock selectable models plus Nikon's stock baseline per slot.)* Not sure? Keep the recommended ones. There is no switch in the camera: to change a model, install again. See [Better subject detection](features/subject-models.md).
 
-## Which way allows which choice
+## Which method allows which choice
 
 | | USB in the app | SD card in the app | [`scripts/merge.py`](building.md) |
 | --- | :---: | :---: | :---: |
-| Choose groups | ✅ | ✅ | All mods |
-| Choose AF models | ✅ | ✅ | Recommended |
+| Choose banks (256 combinations) | ✅ | ✅ | All 40 features |
+| Choose AF models (7 slots / 16 variants) | ✅ | ✅ | Recommended |
+| Opt-in `44-wifi-region` | ✅ | ✅ | – |
 
 <details>
 <summary><b>Command line options</b></summary>
 
-`scripts/sapp/zf_sapp_usb.py` takes the names from the first table:
+`scripts/sapp/zf_sapp_usb.py` takes the bank IDs from the table above:
 
-- `--banks all`, `--banks minimum`, or a list such as `--banks video-log,focus-lens`
-- `--af slot=variant` for a single AF model
+- `--banks all`, `--banks minimum`, or a comma-separated list such as `--banks video-log,focus-lens,controls-picctrl`
+- `--af slot=variant` for a single AF model slot
 
 </details>

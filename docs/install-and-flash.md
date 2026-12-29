@@ -49,7 +49,7 @@
 
 **Your settings and photos:** an installation writes only the firmware. Your camera settings and the calibration stay. Only the card you format is erased.
 
-**Time:** the backup and its comparison read the camera twice, about 41 seconds each on the owner's Mac. The app **reads** the whole firmware, but **writes only the blocks that differ**: 339 of 1,208 for a first install with all mods of v0.5.5. On the owner's camera a block takes about 1.5 seconds, so that is about 9 minutes. v0.5.7 has been checked in simulated USB writes on a Mac, not timed or written on a physical camera or tested on a Windows PC yet.
+**Time:** the backup and its comparison read the camera twice, about 41 seconds each on the owner's Mac. The app **reads** the whole firmware, but **writes only the blocks that differ**: 339 of 1,208 for a first install with all mods of v0.5.5. On the owner's camera a block takes about 1.5 seconds, so that is about 9 minutes. **`v0.5.8 (Beta)`** has been checked by static checks, host ASan/UBSan tests, Unicorn emulation and `zf-qemu` — not timed or written on a physical camera or tested on a Windows PC yet.
 
 ---
 
@@ -193,7 +193,7 @@ If the two are **not** identical, check the cable and click **Back up again**.
 
 1. Unplug USB-C.
 2. Take the battery **out**, put it back in, and switch the camera on **without** holding any buttons.
-3. **Did it work?** Open the **Setup menu** and look for **Fenestra**. It is part of every installation, and Nikon's firmware does not have it. The version number alone does not tell you, because `03.01.00` is also Nikon's number. **After an update** from an earlier version, Fenestra was there before. Look at the Setup menu instead: in v0.5.7, the added switches are together directly above **Battery info**.
+3. **Did it work?** Open the **Setup menu** and look for **Fenestra**. It is part of every installation, and Nikon's firmware does not have it. The version number alone does not tell you, because `03.01.00` is also Nikon's number. **After an update** from an earlier version, Fenestra was there before. Look at the Setup menu instead: in `v0.5.8 (Beta)`, the 6 added switches are together directly above **Battery info**.
 4. Test the camera before you use it for anything important: take a photo, record a short clip, play both back, focus with each of your lenses, and switch the camera off and on.
 
 Do you want Nikon's firmware back later? See [Go back to Nikon's firmware](recovery.md#go-back-to-nikons-firmware).
@@ -213,24 +213,19 @@ A camera that already runs mods works too. You do not need Nikon's original firm
 3. Make a **new backup** and keep the old ones, above all the first.
 4. Go on as in [Install over USB](#install-over-usb).
 
-### What changes for you in v0.5.7
+### What changes for you in v0.5.8 (Beta)
 
-These changes were checked in simulation, not yet on a camera.
+`v0.5.8 (Beta)` expands the firmware to **40 features across 9 cohesive banks (256 zero-conflict combinations)** and builds on all v0.5.7 fixes. These changes are verified by static checks, host ASan/UBSan tests, Unicorn and `zf-qemu`, not yet on a physical camera.
 
-- **High ISO NR for Log** is now a separate setting and starts at **Off**. If you had chosen a level for Log, choose it again.
-- **d6 Shutter type:** the shutter now follows what d6 shows. If it shows Auto and you want another type, choose it again.
-- **Setup menu:** all added switches are now together, directly above **Battery info**. The two switches from the **a12 Focus peaking** page moved there too. **Z8 lens body ID** and **Photo live view 60 Hz** keep your choice from v0.5.5.
-- **Resets:** **Reset photo shooting menu**, **Reset video recording menu** and **Reset custom settings** now also reset the added settings of their menu.
-- **Buttons:** open **f2** and **g2** once and check the **Fn** and **Delete** rows. v0.5.5 could save a Delete function on the Fn button.
-- **Languages:** all 29 are offered whatever region the camera was sold in. In v0.5.5, many cameras still showed Nikon's short list.
-- **Version number:** it does not show the difference. v0.5.5 and v0.5.7 can have the same one, `03.01.00` or `03.01.02`.
-- **Back to the mods you had before:** open **Recovery** and pick the backup marked **Before write** from the day you installed v0.5.7. The new app installs only the v0.5.7 mods.
+- **7 new features added:** [Save grain in RAW](features/clean-nef-grain.md) (`45`), [Vertical video](features/vertical-video.md) (`46`), [Single-point AF detection](features/spaf-subject-detection.md) (`47`), [Date stamp](features/date-stamp.md) (`48`, JPEG-only), [2-page `i` menu](features/imenu-page2.md) (`49`, `f1`/`g1` Page 1/2 & Page 2/2), [Face priority AF](features/face-priority.md) (`50`, optional SD weights required for Registered VIP mode), and [AI AF tuning](features/ai-af.md) (`51`).
+- **Updated Custom Settings layout:** `AI AF tuning` sits under **`a3`**, `Single-point AF detection` and `Face priority AF` sit under **`a8`**, and **`a10 Focus point display`** contains **`Focus point color` ONLY**. All 4 **My Menu** categories enroll all new features cleanly.
+- **Hardened fixes from v0.5.7 & v0.5.8:** all 13 sales regions unlocked for the 29 menu languages; Delete button secondary picker, Playback and Movie Record fixes; `>=1000 mm` whole-mm focal length safety; Cloud/Creative heading freeze fix & Load-settings clamp; Retain-Off standard FX NEF compatibility & 8-row `d8` crop limits; single-toggle lens-change Shutter Shield cold-boot reopen, `S2` manual recovery & Phase-3 wake-bounce fixes; **45 Reset All keys** + per-menu resets.
+- **Coming from v0.5.1–v0.5.6:** check the notes below too — **High ISO NR for Log** is a separate setting (starts at **Off**), **d6 Shutter type** follows what it shows, **Z8 lens body ID** and **Photo live view 60 Hz** moved from `a12` to Setup directly above **Battery info** (keeping prior saved choices), check **f2`/`g2** Delete & Fn rows once, **HX/4:3/2.39:1/65:24 RAWs** are always full-size FX-compatible NEFs (~31 MB), accelerated **H+ Lossless RAW** uses 14-bit containers (~27% larger), and **S-Log3/Log3G10** color tables changed.
+- **Back to the mods you had before:** open **Recovery** and pick the backup marked **Before write** from the day you installed `v0.5.8 (Beta)`.
 - **From v0.3.0 only:** check **Retain full RAW in crop** once. Its saved value has had the opposite meaning since v0.3.1.
-- **RAW files of HX, 4:3, 2.39:1 and 65:24** are now always full size, about 31 MB, also with **Retain full RAW in crop** off. The crop is noted in the file.
-- **Lossless RAW files of H+ at 14 to 17 fps** are now 14-bit files and about 27% larger. The longest burst is a little shorter.
-- **S-Log3 and Log3G10** clips in H.265 10-bit and ProRes 422 have other colours than before. Check your grade.
+- **Version number:** `03.01.00` and `03.01.02` do not distinguish mod releases.
 
-More: [Features](features-and-menus.md) · [Known limits](known-limits.md).
+More: [Features](features-and-menus.md) · [Mod banks](modular-banks.md) · [Known limits](known-limits.md).
 
 ### How the app checks your file
 
@@ -267,7 +262,7 @@ Some mods change too much, and a damaged file cannot be used either. Then the ap
 1. **Reinstall Nikon's C 3.01.** Do this if you have **no EG file and no keys**. You only need Nikon's own update file and an SD card: follow [Go back to Nikon's firmware](recovery.md#go-back-to-nikons-firmware). Then start again with [Install over USB](#install-over-usb). The new backup is your starting file.
 2. **Choose a file with the original C 3.01 EG:** `eg2110_030100.bi`, or `nor-full-128m.bin` from a backup made with Nikon's firmware. The app accepts it only with this SHA-256: `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8`.
 
-Tested on the computer: all 17 published versions, real backups of the owner's modded Zf, and test files with made-up mods and AF models. The rebuilt firmware was Nikon's original, byte for byte. On the owner's Zf, eleven selections of the v0.5.5 mods and Nikon's original were written over each other with changed blocks only. The app then read the whole camera back, and it was identical to the built file every time. v0.5.7: stock reconstruction, changed-block writing and readback were checked on a Mac with the app and simulated cameras, including v0.5.7 itself; v0.5.7 has not been written to a physical camera or tested on a Windows PC yet.
+Tested on the computer: earlier published versions, real backups of the owner's modded Zf, and test files with made-up mods and AF models. The rebuilt firmware was Nikon's original, byte for byte. On the owner's Zf, eleven selections of the v0.5.5 mods and Nikon's original were written over each other with changed blocks only. The app then read the whole camera back, and it was identical to the built file every time. `v0.5.8 (Beta)` has not been written to a physical camera or tested on a Windows PC yet.
 
 ---
 

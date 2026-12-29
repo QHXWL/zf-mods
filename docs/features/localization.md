@@ -15,7 +15,7 @@
 
 Under **Setup menu → Language**, you can choose any of the **29** languages, on every Zf, whatever region it was sold in.
 
-Up to v0.5.6, many cameras, for example from mainland China, still showed Nikon's shorter list. This is fixed in v0.5.7. It is checked in simulation, not yet on a camera from another market.
+Up to v0.5.6, many cameras, for example from mainland China, still showed Nikon's shorter list. From v0.5.7 / v0.5.8 onward, all **13** sales regions unlock the full **29**-language list. It is checked in simulation, not yet on a camera from another market.
 
 Most rows that this firmware adds, and their help, have Simplified and Traditional Chinese text. In the other languages they are in English. [Card modules](../how-it-works.md#card-modules) are always in English. The **Recall shooting functions** rows use Nikon's own Z8 text in all 29 languages, and the image area names use Nikon's own text for each language. English text is checked against the characters the camera can show.
 
@@ -42,7 +42,7 @@ Every added label and message is checked character by character against the char
 ## Tested so far
 
 - In the emulator (QEMU), the unlocked list of 29 languages showed under **Setup menu → Language**.
-- In simulation, the page showed all 29 languages with every region number that Nikon's code knows.
+- In simulation, the page showed all 29 languages across all 13 sales regions that Nikon's code defines.
 - Static checks compared every added label and message with the characters available in all 29 languages.
 
 ## Still unknown

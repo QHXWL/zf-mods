@@ -5,8 +5,8 @@
 <div align="center">
 
 ![For firmware C 3.01](https://img.shields.io/badge/for_Nikon_Zf-C_3.01-111111?style=flat-square)
-[![Latest version](https://img.shields.io/github/v/release/QHXWL/zf-mods?style=flat-square&label=latest&color=3F5A38)](https://github.com/QHXWL/zf-mods/releases/latest)
-![33 features](https://img.shields.io/badge/features-33-454A6B?style=flat-square)
+![Version v0.5.8 Beta](https://img.shields.io/badge/version-v0.5.8_(Beta)-4E5F8A?style=flat-square)
+![40 features · 9 banks](https://img.shields.io/badge/features-40_in_9_banks_(256_combos)-454A6B?style=flat-square)
 ![High risk](https://img.shields.io/badge/HIGH_RISK-at_your_own_risk-C61E1E?style=flat-square)
 [![AI-generated code](https://img.shields.io/badge/100%25_AI--GENERATED-might_contain_errors-C61E1E?style=flat-square)](#read-before-you-start)
 
@@ -34,19 +34,19 @@
 
 <br>
 
-## What you get
+## What you get in v0.5.8 (Beta)
 
-The new options sit in the Zf's normal menus and stay after power-off. You choose which ones go into your camera.
+**40 integrated features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in Wi-Fi region selection. The new options sit inside the Zf's normal menus and stay after power-off. You choose which banks go into your camera.
 
 | | |
 | --- | --- |
-| 🎬 **Video** | [N-RAW 12-bit up to 6K](docs/features/nraw.md) · [5.4K video](docs/features/video-5k4.md) · [3:2 open gate](docs/features/opengate-dx.md) · [4.8K open gate](docs/features/video-5k4.md) · [ProRes 422 10-bit](docs/features/prores.md) · [ProRes RAW 12-bit](docs/features/prores-raw.md) · [S-Log3 and Log3G10](docs/features/log.md) · [H.265 bitrate](docs/features/h265-quality.md) · [Anamorphic desqueeze](docs/features/anamorphic.md) |
-| 📷 **Photo** | [Image areas HX, 4:3, 2.39:1, 65:24](docs/features/crop.md) · [RAW in C15 and C30](docs/features/burst.md) · [Faster H+](docs/features/hplus-fps.md) · [Pixel Shift merge](docs/features/pixelshift.md) · [Auto DX crop](docs/features/auto-dx-crop.md) · [Short intervals](docs/features/interval.md) · [Recall shooting functions](docs/features/recall-shooting.md) |
-| 🎯 **Focus** | [Better subject detection](docs/features/subject-models.md) · [Manual lens assist](docs/features/noncpu-mf-assist.md) · [Focus point color](docs/features/focus-box-color.md) · [60 Hz live view and Z8 lens ID](docs/features/focus-spoof.md) |
-| 🎛 **Controls** | [Shutter Shield](docs/features/shutter-shield.md) · [QWERTY keyboard](docs/features/qwerty-keyboard.md) · [Delete button](docs/features/delete-button.md) · [Cloud Picture Controls](docs/features/cloud-slots.md) · [Hide Creative 1–20](docs/features/hide-creative20.md) · [More control in AUTO](docs/features/auto-unlock.md) |
-| 🔋 **Display and sound** | [Battery percentage](docs/features/battery.md) · [Focal length](docs/features/focal-length.md) · [Shutter sound](docs/features/shutter-sound.md) · [29 languages](docs/features/localization.md) · [Wi-Fi region](docs/features/wifi-region.md) |
+| 🎬 **Video** | [N-RAW 12-bit up to 6K](docs/features/nraw.md) · [5.4K video](docs/features/video-5k4.md) · [3:2 open gate](docs/features/opengate-dx.md) · [4.8K open gate](docs/features/video-5k4.md) · [ProRes 422 10-bit](docs/features/prores.md) · [ProRes RAW 12-bit](docs/features/prores-raw.md) · [S-Log3 and Log3G10](docs/features/log.md) · [High ISO NR in Log](docs/features/log.md) · [H.265 bitrate](docs/features/h265-quality.md) · [Anamorphic desqueeze](docs/features/anamorphic.md) · **[Vertical video (NEW)](docs/features/vertical-video.md)** |
+| 📷 **Photo** | [Image areas HX, 4:3, 2.39:1, 65:24](docs/features/crop.md) · [RAW in C15 and C30](docs/features/burst.md) · [Faster H+](docs/features/hplus-fps.md) · [Pixel Shift merge](docs/features/pixelshift.md) · [Auto DX crop](docs/features/auto-dx-crop.md) · [Short intervals](docs/features/interval.md) · [Recall shooting functions](docs/features/recall-shooting.md) · **[Date stamp (NEW)](docs/features/date-stamp.md)** |
+| 🎯 **Focus** | [Better subject detection](docs/features/subject-models.md) · [Manual lens assist](docs/features/noncpu-mf-assist.md) · [Focus point color](docs/features/focus-box-color.md) · [60 Hz live view and Z8 lens ID](docs/features/focus-spoof.md) · **[Single-point AF detection (NEW)](docs/features/spaf-subject-detection.md)** · **[Face priority AF (NEW)](docs/features/face-priority.md)** · **[AI AF tuning (NEW)](docs/features/ai-af.md)** |
+| 🎛 **Controls** | [Shutter Shield](docs/features/shutter-shield.md) · [QWERTY keyboard](docs/features/qwerty-keyboard.md) · [Delete button](docs/features/delete-button.md) · [Cloud Picture Controls](docs/features/cloud-slots.md) · [Hide Creative 1–20](docs/features/hide-creative20.md) · [More control in AUTO](docs/features/auto-unlock.md) · **[Save grain in RAW (NEW)](docs/features/clean-nef-grain.md)** · **[2-page `i` menu (NEW)](docs/features/imenu-page2.md)** |
+| 🔋 **Display, sound and region** | [Battery percentage](docs/features/battery.md) · [Focal length](docs/features/focal-length.md) · [Shutter sound](docs/features/shutter-sound.md) · [29 languages (all 13 sales regions)](docs/features/localization.md) · [Wi-Fi region (opt-in)](docs/features/wifi-region.md) |
 
-**[See every feature, where it is and what was tested →](docs/features-and-menus.md)**
+**[See every feature, menu location and test status →](docs/features-and-menus.md)**
 
 <br>
 
@@ -66,13 +66,13 @@ The new options sit in the Zf's normal menus and stay after power-off. You choos
 
 ### What was tested?
 
-🟢 &nbsp;tested, or partly tested, on the owner's Zf<br>
-🟡 &nbsp;checked in simulation only, **not** on a camera<br>
+🟢 &nbsp;tested, or partly tested, on the owner's Zf (v0.5.5 or earlier)<br>
+🟡 &nbsp;checked with static, host ASan/UBSan, Unicorn and/or `zf-qemu` simulation only, **not** yet on a camera<br>
 📦 &nbsp;optional module that you copy to the memory card
 
-The tests on the owner's Zf ran with v0.5.5 or earlier. **v0.5.7 has not run on a camera yet.**
+Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8 (Beta)` — including all 7 new features and the v0.5.7/v0.5.8 fixes — has passed static, host ASan/UBSan, Unicorn and `zf-qemu` verification, and has not run on a physical camera yet.**
 
-The [feature list](docs/features-and-menus.md) shows the sign for each feature. Each feature page says what is still open.
+The [feature list](docs/features-and-menus.md) shows the status for each feature. Each feature page explains what is still pending hardware confirmation.
 
 <br>
 
@@ -108,9 +108,9 @@ This project contains **no Nikon firmware and no keys**. Installing over USB nee
 | know what the app needs and saves | **[Mac app](docs/macos-app.md)** · **[Windows app](docs/windows-app.md)** |
 | bring back a camera that does not start, or return to Nikon's firmware | **[Recovery](docs/recovery.md)** |
 | find an option, a video size or a photo size | **[Features and menus](docs/features-and-menus.md)** |
-| see what does not work, what is untested, known faults and fix progress | **[Known limits and issues](docs/known-limits.md)** |
-| choose what goes into my firmware | [Mod groups and AF models](docs/modular-banks.md) |
-| understand saving, playback and card modules | [How it works](docs/how-it-works.md) |
+| see what does not work, what is untested and known limits | **[Known limits](docs/known-limits.md)** |
+| choose what goes into my firmware | [Mod banks and AF models](docs/modular-banks.md) |
+| understand saving, playback, resets and card modules | [How it works](docs/how-it-works.md) |
 | build the update file myself | [Building](docs/building.md) |
 | see everything | [All documents](docs/README.md) · [Changelog](CHANGELOG.md) |
 
@@ -127,6 +127,8 @@ This project builds on the work of others. See [Credits](docs/credits.md) and [N
 | [WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu) | Simulation |
 | [RdWing/z63patch](https://github.com/RdWing/z63patch), [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) | Video and Log research |
 | [NNIIYYYX/e7.5-preview](https://github.com/NNIIYYYX/e7.5-preview), [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) | Subject detection data |
+| [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch) | Face priority AF reference |
+| [YCX81/z8-extended](https://github.com/YCX81/z8-extended) | Single-point AF subject detection and AI AF tuning reference |
 
 <details>
 <summary><b>Folders in this project</b></summary>

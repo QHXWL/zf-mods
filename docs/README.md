@@ -15,6 +15,8 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
+Documentation index for **`zf-mods v0.5.8 (Beta)`** — **40 integrated features across 9 cohesive banks (256 zero-conflict combinations)**, 7-slot AF models (16 variants), and opt-in Wi-Fi region selection.
+
 | Guide | What you find there |
 | --- | --- |
 | **Start here** | |
@@ -24,23 +26,23 @@
 | [Mac app](macos-app.md) | Requirements, first start, saved files |
 | [Windows app](windows-app.md) | Requirements, first start, saved files |
 | **About the mods** | |
-| [Features and menus](features-and-menus.md) | Every option, where it is, what was tested, all sizes |
-| [Known limits and issues](known-limits.md) | What does not work or is not tested, card speeds, known faults, workarounds and fix progress |
-| [Mod groups and AF models](modular-banks.md) | What you can choose in the app |
-| [How it works](how-it-works.md) | Common questions, saving, playback, card modules |
+| [Features and menus](features-and-menus.md) | All 40 features, full menu map, test status and sizes |
+| [Known limits](known-limits.md) | Current v0.5.8 (Beta) limits, card speeds and untested areas |
+| [Mod banks and AF models](modular-banks.md) | The 9 banks (256 combinations), 7-slot AF models and opt-in Wi-Fi region |
+| [How it works](how-it-works.md) | Common questions, saving, resets, My Menu, playback and card modules |
 | **More** | |
 | [Building](building.md) | Build the update file yourself |
-| [Credits and safety](credits.md) | Whose work this uses, licences |
+| [Credits and safety](credits.md) | Upstream attributions, licences and safety boundaries |
 
-### Every feature
+### Every feature (v0.5.8 Beta)
 
 | | |
 | --- | --- |
-| 🎬 Video | [N-RAW 12-bit](features/nraw.md) · [5.4K and 4.8K open gate](features/video-5k4.md) · [3:2 open gate](features/opengate-dx.md) · [ProRes 422](features/prores.md) · [ProRes RAW](features/prores-raw.md) · [S-Log3 and Log3G10](features/log.md) · [H.265 bitrate](features/h265-quality.md) · [Anamorphic desqueeze](features/anamorphic.md) |
-| 📷 Photo | [New image areas](features/crop.md) · [Auto DX crop](features/auto-dx-crop.md) · [RAW in C15 and C30](features/burst.md) · [Faster H+](features/hplus-fps.md) · [Pixel Shift merge](features/pixelshift.md) · [Short intervals](features/interval.md) · [Recall shooting functions](features/recall-shooting.md) |
-| 🎯 Focus | [Better subject detection](features/subject-models.md) · [Manual lens assist](features/noncpu-mf-assist.md) · [Focus point color](features/focus-box-color.md) · [60 Hz live view, Z8 lens ID](features/focus-spoof.md) |
-| 🎛 Controls | [Shutter Shield](features/shutter-shield.md) · [QWERTY keyboard](features/qwerty-keyboard.md) · [Delete button](features/delete-button.md) · [Cloud Picture Controls](features/cloud-slots.md) · [Hide Creative 1–20](features/hide-creative20.md) · [More control in AUTO](features/auto-unlock.md) |
-| 🔋 Display, sound, Wi-Fi | [Battery percentage](features/battery.md) · [Focal length](features/focal-length.md) · [Shutter sound](features/shutter-sound.md) · [29 languages](features/localization.md) · [Wi-Fi region](features/wifi-region.md) |
+| 🎬 Video | [N-RAW 12-bit](features/nraw.md) · [5.4K and 4.8K open gate](features/video-5k4.md) · [3:2 open gate](features/opengate-dx.md) · [ProRes 422](features/prores.md) · [ProRes RAW](features/prores-raw.md) · [S-Log3 and Log3G10](features/log.md) · [H.265 bitrate](features/h265-quality.md) · [Anamorphic desqueeze](features/anamorphic.md) · **[Vertical video (NEW)](features/vertical-video.md)** |
+| 📷 Photo | [New image areas](features/crop.md) · [Auto DX crop](features/auto-dx-crop.md) · [RAW in C15 and C30](features/burst.md) · [Faster H+](features/hplus-fps.md) · [Pixel Shift merge](features/pixelshift.md) · [Short intervals](features/interval.md) · [Recall shooting functions](features/recall-shooting.md) · **[Date stamp (NEW)](features/date-stamp.md)** |
+| 🎯 Focus | [Better subject detection](features/subject-models.md) · [Manual lens assist](features/noncpu-mf-assist.md) · [Focus point color](features/focus-box-color.md) · [60 Hz live view, Z8 lens ID](features/focus-spoof.md) · **[Single-point AF detection (NEW)](features/spaf-subject-detection.md)** · **[Face priority AF (NEW)](features/face-priority.md)** · **[AI AF tuning (NEW)](features/ai-af.md)** |
+| 🎛 Controls | [Shutter Shield](features/shutter-shield.md) · [QWERTY keyboard](features/qwerty-keyboard.md) · [Delete button](features/delete-button.md) · [Cloud Picture Controls](features/cloud-slots.md) · [Hide Creative 1–20](features/hide-creative20.md) · [More control in AUTO](features/auto-unlock.md) · **[Save grain in RAW (NEW)](features/clean-nef-grain.md)** · **[2-page `i` menu (NEW)](features/imenu-page2.md)** |
+| 🔋 Display, sound, Wi-Fi | [Battery percentage](features/battery.md) · [Focal length](features/focal-length.md) · [Shutter sound](features/shutter-sound.md) · [29 languages (13 regions)](features/localization.md) · [Wi-Fi region (opt-in)](features/wifi-region.md) |
 | 📦 Card modules | [Top display](features/topscreen.md) · [Overheat 80 °C](features/overheat.md) |
 
 ### Folders
@@ -49,7 +51,7 @@
 | --- | --- |
 | [`app/`](../app/README.md) | The desktop app |
 | [`scripts/`](../scripts/README.md) | Command-line tools for building and USB |
-| [`scripts/library/`](../scripts/library/README.md) | The mod files |
+| [`scripts/library/`](../scripts/library/README.md) | The mod patch library |
 | [`modules/`](../modules/README.md) | Two optional card modules |
 
 <br>
@@ -65,6 +67,8 @@
 
 > 📘 **SAPP 与 USB 部分的父项目（AnyZcam）：** [ZFlashKit 应用](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
+本页为 **`zf-mods v0.5.8（测试版）`** 的文档索引：**40 项内置功能、9 个内聚功能组（256 种零冲突组合）**、7 槽位 AF 模型（16 个变体）及可选 Wi-Fi 区域设定。
+
 | 指南 | 内容 |
 | --- | --- |
 | **从这里开始** | |
@@ -74,23 +78,23 @@
 | [Mac 版应用](macos-app.zh-CN.md) | 系统要求、首次启动、保存的文件 |
 | [Windows 版应用](windows-app.zh-CN.md) | 系统要求、首次启动、保存的文件 |
 | **关于模组** | |
-| [功能与菜单](features-and-menus.zh-CN.md) | 所有选项、位置、测试情况与全部尺寸 |
-| [已知限制与问题](known-limits.zh-CN.md) | 哪些不可用或未测试、存储卡速度要求，以及已知故障、临时办法与修复进展 |
-| [功能组与 AF 模型](modular-banks.zh-CN.md) | 在应用中可以选择什么 |
-| [工作原理](how-it-works.zh-CN.md) | 常见问题、保存、回放与存储卡模块 |
+| [功能与菜单](features-and-menus.zh-CN.md) | 全部 40 项功能、完整菜单地图、测试情况与尺寸表 |
+| [已知限制](known-limits.zh-CN.md) | 当前 v0.5.8（测试版）限制、存储卡速度与待真机验证范围 |
+| [功能组与 AF 模型](modular-banks.zh-CN.md) | 9 个功能组（256 种组合）、7 槽位 AF 模型与可选 Wi-Fi 区域 |
+| [工作原理](how-it-works.zh-CN.md) | 常见问题、保存、重设、我的菜单、回放与存储卡模块 |
 | **更多** | |
 | [构建](building.zh-CN.md) | 自行构建更新文件 |
-| [致谢与安全](credits.zh-CN.md) | 使用了哪些项目及其许可 |
+| [致谢与安全](credits.zh-CN.md) | 上游项目致谢、许可与安全边界 |
 
-### 每项功能
+### 每项功能（v0.5.8 测试版）
 
 | | |
 | --- | --- |
-| 🎬 视频 | [N-RAW 12 位](features/nraw.zh-CN.md) · [5.4K 与 4.8K 片门全开](features/video-5k4.zh-CN.md) · [3:2 片门全开](features/opengate-dx.zh-CN.md) · [ProRes 422](features/prores.zh-CN.md) · [ProRes RAW](features/prores-raw.zh-CN.md) · [S-Log3 与 Log3G10](features/log.zh-CN.md) · [H.265 码率](features/h265-quality.zh-CN.md) · [变形镜头画面展宽](features/anamorphic.zh-CN.md) |
-| 📷 照片 | [新图像区域](features/crop.zh-CN.md) · [自动 DX 裁切](features/auto-dx-crop.zh-CN.md) · [C15/C30 RAW](features/burst.zh-CN.md) · [更快的 H+](features/hplus-fps.zh-CN.md) · [像素位移合成](features/pixelshift.zh-CN.md) · [短间隔拍摄](features/interval.zh-CN.md) · [调用拍摄功能](features/recall-shooting.zh-CN.md) |
-| 🎯 对焦 | [更好的主体侦测](features/subject-models.zh-CN.md) · [手动镜头辅助](features/noncpu-mf-assist.zh-CN.md) · [对焦点颜色](features/focus-box-color.zh-CN.md) · [60 Hz 取景与 Z8 镜头 ID](features/focus-spoof.zh-CN.md) |
-| 🎛 操控 | [快门保护](features/shutter-shield.zh-CN.md) · [QWERTY 键盘](features/qwerty-keyboard.zh-CN.md) · [删除按钮](features/delete-button.zh-CN.md) · [云端优化校准](features/cloud-slots.zh-CN.md) · [隐藏创意优化校准 1–20](features/hide-creative20.zh-CN.md) · [AUTO 模式更多控制](features/auto-unlock.zh-CN.md) |
-| 🔋 显示、声音与 Wi-Fi | [电量百分比](features/battery.zh-CN.md) · [焦距显示](features/focal-length.zh-CN.md) · [快门声](features/shutter-sound.zh-CN.md) · [29 种语言](features/localization.zh-CN.md) · [Wi-Fi 区域](features/wifi-region.zh-CN.md) |
+| 🎬 视频 | [N-RAW 12 位](features/nraw.zh-CN.md) · [5.4K 与 4.8K 片门全开](features/video-5k4.zh-CN.md) · [3:2 片门全开](features/opengate-dx.zh-CN.md) · [ProRes 422](features/prores.zh-CN.md) · [ProRes RAW](features/prores-raw.zh-CN.md) · [S-Log3 与 Log3G10](features/log.zh-CN.md) · [H.265 码率](features/h265-quality.zh-CN.md) · [变形镜头画面展宽](features/anamorphic.zh-CN.md) · **[竖拍视频旋转（新增）](features/vertical-video.zh-CN.md)** |
+| 📷 照片 | [新图像区域](features/crop.zh-CN.md) · [自动 DX 裁切](features/auto-dx-crop.zh-CN.md) · [C15/C30 RAW](features/burst.zh-CN.md) · [更快的 H+](features/hplus-fps.zh-CN.md) · [像素位移合成](features/pixelshift.zh-CN.md) · [短间隔拍摄](features/interval.zh-CN.md) · [调用拍摄功能](features/recall-shooting.zh-CN.md) · **[日期打印（新增）](features/date-stamp.zh-CN.md)** |
+| 🎯 对焦 | [更好的主体侦测](features/subject-models.zh-CN.md) · [手动镜头辅助](features/noncpu-mf-assist.zh-CN.md) · [对焦点颜色](features/focus-box-color.zh-CN.md) · [60 Hz 取景与 Z8 镜头 ID](features/focus-spoof.zh-CN.md) · **[单点 AF 对象侦测（新增）](features/spaf-subject-detection.zh-CN.md)** · **[人脸优先 AF（新增）](features/face-priority.zh-CN.md)** · **[AI AF 调优（新增）](features/ai-af.zh-CN.md)** |
+| 🎛 操控 | [快门保护](features/shutter-shield.zh-CN.md) · [QWERTY 键盘](features/qwerty-keyboard.zh-CN.md) · [删除按钮](features/delete-button.zh-CN.md) · [云端优化校准](features/cloud-slots.zh-CN.md) · [隐藏创意优化校准 1–20](features/hide-creative20.zh-CN.md) · [AUTO 模式更多控制](features/auto-unlock.zh-CN.md) · **[RAW 中保存胶片颗粒（新增）](features/clean-nef-grain.zh-CN.md)** · **[双页 `i` 菜单（新增）](features/imenu-page2.zh-CN.md)** |
+| 🔋 显示、声音与 Wi-Fi | [电量百分比](features/battery.zh-CN.md) · [焦距显示](features/focal-length.zh-CN.md) · [快门声](features/shutter-sound.zh-CN.md) · [29 种语言（13 个销售地区）](features/localization.zh-CN.md) · [Wi-Fi 区域（可选）](features/wifi-region.zh-CN.md) |
 | 📦 存储卡模块 | [机顶屏显示](features/topscreen.zh-CN.md) · [过热 80 °C](features/overheat.zh-CN.md) |
 
 ### 文件夹
@@ -99,5 +103,5 @@
 | --- | --- |
 | [`app/`](../app/README.zh-CN.md) | 桌面应用 |
 | [`scripts/`](../scripts/README.md) | 构建与 USB 命令行工具 |
-| [`scripts/library/`](../scripts/library/README.md) | 模组文件 |
+| [`scripts/library/`](../scripts/library/README.md) | 模组补丁库 |
 | [`modules/`](../modules/README.md) | 两个可选存储卡模块 |

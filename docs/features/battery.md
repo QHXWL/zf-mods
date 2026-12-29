@@ -17,13 +17,13 @@ Next to Nikon's battery icon, the camera shows the remaining charge as plain dig
 
 You see them on the rear screen, in the viewfinder and over HDMI. The setting is **On** by default.
 
-On USB power, the digits are hidden while they would cover the shots counter (viewfinder, flash ready) or the power zoom display (camera upright).
+On USB power, the digits are hidden while they would cover the shots counter (viewfinder, flash ready) or the power zoom (PZ) display (camera upright). Flash-blink stability is handled cleanly so blinking battery/flash states do not leave stale digits overlapping other icons (v0.5.7 / v0.5.8, checked in simulation).
 
 ## How you use it
 
 <p align="center"><img src="../images/menu-setup-display.png" width="420" alt="Setup menu with Focal length display and Battery info"></p>
 
-<p align="center"><sub>Emulator screenshot of v0.5.6. In v0.5.7, more added rows stand between Focal length display and Battery info.</sub></p>
+<p align="center"><sub>Emulator screenshot of v0.5.6. In v0.5.7 / v0.5.8, more added rows stand between Focal length display and Battery info.</sub></p>
 
 Turn it on or off under **Setup menu → Battery info → Battery percentage**.
 

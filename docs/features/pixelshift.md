@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 An early version merged two sets into complete `.NEFX` files on the owner's Zf (December 2026). Alignment, colour and speed were not checked, and the version in v0.5.7 with its new keep-awake rule is only checked in simulation. The shutter click fix that came with this feature is tested on the owner's Zf (see below).
+> **Status** &nbsp;🟡 An early version merged two sets into complete `.NEFX` files on the owner's Zf (December 2026). Alignment, colour and speed were not checked, and the v0.5.7 / v0.5.8 version (per-group `merged=1`, card-read error distinction, keep-awake release and storage-busy power-off cancel) is checked in simulation only. The shutter click fix that came with this feature is tested on the owner's Zf (see below).
 
 ## What it does
 
@@ -65,11 +65,11 @@ On Nikon's own firmware, the electronic shutter click can run on after a Pixel S
 <details>
 <summary><b>Show the technical details</b></summary>
 
-The merge engine operates only on already-recorded files, and performs a create/close/remove probe for the long `.NEFX` filename before allocating scratch memory. A successful merge marks the chosen groups as merged, so pressing **Merge all groups** again before rescanning is refused with the already-merged notice instead of creating `_MERGED_2.NEFX`.
+The merge engine operates only on already-recorded files, and performs a create/close/remove probe for the long `.NEFX` filename before allocating scratch memory. A successful merge sets `merged=1` per group (`groups[gi].merged = 1`), so after a partial run or cancel, pressing **Merge all groups** again skips already-finished groups instead of saving a duplicate `_MERGED_2.NEFX`. Card-read failures are tracked separately (`read_failed` / `read_error`) so the status line reports **Card read error** instead of misreporting **No PS files**, **Incomplete grp**, or **Corrupt NEF**.
 
 Real Zf Pixel Shift NEFs write constant MakerNote `0x0054 = (0, 256, 0, 256)` (zero shift) on every frame and record frame position in `0x005E`/`0x0056`, so the engine synthesizes Nikon's deterministic 4/8/16/32-shot nominal lattice for that measured zero base. A constant nonzero `0x0054` base is treated as ambiguous and refused (`PSM_BAD_LATTICE`); varying `0x0054` values subtract frame 0 before the lattice/residual check.
 
-While a merge is running, the camera does not go to sleep or switch off by itself, even if the **Power off delay** for **Menus** (custom setting c3, 1 minute) runs out. Normal sleep resumes about a minute after the merge ends or is cancelled. Not yet tested on a camera.
+While a merge is running, the camera does not go to sleep or switch off by itself, even if the **Power off delay** for **Menus** (custom setting c3, 1 minute) runs out; if another screen covers the merge page and drops its refresh, the keep-awake slot is automatically released 1 s after the job finishes so standby resumes normally. During active card I/O, the worker holds Nikon's counted storage hold (busy bit `0x80`), so switching the camera off cancels the merge and waits until the card is idle before powering down. Not yet tested on a camera.
 
 Capture-time isolation checks all Pixel Shift lifecycle signals, so custom shutter sound falls back to Nikon's native audio path, H+ fps restores stock depth/pacing/flicker, and C15/C30 burst never claims Pixel Shift RAW buffers.
 

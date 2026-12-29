@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 Tested on the owner's Zf: 305 burst RAW files (174 FX and DX bursts, then 131 more) carry Nikon's Flexible Color profile data and open with the right profile. The i menu and Fn bar greying (only FX and DX stay active), the speed pairs and the pre-release times are built and checked in simulation, with a camera test pending (🟡).
+> **Status** &nbsp;🟢 Tested on the owner's Zf: 305 burst RAW files (174 FX and DX bursts, then 131 more) carry Nikon's Flexible Color profile data and open with the right profile. The i menu and Fn bar greying (only FX and DX stay active), the speed pairs, the pre-release times, and the v0.5.7 / v0.5.8 metadata, estimator, and stamping updates are built and checked in simulation, with a camera test pending (🟡).
 
 ## What it does
 
@@ -32,7 +32,9 @@ All six pairs and either slot use the same pre-release count calculation; C25 pr
 
 **Flexible Color profile data.** Since v0.4.0, burst RAW files carry Nikon's Flexible Color / Lightroom profile data, the same data a single shot carries. Lightroom opens a burst RAW with the profile "Camera Flexible Color", and its noise reduction follows each frame's ISO. This is tested on the owner's Zf, in files shot with a Flexible Color Picture Control and Auto ISO, including DX bursts and pre-capture.
 
-**Lens data (new in v0.5.7).** The RAW files of C15 and C30 now carry Nikon's data for distortion, vignetting and lateral colour. How editing programs use it is not tested with a file from a camera. Files from v0.5.6 and older do not have it.
+**Lens data and NEF structure (v0.5.7 / v0.5.8).** The RAW files of C15 and C30 now carry Nikon's stock `C7D5` lens records (`f05`–`f07` for distortion, vignetting and lateral colour) and dynamic tail records (`f08`, `f0C`, `f10`–`f13`), inside a 6-SubIFD aligned NEF container. How editing programs use the lens data is not yet tested with a file from a camera. Files from v0.5.6 and older do not have it.
+
+**Clean NEF integration (new in v0.5.8).** When **Clean NEF** is enabled, C15/C30 burst NEFs integrate with it by omitting the film-grain block inside encrypted `ShotInfo` (`0x0091`) during metadata emission.
 
 ## How you use it
 
@@ -50,7 +52,7 @@ All six pairs and either slot use the same pre-release count calculation; C25 pr
   <p align="center"><sub>Emulator screenshots of v0.5.5: with Hi-Res Zoom ON, Image quality is grey in C30.</sub></p>
 
 - **Reset photo shooting menu** and **Reset all settings** set the speeds back to `15/30 fps`.
-- If you change **RAW recording** while in C15 or C30, the number of shots left is updated late. Only the number is affected.
+- The remaining-shot estimator uses the dual-card calculation right after switching to C15 or C30. If you change **RAW recording** while in C15 or C30, the number of shots left can still update late. Only the number is affected.
 - Upgrading from an early two-byte preset build: distinguishable old forms `0x100` (15/25) and `0x101` (20/25) migrate to the matching pair, and other out-of-range values reset to `15/30`. Old value `0x1` (old C15=20/C30=30) cannot be distinguished from current ordinal 1 and reads as `15/25`; re-select your pair after upgrading.
 
 ## Design notes
@@ -60,9 +62,9 @@ All six pairs and either slot use the same pre-release count calculation; C25 pr
 
 Captures High Efficiency★ (5.0 bpp, ~15.3 MB per frame) or High Efficiency (3.0 bpp, ~9.2 MB per frame) TicoRAW NEFs at the full FX frame (6048×4032 active), regardless of companion JPEG size; a DX burst RAW keeps the full frame and carries a DX crop tag, using Nikon's normal folder and file naming.
 
-The merged Nikon MakerNote directory is placed cleanly at TIFF+8, so external tools read RAW quality and white balance accurately. The shooting-screen quality badges match Single shooting (the shooting screen has no separate RAW compression glyph).
+The merged Nikon MakerNote directory is placed cleanly at TIFF+8, so external tools read RAW quality and white balance accurately. The NEF header uses a 6-SubIFD aligned layout (IFD0, 6-entry SubIFD array including the optional standalone FHD preview in SubIFD[0], the RAW strip SubIFD, the 384×256 8-bit grey plane in SubIFD[3] and the two placeholder IFDs in SubIFD[4..5] expected by Zf Retouch and NX Studio, plus `C7D5` and `PreviewIFD`), with stock `C7D5` lens (`f05`–`f07`, 304 bytes) and tail (`f08`, `f0C`, `f10`–`f13`, 324 bytes) records. When Clean NEF is on, encrypted `ShotInfo` (`0x0091`) omits the grain block via the shared Clean NEF state before re-encryption. The shooting-screen quality badges match Single shooting (the shooting screen has no separate RAW compression glyph).
 
-Strict ownership checks keep high-speed RAW buffers isolated from [Pixel Shift shooting](pixelshift.md). Each JPEG and RAW+JPEG picture keeps the image size and quality that were set when it was taken, also when you change them while the burst is still being saved (new in v0.5.7). As on Nikon's other release modes, they are stored in the picture's own record. In C15/C30 only the FX and DX image areas are offered. NEFs use Policy B: standard Nikon tags describe the full FX plane (RAW 6064×4040, `CropHiSpeed` `(11,6064,4040,6064,4040,0,0)`, `CropArea` `(8,4,6048,4032)` for FX and `(1040,692,3984,2656)` for DX from v0.5.7 on) and the selected crop is stored in XMP `crs:` plus `zfraw:SelectedArea`/`zfraw:CropRect`; invalid areas fail closed. The HSFC readout-8 path derives half-height LV dimensions for non-FX areas, which remain hardware-unverified.
+Strict ownership checks keep high-speed RAW buffers isolated from [Pixel Shift shooting](pixelshift.md). At submission time, each JPEG and RAW+JPEG picture stamps its own grade, star and image size into the picture record `M` (from v0.5.7 on), so changing menu settings while a burst is still being saved does not alter earlier frames in the queue. In C15/C30 only the FX and DX image areas are offered. NEFs use Policy B: standard Nikon tags describe the full FX plane (RAW 6064×4040, `CropHiSpeed` `(11,6064,4040,6064,4040,0,0)`, MakerNote `0x0045` `CropArea` `(8,4,6048,4032)` for FX and `(1040,692,3984,2656)` for DX from v0.5.7 on) and the selected crop is stored in XMP `crs:` plus `zfraw:SelectedArea`/`zfraw:CropRect`; invalid areas fail closed. The HSFC readout-8 path derives half-height LV dimensions for non-FX areas, which remain hardware-unverified.
 
 The six-pair C15/C30 order is persisted in Nikon's native settings store (reset by Reset photo shooting menu and Reset all settings; not in NCSET). The release mode of **Recall shooting functions** is saved as the plain row number. Values saved by v0.3.x are still read correctly.
 

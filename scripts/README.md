@@ -7,16 +7,16 @@
 > [!CAUTION]
 > **Important: [Read before you start](../README.md#read-before-you-start)**
 
-All scripts in `scripts/` need **Python 3.9 or newer** (and Windows PowerShell 5.1 or newer for the `.ps1` file). They contain **no Nikon firmware and no keys**. `merge.py` needs Nikon's original `Z_f_0301.bin` and **your own keys**. The USB tools need no key.
+All scripts in `scripts/` need **Python 3.9 or newer** (and Windows PowerShell 5.1 or newer for the `.ps1` file). They target **`zf-mods v0.5.8 (Beta)`** (**40 features, 9 banks, 256 zero-conflict combinations**) and contain **no Nikon firmware and no keys**. `merge.py` needs Nikon's original `Z_f_0301.bin` and **your own keys**. The USB tools need no key.
 
 ## Directory Layout
 
 | Path | Purpose |
 | --- | --- |
-| `merge.py` | Offline builder for `Z_f_0301.bin` with all mods, with your own keys (`--version 03.01.02` / `03.01.00`, `--all`) and cross-platform SHA-256 manifest verifier (`--check-hashes` against [RELEASE-HASHES.txt](../RELEASE-HASHES.txt)) |
+| `merge.py` | Offline builder for `Z_f_0301.bin` with all 40 features, using your own keys (`--version 03.01.02` / `03.01.00`, `--all`) and cross-platform SHA-256 manifest verifier (`--check-hashes` against [RELEASE-HASHES.txt](../RELEASE-HASHES.txt)) |
 | `build-windows.ps1` / `build-windows.bat` | Native Windows wrapper for `merge.py`, `test_merge.py` (`-RunTests`), zero-secret key check (`-ValidateKey`), SD staging (`-StageSappled`), and USB SAPP (`-ProbeCamera`, `-BackupCamera`) |
 | `library/` | Stock-relative XOR patch library (`library.json`, `features/*.json`, `layout.json`), `package.py` (with zero-secret `KEY PASS`/`KEY FAIL` validator), `zflib.py`, and `tests/test_merge.py` — see [scripts/library/README.md](library/README.md) |
-| `sapp/` | Keyless USB SAPP flasher & 128 MiB NOR backup/validator (`zf_sapp_usb.py`, `rev43_usb.py`, `constants.py`, `eg-references.json`; clean upstream `AnyZcam/ZFlashCore v0.2.1` `--dev-extract` `SAPPLED.BIN` lives in `app/embedded/sapp/`) |
+| `sapp/` | Keyless USB SAPP flasher & 128 MiB NOR backup/validator (`zf_sapp_usb.py`, `rev43_usb.py`, `constants.py`, `eg-references.json`; supports `--banks` across all 9 banks and `--af slot=variant` across all 7 slots / 16 variants; clean upstream `AnyZcam/ZFlashCore v0.2.1` `--dev-extract` `SAPPLED.BIN` lives in `app/embedded/sapp/`) |
 
 ## Common Commands (Run from Repository Root)
 

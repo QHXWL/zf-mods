@@ -28,7 +28,7 @@ You need 64-bit Windows 10 or 11 on a normal PC processor (x64). There is no ver
 The app is not signed, so Windows may show a warning about an unknown publisher. Only continue if the SHA-256 is correct.
 
 > [!NOTE]
-> **v0.5.7 has not been tested on a Windows PC or a physical camera yet.** The v0.5.7 app, build and simulated USB/recovery tests ran on a Mac only.
+> **v0.5.8 (Beta) has not been tested on a Windows PC or a physical camera yet.** The `v0.5.8 (Beta)` firmware passed static checks, host ASan/UBSan tests, Unicorn emulation and `zf-qemu` verification only.
 >
 > v0.5.6 was tested on one Windows 11 PC with the owner's Zf: many backups and comparisons, **one write of 3 blocks**, after which the camera started and worked normally, and later **a full way back to Nikon's original and a full installation**, 341 blocks each. A new backup after each of the two was correct, byte for byte. After the installation the camera started normally, with version 03.01.02 and the mod menus. It was not started with Nikon's original in between. The app's own USB tool made these writes, not the window.
 >
@@ -47,7 +47,7 @@ The app is not signed, so Windows may show a warning about an unknown publisher.
 ## Use it
 
 1. Agree to the warning, then choose **one folder** for all files. Use a folder on a local drive, not a network folder and not the memory card.
-2. Follow the top bar from left to right: **Select Mods → AF Models → Prepare → Back up → Build / Flash**. The [install guide](install-and-flash.md) shows every step with pictures.
+2. Follow the top bar from left to right: **Select Mods → AF Models → Prepare → Back up → Build / Flash**. The app exposes all **9 cohesive banks (40 features, 256 zero-conflict combinations)**, 7-slot AF models (16 selectable variants), and the opt-in **Wi-Fi region** switch. The [install guide](install-and-flash.md) shows every step with pictures.
 3. While the app reads or writes, the page shows the live log and the progress bar. The log has one line for every block that was written.
 4. After a write, the app reads the whole camera again and compares it. Only then does it say **Done**.
 

@@ -508,10 +508,10 @@ mod tests {
     #[test]
     fn embedded_mod_library_info_banks_af_slots_and_full_verification() {
         let info = modlib::embedded_library_info().expect("embedded library info must load");
-        assert_eq!(info.tag, "v0.5.7"); // the mods
+        assert_eq!(info.tag, "v0.5.8"); // the mods
         assert_eq!(info.base_bank_id, modlib::BASE_BANK_ID);
         assert_eq!(info.banks.len(), 9); // 1 required base + 8 cohesive selectable banks
-        assert_eq!(info.features.len(), 33);
+        assert_eq!(info.features.len(), 40);
         assert_eq!(info.af_slots.len(), 7);
         assert_eq!(info.stock_package_sha256, constants::STOCK_PACKAGE_SHA256);
         assert_eq!(info.stock_eg_sha256, constants::STOCK_EG_SHA256);
@@ -519,11 +519,11 @@ mod tests {
         assert!(!info.official_versions.contains_key("03.01.00"));
         assert_eq!(
             info.official_versions["03.01.02"].package_sha256,
-            "5e7b90459a9c85087b9047d59d5d8f3f71f259004d65204b5aaaeeb44f9a265b"
+            "da51044e456cf96bb44f13ddec687de23a352bc4db2779b2bb63362ff91dec9d"
         );
         assert_eq!(
             info.official_versions["03.01.02"].eg_sha256,
-            "d175742eeea3ddddfe8fdb522c72220825de9cf1579c218463ce5c28770c59a0"
+            "d4c9c11ca553b3f1d89f1c1930cda0fcbc79f4007a83ef3769ff0c099455545e"
         );
 
         // Enforce locked 03.01.XX (01..=99) updatable version rule and non-stock EG rule
@@ -553,11 +553,12 @@ mod tests {
             .expect("photo-shooting present");
         assert!(!photo.required);
         assert_eq!(photo.glue_bit, Some(0));
-        assert_eq!(photo.features.len(), 4);
+        assert_eq!(photo.features.len(), 5);
         assert!(photo.features.iter().any(|f| f.id == "16-image-area"));
         assert!(photo.features.iter().any(|f| f.id == "17-burst"));
         assert!(photo.features.iter().any(|f| f.id == "18-hplus-fps"));
         assert!(photo.features.iter().any(|f| f.id == "27-sub1s-interval"));
+        assert!(photo.features.iter().any(|f| f.id == "48-date-stamp"));
 
         let video = info
             .banks
@@ -566,9 +567,10 @@ mod tests {
             .expect("video-log present");
         assert!(!video.required);
         assert_eq!(video.glue_bit, Some(1));
-        assert_eq!(video.features.len(), 9);
+        assert_eq!(video.features.len(), 10);
         assert!(video.features.iter().any(|f| f.id == "15-log"));
         assert!(video.features.iter().any(|f| f.id == "23-log-nr"));
+        assert!(video.features.iter().any(|f| f.id == "46-vertical-video"));
 
         let focus_lens = info
             .banks
@@ -577,9 +579,12 @@ mod tests {
             .expect("focus-lens present");
         assert!(!focus_lens.required);
         assert_eq!(focus_lens.glue_bit, Some(2));
-        assert_eq!(focus_lens.features.len(), 2);
+        assert_eq!(focus_lens.features.len(), 5);
         assert!(focus_lens.features.iter().any(|f| f.id == "38-noncpu-mf-assist"));
         assert!(focus_lens.features.iter().any(|f| f.id == "40-focus-box-color"));
+        assert!(focus_lens.features.iter().any(|f| f.id == "47-spaf-subject-detection"));
+        assert!(focus_lens.features.iter().any(|f| f.id == "50-face-priority"));
+        assert!(focus_lens.features.iter().any(|f| f.id == "51-ai-af"));
 
         let focus_spoof = info
             .banks
@@ -598,11 +603,13 @@ mod tests {
             .expect("controls-picctrl present");
         assert!(!controls_pc.required);
         assert_eq!(controls_pc.glue_bit, Some(3));
-        assert_eq!(controls_pc.features.len(), 4);
+        assert_eq!(controls_pc.features.len(), 6);
         assert!(controls_pc.features.iter().any(|f| f.id == "35-picctrl"));
         assert!(controls_pc.features.iter().any(|f| f.id == "36-delete-button"));
         assert!(controls_pc.features.iter().any(|f| f.id == "37-auto-unlock"));
         assert!(controls_pc.features.iter().any(|f| f.id == "39-hide-creative20"));
+        assert!(controls_pc.features.iter().any(|f| f.id == "45-clean-nef-grain"));
+        assert!(controls_pc.features.iter().any(|f| f.id == "49-imenu-page2"));
 
         let shutter_shield = info
             .banks
@@ -697,7 +704,7 @@ mod tests {
             ]
         );
         assert_eq!(mixed.glue_mask, 28); // bits 2 | 3 | 4 = 4 + 8 + 16 = 28
-        assert_eq!(mixed.total_features, 17);
+        assert_eq!(mixed.total_features, 22);
 
         // Independent focus-spoof bank alone resolves cleanly (glue_mask 32, 11 features).
         let spoof_only = modlib::resolve_bank_selection(&["focus-spoof".to_string()]).unwrap();
@@ -712,7 +719,7 @@ mod tests {
         assert!(!full.is_minimum_mod);
         assert!(full.official_hash_applicable);
         assert_eq!(full.glue_mask, 63);
-        assert_eq!(full.total_features, 33);
+        assert_eq!(full.total_features, 40);
         assert_eq!(full.effective_w2_end, 0x40A0_0000);
 
         // Verify AF model selection parsing and validation.
@@ -746,6 +753,56 @@ mod tests {
             modlib::va_to_eg_offset(0xA_0280_8000).unwrap(),
             0x0477_7000
         );
+    }
+
+    #[test]
+    fn optional_banks_resolve_v058_feature_ids() {
+        let all_v058 = [
+            "45-clean-nef-grain",
+            "46-vertical-video",
+            "47-spaf-subject-detection",
+            "48-date-stamp",
+            "49-imenu-page2",
+            "50-face-priority",
+            "51-ai-af",
+        ];
+        let cases: &[(&str, usize, &[&str])] = &[
+            ("photo-shooting", 15, &["48-date-stamp"]),
+            ("video-log", 20, &["46-vertical-video"]),
+            (
+                "focus-lens",
+                15,
+                &[
+                    "47-spaf-subject-detection",
+                    "50-face-priority",
+                    "51-ai-af",
+                ],
+            ),
+            (
+                "controls-picctrl",
+                16,
+                &["45-clean-nef-grain", "49-imenu-page2"],
+            ),
+        ];
+
+        for &(bank_id, expected_total, expected_new) in cases {
+            let resolved = modlib::resolve_bank_selection(&[bank_id.to_string()]).unwrap();
+            assert_eq!(resolved.total_features, expected_total, "{bank_id}");
+            for &fid in expected_new {
+                assert!(
+                    resolved.resolved_features.iter().any(|f| f == fid),
+                    "{bank_id} must resolve {fid}"
+                );
+            }
+            for &fid in &all_v058 {
+                if !expected_new.contains(&fid) {
+                    assert!(
+                        !resolved.resolved_features.iter().any(|f| f == fid),
+                        "{bank_id} must not resolve {fid}"
+                    );
+                }
+            }
+        }
     }
 
     #[test]

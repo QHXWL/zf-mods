@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Sync zf-mods + all 16 EXPEED 7 AF model variants into zf-fw-repacker's deterministic ZFMLIB02 container.
 
-Architecture (Cohesive Grouped-Bank Partition of all 33 features = 256 zero-conflict combinations + 7-slot AF variants):
+Architecture (Cohesive Grouped-Bank Partition of all 40 features = 256 zero-conflict combinations + 7-slot AF variants):
   - Mandatory default base (`base-essentials`, required=True, ALWAYS ON — the Minimum Mod):
       10 features: 00-platform (Fenestra), 01-language, 22-battery, 29-focal-length, 19-pixel-shift,
                    26-shutter-sound, 28-localization, 30-menus, 31-settings, 32-runtime
   - 8 cohesive, zero-conflict selectable banks (toggle ANY 0..=8 on top of base-essentials -> 256 combinations, 64 glue masks 00..63):
-      1. photo-shooting     (glue_bit=0, 4 features: 16-image-area, 17-burst, 18-hplus-fps, 27-sub1s-interval)
-      2. video-log          (glue_bit=1, 9 features: 10-video-core, 11-nraw, 12-open-gate, 13-prores, 14-video-quality, 15-log, 23-log-nr, 21-desqueeze, 34-5k4)
-      3. focus-lens         (glue_bit=2, 2 features: 38-noncpu-mf-assist, 40-focus-box-color)
-      4. controls-picctrl   (glue_bit=3, 4 features: 35-picctrl, 36-delete-button, 37-auto-unlock, 39-hide-creative20)
+      1. photo-shooting     (glue_bit=0, 5 features: 16-image-area, 17-burst, 18-hplus-fps, 27-sub1s-interval, 48-date-stamp)
+      2. video-log          (glue_bit=1, 10 features: 10-video-core, 11-nraw, 12-open-gate, 13-prores, 14-video-quality, 15-log, 23-log-nr, 21-desqueeze, 34-5k4, 46-vertical-video)
+      3. focus-lens         (glue_bit=2, 5 features: 38-noncpu-mf-assist, 40-focus-box-color, 47-spaf-subject-detection, 50-face-priority, 51-ai-af)
+      4. controls-picctrl   (glue_bit=3, 6 features: 35-picctrl, 36-delete-button, 37-auto-unlock, 39-hide-creative20, 45-clean-nef-grain, 49-imenu-page2)
       5. shutter-shield     (glue_bit=4, 1 feature: 42-shutter-shield)
       6. focus-spoof        (glue_bit=5, 1 feature: 41-focus-spoof)
       7. qwerty-keyboard    (pure additive, 1 feature: 43-qwerty-keyboard)
@@ -79,7 +79,7 @@ EG_START = 0x260 + 0x8E0D4  # BODY_OFFSET (0x260) + EG_BODY_OFFSET (0x8E0D4) = 0
 BASE_BANK_ID = "base-essentials"
 AF_BANK_ID = "af-models"
 
-# Proven Minimum Base (10 features incl. Fenestra) + 8 Cohesive Zero-Conflict Selectable Banks (exact 33/33 partition of all features).
+# Proven Minimum Base (10 features incl. Fenestra) + 8 Cohesive Zero-Conflict Selectable Banks (exact 40/40 partition of all features).
 BANK_DEFS: list[dict[str, object]] = [
     {
         "id": "base-essentials",
@@ -108,13 +108,13 @@ BANK_DEFS: list[dict[str, object]] = [
     },
     {
         "id": "photo-shooting",
-        "name": "Photo Shooting, Crops, Burst & Interval",
-        "tagline": "Custom crops (HX, 4:3, 2.39:1, 65:24), Auto DX, Retain Full RAW, C15/C30 RAW Pre-Capture, RSF, H+ 14–17 fps & 0.1–0.9 s Interval",
+        "name": "Photo Shooting, Crops, Burst, Interval & Date Stamp",
+        "tagline": "Custom crops (HX, 4:3, 2.39:1, 65:24), Auto DX, Retain Full RAW, C15/C30 RAW Pre-Capture, RSF, H+ 14–17 fps, 0.1–0.9 s Interval & JPEG Date Stamp",
         "description": (
-            "Complete stills, burst & interval upgrade bank (zero video dependency): 4 new photo image areas "
+            "Complete stills, burst, interval & date-stamp upgrade bank (zero video dependency): 4 new photo image areas "
             "with exact lens correction and Retain Full RAW in crop, Auto DX crop toggle, C15/C30 RAW and "
             "RAW+JPEG bursts with pre-release capture, Recall Shooting Functions, Continuous H+ 14–17 fps, "
-            "and sub-second (0.1–0.9 s) interval timer shooting."
+            "sub-second (0.1–0.9 s) interval timer shooting, and film-style 7-segment LED date stamp on JPEGs only."
         ),
         "required": False,
         "glue_bit": 0,
@@ -123,18 +123,20 @@ BANK_DEFS: list[dict[str, object]] = [
             "17-burst",
             "18-hplus-fps",
             "27-sub1s-interval",
+            "48-date-stamp",
         ],
     },
     {
         "id": "video-log",
-        "name": "Pro Video & Full Log Colors",
-        "tagline": "6K N-RAW, ProRes 422 & RAW, 3:2 Open Gate, 5.4K / 4.8K OG, H.265 Bitrate, Hardened S-Log3 & ZR Log3G10, Log NR & Anamorphic",
+        "name": "Pro Video, Full Log Colors & Vertical Video",
+        "tagline": "6K N-RAW, ProRes 422 & RAW, 3:2 Open Gate, 5.4K / 4.8K OG, H.265 Bitrate, S-Log3 & ZR Log3G10, Log NR, Anamorphic & 6-mode Vertical Video rotation",
         "description": (
-            "Full EXPEED 7 cinema & hardened Log color suite (zero photo dependency): 6K/4K 12-bit N-RAW, "
+            "Full EXPEED 7 cinema, hardened Log color & vertical-video suite (zero photo dependency): 6K/4K 12-bit N-RAW, "
             "ProRes 422 10-bit & ProRes RAW 12-bit, 3:2 Open Gate, 5.4K (5376x3024) & 4800x3200 Open Gate, "
             "H.265 100%–20% bitrate tiers, Sony S-Log3 (analytical Zf S-Gamut3.Cine) & RED Log3G10 "
             "(Nikon ZR tone-3 REDWideGamutRGB calibration adapted to Zf, unclamped 229-knot curve, ZR 2/2/1 H.265 VUI/colr, "
-            "CPXS cache fixes, shared View Assist concurrency & High ISO Log NR), and 1.25x–2.00x Anamorphic desqueeze."
+            "CPXS cache fixes, shared View Assist concurrency & High ISO Log NR), 1.25x–2.00x Anamorphic desqueeze, "
+            "and 6-mode Vertical Video / manual MP4 rotation metadata."
         ),
         "required": False,
         "glue_bit": 1,
@@ -148,31 +150,37 @@ BANK_DEFS: list[dict[str, object]] = [
             "23-log-nr",
             "21-desqueeze",
             "34-5k4",
+            "46-vertical-video",
         ],
     },
     {
         "id": "focus-lens",
-        "name": "Focus Assist & Focus Box Color",
-        "tagline": "Non-CPU MF Assist (green focus box & electronic rangefinder) and a10 Focus Box Color (Red/White with black borders)",
+        "name": "Focus Assist, Box Color & Custom AF",
+        "tagline": "Non-CPU MF Assist, a10 Focus point display (box color), and CSM a Focus (a3/a8): Single-point AF subject detection, Face Priority & AI AF",
         "description": (
-            "Grouped manual-focus & focus-display suite: Non-CPU manual lens PDAF rangefinder and green focus confirmation, "
-            "and Custom Settings a10 Focus point color (Red or OLED White with black inner/outer borders)."
+            "Grouped manual-focus, focus-display & AF-behavior suite: Non-CPU manual lens PDAF rangefinder and green focus confirmation, "
+            "Custom Settings a10 Focus point display (Red or OLED White with black inner/outer borders), and CSM a Focus entries under "
+            "a3/a8 for Single-point AF subject detection, Face priority with registered VIP face AF, and AI AF tracking policy and threshold tuning."
         ),
         "required": False,
         "glue_bit": 2,
         "features": [
             "38-noncpu-mf-assist",
             "40-focus-box-color",
+            "47-spaf-subject-detection",
+            "50-face-priority",
+            "51-ai-af",
         ],
     },
     {
         "id": "controls-picctrl",
-        "name": "Picture Control, Delete Button & AUTO Unlock",
-        "tagline": "Cloud Picture Controls 1–9, Hide Creative 1–20 toggle, Custom Delete Button (f2/g2) & AUTO Mode Unlock (PicCtrl + d6)",
+        "name": "Picture Control, Controls, Film Grain & i-Menu",
+        "tagline": "Cloud PicCtrl 1–9, Hide Creative 1–20, Delete Button (f2/g2), AUTO Unlock, Clean NEF Film Grain & 2-Page Photo/Video i-Menu",
         "description": (
-            "Grouped Picture Control & custom-button suite: Manage Picture Control Cloud slots 1–9, "
+            "Grouped Picture Control, custom-button, metadata & i-Menu suite: Manage Picture Control Cloud slots 1–9, "
             "runtime Hide Creative 1–20 toggle, independent Delete button customization in f2 (photo) and "
-            "g2 (movie), and AUTO mode unlock for Picture Controls (Photo/Video/HLG) and Shutter Type (d6)."
+            "g2 (movie), AUTO mode unlock for Picture Controls (Photo/Video/HLG) and Shutter Type (d6), "
+            "Clean NEF Film Grain toggle (save grain in RAW metadata off/on), and 2-page 24-slot Photo and Video i-Menu with Store-B persistence."
         ),
         "required": False,
         "glue_bit": 3,
@@ -181,6 +189,8 @@ BANK_DEFS: list[dict[str, object]] = [
             "36-delete-button",
             "37-auto-unlock",
             "39-hide-creative20",
+            "45-clean-nef-grain",
+            "49-imenu-page2",
         ],
     },
     {
@@ -1069,7 +1079,7 @@ def sync_library(zf_mods: Path, library_dir: Path, tag: str | None, out_dir: Pat
     from zfbuild import context as zf_context
 
     # =========================================================================
-    # PROOF 1: Exact 33/33 partition of library.json features in config.ORDER
+    # PROOF 1: Exact 40/40 partition of library.json features in config.ORDER
     # =========================================================================
     lib_feat_by_id = {f["id"]: f for f in index["features"]}
     order = [f for f in zf_config.ORDER if f in lib_feat_by_id]
@@ -1473,15 +1483,15 @@ def sync_library(zf_mods: Path, library_dir: Path, tag: str | None, out_dir: Pat
             ["focus-spoof"],
         ),
         (
-            "Photo + Focus/Lens + Controls/PicCtrl (20 features)",
+            "Photo + Focus/Lens + Controls/PicCtrl (26 features)",
             ["photo-shooting", "focus-lens", "controls-picctrl"],
         ),
         (
-            "Video+Log + Shutter Shield + Focus Spoof + AF Models (22 features)",
+            "Video+Log + Shutter Shield + Focus Spoof + AF Models (23 features)",
             ["video-log", "shutter-shield", "focus-spoof", "af-models"],
         ),
         (
-            "Photo + Focus/Lens + Focus Spoof + Shutter Shield + QWERTY + AF Models (20 features)",
+            "Photo + Focus/Lens + Focus Spoof + Shutter Shield + QWERTY + AF Models (24 features)",
             ["photo-shooting", "focus-lens", "focus-spoof", "shutter-shield", "qwerty-keyboard", "af-models"],
         ),
     ]

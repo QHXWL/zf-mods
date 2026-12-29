@@ -13,11 +13,11 @@
 
 **Do you just want to install zf-mods?** Download the app from [Releases](https://github.com/QHXWL/zf-mods/releases) and follow the [install guide](../docs/install-and-flash.md). You do not need this folder.
 
-This folder holds the source code of the app, named `ZfFirmwareRepacker`. The app and the mods inside it are v0.5.7.
+This folder holds the source code of the app, named `ZfFirmwareRepacker`. It targets **`zf-mods v0.5.8 (Beta)`** (**40 integrated features, 9 cohesive banks, 256 zero-conflict combinations**, 7-slot AF models / 16 selectable variants, and opt-in Wi-Fi region selection).
 
 ## How it works
 
-1. **Select Mods:** switch the optional groups on or off. The basics are always included. See [Modular groups](../docs/modular-banks.md).
+1. **Select Mods:** toggle the 8 optional banks on or off (`base-essentials` is always included, giving 256 zero-conflict combinations). Opt-in **Wi-Fi region** (`44-wifi-region`) sits below the banks and stays Off by default. See [Mod banks and AF models](../docs/modular-banks.md).
 2. **AF Models:** keep the suggested subject detection data, or choose per subject.
 3. **Prepare**, then one of two ways:
    - **USB SAPP Flash (no key):** the top bar leads through **Prepare → Back up → Build / Flash**. The last step appears only after a second read of the camera matched the backup byte by byte. The backup holds BL, EG and SNOR. The bootloader is never written. Every erase and every write asks twice.

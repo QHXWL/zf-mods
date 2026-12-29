@@ -25,7 +25,7 @@ Set the interval count and shots per interval as usual, then start the sequence.
 
 This applies only to the added intervals, 0.1 to 0.4 and 0.6 to 0.9 seconds. At 0.5 seconds and from 1 second on, the camera works as on Nikon's firmware.
 
-- **Focus before each shot on:** new in v0.5.7, the camera also refocuses before a shot that is late. The sequence can then run slower than the interval you set.
+- **Focus before each shot on (v0.5.7 / v0.5.8):** on a sub-1 s interval, a late beat is routed through half-press AF (code `4`) before the full press (code `5`), once per beat, so the camera actually refocuses before a late shot. The sequence can then run slower than the interval you set.
 - **Focus priority and focus fails:** the camera waits up to 8 seconds, skips that shot and continues. If every focus fails, no picture is taken.
 - **Interval priority on:** late shots are taken without refocusing.
 - **Shots take longer than the interval:** the sequence runs longer than the total time shown.
@@ -40,7 +40,7 @@ This is checked in simulation, not yet on a camera.
 
 ## Design notes
 
-The interval editor, the summary display, and the interval scheduler now accept multiples of 100 ms from 100 ms to 900 ms (500 ms is Nikon's own), while preserving Nikon's normal hour, minute, and second intervals. The summary uses Nikon's own sub-second branch (edited in place): below 1 second it prints `%02d:%02d'%02d.%d"`, otherwise Nikon's whole-second format, from the same values the save path writes to the seconds and milliseconds settings. A zero interval is refused.
+The interval editor, the summary display, and the interval scheduler now accept multiples of 100 ms from 100 ms to 900 ms (500 ms is Nikon's own), while preserving Nikon's normal hour, minute, and second intervals. The summary uses Nikon's own sub-second branch (edited in place): below 1 second it prints `%02d:%02d'%02d.%d"`, otherwise Nikon's whole-second format, from the same values the save path writes to the seconds and milliseconds settings. A zero interval is refused. For added sub-1 s intervals with **Focus before each shot** enabled, a new late beat sends code `4` (half-press AF) once before code `5` (full press) because code `5` alone never triggers AF; with **Interval priority** enabled, the release skips waiting for focus.
 
 ## Tested so far
 

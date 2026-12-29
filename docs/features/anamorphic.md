@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 Menu layout, ratio picker and the display and file-tag maths were checked in the earlier emulator build and in computer tests. Tap focus, the focus box, the zoom frame and clean playback of new clips came with v0.4.0, and the subject boxes that follow the picture with v0.5.7. They are checked in simulation, not yet on a camera.
+> **Status** &nbsp;🟡 Menu layout, ratio picker and the display and file-tag maths were checked in the earlier emulator build and in computer tests. Tap focus, the focus box, the zoom frame and clean playback of new clips came with v0.4.0, and the subject boxes, outer corner brackets, EVF top-offset alignment and HDMI exclusion with v0.5.7 / v0.5.8. They are checked in simulation, not yet on a camera.
 
 ## What it does
 
@@ -45,7 +45,7 @@ Match the ratio to the squeeze factor marked on your lens. There is no separate 
 <details>
 <summary><b>Show the technical details</b></summary>
 
-**Panel scaling and overlays.** The firmware adjusts the height of the LCD and EVF movie image and centres it between black bars. At 1.33×, a 16:9 LCD preview scales from 576 to 434 px high and a 3:2 Open Gate preview from 682 to 512 px. Rear-screen touch focus, the focus and subject boxes, the marks of the focus area and the zoom navigator use adjusted coordinates, the boxes and the navigator also in the EVF. HDMI output keeps Nikon's own frame positions. Desqueeze targets live view and leaves in-camera playback unchanged.
+**Panel scaling and overlays.** The firmware adjusts the height of the LCD and EVF movie image and centres it between black bars. At 1.33×, a 16:9 LCD preview scales from 576 to 434 px high and a 3:2 Open Gate preview from 682 to 512 px. Rear-screen touch focus, the focus and subject boxes, the outer corner brackets (AF-area corner marks), and the zoom navigator scale vertically by `shown / native` rows on the LCD and EVF. In the EVF, frame row origins are also shifted by the EVF top offset recorded for the active display area so boxes stay centered on the desqueezed image. HDMI output (output `2`) is excluded and keeps Nikon's own unsqueezed frame and overlay positions. Desqueeze targets live view and leaves in-camera playback unchanged.
 
 **File aspect metadata.** Whenever a ratio is active in movie mode, the firmware writes ProRes `pasp` (`hSpacing` / `vSpacing`) for ProRes 422 and ProRes RAW, and a matching H.265 VUI SAR (`EXTENDED_SAR`, in coprime form). The MOV `tkhd` width is left at the coded width, because Nikon playback sizes its decode buffers from it. Clips recorded with this build are meant to play back in the camera without artifacts; clips recorded with older builds can still show large graphic artifacts in playback.
 

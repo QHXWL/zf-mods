@@ -19,9 +19,11 @@ Only the resting focus point changes, in photo and video. While the camera searc
 
 ## How you use it
 
-Open **Custom Settings → a10 Focus point display → Focus point color** and choose **Red** (default) or **White**. **Reset custom settings** (new in v0.5.7) and **Reset all settings** go back to Red.
+Open **Custom Settings → a10 Focus point display → Focus point color** and choose **Red** (default) or **White**. **Reset custom settings** (v0.5.7 / v0.5.8) and **Reset all settings** go back to Red.
 
-You can add Focus point color to **My Menu** (new in v0.5.7).
+You can add Focus point color to **My Menu** (v0.5.7 / v0.5.8).
+
+In v0.5.8, **a10 Focus point display** holds only **Focus point color** among the added controls, keeping `a10` clean while the newer autofocus features — **Single-point AF detection** (`47`), **Face priority AF** (`50`), and **AI AF tuning** (`51`) — sit directly as their own rows in **Custom Settings → a Focus**.
 
 ## Not yet tested on a camera
 

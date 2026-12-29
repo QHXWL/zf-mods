@@ -20,9 +20,9 @@ Two separate switches. Both are **off** by default.
 
 ## How you use it
 
-Open the **Setup menu**. Both switches are above **Battery info**. You can add them to **My Menu**.
+Open the **Setup menu**. Both switches sit directly above **Battery info**, and both can be enrolled in **My Menu**.
 
-Up to v0.5.6 they were under Custom Settings a12 Focus peaking. Your choice stays when you update from v0.5.5 or v0.5.6.
+Up to v0.5.6 they were under Custom Settings **a12 Focus peaking**; from v0.5.7 / v0.5.8 onward they live in the **Setup menu** directly above **Battery info** so **a12** remains stock. Your choice stays when you update from v0.5.5 or v0.5.6.
 
 After you change **Z8 lens body ID**, take the lens off and put it back on, or restart the camera. With an FTZ, changing only the F-mount lens is not enough. Take the FTZ off and put it back on, or restart the camera.
 
@@ -32,6 +32,7 @@ After you change **Z8 lens body ID**, take the lens off and put it back on, or r
 - Photos still show "Z f" as the camera name. USB and flash also still see a Zf.
 - A faster live view uses more battery.
 - This replaces the old card module. Delete `FENESTRA/zf-focus-spoof.wlm` from the card.
+- Both toggles share Store B setting `0x06000E21` (bit 0 = **Photo live view 60 Hz**, bit 1 = **Z8 lens body ID**, default OFF) with dedicated My Menu proxies (`0x5B0B` / `0x5B0D`).
 
 ## Tested so far
 

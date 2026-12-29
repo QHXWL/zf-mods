@@ -2649,7 +2649,7 @@ impl RepackerApp {
                 true,
                 fill(
                     "Modded firmware: exactly the release zf-mods {} (EG {}). Nikon's original C 3.01 was rebuilt from it, and its SHA-256 is correct.",
-                    &[&"v0.5.7", &"03.01.02"],
+                    &[&"v0.5.8", &"03.01.02"],
                 ),
             ));
         }
@@ -4417,6 +4417,79 @@ mod tests {
         app.clear_key_inputs();
         assert!(!app.is_keys_ready());
         assert!(app.manual_aes_key.is_empty() && app.manual_ctr_iv.is_empty() && app.manual_k8_hex.is_empty());
+    }
+
+    #[test]
+    fn bank_toggles_include_and_exclude_v058_mods() {
+        let ctx = egui::Context::default();
+        let cc = eframe::CreationContext::_new_kittest(ctx);
+        let mut app = RepackerApp::from_prefs(
+            &cc,
+            UserPrefs {
+                selected_optional_banks: Some(Vec::new()),
+                ..UserPrefs::default()
+            },
+            vec![],
+            vec![],
+        );
+
+        let all_v058 = [
+            "45-clean-nef-grain",
+            "46-vertical-video",
+            "47-spaf-subject-detection",
+            "48-date-stamp",
+            "49-imenu-page2",
+            "50-face-priority",
+            "51-ai-af",
+        ];
+        let base = app.resolve_current_banks().expect("base banks resolve");
+        assert!(all_v058
+            .iter()
+            .all(|id| !base.resolved_features.iter().any(|f| f == id)));
+
+        let cases: &[(&str, &[&str])] = &[
+            ("photo-shooting", &["48-date-stamp"]),
+            ("video-log", &["46-vertical-video"]),
+            (
+                "focus-lens",
+                &[
+                    "47-spaf-subject-detection",
+                    "50-face-priority",
+                    "51-ai-af",
+                ],
+            ),
+            (
+                "controls-picctrl",
+                &["45-clean-nef-grain", "49-imenu-page2"],
+            ),
+        ];
+        for &(bank_id, expected_ids) in cases {
+            app.toggle_optional_bank(bank_id, true);
+            let on = app.resolve_current_banks().expect("bank on resolves");
+            for &fid in expected_ids {
+                assert!(
+                    on.resolved_features.iter().any(|f| f == fid),
+                    "{bank_id} enabled should include {fid}"
+                );
+            }
+            for &fid in &all_v058 {
+                if !expected_ids.contains(&fid) {
+                    assert!(
+                        !on.resolved_features.iter().any(|f| f == fid),
+                        "{bank_id} enabled should not include {fid}"
+                    );
+                }
+            }
+
+            app.toggle_optional_bank(bank_id, false);
+            let off = app.resolve_current_banks().expect("bank off resolves");
+            for &fid in expected_ids {
+                assert!(
+                    !off.resolved_features.iter().any(|f| f == fid),
+                    "{bank_id} disabled should exclude {fid}"
+                );
+            }
+        }
     }
 }
 

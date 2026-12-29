@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 Tested on the owner's Zf with v0.5.5 or earlier. The corrections in v0.5.7 are checked in simulation, not yet on a camera.
+> **Status** &nbsp;🟢 Tested on the owner's Zf with v0.5.5 or earlier. The corrections in v0.5.7 / v0.5.8 are checked in simulation, not yet on a camera.
 
 ## What it does
 
@@ -47,7 +47,11 @@ With a lens without electronic contacts, you may also need to press the shutter 
 - If you change the lens during a battery or temperature lock, the shutter can close and then stays closed until the lock ends. This is Nikon's safety rule for opening the shutter. Read from the code, not tested on a camera.
 - If you switch **Close shutter on lens change** off while the shutter is closed, it stays closed, also after you attach a lens. Press the shutter button fully once to open it. A lens without contacts needs this one press too.
 - The lens switch does not close the shutter during a recording, an interval or time-lapse series, a self-timer countdown or a long exposure.
-- New in v0.5.7, checked in simulation, not yet on a camera: with only the lens switch on, switching the camera on also opens the shutter when no lens is attached.
+- New in v0.5.7 / v0.5.8 (checked in simulation, not yet on a camera):
+  - **Single-toggle Lens-change shield cold-boot reopen:** with only **Close shutter on lens change** enabled, switching the camera on also opens the shutter even when no lens is attached.
+  - **`S2` manual recovery bit-4 fix:** automatic reopen excludes `[45AC] & 0x1031`, while a manual full-shutter press checks only fatal bit 4 (`0x0010`), allowing recovery in more post-error closed states than up to v0.5.6.
+  - **Phase-3 wake-bounce suppression:** the late Phase-3 power-off close gate rejects wake-bounce / stray lens events during shutdown so power-off does not restart the camera a second time.
+  - **100 ms settling delay:** after a failed close turns the coil off, the shield waits 100 ms before reading the PI sensor so a curtain still falling is not misread as open.
 - A shutter blade is thin. **Do not touch it**, and do not blow air at it.
 - This replaces the old card modules. Delete `zf-shutter-shield.wlm` and `zf-shield.wlm` from the `FENESTRA` folder.
 

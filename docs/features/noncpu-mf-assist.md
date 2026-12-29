@@ -21,7 +21,7 @@ Z-mount and F-mount lenses with contacts keep Nikon's behavior.
 
 1. Open **Setup menu → Non-CPU lens data** and set the **focal length** of your lens. Without it, the assist stays off.
 2. Set the **aperture** for this lens in the camera to the same value as on the lens ring.
-3. Leave **Focus assist for non-CPU lens** switched on. In v0.5.7 it is in the Setup menu above **Battery info**, below **Focal length display**. It is on by default and can be added to **My Menu**.
+3. Leave **Focus assist for non-CPU lens** switched on. In v0.5.7 / v0.5.8 it is in the Setup menu above **Battery info**, below **Focal length display**. It is on by default and can be added to **My Menu**.
 4. Set **Custom Settings → a10 Focus point display → Manual focus mode** to **On**, so that the focus point is shown while you focus by hand.
 
 **The in-focus range follows the aperture you set in the camera.** If the camera has a larger f-number than the lens really uses, the dot also appears slightly out of focus. This also applies to a lens without contacts on the FTZ. If you set no aperture, the range stays at 20 µm (0.02 mm) in the image center.
@@ -47,6 +47,7 @@ Enables Nikon's native PDAF-backed manual-focus electronic rangefinder (triangle
   2. The currently selected **Non-CPU lens data** slot (`1..20`) has a non-zero focal length configured.
 - When the selected Non-CPU lens slot has no focal length configured (`0 mm`), or when the toggle is **OFF**, stock Nikon behavior applies unchanged (preventing spurious focus confirmation with no lens attached).
 - With the FTZ and a lens without contacts, the in-focus range is as wide as Nikon's for an F-mount lens with contacts at the same aperture.
+- **Aperture-aware PDAF tolerance & lens-reset cleanup (v0.5.7 / v0.5.8):** the in-focus dot tolerance tracks the recorded aperture (`DS 0x0400211C`) instead of staying fixed at zero, and attaching an unchipped lens clears both the stale teleconverter factor (`[lens+0x34]`) and the stale "do not confirm focus" inhibit flag (`[lens+0xcc]`) left over from a previous chipped lens so a prior 1.4×/2× TC cannot widen the tolerance or suppress focus confirmation.
 
 ### Where to find it
 
@@ -58,7 +59,7 @@ Enables Nikon's native PDAF-backed manual-focus electronic rangefinder (triangle
 - Feature ID: `38-noncpu-mf-assist`
 - Store B DSID: `0x06000E1D` (default `0 = ON`, enrolled in `Reset all settings`)
 - Setup item / My Menu proxy: `0x5B04` / `0x5B05`
-- Hooks: Gate 1 (`0x40DB2120` in `0x40DB2080`, rangefinder `EE 0x4000010D`) and Gate 2 (`0x40DB1DB4` in `0x40DB0B18`, green focus/subject box confirmation `EE 0x4000010C/0x4000010D`) routed into `0x409FD000`.
+- Hooks: Gate 1 (`0x40DB2120` in `0x40DB2080`, rangefinder `EE 0x4000010D`) and Gate 2 (`0x40DB1DB4` in `0x40DB0B18`, green focus/subject box confirmation `EE 0x4000010C/0x4000010D`) routed into `0x409FD000`, plus the aperture-aware in-focus tolerance hook (`0x40E10C8C`) and non-CPU lens-reset hook (`0x40E1938C`) clearing stale teleconverter factor and inhibit flag.
 
 </details>
 

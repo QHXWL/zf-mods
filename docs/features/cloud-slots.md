@@ -47,7 +47,9 @@ Adds Nikon Imaging Cloud slots **1–9** alongside Custom slots **C-1–C-9** ac
 
 - Preserves Retouch `C-1` on Cloud create/edit/rename/delete (avoids Nikon's stock fallback that pointed unmapped IDs to Retouch `C-1`).
 - Fixes Video Create and Video Delete on non-banked group `0x71` and refreshes Photo, Retouch, and Video RAM caches plus live dropdowns immediately after save/rename/delete.
-- On Cloud slot deletion, resets matching active selections in current state **and** saved banks 1 and 2 (matching Nikon's stock Cloud deletion rules for Photo, Movie + Same as photo, and B&W selectors).
+- On Cloud slot deletion, resets matching active selections in current state **and** saved banks 1 and 2 (matching Nikon's stock Cloud deletion rules for Photo, Movie + Same as photo, and B&W selectors), and applies cross-mode in-use protection before both **Delete** and **Overwrite**.
+- **B&W lever validation (v0.5.7 / v0.5.8):** validates Cloud slots on both the B&W lever check (`0x410A6B68`) and post-mode-change B&W re-application (`0x410A699C`), reverting the B&W position to **Monochrome** if a colour recipe replaces a Cloud slot in use there.
+- **Empty `"Custom Picture Control"` heading freeze fix (v0.5.7 / v0.5.8):** **Set Picture Control** counts only your own Custom controls (`0x4060B300`) when deciding whether to show the `"Custom Picture Control"` heading, preventing a freeze when a Cloud control is stored without any Custom `C-1..C-9` control.
 
 ### Tested so far
 

@@ -17,7 +17,7 @@ Hides Nikon's 20 Creative Picture Controls (01 Dream to 20 Carbon), so the lists
 
 - They disappear at once from the menus, the i menu, the button and dial selection and RAW processing. No restart is needed.
 - Nikon's basic Picture Controls, black and white, HLG, your own C-1 to C-9 and the [Cloud slots](cloud-slots.md) stay.
-- Their group title is hidden, too. Up to v0.5.6 it stayed in the list.
+- Their group title is hidden, too (preventing the empty `"Creative"` heading freeze seen up to v0.5.6).
 - If a Creative Picture Control is active, the camera changes it to **Standard**. It does the same if you load saved settings that use a hidden one.
 - Pictures you already took do not change.
 
@@ -42,7 +42,7 @@ When switched **ON**, all 20 Creative Picture Controls (`01 Dream` through `20 C
 
 - **Menus:** Photo **Set Picture Control** (`PT[0x53]`), Video **Set Picture Control** (`PT[0x12D]`), Photo & Video **Manage Picture Control → Save/edit** (`PT[0x65]`, `PT[0x13F]`), and Retouch **NEF (RAW) processing → Set Picture Control** (`PT[0x32B]`).
 - **Quick-select, i-Menu & dials:** i-Menu Picture Control strip on both LCD and EVF (compacting smoothly with zero blank slots), Quick-Select / Picture Control panels, and command-dial Picture Control cycling (including custom buttons such as `Fn` and `Delete`).
-- **Safe transition & persistence:** Switching **OFF → ON** automatically clamps any active Creative Picture Control (Photo, Video, Retouch, and saved user banks 1 & 2) to **Standard** without disturbing Video **Same as photo settings**, invalidates the shared icon cache, and rebuilds the live Picture Control lists immediately. Switching **ON → OFF** restores all 20 Creative Picture Controls live. The toggle persists across power cycles in Store B (`0x06000E1E`) and returns to **OFF** under **Setup → Reset all settings**.
+- **Safe transition, Load-settings clamp & heading fix:** Switching **OFF → ON** automatically clamps any active Creative Picture Control (Photo, Video, Retouch, and saved user banks 1 & 2) to **Standard** without disturbing Video **Same as photo settings**, invalidates the shared icon cache, and rebuilds the live Picture Control lists immediately. The same safety clamp also runs at boot (`0x410A1CA0`) and immediately after **Load menu settings** (`0x410AB0C0`), and the `"Creative"` group heading hook (`0x4060B328`) suppresses the empty heading so **Set Picture Control** does not freeze when Hide Creative is ON. Switching **ON → OFF** restores all 20 Creative Picture Controls live. The toggle persists across power cycles in Store B (`0x06000E1E`) and returns to **OFF** under **Setup → Reset all settings**.
 - **Unaffected profiles:** All 11 Base Picture Controls (`Auto` through `Flat`), B&W lever 3 Monochrome profiles, HLG Picture Controls, Custom slots `C-1..C-9`, Nikon Imaging Cloud slots `1..9` (`35-picctrl`), and playback of existing NEF/JPEG files shot with Creative Picture Controls remain completely intact.
 
 ### Tested so far
