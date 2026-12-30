@@ -11,7 +11,7 @@
 
 > 📘 **SAPP 与 USB 部分的父项目（AnyZcam）：** [ZFlashKit 应用](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-本页是 **`zf-mods v0.5.8（测试版）`** 的唯一统一已知限制说明。已在 v0.5.7 与 v0.5.8 中修复的问题已从当前问题列表中移除；历史修复记录见 [CHANGELOG.md](../CHANGELOG.md)。
+本页是 **`zf-mods v0.5.8-beta2（测试版）`** 的唯一统一已知限制说明。已在 v0.5.7、v0.5.8 与 v0.5.8-beta2 中修复的问题（包括 `48`/`50`/`51` 菜单点击卡死重启、`17-burst` 预拍纯 RAW 回放放大，以及 `45`/`47`/`48`/`50`/`51` 修复）已从当前问题列表中移除；历史修复记录见 [CHANGELOG.md](../CHANGELOG.md)。
 
 **这份列表可能不完整或有错误。** 未列出的功能在真实硬件上仍可能存在未发现的问题。
 
@@ -20,26 +20,26 @@
 🟠 &nbsp;仅从代码或模拟中读出的边缘情况，尚未在真机证实<br>
 🟢 &nbsp;已在机主的 Zf 上用 v0.5.5 或更早版本测试
 
-**跳转：** [真机测试状态（v0.5.8 测试版）](#真机测试状态v058-测试版) · [v0.5.8 新增功能](#v058-新增功能) · [Wi-Fi 区域](#wi-fi-区域) · [存储卡速度](#存储卡速度) · [视频](#视频) · [Log](#log) · [静态摄影](#静态摄影) · [显示、声音、设置与模块](#显示声音设置与模块) · [尚存开放项](#尚存开放项)
+**跳转：** [真机测试状态（v0.5.8-beta2）](#真机测试状态v058-beta2) · [v0.5.8 新增功能](#v058-新增功能) · [Wi-Fi 区域](#wi-fi-区域) · [存储卡速度](#存储卡速度) · [视频](#视频) · [Log](#log) · [静态摄影](#静态摄影) · [显示、声音、设置与模块](#显示声音设置与模块) · [尚存开放项](#尚存开放项)
 
-## 真机测试状态（v0.5.8 测试版）
+## 真机测试状态（v0.5.8-beta2）
 
-- 🟡 **`v0.5.8（测试版）` 已通过静态检查、宿主机 ASan/UBSan、Unicorn 与 `zf-qemu` 验证。** **全部 7 项新功能**及 **v0.5.7/v0.5.8 的全部修复**仍待真机测试。
+- 🟡 **`v0.5.8-beta2（测试版）` 已通过静态检查、宿主机 ASan/UBSan、Unicorn 与 `zf-qemu` 实测验证（318/318 项校验）。** **全部 7 项新功能**及 **v0.5.7/v0.5.8/v0.5.8-beta2 的全部修复**仍待真机测试。
 - 🟢 **此前真机测试仅在机主的 Zf 上使用 v0.5.5 或更早版本进行。** 并非全部 40 项功能都已完成真机测试。[功能与菜单](features-and-menus.zh-CN.md)标明了各项状态。
 - ⚠️ **通过相机 SD 更新菜单退回原厂**尚未在真机上测试。
 - 🟡 **全部 29 种菜单语言（13 个销售地区）**仅通过模拟验证，尚未在各地区销售的真机上逐一测试。见[语言](features/localization.zh-CN.md)。
 - ⚠️ **模拟器无法替代真实光学与编码器。** `zf-qemu` 替代了传感器、编码器和 AF 硬件，因此画质、色彩、对焦表现、实际码率与文件封口必须在真机上确认。
-- 🟡 **Windows 桌面端窗口刷写**尚未用 `v0.5.8（测试版）` 实测。见[Windows 版应用](windows-app.zh-CN.md)。
+- 🟡 **Windows 桌面端窗口刷写**尚未用 `v0.5.8-beta2（测试版）` 实测。见[Windows 版应用](windows-app.zh-CN.md)。
 
 ## v0.5.8 新增功能
 
-- 🟡 **在 RAW 中保存胶片颗粒（`45-clean-nef-grain`）：** 已通过静态、Unicorn 与 `zf-qemu` 验证，真机测试待定。见[在 RAW 中保存胶片颗粒](features/clean-nef-grain.zh-CN.md)。
+- 🟡 **在 RAW 中保存胶片颗粒（`45-clean-nef-grain`）：** `v0.5.8-beta2` 已修复未挂载的 NEF `0x006B` 路径；已通过静态、Unicorn 与 `zf-qemu` 验证，真机测试待定。见[在 RAW 中保存胶片颗粒](features/clean-nef-grain.zh-CN.md)。
 - 🟡 **竖拍视频旋转（`46-vertical-video`）：** 写入 6 模式 `.MOV` 旋转元数据，真机录制与各播放器/剪辑软件的识别待验证。见[竖拍视频旋转](features/vertical-video.zh-CN.md)。
-- 🟡 **单点 AF 对象侦测（`47-spaf-subject-detection`）：** 真机对焦追踪与主体切换待测试。见[单点 AF 对象侦测](features/spaf-subject-detection.zh-CN.md)。
-- ⚠️ **日期打印（`48-date-stamp`）：** 设计上**仅限 JPEG**（7 段胶片日期不会烧录进 RAW/NEF 文件）；真机显示位置与观感待测试。见[日期打印](features/date-stamp.zh-CN.md)。
+- 🟡 **单点 AF 对象侦测（`47-spaf-subject-detection`）：** `v0.5.8-beta2` 已修复 `AF_CFG+0x14 == 0 && +0xC0 == 0` 枚举判断、菜单切换即时 `0x40E8A8A8` 仲裁器刷新与双框 `0x0A0337418C` 同步；真机对焦追踪与主体切换待测试。见[单点 AF 对象侦测](features/spaf-subject-detection.zh-CN.md)。
+- ⚠️ **日期打印（`48-date-stamp`）：** 设计上**仅限 JPEG**（7 段胶片日期不会烧录进 RAW/NEF 文件）；`v0.5.8-beta2` 已修复弹窗点击卡死重启、第 7 行触控保护与 BT.601 调色板（`zf-qemu` 实测通过）；真机显示位置与观感待测试。见[日期打印](features/date-stamp.zh-CN.md)。
 - 🟡 **双页 `i` 菜单（`49-imenu-page2`）：** 24 槽位照片/视频 `i` 菜单已在模拟中验证，真机触控/拨盘操作与持久化待测试。见[双页 `i` 菜单](features/imenu-page2.zh-CN.md)。
-- ⚠️ **人脸优先 AF（`50-face-priority`）：** **已注册 VIP 模式需要存储卡上的可选 SD 模型权重文件**（不包含在固件镜像内）；常规模式与 VIP 模式的真机测试均待进行。见[人脸优先 AF](features/face-priority.zh-CN.md)。
-- 🟡 **AI AF 调优（`51-ai-af`）：** 真机跟焦响应待测试。见[AI AF 调优](features/ai-af.zh-CN.md)。
+- ⚠️ **人脸优先 AF（`50-face-priority`）：** **已注册 VIP 模式需要存储卡上的可选 SD 模型权重文件**（不包含在固件镜像内）；`v0.5.8-beta2` 已修复弹窗点击卡死重启、6 块残差 ReLU、`sh>0`、`SS+0x159C=0` 共存、宽区域 S 启用与 `1.20×` ROI（`zf-qemu` 实测通过）；常规模式与 VIP 模式的真机测试均待进行。见[人脸优先 AF](features/face-priority.zh-CN.md)。
+- 🟡 **AI AF 调优（`51-ai-af`）：** `v0.5.8-beta2` 已修复弹窗点击卡死重启、`0..9` AF 区域枚举、运动/交通工具预设、B1→L4 槽位切换同步与零深度前导保护（`zf-qemu` 实测通过）；真机跟焦响应待测试。见[AI AF 调优](features/ai-af.zh-CN.md)。
 
 ## Wi-Fi 区域
 
@@ -123,7 +123,7 @@
 
 - ⚠️ **C15 与 C30 仅支持 FX 与 DX。** `i` 菜单和 Fn 栏会灰显其他区域（🟡）；强行选中时仍记录 FX。
 - ⚠️ **C15 与 C30 不保存无损压缩 RAW。** 设为无损压缩时改存高效率★，菜单选项保持不变。
-- ⚠️ **C15/C30 的 DX RAW 为带 DX 裁切标签的完整 `6064×4040` 画面。**（自 v0.5.7/v0.5.8 起已补齐原厂镜头/尾部记录与 `MN 0x0045` 裁切框；在苹果/Adobe/LibRaw 中的真机实测待进行 🟡。）
+- ⚠️ **C15/C30 的 DX RAW 为带 DX 裁切标签的完整 `6064×4040` 画面。**（自 v0.5.7/v0.5.8 起已补齐原厂镜头/尾部记录与 `MN 0x0045` 裁切框，`v0.5.8-beta2` 已修复预拍摄纯 RAW 回放放大；在苹果/Adobe/LibRaw 中的真机实测待进行 🟡。）
 - 🟡 **加速 H+（14–17 fps）14 位无损 RAW 显影：** 在 14 位容器内写入 12 位读出数据以兼容 Adobe（排除焦距变化拍摄），真机亮度待确认。**v0.5.6 及更早版本**拍出的文件仍无法被 Adobe 正常读取（请用 NX Studio）。
 - ⚠️ **14 位读出下 H+ 有速度上限：** 仅 12 位读出可达 14–17 fps，14 位约 11 fps。
 - ⚠️ **不同软件对全尺寸裁切 NEF 的处理不同：** Lightroom Classic 15.2.1 与 Adobe DNG Converter 18.5 可识别 v0.5.5 开启“保留完整 RAW”时的裁切；NX Studio 与 darktable 对 v0.5.7/v0.5.8 文件尚未实测。

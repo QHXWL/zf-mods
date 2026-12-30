@@ -15,7 +15,7 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-Documentation index for **`zf-mods v0.5.8 (Beta)`** — **40 integrated features across 9 cohesive banks (256 zero-conflict combinations)**, 7-slot AF models (16 variants), and opt-in Wi-Fi region selection.
+Documentation index for **`zf-mods v0.5.8-beta2`** — **40 integrated features across 9 cohesive banks (256 zero-conflict combinations)**, 7-slot AF models (16 variants), and opt-in Wi-Fi region selection.
 
 | Guide | What you find there |
 | --- | --- |
@@ -27,14 +27,14 @@ Documentation index for **`zf-mods v0.5.8 (Beta)`** — **40 integrated features
 | [Windows app](windows-app.md) | Requirements, first start, saved files |
 | **About the mods** | |
 | [Features and menus](features-and-menus.md) | All 40 features, full menu map, test status and sizes |
-| [Known limits](known-limits.md) | Current v0.5.8 (Beta) limits, card speeds and untested areas |
+| [Known limits](known-limits.md) | Current v0.5.8-beta2 limits, card speeds and untested areas |
 | [Mod banks and AF models](modular-banks.md) | The 9 banks (256 combinations), 7-slot AF models and opt-in Wi-Fi region |
 | [How it works](how-it-works.md) | Common questions, saving, resets, My Menu, playback and card modules |
 | **More** | |
 | [Building](building.md) | Build the update file yourself |
 | [Credits and safety](credits.md) | Upstream attributions, licences and safety boundaries |
 
-### Every feature (v0.5.8 Beta)
+### Every feature (v0.5.8-beta2)
 
 | | |
 | --- | --- |
@@ -67,7 +67,7 @@ Documentation index for **`zf-mods v0.5.8 (Beta)`** — **40 integrated features
 
 > 📘 **SAPP 与 USB 部分的父项目（AnyZcam）：** [ZFlashKit 应用](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-本页为 **`zf-mods v0.5.8（测试版）`** 的文档索引：**40 项内置功能、9 个内聚功能组（256 种零冲突组合）**、7 槽位 AF 模型（16 个变体）及可选 Wi-Fi 区域设定。
+本页为 **`zf-mods v0.5.8-beta2（测试版）`** 的文档索引：**40 项内置功能、9 个内聚功能组（256 种零冲突组合）**、7 槽位 AF 模型（16 个变体）及可选 Wi-Fi 区域设定。
 
 | 指南 | 内容 |
 | --- | --- |
@@ -79,14 +79,14 @@ Documentation index for **`zf-mods v0.5.8 (Beta)`** — **40 integrated features
 | [Windows 版应用](windows-app.zh-CN.md) | 系统要求、首次启动、保存的文件 |
 | **关于模组** | |
 | [功能与菜单](features-and-menus.zh-CN.md) | 全部 40 项功能、完整菜单地图、测试情况与尺寸表 |
-| [已知限制](known-limits.zh-CN.md) | 当前 v0.5.8（测试版）限制、存储卡速度与待真机验证范围 |
+| [已知限制](known-limits.zh-CN.md) | 当前 v0.5.8-beta2（测试版）限制、存储卡速度与待真机验证范围 |
 | [功能组与 AF 模型](modular-banks.zh-CN.md) | 9 个功能组（256 种组合）、7 槽位 AF 模型与可选 Wi-Fi 区域 |
 | [工作原理](how-it-works.zh-CN.md) | 常见问题、保存、重设、我的菜单、回放与存储卡模块 |
 | **更多** | |
 | [构建](building.zh-CN.md) | 自行构建更新文件 |
 | [致谢与安全](credits.zh-CN.md) | 上游项目致谢、许可与安全边界 |
 
-### 每项功能（v0.5.8 测试版）
+### 每项功能（v0.5.8-beta2 测试版）
 
 | | |
 | --- | --- |

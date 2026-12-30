@@ -1,13 +1,13 @@
-# QHXWL/zf-mods v0.5.8 · SHA-256 · Nikon Zf C 3.01
+# QHXWL/zf-mods v0.5.8-beta2 · SHA-256 · Nikon Zf C 3.01
 # Build both targets with `python3 scripts/merge.py --all`, then run: shasum -a 256 -c RELEASE-HASHES.txt
 # The stock file belongs in this directory. Generated files stay in build/.
 bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6  Z_f_0301.bin
-da51044e456cf96bb44f13ddec687de23a352bc4db2779b2bb63362ff91dec9d  build/03.01.02/Z_f_0301.bin
-e14ff7d3891f4e4912d6ffa8f092c940afd512d72d410519bc5c06245c93de93  build/03.01.00/Z_f_0301.bin
+82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27  build/03.01.02/Z_f_0301.bin
+e2ea1a9068318dbc55dc99998788c2e2a7dafece6896e103f7fa6b3d76aea764  build/03.01.00/Z_f_0301.bin
 # Decoded reference identities for maintainers
 # Stock EG    0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8
 # Stock body  e9e009c1fd41a3ecc70e78b044c68860072a5c14543e80e57ef1615d386a1200
-# 03.01.02 EG    d4c9c11ca553b3f1d89f1c1930cda0fcbc79f4007a83ef3769ff0c099455545e
-# 03.01.02 body  01cbd7af6cc8b6cea6c8ba63c2c5a8b48cc73498578a154718b3d1ed21b075df
-# 03.01.00 EG    3777fa0ed215505d9e708c6b88243d67d77dd7c1014183b7cd542fbbc3b356b0
-# 03.01.00 body  4466495319becfa639d72116d542a0879a50fb26a1587f9320262dbcec9c4a01
+# 03.01.02 EG    2c15a315f545e96b5947373aa9490bb0e307241e9c91b65e3d5569d656fe0f41
+# 03.01.02 body  f7d4595697d3a50e3a7c1e40142bf28a357b6a94b1b116eb544666252fba4e72
+# 03.01.00 EG    a57d5ceb06ed78ca77a706028fb211b9240a8dada7a20d346d21060fd433bcee
+# 03.01.00 body  cb1a25e8145e405dbcc0c7a2fed08e0e289c4b8bff70596834ae4a95ebd46ae1

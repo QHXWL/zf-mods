@@ -62,5 +62,5 @@ macOS itself may remember things like the last folder of a file window.
 
 ## Update or remove the app
 
-- **Update:** replace the app in Applications with the new one (for **`zf-mods v0.5.8 (Beta)`**, choose the same folder for your files again). Your backups stay as they are. For the camera, see [Update from an earlier version](install-and-flash.md#update-from-an-earlier-version).
+- **Update:** replace the app in Applications with the new one (for **`zf-mods v0.5.8-beta2`**, choose the same folder for your files again). Your backups stay as they are. For the camera, see [Update from an earlier version](install-and-flash.md#update-from-an-earlier-version).
 - **Remove:** delete the app. It has no installer. Keep your backups.

@@ -2649,7 +2649,7 @@ impl RepackerApp {
                 true,
                 fill(
                     "Modded firmware: exactly the release zf-mods {} (EG {}). Nikon's original C 3.01 was rebuilt from it, and its SHA-256 is correct.",
-                    &[&"v0.5.8", &"03.01.02"],
+                    &[&"v0.5.8-beta2", &"03.01.02"],
                 ),
             ));
         }

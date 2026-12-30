@@ -62,8 +62,8 @@ When the build works, `merge.py` prints a short summary and writes two files:
 
 <!-- zf:output -->
 ```text
-Nikon Zf C3.01 | v0.5.8 | 03.01.02 | 40 features
-SHA-256 da51044e456cf96bb44f13ddec687de23a352bc4db2779b2bb63362ff91dec9d
+Nikon Zf C3.01 | v0.5.8-beta2 | 03.01.02 | 40 features
+SHA-256 82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 Check the result: shasum -a 256 -c RELEASE-HASHES.txt
@@ -102,7 +102,7 @@ Every build has the same file name, `Z_f_0301.bin`. Keep Nikon's original, the `
 8. **Readback.** After writing, `merge.py` reads the file back from disk and checks its hash again before it writes `receipt.json`.
 
 <!-- zf:counts -->
-The release has 3,623 changed records and 6,478,661 changed bytes, in 40 feature files.
+The release has 3,624 changed records and 6,480,005 changed bytes, in 40 feature files.
 <!-- /zf:counts -->
 
 ## Check your result
@@ -113,8 +113,8 @@ The same input always gives the same output, on any computer. From Nikon's origi
 | File | SHA-256 |
 | --- | --- |
 | Nikon's `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `e14ff7d3891f4e4912d6ffa8f092c940afd512d72d410519bc5c06245c93de93` |
-| `build/03.01.02/Z_f_0301.bin` | `da51044e456cf96bb44f13ddec687de23a352bc4db2779b2bb63362ff91dec9d` |
+| `build/03.01.00/Z_f_0301.bin` | `e2ea1a9068318dbc55dc99998788c2e2a7dafece6896e103f7fa6b3d76aea764` |
+| `build/03.01.02/Z_f_0301.bin` | `82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27` |
 <!-- /zf:hashes -->
 
 To check one file:

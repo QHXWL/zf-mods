@@ -508,7 +508,7 @@ mod tests {
     #[test]
     fn embedded_mod_library_info_banks_af_slots_and_full_verification() {
         let info = modlib::embedded_library_info().expect("embedded library info must load");
-        assert_eq!(info.tag, "v0.5.8"); // the mods
+        assert_eq!(info.tag, "v0.5.8-beta2"); // the mods
         assert_eq!(info.base_bank_id, modlib::BASE_BANK_ID);
         assert_eq!(info.banks.len(), 9); // 1 required base + 8 cohesive selectable banks
         assert_eq!(info.features.len(), 40);
@@ -519,11 +519,11 @@ mod tests {
         assert!(!info.official_versions.contains_key("03.01.00"));
         assert_eq!(
             info.official_versions["03.01.02"].package_sha256,
-            "da51044e456cf96bb44f13ddec687de23a352bc4db2779b2bb63362ff91dec9d"
+            "82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27"
         );
         assert_eq!(
             info.official_versions["03.01.02"].eg_sha256,
-            "d4c9c11ca553b3f1d89f1c1930cda0fcbc79f4007a83ef3769ff0c099455545e"
+            "2c15a315f545e96b5947373aa9490bb0e307241e9c91b65e3d5569d656fe0f41"
         );
 
         // Enforce locked 03.01.XX (01..=99) updatable version rule and non-stock EG rule

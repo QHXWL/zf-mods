@@ -5,7 +5,20 @@
 > [!CAUTION]
 > **Important: [Read before you start](README.md#read-before-you-start)**
 
-## v0.5.8 (Beta)
+## v0.5.8-beta2 (Beta)
+
+**40 integrated features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in `44-wifi-region`. Passed **318/318** automated static, host ASan/UBSan, and Unicorn checks plus live `zf-qemu` menu interaction verification. **Real-camera testing is still pending for all 7 new features and the v0.5.7/v0.5.8/v0.5.8-beta2 fixes.** See [Features and menus](docs/features-and-menus.md), [Mod banks](docs/modular-banks.md), and [Known limits](docs/known-limits.md).
+
+**Bug fixes in `v0.5.8-beta2`**
+- **`48-date-stamp`, `50-face-priority`, `51-ai-af` (Menu crash fix, live `zf-qemu` verified):** Fixed modal menu click freeze and ~10 s watchdog reboot caused by `0x00901005` action dispatch triggering a `libpng` Data Abort; corrected to `0x0010100D` (`0x00040004`).
+- **`17-burst` (Pre-Capture RAW-only playback zoom):** Fixed playback zoom on RAW-only Pre-Capture frames by publishing playback metadata via `0x406c09bc` and restoring active-plane dimensions & `thumb_bytes`.
+- **`47-spaf-subject-detection` (Single-Point AF subject detection):** Fixed AF-area enum check (`AF_CFG+0x14 == 0 && +0xC0 == 0`), added immediate `0x40E8A8A8` Arbitrator refresh on menu toggle, and fixed dual-box `0x0A0337418C` sync.
+- **`45-clean-nef-grain`:** Fixed the previously unhooked NEF `MakerNote 0x006B` path.
+- **`48-date-stamp`:** Fixed row-7 touch guard and BT.601 color palettes.
+- **`50-face-priority`:** Fixed 6-block residual ReLU, `sh>0`, `SS+0x159C=0` coexistence, Wide-S enable, `1.20×` ROI, and verified `0-diff` parity vs upstream `YCX81/z8-extended`.
+- **`51-ai-af`:** Fixed `0..9` AF-area enum mapping, Sports & Vehicle scene presets, B1→L4 slot-switch sync, and zero-depth lead guard.
+
+## v0.5.8 (Beta, superseded by v0.5.8-beta2)
 
 **40 integrated features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in `44-wifi-region`. Verified with static checks, host ASan/UBSan suites, Unicorn emulation, and `zf-qemu`. **Real-camera testing is pending for all 7 new features and the v0.5.7/v0.5.8 fixes.** See [Features and menus](docs/features-and-menus.md), [Mod banks](docs/modular-banks.md), and [Known limits](docs/known-limits.md).
 

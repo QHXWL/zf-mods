@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 New in v0.5.8 (beta). Checked in static analysis and emulation only. Not yet tested on a camera.
+> **Status** &nbsp;🟡 New in v0.5.8, updated in `v0.5.8-beta2` (`AF_CFG+0x14 == 0 && +0xC0 == 0` enum fix, immediate `0x40E8A8A8` Arbitrator refresh on menu toggle, dual-box `0x0A0337418C` sync). Checked in static analysis and emulation only. Not yet tested on a camera.
 
 ## What it does
 

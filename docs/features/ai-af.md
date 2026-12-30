@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 New in v0.5.8 (beta). Checked in static analysis and emulation only. Not yet tested on a camera.
+> **Status** &nbsp;🟡 New in v0.5.8, updated in `v0.5.8-beta2` (fixed modal menu click freeze / watchdog reboot `0x00901005 → 0x0010100D` (`0x00040004`) verified live in `zf-qemu`, `0..9` AF-area enum, Sports & Vehicle presets, B1→L4 slot-switch sync, and zero-depth lead guard). Checked in static analysis and emulation only. Not yet tested on a camera.
 
 ## What it does
 
@@ -28,7 +28,7 @@ Open **Custom Settings Menu → a Focus** (directly under **a3 Focus tracking wi
 | --- | --- | --- | --- |
 | 1–2 | **AI AF** *(radio switch)* | **OFF** / **ON** | **OFF** |
 | 3 | **Tracking style** *(cycler)* | **Standard** / **Locked-on** / **Responsive** / **Balanced** | **Standard** |
-| 4 | **Scene preset** *(cycler)* | **Auto** / **Animal** / **Portrait** / **Sports** / **Action** | **Auto** |
+| 4 | **Scene preset** *(cycler)* | **Auto** / **Animal** / **Portrait** / **Sports** / **Vehicle** | **Auto** |
 | 5 | **Occlusion hold** *(cycler)* | **Level 1**–**Level 5** | **Level 1** |
 | 6 | **Part lock** *(cycler)* | **Level 1**–**Level 5** | **Level 1** |
 | 7 | **Depth range** *(cycler)* | **Level 1**–**Level 5** | **Level 1** |

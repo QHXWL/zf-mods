@@ -11,11 +11,11 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-**`zf-mods v0.5.8 (Beta)`** integrates **40 features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in Wi-Fi region selection. Almost all options live directly inside the Zf's normal menus, persist after power-off, and reset with **Setup menu → Reset all settings** (45 setting keys). Per-menu resets (**Photo shooting**, **Video recording**, **Custom Settings**) also reset the added rows in their own menu.
+**`zf-mods v0.5.8-beta2`** integrates **40 features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in Wi-Fi region selection. Almost all options live directly inside the Zf's normal menus, persist after power-off, and reset with **Setup menu → Reset all settings** (45 setting keys). Per-menu resets (**Photo shooting**, **Video recording**, **Custom Settings**) also reset the added rows in their own menu.
 
 🟢 tested or partly tested on the owner's Zf (v0.5.5 or earlier) &nbsp;·&nbsp; 🟡 verified by static, host ASan/UBSan, Unicorn and/or `zf-qemu` simulation only &nbsp;·&nbsp; 📦 optional card module
 
-Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8 (Beta)` — including all 7 new features and the v0.5.7/v0.5.8 fixes — has not run on a physical camera yet.**
+Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8-beta2` — including all 7 new features and the v0.5.7/v0.5.8/v0.5.8-beta2 fixes — has not run on a physical camera yet.**
 
 **Jump to:** [🎬 Video](#-video) · [📷 Photo](#-photo) · [🎯 Focus](#-focus) · [🎛 Controls](#-controls) · [🔋 Display, sound and region](#-display-sound-and-region) · [📦 Card modules](#-card-modules) · [Find it by menu](#find-it-by-menu)
 
@@ -83,7 +83,7 @@ Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8 (Be
 | :---: | --- | --- | --- | --- |
 | 🟢 | **[New image areas](features/crop.md)** | 8 areas including HX, 4:3, 2.39:1 and 65:24; Retain-Off standard FX NEF compatibility; 8-row `d8` crop limits; DX-lens distortion solver; playback zoom & true-aspect PiP navigator | Choose image area / `d8` | Partly tested; v0.5.7/v0.5.8 fixes simulated |
 | 🟡 | **[Auto DX crop](features/auto-dx-crop.md)** | Choose whether a DX lens switches to DX | Choose image area → Auto DX crop | Simulation only |
-| 🟢 | **[RAW in C15 and C30](features/burst.md)** | 6-SubIFD aligned NEF, stock lens/tail records, `MN 0x0045` crop rect, dual-card remaining shots, pre-release capture | C15/C30 RAW, Custom Settings `d3` | Partly tested; v0.5.7/v0.5.8 fixes simulated |
+| 🟢 | **[RAW in C15 and C30](features/burst.md)** | 6-SubIFD aligned NEF, stock lens/tail records, `MN 0x0045` crop rect, dual-card remaining shots, pre-release capture & RAW-only playback zoom fix | C15/C30 RAW, Custom Settings `d3` | Partly tested; v0.5.7/v0.5.8/beta2 fixes simulated |
 | 🟢 | **[Faster H+](features/hplus-fps.md)** | 14, 15, 16 or 17 fps with 14-bit Lossless RAW development and Focus Shift exclusion | H+ release rate | Partly tested (16.8 fps); 14-bit path simulated |
 | 🟢 | **[Pixel Shift merge](features/pixelshift.md)** | Merge 4, 8, 16 or 32 shots in camera; per-group mark, I/O error reporting, 1 s idle standby release, power-off cancel | Pixel Shift merge | Partly tested (early merge); fixes simulated |
 | 🟡 | **[Short intervals](features/interval.md)** | Adds 0.1–0.4 and 0.6–0.9 s intervals with late-beat half-press AF fix | Interval timer shooting → Interval | Simulation only |

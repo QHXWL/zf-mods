@@ -11,7 +11,7 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-**`zf-mods v0.5.8 (Beta)`** organizes **40 integrated features across 9 cohesive banks** — 1 required base bank plus 8 independently toggleable banks, giving **256 zero-conflict combinations** (`2^8`). Every combination is checked statically and in host tests for zero patch/menu/RAM/setting collisions; real-camera testing of `v0.5.8 (Beta)` is still pending (earlier camera tests on the owner's Zf ran with v0.5.5 or earlier).
+**`zf-mods v0.5.8-beta2`** organizes **40 integrated features across 9 cohesive banks** — 1 required base bank plus 8 independently toggleable banks, giving **256 zero-conflict combinations** (`2^8`). Every combination is checked statically and in host tests for zero patch/menu/RAM/setting collisions; real-camera testing of `v0.5.8-beta2` is still pending (earlier camera tests on the owner's Zf ran with v0.5.5 or earlier).
 
 ## The 9 banks (40 features)
 

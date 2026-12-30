@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 Tested on the owner's Zf: 305 burst RAW files (174 FX and DX bursts, then 131 more) carry Nikon's Flexible Color profile data and open with the right profile. The i menu and Fn bar greying (only FX and DX stay active), the speed pairs, the pre-release times, and the v0.5.7 / v0.5.8 metadata, estimator, and stamping updates are built and checked in simulation, with a camera test pending (🟡).
+> **Status** &nbsp;🟢 Tested on the owner's Zf: 305 burst RAW files (174 FX and DX bursts, then 131 more) carry Nikon's Flexible Color profile data and open with the right profile. The i menu and Fn bar greying (only FX and DX stay active), the speed pairs, the pre-release times, and the v0.5.7 / v0.5.8 / v0.5.8-beta2 metadata, playback zoom, estimator, and stamping updates are built and checked in simulation, with a camera test pending (🟡).
 
 ## What it does
 
@@ -34,7 +34,7 @@ All six pairs and either slot use the same pre-release count calculation; C25 pr
 
 **Lens data and NEF structure (v0.5.7 / v0.5.8).** The RAW files of C15 and C30 now carry Nikon's stock `C7D5` lens records (`f05`–`f07` for distortion, vignetting and lateral colour) and dynamic tail records (`f08`, `f0C`, `f10`–`f13`), inside a 6-SubIFD aligned NEF container. How editing programs use the lens data is not yet tested with a file from a camera. Files from v0.5.6 and older do not have it.
 
-**Clean NEF integration (new in v0.5.8).** When **Clean NEF** is enabled, C15/C30 burst NEFs integrate with it by omitting the film-grain block inside encrypted `ShotInfo` (`0x0091`) during metadata emission.
+**Clean NEF integration & Pre-Capture RAW-only playback zoom (`v0.5.8-beta2`).** When **Clean NEF** is enabled, C15/C30 burst NEFs omit the film-grain block inside encrypted `ShotInfo` (`0x0091`) during metadata emission. In `v0.5.8-beta2`, Pre-Capture RAW-only playback zoom is fixed by publishing playback metadata (`0x406c09bc`) and restoring active-plane dimensions & `thumb_bytes`.
 
 ## How you use it
 

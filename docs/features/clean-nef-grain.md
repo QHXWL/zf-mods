@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 New in v0.5.8 (beta). Checked in static analysis and emulation only. Not yet tested on a camera.
+> **Status** &nbsp;🟡 New in v0.5.8, updated in `v0.5.8-beta2` (fixed unhooked NEF `MakerNote 0x006B` path). Checked in static analysis and emulation only. Not yet tested on a camera.
 
 ## What it does
 

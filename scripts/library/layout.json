@@ -392,13 +392,13 @@
   ],
   [
    1083015168,
-   1083045392,
+   1083045568,
    "17-burst",
    "HSFC .text"
   ],
   [
-   1083045392,
-   1083048832,
+   1083045568,
+   1083049008,
    "17-burst",
    "HSFC .rodata"
   ],
@@ -2696,7 +2696,7 @@
   ],
   [
    1083801600,
-   1083802656,
+   1083802704,
    "45-clean-nef-grain",
    "Film grain options Save grain in RAW rows, EVG and NEF metadata gates"
   ],
@@ -2750,7 +2750,7 @@
   ],
   [
    1083599232,
-   1083631808,
+   1083631776,
    "48-date-stamp",
    "48-date-stamp code, glyphs and PT[0x620] menu"
   ],
@@ -2762,13 +2762,13 @@
   ],
   [
    1083392256,
-   1083416032,
+   1083417088,
    "50-face-priority",
    "50-face-priority code, INT8 Re-ID engine, and PT[0x621]/CSM-a opener tables"
   ],
   [
    1083463168,
-   1083513248,
+   1083513344,
    "51-ai-af",
    "51-ai-af SubjectPolicy v2, B1/L4 ROI, CVT1, PT[0x622] and PT[0x183] opener EVG"
   ],
@@ -3050,7 +3050,7 @@
   ],
   [
    1083279360,
-   1083293472,
+   1083293456,
    "28-localization",
    "custom label dispatcher and strings"
   ],
@@ -7122,13 +7122,13 @@
    "string",
    24986,
    "17-burst",
-   "dynamic text at 0x408db838"
+   "dynamic text at 0x408db848"
   ],
   [
    "string",
    24987,
    "17-burst",
-   "dynamic text at 0x408db838"
+   "dynamic text at 0x408db848"
   ],
   [
    "string",
@@ -7650,7 +7650,7 @@
    "string",
    25214,
    "51-ai-af",
-   "Action"
+   "Vehicle"
   ],
   [
    "string",
@@ -10102,6 +10102,7 @@
   "0x410db3fc",
   "0x406ea5e4",
   "0x406e9bac",
+  "0x406ed68c",
   "0x40999000",
   "0x407210a8",
   "0x409990b0",

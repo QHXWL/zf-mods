@@ -11,7 +11,7 @@
 
 > 📘 **SAPP 与 USB 部分的父项目（AnyZcam）：** [ZFlashKit 应用](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-**`zf-mods v0.5.8（测试版）`** 将 **40 项内置功能划分为 9 个内聚功能组** —— 1 个必选基础组加 8 个独立可选组，共支持 **256 种零冲突组合**（`2^8`）。所有组合均已通过静态与宿主机校验，确认无补丁、菜单、RAM 或设置键冲突；`v0.5.8（测试版）` 的真机测试尚未进行（此前机主 Zf 上的真机测试基于 v0.5.5 或更早版本）。
+**`zf-mods v0.5.8-beta2（测试版）`** 将 **40 项内置功能划分为 9 个内聚功能组** —— 1 个必选基础组加 8 个独立可选组，共支持 **256 种零冲突组合**（`2^8`）。所有组合均已通过静态与宿主机校验，确认无补丁、菜单、RAM 或设置键冲突；`v0.5.8-beta2（测试版）` 的真机测试尚未进行（此前机主 Zf 上的真机测试基于 v0.5.5 或更早版本）。
 
 ## 9 个功能组（40 项功能）
 

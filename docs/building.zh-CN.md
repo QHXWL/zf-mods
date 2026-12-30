@@ -62,8 +62,8 @@ python3 scripts/merge.py /path/to/Z_f_0301.bin --version 03.01.02 --key-json /pa
 
 <!-- zf:output -->
 ```text
-Nikon Zf C3.01 | v0.5.8 | 03.01.02 | 40 features
-SHA-256 da51044e456cf96bb44f13ddec687de23a352bc4db2779b2bb63362ff91dec9d
+Nikon Zf C3.01 | v0.5.8-beta2 | 03.01.02 | 40 features
+SHA-256 82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 Check the result: shasum -a 256 -c RELEASE-HASHES.txt
@@ -102,7 +102,7 @@ python3 scripts/merge.py Z_f_0301.bin --version 03.01.00 --key-json /path/to/you
 8. **读回。** 写入后，`merge.py` 会从磁盘读回文件并再次核对哈希，然后才写出 `receipt.json`。
 
 <!-- zf:counts -->
-本版本包含 3,623 条改动记录、共 6,478,661 字节，分布在 40 个功能文件中。
+本版本包含 3,624 条改动记录、共 6,480,005 字节，分布在 40 个功能文件中。
 <!-- /zf:counts -->
 
 ## 核对结果
@@ -113,8 +113,8 @@ python3 scripts/merge.py Z_f_0301.bin --version 03.01.00 --key-json /path/to/you
 | 文件 | SHA-256 |
 | --- | --- |
 | 尼康的 `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `e14ff7d3891f4e4912d6ffa8f092c940afd512d72d410519bc5c06245c93de93` |
-| `build/03.01.02/Z_f_0301.bin` | `da51044e456cf96bb44f13ddec687de23a352bc4db2779b2bb63362ff91dec9d` |
+| `build/03.01.00/Z_f_0301.bin` | `e2ea1a9068318dbc55dc99998788c2e2a7dafece6896e103f7fa6b3d76aea764` |
+| `build/03.01.02/Z_f_0301.bin` | `82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27` |
 <!-- /zf:hashes -->
 
 核对单个文件：

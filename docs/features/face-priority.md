@@ -9,7 +9,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 New in v0.5.8 (beta). Checked in static analysis and emulation only. Not yet tested on a camera.
+> **Status** &nbsp;🟡 New in v0.5.8, updated in `v0.5.8-beta2` (fixed modal menu click freeze / watchdog reboot `0x00901005 → 0x0010100D` (`0x00040004`) verified live in `zf-qemu`, 6-block residual ReLU, `sh>0`, `SS+0x159C=0` coexistence, Wide-S enable, `1.20×` ROI, and `0-diff` parity vs upstream `YCX81/z8-extended`). Checked in static analysis and emulation only. Not yet tested on a camera.
 
 ## What it does
 

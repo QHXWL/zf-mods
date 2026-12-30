@@ -5,7 +5,7 @@
 <div align="center">
 
 ![适用固件 C 3.01](https://img.shields.io/badge/%E9%80%82%E7%94%A8%E4%BA%8E%E5%B0%BC%E5%BA%B7_Zf-C_3.01-111111?style=flat-square)
-![版本 v0.5.8 测试版](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v0.5.8_(Beta)-4E5F8A?style=flat-square)
+![版本 v0.5.8-beta2 测试版](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v0.5.8--beta2_(Beta)-4E5F8A?style=flat-square)
 ![40 项功能 · 9 个功能组](https://img.shields.io/badge/%E5%8A%9F%E8%83%BD-40_%E9%A1%B9_%C2%B7_9_%E7%BB%84_(256_%E7%BB%84%E5%90%88)-454A6B?style=flat-square)
 ![高风险](https://img.shields.io/badge/%E9%AB%98%E9%A3%8E%E9%99%A9-%E5%90%8E%E6%9E%9C%E8%87%AA%E8%B4%9F-C61E1E?style=flat-square)
 [![AI 生成的代码](https://img.shields.io/badge/100%25_AI_生成-可能有错误-C61E1E?style=flat-square)](#开始前必读)
@@ -34,9 +34,16 @@
 
 <br>
 
-## v0.5.8（测试版）包含的内容
+## v0.5.8-beta2（测试版）包含的内容
 
 共 **40 项内置功能、9 个内聚功能组（256 种零冲突组合）**，另加 7 槽位 AF 模型（16 个可选变体）与可选 Wi-Fi 区域设定。所有新选项均融入 Zf 的常规菜单中，关机后保留，您可以自由选择要装入哪些功能组。
+
+> [!NOTE]
+> **`v0.5.8-beta2` 核心修复（318/318 自动化校验 + `zf-qemu` 实测通过）：**
+> - **修复菜单点击卡死 / ~10 秒看门狗重启（`48-date-stamp`、`50-face-priority`、`51-ai-af`）：** 修正弹窗动作号（`0x00901005 → 0x0010100D`，`0x00040004`）导致的 `libpng` Data Abort，已在 `zf-qemu` 中实机模拟验证通过。
+> - **修复预拍摄纯 RAW 回放放大（`17-burst`）：** 补全回放元数据发布（`0x406c09bc`）并恢复有效平面尺寸与 `thumb_bytes`。
+> - **修复单点 AF 对象侦测（`47-spaf-subject-detection`）：** 修复 `AF_CFG+0x14 == 0 && +0xC0 == 0` 枚举判断、菜单切换时立即触发 `0x40E8A8A8` 仲裁器刷新以及双框 `0x0A0337418C` 同步。
+> - **纯净 NEF（`45`）、日期打印（`48`）、人脸优先（`50`）、AI AF（`51`）：** 修复未挂载的 NEF `0x006B` 路径（`45`）；修复第 7 行触控保护与 BT.601 调色板（`48`）；修复 6 块残差 ReLU、`sh>0`、`SS+0x159C=0` 共存、宽区域 S 启用、`1.20×` ROI 并与上游 `YCX81/z8-extended` 达到 `0-diff` 一致（`50`）；修复 `0..9` AF 区域枚举、运动/交通工具预设、B1→L4 槽位切换同步与零深度前导保护（`51`）。
 
 | | |
 | --- | --- |
@@ -70,7 +77,7 @@
 🟡 &nbsp;仅通过静态检查、宿主机 ASan/UBSan、Unicorn 及/或 `zf-qemu` 模拟验证，**尚未**在相机上测试<br>
 📦 &nbsp;需复制到存储卡的可选模块
 
-机主 Zf 上的真机测试使用的是 v0.5.5 或更早版本。**`v0.5.8（测试版）`——包括全部 7 项新功能以及 v0.5.7/v0.5.8 修复——已通过静态检查、宿主机 ASan/UBSan、Unicorn 与 `zf-qemu` 验证，尚未在真实相机上运行。**
+机主 Zf 上的真机测试使用的是 v0.5.5 或更早版本。**`v0.5.8-beta2（测试版）`——包括全部 7 项新功能以及 v0.5.7/v0.5.8/v0.5.8-beta2 修复——已通过静态检查、宿主机 ASan/UBSan、Unicorn 与 `zf-qemu` 验证，尚未在真实相机上运行。**
 
 [功能列表](docs/features-and-menus.zh-CN.md)为每项功能标出了对应状态，各功能页面写明了仍待真机确认的细节。
 

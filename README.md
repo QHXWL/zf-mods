@@ -5,7 +5,7 @@
 <div align="center">
 
 ![For firmware C 3.01](https://img.shields.io/badge/for_Nikon_Zf-C_3.01-111111?style=flat-square)
-![Version v0.5.8 Beta](https://img.shields.io/badge/version-v0.5.8_(Beta)-4E5F8A?style=flat-square)
+![Version v0.5.8-beta2](https://img.shields.io/badge/version-v0.5.8--beta2_(Beta)-4E5F8A?style=flat-square)
 ![40 features · 9 banks](https://img.shields.io/badge/features-40_in_9_banks_(256_combos)-454A6B?style=flat-square)
 ![High risk](https://img.shields.io/badge/HIGH_RISK-at_your_own_risk-C61E1E?style=flat-square)
 [![AI-generated code](https://img.shields.io/badge/100%25_AI--GENERATED-might_contain_errors-C61E1E?style=flat-square)](#read-before-you-start)
@@ -34,9 +34,16 @@
 
 <br>
 
-## What you get in v0.5.8 (Beta)
+## What you get in v0.5.8-beta2 (Beta)
 
 **40 integrated features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in Wi-Fi region selection. The new options sit inside the Zf's normal menus and stay after power-off. You choose which banks go into your camera.
+
+> [!NOTE]
+> **Key fixes in `v0.5.8-beta2` (318/318 automated checks + live `zf-qemu` verified):**
+> - **Menu click freeze / ~10 s watchdog reboot fixed (`48-date-stamp`, `50-face-priority`, `51-ai-af`):** fixed modal menu action (`0x00901005 → 0x0010100D`, `0x00040004`) that caused a `libpng` Data Abort, verified live in `zf-qemu`.
+> - **Pre-Capture RAW-only playback zoom fixed (`17-burst`):** publishes playback metadata (`0x406c09bc`) and restores active-plane dimensions & `thumb_bytes`.
+> - **Single-point AF subject detection fixed (`47-spaf-subject-detection`):** fixed `AF_CFG+0x14 == 0 && +0xC0 == 0` enum check, added immediate `0x40E8A8A8` Arbitrator refresh on menu toggle, and fixed dual-box `0x0A0337418C` sync.
+> - **Clean NEF (`45`), Date stamp (`48`), Face priority (`50`), AI AF (`51`):** fixed unhooked NEF `0x006B` path (`45`); fixed row-7 touch guard & BT.601 palettes (`48`); fixed 6-block residual ReLU, `sh>0`, `SS+0x159C=0` coexistence, Wide-S enable, `1.20×` ROI & `0-diff` parity vs upstream `YCX81/z8-extended` (`50`); fixed `0..9` AF-area enum, Sports & Vehicle presets, B1→L4 slot-switch sync & zero-depth lead guard (`51`).
 
 | | |
 | --- | --- |
@@ -70,7 +77,7 @@
 🟡 &nbsp;checked with static, host ASan/UBSan, Unicorn and/or `zf-qemu` simulation only, **not** yet on a camera<br>
 📦 &nbsp;optional module that you copy to the memory card
 
-Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8 (Beta)` — including all 7 new features and the v0.5.7/v0.5.8 fixes — has passed static, host ASan/UBSan, Unicorn and `zf-qemu` verification, and has not run on a physical camera yet.**
+Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8-beta2` — including all 7 new features and the v0.5.7/v0.5.8/v0.5.8-beta2 fixes — has passed static, host ASan/UBSan, Unicorn and `zf-qemu` verification, and has not run on a physical camera yet.**
 
 The [feature list](docs/features-and-menus.md) shows the status for each feature. Each feature page explains what is still pending hardware confirmation.
 

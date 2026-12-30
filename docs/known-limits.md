@@ -11,7 +11,7 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-This is the single unified known-limits guide for **`zf-mods v0.5.8 (Beta)`**. Bugs resolved in v0.5.7 and v0.5.8 have been removed from the active fault list; see [CHANGELOG.md](../CHANGELOG.md) for the history of fixes.
+This is the single unified known-limits guide for **`zf-mods v0.5.8-beta2`**. Bugs resolved in v0.5.7, v0.5.8, and v0.5.8-beta2 (including the `48`/`50`/`51` menu click freeze, `17-burst` Pre-Capture RAW-only playback zoom, and `45`/`47`/`48`/`50`/`51` fixes) have been removed from the active fault list; see [CHANGELOG.md](../CHANGELOG.md) for the history of fixes.
 
 **This list can be incomplete or wrong.** A feature not listed here can still have an undiscovered bug on real hardware.
 
@@ -20,26 +20,26 @@ This is the single unified known-limits guide for **`zf-mods v0.5.8 (Beta)`**. B
 🟠 &nbsp;unproven edge case read in code or simulation<br>
 🟢 &nbsp;tested on the owner's Zf with v0.5.5 or earlier
 
-**Jump to:** [Camera testing (v0.5.8 Beta)](#camera-testing-v058-beta) · [New v0.5.8 features](#new-v058-features) · [Wi-Fi region](#wi-fi-region) · [Card speed](#card-speed) · [Video](#video) · [Log](#log) · [Stills](#stills) · [Display, sound, settings and modules](#display-sound-settings-and-modules) · [Open items](#open-items)
+**Jump to:** [Camera testing (v0.5.8-beta2)](#camera-testing-v058-beta2) · [New v0.5.8 features](#new-v058-features) · [Wi-Fi region](#wi-fi-region) · [Card speed](#card-speed) · [Video](#video) · [Log](#log) · [Stills](#stills) · [Display, sound, settings and modules](#display-sound-settings-and-modules) · [Open items](#open-items)
 
-## Camera testing (v0.5.8 Beta)
+## Camera testing (v0.5.8-beta2)
 
-- 🟡 **`v0.5.8 (Beta)` is static + host ASan/UBSan + Unicorn + `zf-qemu` verified.** Real-camera testing is pending for **all 7 new features** and **all v0.5.7/v0.5.8 fixes**.
+- 🟡 **`v0.5.8-beta2` is static + host ASan/UBSan + Unicorn + live `zf-qemu` verified (318/318 checks).** Real-camera testing is pending for **all 7 new features** and **all v0.5.7/v0.5.8/v0.5.8-beta2 fixes**.
 - 🟢 **Earlier camera testing used v0.5.5 or earlier on the owner's Zf only.** Not all 40 features have completed hardware tests. [Features and menus](features-and-menus.md) marks the status of each feature.
 - ⚠️ **Going back to stock through the camera's SD update menu** has not been tested on a camera.
 - 🟡 **All 29 menu languages (13 sales regions)** are verified in simulation, not yet tested on cameras sold in every market. See [Languages](features/localization.md).
 - ⚠️ **Emulation cannot judge real optics or codecs.** `zf-qemu` stands in for the sensor, encoders and AF hardware, so image quality, color accuracy, autofocus behavior, real bitrates and file closing must be checked on a camera.
-- 🟡 **Windows desktop window flashing** has not been tested with `v0.5.8 (Beta)` yet. See [Windows app](windows-app.md).
+- 🟡 **Windows desktop window flashing** has not been tested with `v0.5.8-beta2` yet. See [Windows app](windows-app.md).
 
 ## New v0.5.8 features
 
-- 🟡 **Save grain in RAW (`45-clean-nef-grain`):** static, Unicorn and `zf-qemu` verified; real-camera testing pending. See [Save grain in RAW](features/clean-nef-grain.md).
+- 🟡 **Save grain in RAW (`45-clean-nef-grain`):** unhooked NEF `0x006B` path fixed in `v0.5.8-beta2`; static, Unicorn and `zf-qemu` verified; real-camera testing pending. See [Save grain in RAW](features/clean-nef-grain.md).
 - 🟡 **Vertical video (`46-vertical-video`):** writes `.MOV` rotation metadata in 6 modes; real-camera recording and playback orientation across editors/players are pending. See [Vertical video](features/vertical-video.md).
-- 🟡 **Single-point AF detection (`47-spaf-subject-detection`):** real-camera AF tracking and subject switching pending. See [Single-point AF detection](features/spaf-subject-detection.md).
-- ⚠️ **Date stamp (`48-date-stamp`):** **JPEG-only** by design (7-segment film date stamp is not burned into RAW/NEF files); real-camera appearance and placement pending. See [Date stamp](features/date-stamp.md).
+- 🟡 **Single-point AF detection (`47-spaf-subject-detection`):** enum check (`AF_CFG+0x14 == 0 && +0xC0 == 0`), immediate `0x40E8A8A8` Arbitrator refresh, and dual-box `0x0A0337418C` sync fixed in `v0.5.8-beta2`; real-camera AF tracking and subject switching pending. See [Single-point AF detection](features/spaf-subject-detection.md).
+- ⚠️ **Date stamp (`48-date-stamp`):** **JPEG-only** by design (7-segment film date stamp is not burned into RAW/NEF files); modal menu crash, row-7 touch guard, and BT.601 palettes fixed in `v0.5.8-beta2` (live `zf-qemu` verified); real-camera appearance and placement pending. See [Date stamp](features/date-stamp.md).
 - 🟡 **2-page `i` menu (`49-imenu-page2`):** 24-slot Photo/Video `i` menu verified in emulation; real-camera touch/dial ergonomics and persistence pending. See [2-page `i` menu](features/imenu-page2.md).
-- ⚠️ **Face priority AF (`50-face-priority`):** **optional SD model weights are required for Registered VIP mode** (not bundled in the firmware image); real-camera testing pending for both general and Registered VIP modes. See [Face priority AF](features/face-priority.md).
-- 🟡 **AI AF tuning (`51-ai-af`):** real-camera focus tracking response pending. See [AI AF tuning](features/ai-af.md).
+- ⚠️ **Face priority AF (`50-face-priority`):** **optional SD model weights are required for Registered VIP mode** (not bundled in the firmware image); modal menu crash, 6-block residual ReLU, `sh>0`, `SS+0x159C=0` coexistence, Wide-S enable, and `1.20×` ROI fixed in `v0.5.8-beta2` (live `zf-qemu` verified); real-camera testing pending for both general and Registered VIP modes. See [Face priority AF](features/face-priority.md).
+- 🟡 **AI AF tuning (`51-ai-af`):** modal menu crash, `0..9` AF-area enum, Sports & Vehicle presets, B1→L4 slot-switch sync, and zero-depth lead guard fixed in `v0.5.8-beta2` (live `zf-qemu` verified); real-camera focus tracking response pending. See [AI AF tuning](features/ai-af.md).
 
 ## Wi-Fi region
 
@@ -123,7 +123,7 @@ Updating the firmware does not retroactively repair clips recorded with earlier 
 
 - ⚠️ **C15 and C30 offer FX and DX only.** Other areas are greyed in the `i` menu and Fn bar (🟡); if forced, the camera records FX.
 - ⚠️ **C15 and C30 do not save Lossless RAW.** With Lossless selected, they record High Efficiency★ while keeping your menu setting.
-- ⚠️ **C15/C30 DX RAW files are full `6064×4040` frames with a DX crop tag.** (From v0.5.7/v0.5.8 they include stock lens/tail records and `MN 0x0045` crop metadata; real-camera testing in Apple/Adobe/LibRaw editors is pending 🟡.)
+- ⚠️ **C15/C30 DX RAW files are full `6064×4040` frames with a DX crop tag.** (From v0.5.7/v0.5.8 they include stock lens/tail records and `MN 0x0045` crop metadata, and `v0.5.8-beta2` fixes Pre-Capture RAW-only playback zoom; real-camera testing in Apple/Adobe/LibRaw editors is pending 🟡.)
 - 🟡 **Accelerated H+ (14–17 fps) 14-bit Lossless RAW development:** stores 12-bit readout data in a 14-bit container for Adobe compatibility (Focus Shift excluded); real-camera brightness check is pending. Files captured on **v0.5.6 or earlier** remain incompatible with Adobe programs (use NX Studio).
 - ⚠️ **H+ speed limit at 14-bit readout:** only 12-bit readout reaches 14–17 fps; 14-bit readout tops out around ~11 fps.
 - ⚠️ **Editor handling of full-size cropped NEFs differs:** Lightroom Classic 15.2.1 and Adobe DNG Converter 18.5 honored the crop on v0.5.5 Retain-On files; NX Studio and darktable have not been checked for v0.5.7/v0.5.8 files.

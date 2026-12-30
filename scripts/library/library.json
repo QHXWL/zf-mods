@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "967218c9dd679c6b3ab210ea74dd315a8e8a378f9406a524ad9c79e4efa8fb29",
+ "layout_sha256": "c47a5e28e987c29bb9d91c18b1b0e30e3b2f1628b091f6c8ad36a98cdd43c0b0",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "3777fa0ed215505d9e708c6b88243d67d77dd7c1014183b7cd542fbbc3b356b0",
+ "reference_sha256": "a57d5ceb06ed78ca77a706028fb211b9240a8dada7a20d346d21060fd433bcee",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -45,8 +45,8 @@
    "id": "17-burst",
    "title": "High-speed capture and RAW pre-capture",
    "records": 391,
-   "bytes": 76908,
-   "sha256": "85973cc91adce76ce258845f5b5726804f0b93d80768c24eeb1d7ae39e45612e"
+   "bytes": 77071,
+   "sha256": "e19bf7fd5486ad892557ee0111c8d65190fa11a4e9fbdd6a7f9bcee34fb1a57e"
   },
   {
    "id": "18-hplus-fps",
@@ -136,15 +136,15 @@
    "id": "28-localization",
    "title": "Localized labels and language fallback",
    "records": 15,
-   "bytes": 10863,
-   "sha256": "e2ecf7d3880ca345e1c089afa416040567cf4506bb1fc9d814360e8e668d13f3"
+   "bytes": 10860,
+   "sha256": "986be5184b68d240efeb7fcf60e6972450fb3f0718e786f4a860c2661d943755"
   },
   {
    "id": "30-menus",
    "title": "Native menus, icons and My Menu",
    "records": 74,
    "bytes": 15081,
-   "sha256": "b2f1ae11d0f6d01b7a8b4b5983ad4c39d77b94ac4deed349c095bf738b0536ac"
+   "sha256": "5d1ec8e8c1edc0654761128e9480f0c05610d1aa780b4eb85355d52ffb35f16d"
   },
   {
    "id": "31-settings",
@@ -240,9 +240,9 @@
   {
    "id": "45-clean-nef-grain",
    "title": "Film grain options: Save grain in RAW toggle for clean NEF metadata",
-   "records": 9,
-   "bytes": 564,
-   "sha256": "7e2997c59c6c6532b7fc5081a8be45e92d37fe854542772a0002cc8fab12f379"
+   "records": 10,
+   "bytes": 616,
+   "sha256": "33ba51d5f510d7f270b91a003bde46ea8bb6ee61ded20ed29acf421088a6db7b"
   },
   {
    "id": "46-vertical-video",
@@ -255,15 +255,15 @@
    "id": "47-spaf-subject-detection",
    "title": "Custom Settings a Focus (under a8): Single-point AF subject detection",
    "records": 22,
-   "bytes": 2462,
-   "sha256": "29ab7fd2811f1fabb41f0f2161b455cdc3046269d7b7fa5776056a145fa0932c"
+   "bytes": 2597,
+   "sha256": "106510fc9d59f86ef33f76dd11677b469a5cbc8c1d0a11a3a0a5820bcc6793d5"
   },
   {
    "id": "48-date-stamp",
    "title": "Photo shooting menu: film-style 7-segment LED date stamp on JPEGs",
    "records": 14,
-   "bytes": 17818,
-   "sha256": "51f9cf8ab350b32722f4f056e6e0f9e3eec220ff146273ae7528906dc86fce10"
+   "bytes": 17795,
+   "sha256": "da88d67983f63fc0e5bfdc421171056e0a6882c0184cbd0ae263a9c15f94de64"
   },
   {
    "id": "49-imenu-page2",
@@ -276,39 +276,39 @@
    "id": "50-face-priority",
    "title": "Custom Settings a Focus (under a8): Face priority and registered VIP face AF",
    "records": 17,
-   "bytes": 18665,
-   "sha256": "9adac34db7120b64c7bd7f6d75e64116b102a5a98144a2d2e4f8b8d25e3c54b7"
+   "bytes": 19609,
+   "sha256": "6e76c787955dcab798d9464214ded5069f830b86eac5a34d7820ba74d97b861a"
   },
   {
    "id": "51-ai-af",
    "title": "Custom Settings a Focus (under a3): AI AF tracking policy and threshold tuning",
    "records": 30,
-   "bytes": 45147,
-   "sha256": "40b51a756f9ee909676d1a284b9967422550972c6893ad8ec67839a627aa8bfa"
+   "bytes": 45223,
+   "sha256": "ad04b05defc41f77fc2225c0fff00a40e8a50c7db83bc677ba6a03cdb2a6d3df"
   }
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "3777fa0ed215505d9e708c6b88243d67d77dd7c1014183b7cd542fbbc3b356b0",
-   "package_sha256": "e14ff7d3891f4e4912d6ffa8f092c940afd512d72d410519bc5c06245c93de93",
+   "eg_sha256": "a57d5ceb06ed78ca77a706028fb211b9240a8dada7a20d346d21060fd433bcee",
+   "package_sha256": "e2ea1a9068318dbc55dc99998788c2e2a7dafece6896e103f7fa6b3d76aea764",
    "fields": [
     [
      576,
-     "d0f824eb3359ac1467672f395319aec7f9a2c85feb4dbca41e42ce87c82244af"
+     "6b67917440ca3b988f4fd0f0d6e4d845cfd2e623ef749e63ddc4c908fd762d1d"
     ],
     [
      79726793,
-     "40cd"
+     "16bf"
     ]
    ]
   },
   "03.01.02": {
-   "eg_sha256": "d4c9c11ca553b3f1d89f1c1930cda0fcbc79f4007a83ef3769ff0c099455545e",
-   "package_sha256": "da51044e456cf96bb44f13ddec687de23a352bc4db2779b2bb63362ff91dec9d",
+   "eg_sha256": "2c15a315f545e96b5947373aa9490bb0e307241e9c91b65e3d5569d656fe0f41",
+   "package_sha256": "82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27",
    "fields": [
     [
      576,
-     "7e707e1bdc78ce5acaf83c6115eee430d3c5a53d69a2ab1a64156f19408a23c5"
+     "1063f0185f2bd9589d010e0861b56e63742d5230889193bbd154584bb3ee931c"
     ],
     [
      720,
@@ -328,7 +328,7 @@
     ],
     [
      79726793,
-     "ba82"
+     "ecf0"
     ],
     [
      107820245,
@@ -337,6 +337,6 @@
    ]
   }
  },
- "hook_targets": 892,
+ "hook_targets": 893,
  "pngs": 168
 }

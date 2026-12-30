@@ -1,26 +1,26 @@
 {
   "format": "ZFMLIB02",
   "schema": "zf-mod-banks/v2",
-  "tag": "v0.5.8",
+  "tag": "v0.5.8-beta2",
   "base_bank_id": "base-essentials",
   "total_combinations": 256,
   "container_file": "zf-mods-library.zfm",
-  "container_bytes": 26304428,
-  "container_sha256": "8534f5c775a8cc00fea2746acd960fd73d28ef3f3cc12476acb4d29323b30894",
-  "raw_payload_bytes": 60908748,
-  "compressed_payload_bytes": 26261774,
+  "container_bytes": 26305513,
+  "container_sha256": "49c8806b97050add4a2d3f5b25f52fe4440c44a87a0f870ef802ecc756d0c94b",
+  "raw_payload_bytes": 60911356,
+  "compressed_payload_bytes": 26262846,
   "entry_count": 89,
-  "index_sha256": "752e347b7b56ce529c2469fb7b16ea8833c48792481c40532619cf459eff1d9e",
+  "index_sha256": "cbefdaaa348e6ea13179dfece19dc7fb24fce7f54b1e66c1b1c9ce3571f0cf44",
   "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
   "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
   "versions": {
     "03.01.00": {
-      "package_sha256": "e14ff7d3891f4e4912d6ffa8f092c940afd512d72d410519bc5c06245c93de93",
-      "eg_sha256": "3777fa0ed215505d9e708c6b88243d67d77dd7c1014183b7cd542fbbc3b356b0"
+      "package_sha256": "e2ea1a9068318dbc55dc99998788c2e2a7dafece6896e103f7fa6b3d76aea764",
+      "eg_sha256": "a57d5ceb06ed78ca77a706028fb211b9240a8dada7a20d346d21060fd433bcee"
     },
     "03.01.02": {
-      "package_sha256": "da51044e456cf96bb44f13ddec687de23a352bc4db2779b2bb63362ff91dec9d",
-      "eg_sha256": "d4c9c11ca553b3f1d89f1c1930cda0fcbc79f4007a83ef3769ff0c099455545e"
+      "package_sha256": "82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27",
+      "eg_sha256": "2c15a315f545e96b5947373aa9490bb0e307241e9c91b65e3d5569d656fe0f41"
     }
   },
   "banks": [
@@ -78,7 +78,7 @@
           "id": "28-localization",
           "title": "Localized labels and language fallback",
           "records": 15,
-          "bytes": 10863
+          "bytes": 10860
         },
         {
           "id": "30-menus",
@@ -114,8 +114,8 @@
       "uses_af_slots": false,
       "w2_max": 1084148752,
       "invariant_records": 1265,
-      "invariant_bytes": 209178,
-      "sha256": "444be2ac3336ba207a4bd68ad5ac151dee4b8603ca137f3b9f6ce64d76af24fc",
+      "invariant_bytes": 209334,
+      "sha256": "4c8ed3427ef4bb91099e1987fe48d575daf20233492053bc661425705e8cf23f",
       "features": [
         {
           "id": "16-image-area",
@@ -127,7 +127,7 @@
           "id": "17-burst",
           "title": "High-speed capture and RAW pre-capture",
           "records": 391,
-          "bytes": 76908
+          "bytes": 77071
         },
         {
           "id": "18-hplus-fps",
@@ -145,7 +145,7 @@
           "id": "48-date-stamp",
           "title": "Photo shooting menu: film-style 7-segment LED date stamp on JPEGs",
           "records": 14,
-          "bytes": 17818
+          "bytes": 17795
         }
       ],
       "antirequisite_modules": [
@@ -247,8 +247,8 @@
       "uses_af_slots": false,
       "w2_max": 1084227584,
       "invariant_records": 106,
-      "invariant_bytes": 96929,
-      "sha256": "12c94090bfcd29049fef6887ea272af6f5b0f9ac19f612a05781ef9faa3b038a",
+      "invariant_bytes": 98229,
+      "sha256": "d3725392dff137dc295e15353d9a115863330b7fc62002a62349e0b67a5130fc",
       "features": [
         {
           "id": "38-noncpu-mf-assist",
@@ -266,19 +266,19 @@
           "id": "47-spaf-subject-detection",
           "title": "Custom Settings a Focus (under a8): Single-point AF subject detection",
           "records": 22,
-          "bytes": 2462
+          "bytes": 2597
         },
         {
           "id": "50-face-priority",
           "title": "Custom Settings a Focus (under a8): Face priority and registered VIP face AF",
           "records": 17,
-          "bytes": 18665
+          "bytes": 19609
         },
         {
           "id": "51-ai-af",
           "title": "Custom Settings a Focus (under a3): AI AF tracking policy and threshold tuning",
           "records": 30,
-          "bytes": 45147
+          "bytes": 45223
         }
       ],
       "antirequisite_modules": []
@@ -293,9 +293,9 @@
       "is_pure_additive": false,
       "uses_af_slots": false,
       "w2_max": 1084223488,
-      "invariant_records": 628,
-      "invariant_bytes": 29768,
-      "sha256": "f5bcee1e915411926c5d6c5f36921363257efd807f7ff37c5e34bf0a5265ee7b",
+      "invariant_records": 629,
+      "invariant_bytes": 29820,
+      "sha256": "14ade861598f8f940e10d2c6fd797b426f122383171d3f0c40a4a0e6e5938124",
       "features": [
         {
           "id": "35-picctrl",
@@ -324,8 +324,8 @@
         {
           "id": "45-clean-nef-grain",
           "title": "Film grain options: Save grain in RAW toggle for clean NEF metadata",
-          "records": 9,
-          "bytes": 564
+          "records": 10,
+          "bytes": 616
         },
         {
           "id": "49-imenu-page2",
@@ -1061,66 +1061,66 @@
     290252,
     298328,
     302206,
-    293132,
-    295248,
-    305550,
-    307146,
+    293124,
+    295240,
+    305542,
+    307138,
     292038,
     292968,
     304380,
     304922,
-    297072,
-    297964,
-    309346,
-    309862,
+    297064,
+    297956,
+    309338,
+    309854,
     295194,
     299604,
     307680,
     311558,
-    302484,
-    304600,
-    314902,
-    316498,
+    302476,
+    304592,
+    314894,
+    316490,
     301390,
     302320,
     313732,
     314274,
-    306424,
-    307316,
-    318698,
-    319214,
+    306416,
+    307308,
+    318690,
+    319206,
     287562,
     291972,
     300048,
     303926,
-    294852,
-    296968,
-    307270,
-    308866,
+    294844,
+    296960,
+    307262,
+    308858,
     293758,
     294688,
     306100,
     306642,
-    298792,
-    299684,
-    311066,
-    311582,
+    298784,
+    299676,
+    311058,
+    311574,
     296914,
     301324,
     309400,
     313278,
-    304204,
-    306320,
-    316622,
-    318218,
+    304196,
+    306312,
+    316614,
+    318210,
     303110,
     304040,
     315452,
     315994,
-    308144,
-    309036,
-    320418,
-    320934
+    308136,
+    309028,
+    320410,
+    320926
   ],
   "antirequisite_modules": {
     "zf-afmodels.wlm": "33-afmodels",
@@ -1138,10 +1138,10 @@
     "zf-shutter-shield.wlm": "42-shutter-shield"
   },
   "sapp_files_sha256": {
-    "constants.py": "616e4ac7231c5889d3734c0a3c7e5fa7cb95f6f00a175257b7ec8ec42f5d0a55",
+    "constants.py": "4f7e7ad433a77ff4b190eced0a38708c2aed07c4c084526778666a94a2cf0166",
     "rev43_usb.py": "8def1f86b36c7912dcd5fa1970db42e16cb1c013709976105a2c6e5c50bf76ef",
     "zf_sapp_usb.py": "0726aac64fc1b6c29aad1d25123c59ad62da6adde3e1b855506edf8976f3200b",
-    "eg-references.json": "dd104dd8b11b68483d27946a792c74d019b2d86564915b6fe0ed0fe050686bf1",
+    "eg-references.json": "88c3793a412dd91580fec279b9f53b053545cfbedea1d09f9ca019e5a2db5e93",
     "SAPPLED.BIN": "f5e90f13be9b2013ad640a120ca506704381459377ed7a6ce532a9742629d2f5"
   },
   "w2_site_va": "0x41147d80",

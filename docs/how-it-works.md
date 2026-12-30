@@ -22,7 +22,7 @@
 Over USB. It needs no key, makes a verified backup first, and writes only what changed. The SD card way needs your own key and makes no backup.
 
 **Who has tested this?**<br>
-Earlier releases (v0.5.5 or earlier) were tested or partly tested on the owner's Zf only. **`v0.5.8 (Beta)`** has passed static checks, host ASan/UBSan tests, Unicorn emulation and `zf-qemu`, and has **not** run on a physical camera yet.
+Earlier releases (v0.5.5 or earlier) were tested or partly tested on the owner's Zf only. **`v0.5.8-beta2`** has passed static checks, host ASan/UBSan tests, Unicorn emulation and `zf-qemu`, and has **not** run on a physical camera yet.
 
 **Who wrote the code?**<br>
 AI, on the owner's instructions. See [Read before you start](../README.md#read-before-you-start).
@@ -47,7 +47,7 @@ Modified firmware can void it, and it can potentially brick the camera.
 
 ## Menus, My Menu and saved settings
 
-| | How it behaves in v0.5.8 (Beta) |
+| | How it behaves in v0.5.8-beta2 |
 | --- | --- |
 | **Saving** | The camera saves added settings alongside Nikon's own during a **normal power-off**. Sudden battery removal can discard recent changes |
 | **Reset photo shooting menu** | Resets the added Photo shooting settings belonging to installed banks (including H+ release rate, C15/C30 speeds, Retain full RAW in crop, Auto DX crop, Date stamp and Save grain in RAW) |

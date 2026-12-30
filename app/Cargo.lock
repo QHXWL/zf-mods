@@ -4419,7 +4419,7 @@ dependencies = [
 
 [[package]]
 name = "zf-repacker-cli"
-version = "0.5.8"
+version = "0.5.8-beta2"
 dependencies = [
  "clap",
  "serde_json",
@@ -4428,7 +4428,7 @@ dependencies = [
 
 [[package]]
 name = "zf-repacker-core"
-version = "0.5.8"
+version = "0.5.8-beta2"
 dependencies = [
  "aes",
  "ctr",
@@ -4444,7 +4444,7 @@ dependencies = [
 
 [[package]]
 name = "zf-repacker-gui"
-version = "0.5.8"
+version = "0.5.8-beta2"
 dependencies = [
  "eframe",
  "egui",
