@@ -2,6 +2,10 @@
 
 # C15/C30 speeds and RAW pre-capture
 
+**Photo shooting menu → C15/C30 speeds** sits between **H+ fps** and **Date stamp**. Choose **15/30 fps** (default), **15/25 fps**, **15/20 fps**, **20/30 fps**, **20/25 fps** or **25/30 fps**.
+
+Set pre-release time separately under **Custom Settings menu → d Shooting/display → d3 Pre-Release Capture options**. [Menu positions](../menu-positions.md) · v0.5.8-beta3 (Beta Prerelease)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -9,7 +13,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 Tested on the owner's Zf: 305 burst RAW files (174 FX and DX bursts, then 131 more) carry Nikon's Flexible Color profile data and open with the right profile. The i menu and Fn bar greying (only FX and DX stay active), the speed pairs, the pre-release times, and the v0.5.7 / v0.5.8 / v0.5.8-beta2 metadata, playback zoom, estimator, and stamping updates are built and checked in simulation, with a camera test pending (🟡).
+> **Status** &nbsp;🟢 On the owner's Zf running v0.4.0, 305 burst RAW files (174 FX and DX files, then 131 more) carried Nikon's Flexible Color data and opened with the right profile. Earlier simulations checked the i menu and Fn bar restrictions, speed pairs, pre-release times, metadata, playback zoom, remaining-shot estimate and per-frame settings. Those changes still need a camera test (🟡).
 
 ## What it does
 
@@ -34,11 +38,11 @@ All six pairs and either slot use the same pre-release count calculation; C25 pr
 
 **Lens data and NEF structure (v0.5.7 / v0.5.8).** The RAW files of C15 and C30 now carry Nikon's stock `C7D5` lens records (`f05`–`f07` for distortion, vignetting and lateral colour) and dynamic tail records (`f08`, `f0C`, `f10`–`f13`), inside a 6-SubIFD aligned NEF container. How editing programs use the lens data is not yet tested with a file from a camera. Files from v0.5.6 and older do not have it.
 
-**Clean NEF integration & Pre-Capture RAW-only playback zoom (`v0.5.8-beta2`).** When **Clean NEF** is enabled, C15/C30 burst NEFs omit the film-grain block inside encrypted `ShotInfo` (`0x0091`) during metadata emission. In `v0.5.8-beta2`, Pre-Capture RAW-only playback zoom is fixed by publishing playback metadata (`0x406c09bc`) and restoring active-plane dimensions & `thumb_bytes`.
+**Film grain and playback zoom.** Set [Save grain in RAW](clean-nef-grain.md) to **OFF** to omit the film-grain block from `ShotInfo` (`0x0091`) in C15/C30 burst NEFs. The playback zoom fix for RAW-only pre-capture publishes playback metadata (`0x406c09bc`) and restores the active-plane dimensions and `thumb_bytes`.
 
 ## How you use it
 
-- Choose your speed pair under **Photo shooting menu → C15/C30 speeds** (below **H+ fps** when the H+ feature is present; otherwise at the same position in the Photo menu). The default is `15/30 fps`.
+- Choose your speed pair under **Photo shooting menu → C15/C30 speeds**. The default is `15/30 fps`.
 - Select C15 or C30 on the release-mode bar, which now has dedicated C25 icons and C20/C25 i-menu captions, and set **Image quality** to RAW, RAW+JPEG or JPEG as usual. The six pairs map their first slot to C15/C20/C25 and their second slot to C20/C25/C30; for example C25 can be the first slot in `25/30` or the second slot in `15/25` or `20/25`.
 - Pre-release capture uses Nikon's standard **d3 Pre-Release Capture options** times (`None`, `0.3 s`, `0.5 s`, `1.0 s`), scaled automatically to the active slot's frame rate for every pair, including C25 in either slot.
 - While in C15/C30, the **RAW recording** menu shows **Lossless** greyed out and highlights **High Efficiency★** if Lossless was saved. Pressing OK on High Efficiency★ leaves your saved Lossless preference untouched. Explicitly choosing **High Efficiency** updates your saved preference.

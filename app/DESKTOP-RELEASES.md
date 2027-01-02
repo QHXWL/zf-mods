@@ -5,7 +5,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../README.md#read-before-you-start)**
 
-One Rust workspace produces the desktop app and CLI (`zf-mods v0.5.8-beta2` target: 40 features, 9 banks, 256 combinations). Use the same checkout and Cargo.lock on both hosts. The checked-in library, helper scripts and native transports are sufficient to build the desktop releases. The sibling firmware repositories are only needed to refresh or independently compare those inputs.
+One Rust workspace produces the desktop app and CLI for **`zf-mods v0.5.8-beta3` (Beta Prerelease)** with 40 features, 9 banks and 256 combinations. Use the same checkout and Cargo.lock on both hosts. The checked-in library, helper scripts and native transports are sufficient to build the desktop releases. The sibling firmware repositories are only needed to refresh or independently compare those inputs.
 
 ## Run a build
 
@@ -84,7 +84,7 @@ if ($p.ExitCode -ne 0) { throw "Bundle check failed" }
 codesign --verify --deep --strict ZfFirmwareRepacker.app
 ```
 
-Before distributing, test the extracted bundle from a path with spaces and non-Latin characters. Check native icons, all four locales, minimum window dimensions, scaling, file dialogs, folder reveal, drive removal and port discovery. Exercise SD and USB hardware separately on each target before claiming hardware support. A successful bundle check establishes no camera behavior (and `v0.5.8-beta2` real-camera testing is pending).
+Before distributing, test the extracted bundle from a path with spaces and non-Latin characters. Check native icons, all four locales, minimum window dimensions, scaling, file dialogs, folder reveal, drive removal and port discovery. Exercise SD and USB hardware separately on each target before claiming hardware support. Real-camera testing of `v0.5.8-beta3` is pending.
 
 ## Maintainer options
 

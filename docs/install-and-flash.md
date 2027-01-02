@@ -49,7 +49,7 @@
 
 **Your settings and photos:** an installation writes only the firmware. Your camera settings and the calibration stay. Only the card you format is erased.
 
-**Time:** the backup and its comparison read the camera twice, about 41 seconds each on the owner's Mac. The app **reads** the whole firmware, but **writes only the blocks that differ**: 339 of 1,208 for a first install with all mods of v0.5.5. On the owner's camera a block takes about 1.5 seconds, so that is about 9 minutes. **`v0.5.8-beta2`** has been checked by static checks, host ASan/UBSan tests, Unicorn emulation and `zf-qemu` — not timed or written on a physical camera or tested on a Windows PC yet.
+The backup and comparison each took about 41 seconds on the owner's Mac. The app reads the whole firmware and **writes only the blocks that differ**. A first install of all v0.5.5 mods changed 339 of 1,208 blocks. At about 1.5 seconds per block, that took about 9 minutes. **`v0.5.8-beta3` (Beta Prerelease) awaits real-camera timing, installation and Windows PC testing.**
 
 ---
 
@@ -121,8 +121,8 @@ Already have a card with SAPP? Click **I have a SAPP card**. A card without a re
 | Fast flicker | SAPP is starting |
 | 2 blinks, pause | Ready. Connect USB-C |
 | 3 blinks, pause | Connected and idle |
-| 5 blinks, pause | Just connected, or working |
-| 1 long blink, then many short ones | An error code. Count the short blinks and look them up in [SAPP: lamp codes and errors](sapp-error-codes.md#error-codes). If the signal repeats, the fault is confirmed and it is safe to unplug USB, take the battery out for 10 seconds and start SAPP again |
+| 5 blinks, pause | Working, or just connected. Wait, do not touch the battery |
+| 1 long blink, then many short ones | An error code. Count the short blinks and look them up in [SAPP: lamp codes and errors](sapp-error-codes.md#error-codes). If the signal repeats, the fault is confirmed and you can [restart SAPP](sapp-error-codes.md#restart-sapp-or-leave-it-on) |
 | The screen shows a picture | SAPP did not start. See [If something goes wrong](#if-something-goes-wrong) |
 
 The lamp never stays lit. These patterns come from the source code of the SAPP version in the app. When to restart SAPP and when to leave it on: see [this table](sapp-error-codes.md#restart-sapp-or-leave-it-on).
@@ -185,15 +185,15 @@ If the two are **not** identical, check the cable and click **Back up again**.
 > [!WARNING]
 > Until the app says **Done**: do not unplug the cable, switch the camera off, close the app or let the computer sleep.
 >
-> If the cable comes loose anyway, plug it back in **within 25 seconds**. The app then continues. See [The write stopped halfway](recovery.md#the-write-stopped-halfway).
+> If the cable comes loose anyway, plug it back in **within 25 seconds**. If it is the same camera, the app then continues. See [The write stopped halfway](recovery.md#the-write-stopped-halfway).
 >
 > All other buttons are locked during this time. If you try to close the app, it asks twice. A force quit cannot be stopped by any app: the write then goes on in the background, and the app tells you what to do when you open it again.
 
 ### Finish
 
 1. Unplug USB-C.
-2. Take the battery **out**, put it back in, and switch the camera on **without** holding any buttons.
-3. **Did it work?** Open the **Setup menu** and look for **Fenestra**. It is part of every installation, and Nikon's firmware does not have it. The version number alone does not tell you, because `03.01.00` is also Nikon's number. **After an update** from an earlier version, Fenestra was there before. Look at the Setup menu instead: in `v0.5.8-beta2`, the 6 added switches are together directly above **Battery info**.
+2. Take the battery **out**, put it back in, turn the photo/video lever to **photo**, and switch the camera on **without** holding any buttons.
+3. **Did it work?** Look for **Fenestra** in the **Setup menu**. Every mod installation includes it. The camera's firmware number alone cannot identify a mod release. If you updated from an earlier release with the `focus-lens` bank, check for **Match sensitivity** and **Auto learn** under **Custom Settings → a Focus → Face priority AF**. See [Menu positions](menu-positions.md) for other settings.
 4. Test the camera before you use it for anything important: take a photo, record a short clip, play both back, focus with each of your lenses, and switch the camera off and on.
 
 Do you want Nikon's firmware back later? See [Go back to Nikon's firmware](recovery.md#go-back-to-nikons-firmware).
@@ -213,15 +213,16 @@ A camera that already runs mods works too. You do not need Nikon's original firm
 3. Make a **new backup** and keep the old ones, above all the first.
 4. Go on as in [Install over USB](#install-over-usb).
 
-### What changes for you in v0.5.8-beta2
+### What changes for you in v0.5.8-beta3
 
-`v0.5.8-beta2` expands the firmware to **40 features across 9 cohesive banks (256 zero-conflict combinations)** and builds on all v0.5.7/v0.5.8 fixes (plus `v0.5.8-beta2` fixes for the `48`/`50`/`51` modal menu click crash, `17-burst` Pre-Capture RAW-only playback zoom, and `45`/`47`/`48`/`50`/`51` refinements). These changes are verified by static checks, host ASan/UBSan tests, Unicorn and live `zf-qemu`, not yet on a physical camera.
+The `focus-lens` bank updates [Face priority AF](features/face-priority.md) and [AI AF tuning](features/ai-af.md). If you use Registered face, back up your SD gallery before updating. Beta3 imports FPG2, FPG1 and Z5VG galleries and saves in FPG3 format. **Auto learn defaults to OFF.** See the [changelog](../CHANGELOG.md) for the four tracking styles and earlier fixes.
 
-- **7 new features added:** [Save grain in RAW](features/clean-nef-grain.md) (`45`), [Vertical video](features/vertical-video.md) (`46`), [Single-point AF detection](features/spaf-subject-detection.md) (`47`), [Date stamp](features/date-stamp.md) (`48`, JPEG-only), [2-page `i` menu](features/imenu-page2.md) (`49`, `f1`/`g1` Page 1/2 & Page 2/2), [Face priority AF](features/face-priority.md) (`50`, optional SD weights required for Registered VIP mode), and [AI AF tuning](features/ai-af.md) (`51`).
+- **v0.5.8 introduced seven features** including [Save grain in RAW](features/clean-nef-grain.md) (`45`), [Vertical video](features/vertical-video.md) (`46`), [Single-point AF detection](features/spaf-subject-detection.md) (`47`), [Date stamp](features/date-stamp.md) (`48`, JPEG-only), [2-page `i` menu](features/imenu-page2.md) (`49`, `f1`/`g1` Page 1/2 & Page 2/2), [Face priority AF](features/face-priority.md) (`50`, separate SD weights required for Registered face), and [AI AF tuning](features/ai-af.md) (`51`).
 - **Updated Custom Settings layout:** `AI AF tuning` sits under **`a3`**, `Single-point AF detection` and `Face priority AF` sit under **`a8`**, and **`a10 Focus point display`** contains **`Focus point color` ONLY**. All 4 **My Menu** categories enroll all new features cleanly.
-- **Hardened fixes from v0.5.7 & v0.5.8:** all 13 sales regions unlocked for the 29 menu languages; Delete button secondary picker, Playback and Movie Record fixes; `>=1000 mm` whole-mm focal length safety; Cloud/Creative heading freeze fix & Load-settings clamp; Retain-Off standard FX NEF compatibility & 8-row `d8` crop limits; single-toggle lens-change Shutter Shield cold-boot reopen, `S2` manual recovery & Phase-3 wake-bounce fixes; **45 Reset All keys** + per-menu resets.
+- **Reset all settings** has 45 entries in total (14 Nikon entries and 31 additional entries, including the dependent RAW bit depth). Photo, Video and Custom Settings also have separate resets. See the [changelog](../CHANGELOG.md) for other v0.5.7 and v0.5.8 fixes.
 - **Coming from v0.5.1–v0.5.6:** check the notes below too — **High ISO NR for Log** is a separate setting (starts at **Off**), **d6 Shutter type** follows what it shows, **Z8 lens body ID** and **Photo live view 60 Hz** moved from `a12` to Setup directly above **Battery info** (keeping prior saved choices), check **f2`/`g2** Delete & Fn rows once, **HX/4:3/2.39:1/65:24 RAWs** are always full-size FX-compatible NEFs (~31 MB), accelerated **H+ Lossless RAW** uses 14-bit containers (~27% larger), and **S-Log3/Log3G10** color tables changed.
-- **Back to the mods you had before:** open **Recovery** and pick the backup marked **Before write** from the day you installed `v0.5.8-beta2`.
+- To restore your previous mods, open **Recovery** and pick the backup marked **Before write** from the day you installed `v0.5.8-beta3`.
+- **Before you go back to Nikon's firmware or an older release,** do the checklist in [Go back to Nikon's firmware](recovery.md#go-back-to-nikons-firmware).
 - **From v0.3.0 only:** check **Retain full RAW in crop** once. Its saved value has had the opposite meaning since v0.3.1.
 - **Version number:** `03.01.00` and `03.01.02` do not distinguish mod releases.
 
@@ -238,7 +239,7 @@ The app looks at the starting file and checks it in one of two ways:
 
 - **Every published zf-mods version works, from v0.2.0 on**, with any selection of mods and AF models.
 - **Mods from other authors work too** if they use the empty areas of the firmware and small changes (hooks), like zf-mods does.
-- Nothing of the old mods remains, and only the blocks that differ are written.
+- Nothing of the old mods remains, except an AF model that you choose to keep, and only the blocks that differ are written.
 
 ### An AF model from someone else
 
@@ -262,7 +263,7 @@ Some mods change too much, and a damaged file cannot be used either. Then the ap
 1. **Reinstall Nikon's C 3.01.** Do this if you have **no EG file and no keys**. You only need Nikon's own update file and an SD card: follow [Go back to Nikon's firmware](recovery.md#go-back-to-nikons-firmware). Then start again with [Install over USB](#install-over-usb). The new backup is your starting file.
 2. **Choose a file with the original C 3.01 EG:** `eg2110_030100.bi`, or `nor-full-128m.bin` from a backup made with Nikon's firmware. The app accepts it only with this SHA-256: `0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8`.
 
-Tested on the computer: earlier published versions, real backups of the owner's modded Zf, and test files with made-up mods and AF models. The rebuilt firmware was Nikon's original, byte for byte. On the owner's Zf, eleven selections of the v0.5.5 mods and Nikon's original were written over each other with changed blocks only. The app then read the whole camera back, and it was identical to the built file every time. `v0.5.8-beta2` has not been written to a physical camera or tested on a Windows PC yet.
+Computer tests used earlier releases, real backups of the owner's modded Zf and test files with simulated mods and AF models. The rebuilt firmware matched Nikon's original byte for byte. On the owner's Zf, eleven selections of the v0.5.5 mods and Nikon's original were written over each other with changed blocks only. The app then read the whole camera back, and it was identical to the built file every time. Real-camera and Windows testing of `v0.5.8-beta3` is pending.
 
 ---
 
@@ -274,24 +275,24 @@ Tested on the computer: earlier published versions, real backups of the owner's 
 | --- | --- |
 | The camera starts normally instead of SAPP | Check that the card is in the SD slot, and hold all three buttons **before** you switch on. Then format the card on the computer as exFAT with Master Boot Record, and copy SAPP again |
 | The app finds no camera | The lamp must blink. Try another cable or port without a hub, then click **Refresh USB SAPP Ports** |
-| "The USB connection broke off" | The app already tried three times. Plug the cable directly into the computer, without a hub, and repeat the step. A backup or a check only reads, so nothing has changed on the camera |
-| "The camera stopped answering over USB", or the lamp repeats **one long blink and many short ones** | SAPP stops itself after a USB fault and does not come back by itself. The number of short blinks is an [error code](sapp-error-codes.md#error-codes). Once the signal repeats, it is safe to unplug USB, take the battery out for 10 seconds and start SAPP again. See [When is it safe?](sapp-error-codes.md#when-is-it-safe-to-unplug-and-restart) If this happened during a write, follow [The write stopped halfway](recovery.md#the-write-stopped-halfway) |
-| "The camera reports that a flash operation failed earlier" | Restart SAPP once and repeat the step. If the message comes back, do not write to this camera. This guide has no further step for that |
+| "The USB connection broke off" | The app already tried three times. Look at the lamp first. With 5 blinks, wait and touch neither the battery nor the cable. If the cable is already out, plug it back in. With 2 or 3 blinks, leave the camera on, plug the cable directly into the computer, without a hub, and click **Check connection**. Repeat the step only after a backup or a check, because those only read. If this happened during a write, follow [The write stopped halfway](recovery.md#the-write-stopped-halfway) |
+| "The camera stopped answering over USB", or the lamp repeats **one long blink and many short ones** | SAPP stops itself after a USB fault and does not come back by itself. The number of short blinks is an [error code](sapp-error-codes.md#error-codes). What to do for each signal: [Restart SAPP, or leave it on?](sapp-error-codes.md#restart-sapp-or-leave-it-on) If this happened during a write, follow [The write stopped halfway](recovery.md#the-write-stopped-halfway) |
+| "The camera reports that a flash operation failed earlier" | [Restart SAPP](sapp-error-codes.md#restart-sapp-or-leave-it-on) once. Repeat the step only if nothing was written yet. If the message comes back, do not write to this camera. This guide has no further step for that |
 | "The SAPP on this card cannot read and write single blocks" | The card holds another SAPP. Copy the one from this app: step 3, **Copy SAPPLED.BIN…** |
 | "More than one USB port found" | Unplug the other USB devices, or click the port of the camera |
-| "Another program, or a write that still runs in the background, is using the camera's USB port" | Close other programs that use the camera, or an earlier copy of the app that is still writing |
+| "Another program, or a write that still runs in the background, is using the camera's USB port" | Close **other** programs that use the camera. **Never stop an earlier copy of this app that may still be writing:** leave the camera on and wait until the message no longer comes. See [The write stopped halfway](recovery.md#the-write-stopped-halfway) |
 | The card is not in the list, is shown wrongly, or no files can be copied to it | This can happen when the card was formatted in the camera. Format it on the computer as **exFAT** with **Master Boot Record**, see [Card](#card-choose-it-format-it-copy-sapp). Then click **Refresh Drives**, and look under **Other drives, not SD cards** too |
 | **5 Build / Flash** is missing in the top bar | It appears after the backup was compared with the camera. Finish step 4 |
 | The backup differs from the camera | Do not use it. Change the cable or port and click **Back up again** |
-| "No starting firmware found" | Choose `nor-full-128m.bin` from any backup with C 3.01, with or without mods |
+| "No starting firmware found" | Choose `nor-full-128m.bin` from a backup with C 3.01. It may have mods, if Nikon's original can be rebuilt from it; the app checks this |
 | "The app needs Nikon's original C 3.01" | The mods in this file cannot be taken out, or the file is damaged. [Install Nikon's C 3.01 first](#no-usable-eg-file), or choose a file with the original EG |
 | "Nikon's AF model cannot be restored" | Switch to **Do not touch it** if the app offers it, install Nikon's C 3.01 first, or choose a file with the original EG. See [An AF model from someone else](#an-af-model-from-someone-else) |
 | "Nothing was written to the camera." | A last check found a difference, for example a backup file or a camera that changed. The line below says which one. Repeat the step it names |
 | "Another copy of this app … is using the camera" | Only one job can use the camera at a time. Wait until the other one is done |
 | A folder is named `INCOMPLETE-do-not-use-…` | That backup failed. Never use its files |
 | **The write did not finish** | **Do not start the camera normally.** Leave SAPP on, unless the lamp shows an [error code](sapp-error-codes.md#restart-sapp-or-leave-it-on). If the app shows **Check again**, click that first. Otherwise click **Start recovery**. See [Recovery](recovery.md#the-write-stopped-halfway) |
-| **Recovery in this app fails** | Use the [ZFlashKit app](recovery.md#recover-with-zflashkit). Leave the camera in SAPP mode until then |
-| The camera stays dark after installing | Take the battery out for a few seconds. If it still does not start, go to [Recovery](recovery.md) |
+| **Recovery in this app fails** | Use the [ZFlashKit app](recovery.md#recover-with-zflashkit). Leave the camera in SAPP mode until then. Not after an advanced recovery that stopped, or if the settings may be wrong: see [Advanced recovery](recovery.md#advanced-recovery-snor--eg) |
+| The camera stays dark after installing | Look at the card lamp. If it blinks, SAPP is still running: see [Restart SAPP, or leave it on?](sapp-error-codes.md#restart-sapp-or-leave-it-on) If it is dark, take the battery out for a few seconds, turn the lever to **photo** and switch on. If it still does not start, go to [Recovery](recovery.md) |
 
 ---
 

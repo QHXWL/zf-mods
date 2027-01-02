@@ -11,7 +11,7 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-This is the single unified known-limits guide for **`zf-mods v0.5.8-beta2`**. Bugs resolved in v0.5.7, v0.5.8, and v0.5.8-beta2 (including the `48`/`50`/`51` menu click freeze, `17-burst` Pre-Capture RAW-only playback zoom, and `45`/`47`/`48`/`50`/`51` fixes) have been removed from the active fault list; see [CHANGELOG.md](../CHANGELOG.md) for the history of fixes.
+This guide covers **`zf-mods v0.5.8-beta3` (Beta Prerelease)**. See the [changelog](../CHANGELOG.md) for fixes in earlier releases.
 
 **This list can be incomplete or wrong.** A feature not listed here can still have an undiscovered bug on real hardware.
 
@@ -20,26 +20,38 @@ This is the single unified known-limits guide for **`zf-mods v0.5.8-beta2`**. Bu
 🟠 &nbsp;unproven edge case read in code or simulation<br>
 🟢 &nbsp;tested on the owner's Zf with v0.5.5 or earlier
 
-**Jump to:** [Camera testing (v0.5.8-beta2)](#camera-testing-v058-beta2) · [New v0.5.8 features](#new-v058-features) · [Wi-Fi region](#wi-fi-region) · [Card speed](#card-speed) · [Video](#video) · [Log](#log) · [Stills](#stills) · [Display, sound, settings and modules](#display-sound-settings-and-modules) · [Open items](#open-items)
+**Jump to:** [Camera testing (v0.5.8-beta3)](#camera-testing-v058-beta3) · [Reports from camera tests](#reports-from-camera-tests) · [New v0.5.8 features](#new-v058-features) · [Wi-Fi region](#wi-fi-region) · [Card speed](#card-speed) · [Video](#video) · [Log](#log) · [Stills](#stills) · [Display, sound, settings and modules](#display-sound-settings-and-modules) · [Open items](#open-items)
 
-## Camera testing (v0.5.8-beta2)
+## Camera testing (v0.5.8-beta3)
 
-- 🟡 **`v0.5.8-beta2` is static + host ASan/UBSan + Unicorn + live `zf-qemu` verified (318/318 checks).** Real-camera testing is pending for **all 7 new features** and **all v0.5.7/v0.5.8/v0.5.8-beta2 fixes**.
+- ⚠️ **Real-camera testing is pending.** Nothing new or fixed in beta3 was tested on a camera. The seven features introduced in v0.5.8 and the fixes from v0.5.7 through beta2 are pending too.
+- 🟡 **`v0.5.8-beta3`:** all 168 check groups of the final firmware passed, in simulation and code only.
 - 🟢 **Earlier camera testing used v0.5.5 or earlier on the owner's Zf only.** Not all 40 features have completed hardware tests. [Features and menus](features-and-menus.md) marks the status of each feature.
 - ⚠️ **Going back to stock through the camera's SD update menu** has not been tested on a camera.
 - 🟡 **All 29 menu languages (13 sales regions)** are verified in simulation, not yet tested on cameras sold in every market. See [Languages](features/localization.md).
 - ⚠️ **Emulation cannot judge real optics or codecs.** `zf-qemu` stands in for the sensor, encoders and AF hardware, so image quality, color accuracy, autofocus behavior, real bitrates and file closing must be checked on a camera.
-- 🟡 **Windows desktop window flashing** has not been tested with `v0.5.8-beta2` yet. See [Windows app](windows-app.md).
+- ⚠️ Flashing from the [Windows app](windows-app.md) still needs testing with `v0.5.8-beta3`.
+
+## Reports from camera tests
+
+If you test on your own camera, at your own risk, reports on these points are useful. There is no support and no promise of a reply.
+
+1. Electronic shutter: one picture, a CH and an H+ burst, 1 s and Bulb, each with Shutter sound On, Off and Silent mode, then once with your own file.
+2. N-RAW and ProRes RAW on an exFAT microSD card, 1 minute each, then play the clip.
+3. Single-point AF detection On, AF-S and AF-C: point on a face, does the subject box appear, and is the thing under the point sharp?
+4. Play a 3.8K 3:2 clip, step to a 4K UHD clip and back, in H.265 and ProRes.
+5. Face priority: register a face, switch off, change the card, register again.
+6. Change two values in a row on the date stamp, Face priority and AI AF pages.
 
 ## New v0.5.8 features
 
 - 🟡 **Save grain in RAW (`45-clean-nef-grain`):** unhooked NEF `0x006B` path fixed in `v0.5.8-beta2`; static, Unicorn and `zf-qemu` verified; real-camera testing pending. See [Save grain in RAW](features/clean-nef-grain.md).
 - 🟡 **Vertical video (`46-vertical-video`):** writes `.MOV` rotation metadata in 6 modes; real-camera recording and playback orientation across editors/players are pending. See [Vertical video](features/vertical-video.md).
-- 🟡 **Single-point AF detection (`47-spaf-subject-detection`):** enum check (`AF_CFG+0x14 == 0 && +0xC0 == 0`), immediate `0x40E8A8A8` Arbitrator refresh, and dual-box `0x0A0337418C` sync fixed in `v0.5.8-beta2`; real-camera AF tracking and subject switching pending. See [Single-point AF detection](features/spaf-subject-detection.md).
+- 🟡 **Single-point AF detection (`47-spaf-subject-detection`):** enum check (`AF_CFG+0x14 == 0 && +0xC0 == 0`), immediate `0x40E8A8A8` Arbitrator refresh, and dual-box `0x0A0337418C` sync fixed in `v0.5.8-beta2`; real-camera AF tracking and subject switching pending. Beta3 fixes detection in AF-S; the lens still focuses on your focus point. See [Single-point AF detection](features/spaf-subject-detection.md).
 - ⚠️ **Date stamp (`48-date-stamp`):** **JPEG-only** by design (7-segment film date stamp is not burned into RAW/NEF files); modal menu crash, row-7 touch guard, and BT.601 palettes fixed in `v0.5.8-beta2` (live `zf-qemu` verified); real-camera appearance and placement pending. See [Date stamp](features/date-stamp.md).
 - 🟡 **2-page `i` menu (`49-imenu-page2`):** 24-slot Photo/Video `i` menu verified in emulation; real-camera touch/dial ergonomics and persistence pending. See [2-page `i` menu](features/imenu-page2.md).
-- ⚠️ **Face priority AF (`50-face-priority`):** **optional SD model weights are required for Registered VIP mode** (not bundled in the firmware image); modal menu crash, 6-block residual ReLU, `sh>0`, `SS+0x159C=0` coexistence, Wide-S enable, and `1.20×` ROI fixed in `v0.5.8-beta2` (live `zf-qemu` verified); real-camera testing pending for both general and Registered VIP modes. See [Face priority AF](features/face-priority.md).
-- 🟡 **AI AF tuning (`51-ai-af`):** modal menu crash, `0..9` AF-area enum, Sports & Vehicle presets, B1→L4 slot-switch sync, and zero-depth lead guard fixed in `v0.5.8-beta2` (live `zf-qemu` verified); real-camera focus tracking response pending. See [AI AF tuning](features/ai-af.md).
+- ⚠️ [Face priority AF](features/face-priority.md) (`50-face-priority`) needs the separate SD model weights for Registered face. Both general and registered modes await camera tests. Open questions include subject crossings, live-view channel order, recognition latency at 60 Hz, and reading and saving the FPG3 gallery on a card. **Auto learn defaults to OFF.**
+- ⚠️ [AI AF tuning](features/ai-af.md) (`51-ai-af`) needs real-camera checks of AF-C response, PDAF depth selection, sensor alignment across crops, bird detection thresholds and interaction with Single-point AF detection and Face priority AF.
 
 ## Wi-Fi region
 
@@ -74,7 +86,7 @@ The card must keep up with the data rate of the format. If it cannot, the camera
 
 **Calculated** is the target in the firmware's rate tables. Measured ProRes 422 clips reached about 90% of it. **Measured** is the average of short clips, 29 seconds at most, and some ranges include 25p and 24p. RAW rates change with the scene. H.265 is given for 10-bit at 100% bitrate; 8-bit asks for less.
 
-- **Use the SD slot.** It supports UHS-II, up to 312 MB/s on the bus. The microSD slot supports only UHS-I, up to 104 MB/s — use it for H.265 at most.
+- **Use the SD slot.** It supports UHS-II, up to 312 MB/s on the bus. The microSD slot supports only UHS-I, up to 104 MB/s. N-RAW and ProRes RAW can be recorded there too (exFAT card, not tested on a camera), but many RAW sizes need more than UHS-I can write. The mod blocks no size because of card speed. If the card is too slow, the recording stops.
 - **V60 and V90** promise only 60 and 90 MB/s of steady writing. "Fast V90" means a card whose sustained write speed is well above the figure in the table.
 - **Not in the table:** ProRes 422 (the grade above LT) needs up to about 172 MB/s. Lower N-RAW quality levels go down to about 40 MB/s.
 - **Buffer margin:** about 2 to 6 seconds in ProRes 422 at 4K+ and about 2 to 3 seconds in ProRes RAW (calculated). If recording stops early, pick a lower quality or bitrate.
@@ -108,7 +120,7 @@ Updating the firmware does not retroactively repair clips recorded with earlier 
 - **Editing programs:** test a short clip of N-RAW, ProRes RAW, Log, anamorphic ratio tags and vertical `.MOV` rotation in your editor before relying on a format.
 - **HDMI and external recorders** with N-RAW, ProRes, 3:2 open gate, 5.4K, S-Log3 and Log3G10.
 - **Long recordings and heat:** measured clips above were at most 29 seconds.
-- **FAT32 cards:** in simulation, H.265 spans up to 8 files at 4 GB while ProRes/RAW stop near 4 GB; use exFAT.
+- **FAT32 cards:** in simulation, H.265 spans up to 8 files at 4 GB while ProRes 422 stops near 4 GB. N-RAW and ProRes RAW refuse a FAT32 card in either slot. Use exFAT.
 - **Dual-card backup recording** and **playback on other Nikon bodies**.
 - **5.4K and `4800×3200` edge workflows:** persistence across power-off, live view zoom, USB/Wi-Fi transfer, recall shooting functions, and playback info/zoom pages.
 
@@ -129,7 +141,7 @@ Updating the firmware does not retroactively repair clips recorded with earlier 
 - ⚠️ **Editor handling of full-size cropped NEFs differs:** Lightroom Classic 15.2.1 and Adobe DNG Converter 18.5 honored the crop on v0.5.5 Retain-On files; NX Studio and darktable have not been checked for v0.5.7/v0.5.8 files.
 - ⚠️ **Files captured with Retain-Off on v0.5.6 or earlier** remain as originally written (not retroactively changed).
 - ⚠️ **In-camera Resize** is unavailable for `4:3`, `2.39:1` and `65:24` images.
-- ⚠️ **RAW processing in camera** produces the full frame when **Retain full RAW in crop** was On, and the chosen area when Off (🟡).
+- ⚠️ **RAW processing in camera** follows the selected crop in HX, 4:3, 2.39:1 and 65:24, with **Retain full RAW in crop** On or Off. In DX, 1:1 and 16:9 it produces the full frame when the switch was On, and the chosen area when Off (🟡).
 - ⚠️ **Multiple exposure starting from a cropped HX/4:3/2.39:1/65:24 NEF** produces an FX sequence because the NEF contains the full frame (🟡); crop on a computer.
 - ⚠️ **HLG RAW-only DX image with Retain full RAW On, trimmed via Retouch menu:** at `3840×2560` and `3360×2240`, the on-screen frame is larger than the saved area; choose a smaller size or crop on a computer.
 - ⚠️ **Blending older pre-v0.5.7 cropped 2.39:1/65:24 JPEGs/files on a nearly full card** may under-reserve up to ~195 KB; keep free space on the card.
@@ -141,6 +153,7 @@ Updating the firmware does not retroactively repair clips recorded with earlier 
 - ⚠️ **Battery drain while off:** Nikon's **Upload while off**, **Connect to Cloud while off** and firmware **Auto update** can wake the camera when off. Switch them off (or enable Airplane mode) when diagnosing drain.
 - ⚠️ **Battery percentage** renders bare digits without a `%` symbol and cannot be added to My Menu independently (add **Battery info** instead).
 - ⚠️ **Custom shutter sound** requires `SHUTTER.WAV` in the card root (48 kHz, 16-bit, stereo, max ~0.34 s, standard 44-byte header); real-speaker playback is unverified (🟡).
+- ⚠️ **Electronic shutter** (d6, part of the shutter sound): in Silent mode, C15 and C30 the i menu can show Mechanical. Choose another shutter type before you go back to Nikon's firmware or an older release (🟡). See [Go back to Nikon's firmware](recovery.md#go-back-to-nikons-firmware).
 - ⚠️ **Shutter sound rhythm at 20 or 25 fps:** Nikon's sound engine keeps the C15/C30 rhythm rather than matching 20/25 fps (images are unaffected).
 - ⚠️ **Settings save on normal power-off.** Sudden power loss can lose recent changes. Nikon's Save/load menu settings file does not include custom keys.
 - ⚠️ **Load one card module at a time.** Multiple `.wlm` modules together can trigger an error screen; remove the card and restart if needed. After a quick off→on restart before full shutdown, card modules stay inactive until the next full cycle.

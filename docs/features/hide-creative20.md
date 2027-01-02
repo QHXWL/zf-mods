@@ -2,6 +2,10 @@
 
 # Manage Picture Control: hide Creative Picture Controls 1–20
 
+Open **Photo shooting menu → Manage Picture Control → Hide Creative 1-20** or **Video recording menu → Manage Picture Control → Hide Creative 1-20**.
+
+The shared switch is the fifth and last row, directly below **Load/save**. **OFF** (default) shows the 20 Creative Picture Controls. **ON** hides them in both modes. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -9,7 +13,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 Checked in simulation only. The firmware with this feature starts on the owner's Zf, but the feature itself has not been tested on a camera.
+> **Status** &nbsp;🟡 Checked in simulation only. An earlier release with this feature started on the owner's Zf. Nothing of v0.5.8-beta3 has run on a camera, and the feature itself has not been tested on one.
 
 ## What it does
 
@@ -23,7 +27,7 @@ Hides Nikon's 20 Creative Picture Controls (01 Dream to 20 Carbon), so the lists
 
 ## How you use it
 
-Open **Manage Picture Control** in the Photo shooting or the Video recording menu. **Hide Creative 1-20** is the last row. It is off by default, and **Reset all settings** switches it off.
+Change **Hide Creative 1-20** in either menu. **Reset all settings** restores **OFF**. Resetting only the photo or video menu leaves this switch unchanged.
 
 ## Not yet tested on a camera
 
@@ -51,8 +55,8 @@ When switched **ON**, all 20 Creative Picture Controls (`01 Dream` through `20 C
 
 ### Still unknown
 
-- **QEMU:** Live LCD/EVF rendering of row 4 in EN/SC/TC, UI-6 i-Menu visual compaction and Cloud badge placement, live `OFF ↔ ON` transitions, SNOR cold-boot persistence, and `Reset all settings`.
-- **Physical Zf hardware:** Touchscreen row-4 hitboxes, Photo/Video/B&W physical lever and HLG tone-mode transitions, Fn/Delete custom button + dial feel, live-view ISP LUT update when clamping from a Creative profile, and battery-pull SNOR persistence.
+- **QEMU:** Live LCD/EVF rendering of the fifth row in EN/SC/TC, UI-6 i-Menu visual compaction and Cloud badge placement, live `OFF ↔ ON` transitions, SNOR cold-boot persistence, and `Reset all settings`.
+- **Physical Zf hardware:** Touchscreen targets on the fifth row, Photo/Video/B&W physical lever and HLG tone-mode transitions, Fn/Delete custom button + dial feel, live-view ISP LUT update when clamping from a Creative profile, and battery-pull SNOR persistence.
 
 </details>
 

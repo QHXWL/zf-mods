@@ -2,6 +2,10 @@
 
 # Optimized subject detection
 
+**App → AF Models → Custom Optimized AF Models**. Choose models before building. **Recommended All 7** includes **E7.5-preview** for Bird. The camera uses the selected models automatically with Nikon’s subject-detection controls. There is no model selection row on the camera.
+
+[Menu positions for v0.5.8-beta3 (Beta Prerelease)](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -29,7 +33,7 @@ In the app you can choose a model for each of the 7 detectors, or Nikon's own. T
 
 The default Bird model (`E7.5-preview`) has its own licence: [NOTICE](../../NOTICE.md) says commercial use is not permitted. Another Bird model can be chosen in the app.
 
-The menus and detection modes stay Nikon's own.
+To use Nikon’s models in every slot, select **Stock Nikon AF (Unmodified)** on the **AF Models** tab before building.
 
 ## How it works
 

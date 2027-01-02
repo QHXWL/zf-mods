@@ -2,6 +2,10 @@
 
 # Manage Picture Control: Imaging Cloud slots 1–9
 
+Open **Photo shooting menu → Manage Picture Control** or **Video recording menu → Manage Picture Control**. Choose **Save/edit → Save as**, **Rename**, **Delete** or **Load/save → Copy to card**.
+
+In each slot list, scroll past **C-9** to find the cloud icon and slots **1–9**. These entries extend the existing lists. There is no switch to enable them. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -9,7 +13,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 Checked in simulation only. The firmware with this feature starts on the owner's Zf, but the feature itself has not been tested on a camera.
+> **Status** &nbsp;🟡 Checked in simulation only. An earlier release with this feature started on the owner's Zf. Nothing of v0.5.8-beta3 has run on a camera, and the feature itself has not been tested on one.
 
 ## What it does
 
@@ -24,7 +28,7 @@ Picture Controls from Nikon Imaging Cloud sit in slots 1 to 9. With this mod you
 
 ## How you use it
 
-Open **Manage Picture Control** in the Photo shooting or the Video recording menu.
+To save a recipe, choose **Save/edit**, select a Picture Control and finish editing. On **Save as**, choose a numbered slot with the cloud icon. Check the icon before overwriting a slot.
 
 ## Not yet tested on a camera
 
@@ -37,7 +41,7 @@ Saving after power-off, working together with the Wi-Fi sync of Nikon Imaging Cl
 
 ### What it does
 
-Adds Nikon Imaging Cloud slots **1–9** alongside Custom slots **C-1–C-9** across all eight **Manage Picture Control** pages (Photo and Video: **Save/edit**, **Rename**, **Delete**, and **Load/save → Copy to card**).
+The four destination and management lists in each mode expand from nine to 18 slots. **Save/edit** shows the extra destinations at the **Save as** step.
 
 - Look for the stock cloud symbol beside the slot number (`1`–`9`). Custom `C-1` and Cloud `1` are distinct storage slots.
 - Cloud slots are shared across Photo, Video, and Retouch (`0x710B`–`0x7113`), using Nikon's stock Cloud icons and names.

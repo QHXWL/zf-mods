@@ -1,4 +1,16 @@
 {
+  "95a8b0725eecb243b1034c38ddac2a61ddfe2949dce71f7295e42addf04ba3b7": {
+    "build": "v0.5.8-beta3",
+    "version": "03.01.00",
+    "crc": "0081",
+    "member": "117cbac495544cd3300677adadd6beddd0d45dfa96ba9a6eb4b67d469ad3c806"
+  },
+  "c171e7e8a3835ab682b0476d89678f1dc34ba301345fd354066a7aed55044a04": {
+    "build": "v0.5.8-beta3",
+    "version": "03.01.02",
+    "crc": "face",
+    "member": "fb4f160bfbfb848cc15598690edc6e7bab4126869d2c40185b8b035b2dd76b5b"
+  },
   "8876af31c15874642a3d5297ac2ce2a66740b59d48bf5788570314b61c088478": {
     "build": "v0.5.8-beta2",
     "version": "03.01.00",

@@ -2,6 +2,10 @@
 
 # 优化的主体识别
 
+**应用 → AF 模型 → 自定义优化 AF 模型**。请在构建前选择模型。选择**全部 7 项使用推荐模型**时，鸟类使用 **E7.5-preview**。相机会在尼康原有的主体识别模式下自动使用所选模型，机内没有模型选择菜单项。
+
+[v0.5.8-beta3 (Beta Prerelease) 菜单位置](../menu-positions.zh-CN.md)
+
 [主页](../../README.zh-CN.md) &nbsp;·&nbsp; [安装](../install-and-flash.zh-CN.md) &nbsp;·&nbsp; [恢复](../recovery.zh-CN.md) &nbsp;·&nbsp; [功能](../features-and-menus.zh-CN.md) &nbsp;·&nbsp; [已知限制](../known-limits.zh-CN.md) &nbsp;·&nbsp; [全部指南](../README.md)
 
 <p align="center"><img src="../images/disclaimer.zh-CN.svg" width="900" alt="高风险，后果自负。此模组可能使您的相机变砖。作者不对任何后果负责。本仓库不提供任何支持。代码和指南 100% 由 AI 生成，可能有错误。对于变砖或损坏的相机，作者不以任何方式或形式提供任何支持。凡涉及相机损坏、但未被证明由具体错误造成的 Issue，都会被移除。作者不会提供任何解密后的尼康代码或任何密钥。下载、构建、安装或使用即表示您同意以上内容。"></p>
@@ -29,7 +33,7 @@
 
 默认的鸟类模型（`E7.5-preview`）有自己的许可：[NOTICE](../../NOTICE.md) 写明不允许商业使用。在应用中可以选择其他鸟类模型。
 
-菜单与识别模式仍是尼康原有的。
+如需让全部槽位使用尼康原厂模型，请在构建前打开 **AF 模型**选项卡，选择**尼康原厂 AF（未修改）**。
 
 ## 工作原理
 

@@ -2,6 +2,10 @@
 
 # ProRes RAW
 
+**MENU → Video recording menu → Video file type → ProRes RAW 12-bit (MOV)**. Look below **N-RAW 12-bit (NEV)** and above **ProRes 422 10-bit (MOV)**.
+
+Back in the Video recording menu, **Frame size/frame rate** defaults to `[FX] 4032x2268; 30p`. **Video quality** is directly below it and defaults to **ProRes RAW Standard**. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -9,7 +13,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 ProRes RAW clips have been recorded on the owner's Zf. HQ and Standard have not been compared yet. The 12 menu choices were swept in the emulator, and the sensor tables and stop handling are checked in simulation. After a recording fault, ProRes RAW no longer stays blocked until restart (simulation only).
+> **Status** &nbsp;🟢 ProRes RAW clips have been recorded on the owner's Zf. HQ and Standard have not been compared yet. The 12 menu choices were swept in the emulator, and the sensor tables and stop handling were checked in simulation. If saving stalls and never reports completion, further recording can remain blocked.
 
 > [!IMPORTANT]
 > **A fast card is needed.** See [Card speed](../known-limits.md#card-speed).
@@ -39,6 +43,8 @@ Nominal Open Gate budgets (30p / 25p / 24p) are about 2,647 / 2,209 / 2,127 Mbps
 3. Use **Video quality** to choose ProRes RAW HQ (`HQ`) or ProRes RAW Standard (`STD`). Standard asks for a lower data rate; HQ puts more load on the card.
 
 **Electronic VR and Choose image area are always grey in ProRes RAW**, as in [N-RAW](nraw.md#how-you-use-it).
+
+**microSD card.** N-RAW and ProRes RAW can now be recorded to the microSD card (not tested on a camera). The card must be **exFAT**. Cards of 32 GB or less are usually FAT32 and are refused, as on the SD slot. The microSD slot supports only UHS-I, up to 104 MB/s on the bus. Many RAW sizes need more than that. If the card is too slow, the recording stops; choose a smaller size or a lower frame rate.
 
 See [3:2 Open Gate and DX framing](opengate-dx.md) for how the Open Gate rows work across formats, [ProRes 422](prores.md) for ProRes 422, and [N-RAW 12-bit](nraw.md) for 6K (up to 30p), or for DX 16:9 at 50p and 60p.
 

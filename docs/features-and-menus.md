@@ -11,11 +11,11 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-**`zf-mods v0.5.8-beta2`** integrates **40 features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in Wi-Fi region selection. Almost all options live directly inside the Zf's normal menus, persist after power-off, and reset with **Setup menu → Reset all settings** (45 setting keys). Per-menu resets (**Photo shooting**, **Video recording**, **Custom Settings**) also reset the added rows in their own menu.
+**`zf-mods v0.5.8-beta3`** integrates **40 features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in Wi-Fi region selection. Almost all options live directly inside the Zf's normal menus, persist after power-off, and reset with **Setup menu → Reset all settings** (45 setting keys). Per-menu resets (**Photo shooting**, **Video recording**, **Custom Settings**) also reset the added rows in their own menu.
 
 🟢 tested or partly tested on the owner's Zf (v0.5.5 or earlier) &nbsp;·&nbsp; 🟡 verified by static, host ASan/UBSan, Unicorn and/or `zf-qemu` simulation only &nbsp;·&nbsp; 📦 optional card module
 
-Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8-beta2` — including all 7 new features and the v0.5.7/v0.5.8/v0.5.8-beta2 fixes — has not run on a physical camera yet.**
+Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8-beta3` — including all 7 v0.5.8 features, the v0.5.7/v0.5.8/beta2 fixes and everything new in beta3 — has not run on a physical camera yet.**
 
 **Jump to:** [🎬 Video](#-video) · [📷 Photo](#-photo) · [🎯 Focus](#-focus) · [🎛 Controls](#-controls) · [🔋 Display, sound and region](#-display-sound-and-region) · [📦 Card modules](#-card-modules) · [Find it by menu](#find-it-by-menu)
 
@@ -35,12 +35,12 @@ Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8-bet
 | 🟢 | **[ProRes RAW 12-bit](features/prores-raw.md)** | `.MOV` RAW in HQ and Standard | Video file type → Video quality | Partly tested; quality comparison open |
 | 🟢 | **[S-Log3 and Log3G10](features/log.md)** | Two more Log curves, with View assist | Video file type → Tone mode | Partly tested; color table fix simulated |
 | 🟡 | **[High ISO NR in Log](features/log.md)** | Independent High ISO NR level for Log in H.265 10-bit and ProRes 422 | High ISO NR | Simulation only |
-| 🟡 | **[H.265 bitrate](features/h265-quality.md)** | 100, 80, 60, 40 or 20 percent of the normal bitrate | Video quality | Simulation only |
+| 🟡 | **[H.265 bitrate](features/h265-quality.md)** | 100, 80, 60, 40 or 20 percent of the normal bitrate | Video bitrate (H.265) | Simulation only |
 | 🟡 | **[Anamorphic desqueeze](features/anamorphic.md)** | `1.25x` to `2.00x` in live view, focus, EVF offset and corner brackets (HDMI excluded) | Anamorphic desqueeze | Simulation only |
-| 🟡 | **[Vertical video (NEW)](features/vertical-video.md)** | 6-mode `.MOV` rotation metadata (`46-vertical-video`) | Video rotation | Static, Unicorn & `zf-qemu` only |
+| 🟡 | **[Vertical video (NEW)](features/vertical-video.md)** | 6-mode `.MOV` rotation metadata (`46-vertical-video`) | Vertical video rotation | Static, Unicorn & `zf-qemu` only |
 
 > [!IMPORTANT]
-> **These formats need a fast card in the SD slot.** ProRes RAW HQ can ask for more than any SD card can write. See [Card speed](known-limits.md#card-speed).
+> **These formats need a fast card. Use the SD slot for high data rates.** N-RAW and ProRes RAW can also go to a microSD card (exFAT). ProRes RAW HQ can ask for more than any SD card can write. See [Card speed](known-limits.md#card-speed).
 
 <details>
 <summary><b>Exact new video modes, menu labels, file dimensions &amp; frame rates</b></summary>
@@ -82,9 +82,9 @@ Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8-bet
 | | Feature | What it does | Where in the camera | Tested? |
 | :---: | --- | --- | --- | --- |
 | 🟢 | **[New image areas](features/crop.md)** | 8 areas including HX, 4:3, 2.39:1 and 65:24; Retain-Off standard FX NEF compatibility; 8-row `d8` crop limits; DX-lens distortion solver; playback zoom & true-aspect PiP navigator | Choose image area / `d8` | Partly tested; v0.5.7/v0.5.8 fixes simulated |
-| 🟡 | **[Auto DX crop](features/auto-dx-crop.md)** | Choose whether a DX lens switches to DX | Choose image area → Auto DX crop | Simulation only |
+| 🟡 | **[Auto DX crop](features/auto-dx-crop.md)** | Choose whether a DX lens switches to DX | Image area → Auto DX crop | Simulation only |
 | 🟢 | **[RAW in C15 and C30](features/burst.md)** | 6-SubIFD aligned NEF, stock lens/tail records, `MN 0x0045` crop rect, dual-card remaining shots, pre-release capture & RAW-only playback zoom fix | C15/C30 RAW, Custom Settings `d3` | Partly tested; v0.5.7/v0.5.8/beta2 fixes simulated |
-| 🟢 | **[Faster H+](features/hplus-fps.md)** | 14, 15, 16 or 17 fps with 14-bit Lossless RAW development and Focus Shift exclusion | H+ release rate | Partly tested (16.8 fps); 14-bit path simulated |
+| 🟢 | **[Faster H+](features/hplus-fps.md)** | 14, 15, 16 or 17 fps with 12-bit sensor readout saved as a 14-bit file, and Focus Shift exclusion | H+ fps | Partly tested (16.8 fps); 14-bit path simulated |
 | 🟢 | **[Pixel Shift merge](features/pixelshift.md)** | Merge 4, 8, 16 or 32 shots in camera; per-group mark, I/O error reporting, 1 s idle standby release, power-off cancel | Pixel Shift merge | Partly tested (early merge); fixes simulated |
 | 🟡 | **[Short intervals](features/interval.md)** | Adds 0.1–0.4 and 0.6–0.9 s intervals with late-beat half-press AF fix | Interval timer shooting → Interval | Simulation only |
 | 🟡 | **[Recall shooting functions](features/recall-shooting.md)** | Load saved settings with one button | Custom Settings `f2` | Simulation only |
@@ -93,7 +93,7 @@ Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8-bet
 <details>
 <summary><b>Exact photo image areas &amp; pixel dimensions</b></summary>
 
-With **Retain full RAW in crop** OFF, HX, 4:3, 2.39:1 and 65:24 still store full `6064×4040` standard FX-compatible NEFs with the crop metadata recorded inside the file (for Adobe compatibility and in-camera RAW Processing/Trim/Overlay). With **Retain full RAW in crop** ON, every area records `6064×4040` RAW. JPEG/HEIF keep the cropped dimensions. A `†` marks a size not yet inspected from a camera file.
+With **Retain full RAW in crop** OFF, HX, 4:3, 2.39:1 and 65:24 still store full `6064×4040` standard FX-compatible NEFs with the crop metadata recorded inside the file (for Adobe compatibility and in-camera RAW Processing/Trim/Overlay). With **Retain full RAW in crop** ON, every area records `6064×4040` RAW, with two exceptions: Pixel Shift RAW files are saved cropped in every area except FX, and in interval shooting with time-lapse video a DX or 16:9 RAW is saved cropped. JPEG/HEIF keep the cropped dimensions. A `†` marks a size not yet inspected from a camera file.
 
 | Image area | Aspect | RAW | JPEG / HEIF L | M | S |
 | --- | --- | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ With **Retain full RAW in crop** OFF, HX, 4:3, 2.39:1 and 65:24 still store full
 | 🟡 | **[Manual lens assist](features/noncpu-mf-assist.md)** | Focus arrows and green frame with aperture-aware PDAF dot tolerance for lenses without contacts | Setup → Focus assist for non-CPU lens | Simulation only |
 | 🟡 | **[Focus point color](features/focus-box-color.md)** | Red or white idle focus frame with black borders | Custom Settings `a10 Focus point display` (ONLY custom row there) | Simulation only |
 | 🟡 | **[60 Hz live view, Z8 lens ID](features/focus-spoof.md)** | Two switches, both off by default (relocated from `a12` to Setup) | Setup, directly above Battery info (+ My Menu) | Simulation only |
-| 🟡 | **[Single-point AF detection (NEW)](features/spaf-subject-detection.md)** | Subject detection during Single-point AF (`47-spaf-subject-detection`) | Custom Settings `a Focus` under `a8` | Static, Unicorn & `zf-qemu` only |
+| 🟡 | **[Single-point AF detection (NEW)](features/spaf-subject-detection.md)** | Finds the subject in Single-point AF and shows its box; the lens focuses on your focus point (`47-spaf-subject-detection`) | Custom Settings `a Focus` under `a8` | Static, Unicorn & `zf-qemu` only |
 | 🟡 | **[Face priority AF (NEW)](features/face-priority.md)** | Face priority AF; optional SD model weights required for Registered VIP mode (`50-face-priority`) | Custom Settings `a Focus` under `a8` | Static, Unicorn & `zf-qemu` only |
 | 🟡 | **[AI AF tuning (NEW)](features/ai-af.md)** | Tunable AI AF behavior (`51-ai-af`) | Custom Settings `a Focus` under `a3` | Static, Unicorn & `zf-qemu` only |
 
@@ -145,7 +145,7 @@ With **Retain full RAW in crop** OFF, HX, 4:3, 2.39:1 and 65:24 still store full
 | :---: | --- | --- | --- | --- |
 | 🟡 | **[Battery percentage](features/battery.md)** | Numeric battery readout with flash-blink stability & overlap hide | Setup → Battery info | Simulation only |
 | 🟡 | **[Focal length](features/focal-length.md)** | Live view & video standby display with `>=1000 mm` whole-mm safety | Setup → Focal length display | Simulation only |
-| 🟢 | **[Shutter sound](features/shutter-sound.md)** | Clean CH/H+ restart, C15 nonblocking, timeout retention, and optional `SHUTTER.WAV` | Setup → Camera sounds | Partly tested; fixes & custom WAV simulated |
+| 🟢 | **[Shutter sound](features/shutter-sound.md)** | Clean CH/H+ restart, C15 nonblocking, timeout retention, optional `SHUTTER.WAV`, and Electronic shutter with sound | Setup → Camera sounds; `d6` | Partly tested; fixes & custom WAV simulated |
 | 🟡 | **[29 languages](features/localization.md)** | Every Nikon menu language unlocked across all 13 sales regions | Setup → Language | Simulation only |
 | 🟡 | **[Wi-Fi region (opt-in)](features/wifi-region.md)** | Choose which Wi-Fi channel list the camera uses (`44-wifi-region`, off by default) | In the app only | Simulation only |
 
@@ -164,14 +164,14 @@ These are not part of the firmware. Copy the `.wlm` file to the `FENESTRA` folde
 
 ## Find it by menu
 
-Exact menu placement in **`zf-mods v0.5.8 (Beta)`** (all 4 **My Menu** categories — Photo, Video, Custom Settings, and Setup — enroll all added features cleanly):
+Exact menu placement in **`zf-mods v0.5.8-beta3`** (all 4 **My Menu** categories — Photo, Video, Custom Settings, and Setup — enroll all added features cleanly):
 
 | Nikon menu | New or unlocked items |
 | --- | --- |
-| **Photo shooting menu** | **H+ release rate** (`18`: 14–17 fps, 14-bit Lossless RAW, Focus Shift exclusion)<br>**C15/C30 RAW** (`17`: RAW/RAW+JPEG bursts, 6 speed pairs)<br>**Date stamp** (`48`: JPEG-only 7-segment film date stamp)<br>**Film grain options → Save grain in RAW** (`45`)<br>**Choose image area → 8 areas + Auto DX + Retain full RAW** (`16`)<br>**Pixel Shift merge** (`19`)<br>**Interval timer shooting → Interval** (`27`: 0.1–0.4, 0.6–0.9 s)<br>**Manage Picture Control** (`35`/`39`: Cloud 1–9 & Hide Creative 1–20)<br>**Set Picture Control** (`37`: unlocked in AUTO) |
-| **Video recording menu** | **Video file type / Frame size** (`10..13, 34`: N-RAW, ProRes RAW, ProRes 422, 5.4K, 4800×3200, 3:2 Open Gate)<br>**Video quality** (`14`: H.265 100%–20% bitrate & ProRes grades)<br>**Tone mode** (`15`: S-Log3 & Log3G10)<br>**High ISO NR** (`23`: independent High ISO Log NR)<br>**Anamorphic desqueeze** (`21`: 1.25x–2.00x, HDMI excluded)<br>**Video rotation** (`46`: 6-mode MOV rotation)<br>**Image area → Auto DX crop** (`16`)<br>**Manage Picture Control** (`35`/`39`: Cloud 1–9 & Hide Creative 1–20) |
-| **Custom Settings menu** | **`a Focus` directly under `a3 Focus tracking with lock-on`:** **`AI AF tuning`** (`51`)<br>**`a Focus` directly under `a8 Limit AF-area mode selection`:** **`Single-point AF detection`** (`47`), **`Face priority AF`** (`50`)<br>**`a10 Focus point display`:** **`Focus point color`** (`40`) **ONLY**<br>**`d3 Pre-release capture options`:** works with C15/C30 RAW (`17`)<br>**`d6 Shutter type`:** unlocked in AUTO (`37`)<br>**`d8 Limit selectable image area`:** 8-row crop limit checkboxes (`16`)<br>**`f1` / `g1` Customize `i` menu:** **Page 1/2 & Page 2/2** (`49`, 24-slot 2-page Photo/Video `i` menu)<br>**`f2` / `g2` Custom controls:** independent **Delete button** (`36`) & Recall shooting functions (`f2`)<br>**`g13 View assist`:** supports S-Log3 & Log3G10 (`15`) |
-| **Setup menu** | **Fenestra** (`32`: SD `.wlm` loader at top)<br>**Language** (`01`: all 29 languages across all 13 sales regions)<br>**Camera sounds → Shutter sound source** (`26`: Default / From card)<br>**6 contiguous custom toggles directly above `Battery info`** (showing only installed banks):<br>1. **Focal length display** (`29`)<br>2. **Focus assist for non-CPU lens** (`38`)<br>3. **Z8 lens body ID** (`41`)<br>4. **Photo live view 60 Hz** (`41`)<br>5. **Power-off shutter shield** (`42`)<br>6. **Close shutter on lens change** (`42`)<br>**Battery info → Battery percentage** (`22`) |
+| **Photo shooting menu** | **H+ fps** (`18`: 14–17 fps, 12-bit sensor readout saved as a 14-bit file, Focus Shift exclusion)<br>**C15/C30 RAW** (`17`: RAW/RAW+JPEG bursts, 6 speed pairs)<br>**Date stamp** (`48`: JPEG-only 7-segment film date stamp)<br>**Film grain options → Save grain in RAW** (`45`)<br>**Image area → Choose image area** (8 areas), **Auto DX crop**, **Retain full RAW in crop** (`16`)<br>**Pixel Shift merge** (`19`)<br>**Interval timer shooting → Interval** (`27`: 0.1–0.4, 0.6–0.9 s)<br>**Manage Picture Control** (`35`/`39`: Cloud 1–9 & Hide Creative 1–20)<br>**Set Picture Control** (`37`: unlocked in AUTO) |
+| **Video recording menu** | **Video file type / Frame size** (`10..13, 34`: N-RAW, ProRes RAW, ProRes 422, 5.4K, 4800×3200, 3:2 Open Gate)<br>**Video bitrate (H.265)** / **Video quality** (`14`: H.265 100%–20% bitrate & ProRes grades)<br>**Tone mode** (`15`: S-Log3 & Log3G10)<br>**High ISO NR** (`23`: independent High ISO Log NR)<br>**Anamorphic desqueeze** (`21`: 1.25x–2.00x, HDMI excluded)<br>**Vertical video rotation** (`46`: 6-mode MOV rotation)<br>**Image area → Auto DX crop** (`16`)<br>**Manage Picture Control** (`35`/`39`: Cloud 1–9 & Hide Creative 1–20) |
+| **Custom Settings menu** | **`a Focus` directly under `a3 Focus tracking with lock-on`:** **`AI AF tuning`** (`51`)<br>**`a Focus` directly under `a8 Limit AF-area mode selection`:** **`Single-point AF detection`** (`47`), **`Face priority AF`** (`50`)<br>**`a10 Focus point display`:** **`Focus point color`** (`40`) **ONLY**<br>**`d3 Pre-release capture options`:** works with C15/C30 RAW (`17`)<br>**`d6 Shutter type`:** unlocked in AUTO (`37`); added **Electronic shutter** choice (`26`)<br>**`d8 Limit selectable image area`:** 8-row crop limit checkboxes (`16`)<br>**`f1` / `g1` Customize `i` menu:** **Page 1/2 & Page 2/2** (`49`, 24-slot 2-page Photo/Video `i` menu)<br>**`f2` / `g2` Custom controls:** independent **Delete button** (`36`) & Recall shooting functions (`f2`)<br>**`g11 View assist`:** supports S-Log3 & Log3G10 (`15`) |
+| **Setup menu** | **Fenestra** (`00-platform`: SD `.wlm` loader at top)<br>**Language** (`01`: all 29 languages across all 13 sales regions)<br>**Camera sounds → Shutter sound source** (`26`: Default / From card)<br>**6 contiguous custom toggles directly above `Battery info`** (showing only installed banks):<br>1. **Focal length display** (`29`)<br>2. **Focus assist for non-CPU lens** (`38`)<br>3. **Z8 lens body ID** (`41`)<br>4. **Photo live view 60 Hz** (`41`)<br>5. **Power-off shutter shield** (`42`)<br>6. **Close shutter on lens change** (`42`)<br>**Battery info → Battery percentage** (`22`) |
 | **My Menu** | All 4 categories (**Photo**, **Video**, **Custom Settings**, **Setup**) enroll all added features cleanly |
 | **Automatic / Global** | QWERTY on-screen keyboard (`43`, except file names & IP addresses) · 7-slot AF models (`33`, chosen in app) · opt-in Wi-Fi region (`44`, chosen in app) · 45 Reset All keys + per-menu resets (`31`) |
 

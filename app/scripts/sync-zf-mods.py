@@ -89,7 +89,7 @@ BANK_DEFS: list[dict[str, object]] = [
             "Mandatory default base included in every build (the Minimum Mod): Fenestra link81 runtime "
             "and SD .wlm module loader, all 29 Nikon menu languages, live numeric battery percentage "
             "and focal length HUD readouts with Setup toggles, in-camera Pixel Shift multi-shot merge, "
-            "custom electronic shutter sounds, localized menus, persistent settings, and EXPEED 7 runtime fixes."
+            "custom shutter sounds, localized menus, persistent settings, and EXPEED 7 runtime fixes."
         ),
         "required": True,
         "glue_bit": None,
@@ -136,7 +136,7 @@ BANK_DEFS: list[dict[str, object]] = [
             "H.265 100%–20% bitrate tiers, Sony S-Log3 (analytical Zf S-Gamut3.Cine) & RED Log3G10 "
             "(Nikon ZR tone-3 REDWideGamutRGB calibration adapted to Zf, unclamped 229-knot curve, ZR 2/2/1 H.265 VUI/colr, "
             "CPXS cache fixes, shared View Assist concurrency & High ISO Log NR), 1.25x–2.00x Anamorphic desqueeze, "
-            "and 6-mode Vertical Video / manual MP4 rotation metadata."
+            "and 6-mode Vertical Video (rotation flag in the file)."
         ),
         "required": False,
         "glue_bit": 1,

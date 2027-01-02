@@ -2,6 +2,10 @@
 
 # Non-CPU lens manual-focus assist
 
+**Setup menu → Focus assist for non-CPU lens**. In the full build, look between **Focal length display** and **Z8 lens body ID** above **Battery info**. Choose **On** (default) or **Off**. The selected **Non-CPU lens data** slot needs a nonzero focal length.
+
+[Menu positions for v0.5.8-beta3 (Beta Prerelease)](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -9,7 +13,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 Checked in simulation only. The firmware with this feature starts on the owner's Zf, but the feature itself has not been tested on a camera.
+> **Status** &nbsp;🟡 Checked in simulation only. An earlier release with this feature started on the owner's Zf. Nothing of v0.5.8-beta3 has run on a camera, and the feature itself has not been tested on one.
 
 ## What it does
 
@@ -21,10 +25,12 @@ Z-mount and F-mount lenses with contacts keep Nikon's behavior.
 
 1. Open **Setup menu → Non-CPU lens data** and set the **focal length** of your lens. Without it, the assist stays off.
 2. Set the **aperture** for this lens in the camera to the same value as on the lens ring.
-3. Leave **Focus assist for non-CPU lens** switched on. In v0.5.7 / v0.5.8 it is in the Setup menu above **Battery info**, below **Focal length display**. It is on by default and can be added to **My Menu**.
+3. Leave **Focus assist for non-CPU lens** switched on. You can add the switch to **My Menu**.
 4. Set **Custom Settings → a10 Focus point display → Manual focus mode** to **On**, so that the focus point is shown while you focus by hand.
 
 **The in-focus range follows the aperture you set in the camera.** If the camera has a larger f-number than the lens really uses, the dot also appears slightly out of focus. This also applies to a lens without contacts on the FTZ. If you set no aperture, the range stays at 20 µm (0.02 mm) in the image center.
+
+At f/11 the in-focus range now equals the range of a lens with contacts. Before, it was slightly different.
 
 The eye box turns green only when the subject detection area for manual focus is on.
 
@@ -41,7 +47,7 @@ The assist with a real manual lens.
 
 Enables Nikon's native PDAF-backed manual-focus electronic rangefinder (triangle/circle focus indicator) and in-focus green Focus Box / MF Subject Box confirmation for unchipped non-CPU manual lenses.
 
-- Adds a Setup menu switch **Focus assist for non-CPU lens** above **Battery info**, below **Focal length display** (also available in My Menu and enrolled in **Reset all settings**, default **ON**).
+- **Reset all settings** restores **Focus assist for non-CPU lens** to **On**.
 - Activates automatically for unchipped non-CPU lenses (`proto ∈ {0, 2}`) whenever:
   1. **Focus assist for non-CPU lens** is **ON**, and
   2. The currently selected **Non-CPU lens data** slot (`1..20`) has a non-zero focal length configured.
@@ -51,7 +57,7 @@ Enables Nikon's native PDAF-backed manual-focus electronic rangefinder (triangle
 
 ### Where to find it
 
-- **Setup menu → Focus assist for non-CPU lens** (above **Battery info**, below **Focal length display**): `ON` (default) / `OFF`.
+- **Setup menu → Focus assist for non-CPU lens** sits directly below **Focal length display**.
 - **Setup menu → Non-CPU lens data**: set a focal length for the lens slot you are using.
 
 ### Technical summary

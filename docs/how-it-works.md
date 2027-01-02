@@ -13,7 +13,7 @@
 
 - **The mods become part of the camera's main firmware.** Once installed, they need no card and nothing has to be activated. (Only the optional **Registered VIP** mode of [Face priority AF](features/face-priority.md) reads optional model weights from the SD card.)
 - **You find them in Nikon's own menus:** Photo shooting, Video recording, Custom Settings and Setup. [Features and menus](features-and-menus.md) shows where each of the 40 features lives.
-- **You choose what goes in.** `base-essentials` is always included; the other 8 banks toggle independently across **256 zero-conflict combinations**. See [Mod banks and AF models](modular-banks.md).
+- **You choose what goes in.** The app always includes `base-essentials`. Its other 8 banks toggle independently for **256 combinations**. See [Mod banks and AF models](modular-banks.md).
 - **Your own data stays.** Installing over USB changes neither the start-up code of the camera (bootloader) nor its settings and factory calibration.
 
 ## Common questions
@@ -22,7 +22,7 @@
 Over USB. It needs no key, makes a verified backup first, and writes only what changed. The SD card way needs your own key and makes no backup.
 
 **Who has tested this?**<br>
-Earlier releases (v0.5.5 or earlier) were tested or partly tested on the owner's Zf only. **`v0.5.8-beta2`** has passed static checks, host ASan/UBSan tests, Unicorn emulation and `zf-qemu`, and has **not** run on a physical camera yet.
+**`v0.5.8-beta3` (Beta Prerelease) awaits real-camera testing.** The owner tested some features on a Zf with v0.5.5 or earlier. See [Known limits](known-limits.md) for test coverage by release.
 
 **Who wrote the code?**<br>
 AI, on the owner's instructions. See [Read before you start](../README.md#read-before-you-start).
@@ -47,13 +47,13 @@ Modified firmware can void it, and it can potentially brick the camera.
 
 ## Menus, My Menu and saved settings
 
-| | How it behaves in v0.5.8-beta2 |
+| | How it behaves in v0.5.8-beta3 |
 | --- | --- |
 | **Saving** | The camera saves added settings alongside Nikon's own during a **normal power-off**. Sudden battery removal can discard recent changes |
-| **Reset photo shooting menu** | Resets the added Photo shooting settings belonging to installed banks (including H+ release rate, C15/C30 speeds, Retain full RAW in crop, Auto DX crop, Date stamp and Save grain in RAW) |
+| **Reset photo shooting menu** | Resets the added Photo shooting settings belonging to installed banks (including H+ fps, C15/C30 speeds, Retain full RAW in crop, Auto DX crop, Date stamp and Save grain in RAW) |
 | **Reset video recording menu** | Resets the added Video recording settings belonging to installed banks (3:2 / 5.4K choice, added quality/bitrate, Log modes and independent High ISO Log NR, Anamorphic desqueeze and Video rotation; Auto DX crop stays in Photo) |
 | **Reset custom settings** | Resets the added Custom Settings items belonging to installed banks (including `a3` AI AF tuning, `a8` Single-point AF detection & Face priority AF, `a10` Focus point color, `d8` crop limits, and `f1`/`g1` 2-page `i` menu defaults) |
-| **Reset all settings** | Resets all **45 added setting keys**, including Setup menu switches (Battery percentage, Focal length display, Focus assist for non-CPU lens, Z8 lens body ID, Photo live view 60 Hz, Shutter Shield switches, Shutter sound source) and Hide Creative 1–20 |
+| **Reset all settings** | The reset table has **45 entries in total** (14 Nikon entries and 31 additional entries, including the dependent RAW bit depth). It covers Setup menu switches and Hide Creative 1–20 |
 | **Save/load menu settings** | Nikon's settings file on the card does not store custom keys, though it may hold an added image area or video format. Load it only on a camera with the same banks. Hide Creative 1–20 clamps loaded settings so hidden styles do not return |
 | **My Menu** | All 4 categories (**Photo**, **Video**, **Custom Settings**, **Setup**) enroll all new features cleanly (check My Menu after changing installed banks) |
 | **Languages** | All 29 Nikon languages are unlocked across all 13 sales regions. Most added rows include English, Simplified Chinese and Traditional Chinese; other languages fall back to checked English. See [Languages](features/localization.md) |
@@ -70,17 +70,18 @@ Modified firmware can void it, and it can potentially brick the camera.
 `03.01.00` and `03.01.02` contain exactly the same mods. Only the number differs.
 
 - **Over USB** either number works identically.
-- **From an SD card,** choose `03.01.02` for a camera on Nikon's `03.01.00`, and a higher number such as `03.01.03` for a camera already showing `03.01.02`. The app can set `03.01.01` to `03.01.99`. Installing the same or a lower number over an earlier modded build via the card menu has not been tested on a camera.
+- **From an SD card,** choose `03.01.02` for a camera on Nikon's `03.01.00`, and a higher number such as `03.01.03` for a camera already showing `03.01.02`. The app can set `03.01.01` to `03.01.99`. The owner's Zf accepted a lower number with v0.5.5 or earlier installed. With the current release, installing the same or a lower number from a card has not been tested on a camera.
 
 ## Card modules
 
-The firmware includes **Fenestra**, which can load small extra programs (`.wlm` files) from the card via **Setup menu → Fenestra**.
+Open **Setup menu → Fenestra → Modules** to manage `.wlm` files on the card. `00-platform` supplies Fenestra. `32-runtime` restores menu pages at startup and has no menu row of its own. After loading a module, open **WonderLantern** and choose its module ID to adjust settings.
 
 <p align="center"><img src="images/menu-setup.png" width="520" alt="Setup menu showing Fenestra and WonderLantern above Format memory card and Language"></p>
 
 <p align="center"><sub>Setup menu with Fenestra and WonderLantern at the top. Emulator screenshot.</sub></p>
 
-- Two optional modules are compatible with this firmware: [Top display](features/topscreen.md) and [Overheat 80 °C](features/overheat.md).
+- For [Top display](features/topscreen.md), open **Setup menu → WonderLantern → zf-topscreen → Top display**. The page title is **Top screen**.
+- For [Overheat 80 °C](features/overheat.md), open **Setup menu → WonderLantern → zf-overheat → Mode**. The page title is **Overheat 80C**.
 - **Load one card module at a time.** Multiple modules together can trigger an error screen; remove the card and restart if that happens.
 - **Delete older single-feature modules** from `FENESTRA/` — the firmware already includes them and running both causes conflicts. See [the list](install-and-flash.md#old-card-modules-to-delete).
 

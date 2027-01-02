@@ -2,6 +2,10 @@
 
 # N-RAW 12-bit
 
+**MENU → Video recording menu → Video file type → N-RAW 12-bit (NEV)**. Look at the top of the list, just above **ProRes RAW 12-bit (MOV)**.
+
+Back in the Video recording menu, **Frame size/frame rate** defaults to `[FX] 4032x2268; 30p`. **Video quality** is directly below it. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -20,14 +24,15 @@ N-RAW records 12-bit RAW video in standard `.NEV` files. R3D NE is not included;
 
 | Menu entry | Picture | Frame rates |
 | --- | --- | --- |
-| [FX] 6048×3402 | 6K 16:9 | 30p, 25p, 24p (actual ~29.97p, 25p, 23.976p) |
-| [FX 3:2] 6048×4032 | 6K Open Gate | 30p, 25p, 24p |
-| [FX] 4032×2268 | 4K 16:9 | 30p, 25p, 24p |
-| [FX 3:2] 4032×2688 | 4K Open Gate | 30p, 25p, 24p |
-| [DX] 3984×2240 | 4K 16:9 | 60p, 50p, 30p, 25p, 24p |
-| [DX 3:2] 3984×2656 | 4K DX Open Gate | 30p, 25p, 24p |
+| `[FX] 4032x2268` | 4K 16:9 | 30p, 25p, 24p (actual ~29.97p, 25p, 23.976p) |
+| `[DX] 3984x2240` | 4K 16:9 | 30p, 25p, 24p |
+| `[FX 3:2] 4032x2688` | 4K Open Gate | 30p, 25p, 24p |
+| `[FX] 6048x3402` | 6K 16:9 | 30p, 25p, 24p |
+| `[FX 3:2] 6048x4032` | 6K Open Gate | 30p, 25p, 24p |
+| `[DX] 3984x2240` | 4K 16:9 | 60p, 50p |
+| `[DX 3:2] 3984x2656` | 4K DX Open Gate | 30p, 25p, 24p |
 
-The DX 3984×2240 row is the only 50p/60p RAW choice. There is no 6K 50p/60p and no DX 3:2 50p/60p.
+For 60p or 50p, scroll past the 6K Open Gate rows to the second `[DX] 3984x2240` group. These are the only RAW choices at those rates.
 
 The file holds a few more pixels at the edges than the menu says, for example 6060×3410 for 6048×3402. Some programs show that number.
 
@@ -57,6 +62,8 @@ Open Gate and Fine/Basic rates scale from the coded area, the bits per pixel and
 3. Use **Video quality** to choose High★, Fine★, Normal or Basic. The menu shows them in that order.
 
 **Electronic VR and Choose image area are always grey in N-RAW**, in 16:9 and in 3:2. This is Nikon's rule for RAW video. Choose an `[FX]` or `[DX]` frame size instead.
+
+**microSD card.** N-RAW and ProRes RAW can now be recorded to the microSD card (not tested on a camera). The card must be **exFAT**. Cards of 32 GB or less are usually FAT32 and are refused, as on the SD slot. The microSD slot supports only UHS-I, up to 104 MB/s on the bus. Many RAW sizes need more than that. If the card is too slow, the recording stops; choose a smaller size or a lower frame rate.
 
 **Two files for each clip.** Next to each `.NEV` file the camera writes a small MP4 proxy (1920×1080, H.264). Keep both files together. In 3:2 the proxy holds the 3:2 picture in a 16:9 frame, with a tag that gives the right shape. A program that ignores this tag shows the proxy too wide.
 

@@ -13,7 +13,7 @@
 
 **只想安装 zf-mods？** 请从 [Releases](https://github.com/QHXWL/zf-mods/releases) 下载应用，并按照[安装指南](../docs/install-and-flash.zh-CN.md)操作。您不需要此文件夹。
 
-此文件夹包含应用 `ZfFirmwareRepacker` 的源代码，面向 **`zf-mods v0.5.8-beta2（测试版）`**（**40 项内置功能、9 个内聚功能组、256 种零冲突组合**、7 槽位 AF 模型 / 16 个可选变体及可选 Wi-Fi 区域设定）。
+此文件夹包含 `ZfFirmwareRepacker` 应用的源代码，面向 **`zf-mods v0.5.8-beta3`（Beta 预发布版）**，支持 40 项内置功能、9 个功能组（256 种组合）、7 个 AF 模型槽位（16 个可选变体）及可选 Wi-Fi 区域设定。
 
 ## 工作流程
 

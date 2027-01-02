@@ -680,69 +680,81 @@
   ],
   [
    1083353344,
-   1083355744,
+   1083355840,
    "26-shutter-sound",
    "AudioApplicationService card WAV and Setup callbacks"
   ],
   [
-   1083355744,
-   1083356256,
+   1083355840,
+   1083356352,
    "26-shutter-sound",
    "Camera sounds Volume navigation to source"
   ],
   [
-   1083356256,
-   1083356528,
+   1083356352,
+   1083356624,
    "26-shutter-sound",
    "Camera sounds rows and source"
   ],
   [
-   1083356528,
-   1083356576,
+   1083356624,
+   1083356672,
    "26-shutter-sound",
    "Camera sounds events"
   ],
   [
-   1083356576,
-   1083356928,
+   1083356672,
+   1083357024,
    "26-shutter-sound",
    "Source picker title and controls"
   ],
   [
-   1083356928,
-   1083357440,
+   1083357024,
+   1083357536,
    "26-shutter-sound",
    "use_stock events"
   ],
   [
-   1083357440,
-   1083357952,
+   1083357536,
+   1083358048,
    "26-shutter-sound",
    "use_card events"
   ],
   [
-   1083357952,
    1083358048,
+   1083358144,
    "26-shutter-sound",
    "Default and From card"
   ],
   [
-   1083358048,
-   1083358064,
+   1083358144,
+   1083358160,
    "26-shutter-sound",
    "Source choice events"
   ],
   [
-   1083358064,
-   1083358144,
+   1083358160,
+   1083358240,
    "26-shutter-sound",
    "Camera sounds source layout"
   ],
   [
-   1083358144,
-   1083358192,
+   1083358240,
+   1083358288,
    "26-shutter-sound",
    "Source picker callbacks"
+  ],
+  [
+   1083358288,
+   1083358544,
+   "26-shutter-sound",
+   "Electronic shutter four-choice tables"
+  ],
+  [
+   1083358544,
+   1083358736,
+   "26-shutter-sound",
+   "Electronic shutter fourth pop-up box"
   ],
   [
    1083392000,
@@ -2624,7 +2636,7 @@
   ],
   [
    1084216064,
-   1084216272,
+   1084216336,
    "38-noncpu-mf-assist",
    "Non-CPU MF focus assist in-focus tolerance and lens reset"
   ],
@@ -2762,19 +2774,25 @@
   ],
   [
    1083392256,
-   1083417088,
+   1083437600,
    "50-face-priority",
    "50-face-priority code, INT8 Re-ID engine, and PT[0x621]/CSM-a opener tables"
   ],
   [
    1083463168,
-   1083513344,
+   1083509200,
    "51-ai-af",
-   "51-ai-af SubjectPolicy v2, B1/L4 ROI, CVT1, PT[0x622] and PT[0x183] opener EVG"
+   "51-ai-af entry stubs, B1/L4 ROI, CVT1, PT[0x622] and PT[0x183] opener EVG"
+  ],
+  [
+   1083809792,
+   1083831744,
+   "51-ai-af",
+   "51-ai-af SubjectPolicy v2 engine (.text2/.rodata2)"
   ],
   [
    1075740672,
-   1075748848,
+   1075748864,
    "11-nraw",
    "RAW plan, timing, TICO and NEV adapters"
   ],
@@ -3050,7 +3068,7 @@
   ],
   [
    1083279360,
-   1083293456,
+   1083294160,
    "28-localization",
    "custom label dispatcher and strings"
   ],
@@ -3156,7 +3174,7 @@
    "DSID",
    100671007,
    "50-face-priority",
-   "Face priority AF (mode [2:0], VIP slot [5:3])"
+   "Face priority AF (mode [2:0], VIP slot [5:3], sens [7:6], auto learn [8])"
   ],
   [
    "DSID",
@@ -4121,6 +4139,18 @@
   [
    "event",
    23561,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23562,
+   "50-face-priority",
+   "Face priority AF menu"
+  ],
+  [
+   "event",
+   23563,
    "50-face-priority",
    "Face priority AF menu"
   ],
@@ -7444,6 +7474,96 @@
   ],
   [
    "string",
+   25126,
+   "50-face-priority",
+   "Match sensitivity"
+  ],
+  [
+   "string",
+   25127,
+   "50-face-priority",
+   "Standard"
+  ],
+  [
+   "string",
+   25128,
+   "50-face-priority",
+   "Loose"
+  ],
+  [
+   "string",
+   25129,
+   "50-face-priority",
+   "Strict"
+  ],
+  [
+   "string",
+   25130,
+   "50-face-priority",
+   "Auto learn"
+  ],
+  [
+   "string",
+   25131,
+   "50-face-priority",
+   "ON"
+  ],
+  [
+   "string",
+   25132,
+   "50-face-priority",
+   "Registering"
+  ],
+  [
+   "string",
+   25133,
+   "50-face-priority",
+   "Pose saved"
+  ],
+  [
+   "string",
+   25134,
+   "50-face-priority",
+   "Too small"
+  ],
+  [
+   "string",
+   25135,
+   "50-face-priority",
+   "Blurry"
+  ],
+  [
+   "string",
+   25136,
+   "50-face-priority",
+   "Face front"
+  ],
+  [
+   "string",
+   25137,
+   "50-face-priority",
+   "Hold still"
+  ],
+  [
+   "string",
+   25138,
+   "50-face-priority",
+   "Single face"
+  ],
+  [
+   "string",
+   25139,
+   "50-face-priority",
+   "No face"
+  ],
+  [
+   "string",
+   25140,
+   "50-face-priority",
+   "Retry"
+  ],
+  [
+   "string",
    25152,
    "48-date-stamp",
    "Date stamp"
@@ -8824,6 +8944,7 @@
   "0x408305cc",
   "0x4083066c",
   "0x40ea769c",
+  "0x4044f5c4",
   "0x40ea723c",
   "0x40d52a70",
   "0x40d52a88",
@@ -9125,8 +9246,34 @@
   "0x40f64620",
   "0x40f63e20",
   "0x40f645fc",
+  "0x40f63d90",
   "0x40d6f01c",
   "0x40d64f34",
+  "0x4052c924",
+  "0x4052c950",
+  "0x4052cb9c",
+  "0x4052569c",
+  "0x406af144",
+  "0x40464458",
+  "0x4049d4dc",
+  "0x40464510",
+  "0x40464514",
+  "0x40464518",
+  "0x4049d59c",
+  "0x4049d5a0",
+  "0x4049d5a4",
+  "0x404db2b4",
+  "0x404db2bc",
+  "0x404db3a4",
+  "0x404f540c",
+  "0x404f5410",
+  "0x404f541c",
+  "0x404f4dc8",
+  "0x404f4dcc",
+  "0x404f4e38",
+  "0x404f4e3c",
+  "0x404f4ee0",
+  "0x404f4eec",
   "0x405f85d8",
   "0x405f88f4",
   "0x405f8908",
@@ -9321,6 +9468,7 @@
   "0x4067ea80",
   "0x40576800",
   "0x40d6f1ec",
+  "0x40722ccc",
   "0x40974000",
   "0x40e5fe5c",
   "0x40e63f48",
@@ -10121,6 +10269,7 @@
   "0x40da1500",
   "0x40ef180c",
   "0x40e28710",
+  "0x410c2674",
   "0x40966980",
   "0x40e46170",
   "0x41023994",
@@ -10236,6 +10385,7 @@
   "0x410b7fa4",
   "0x40fb0e4c",
   "0x40945600",
+  "0x4099a000",
   "0x40fb0ee4",
   "0x40fb67f8",
   "0x40fb764c",

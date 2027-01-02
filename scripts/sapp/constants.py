@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-SUITE_VERSION = "v0.5.8-beta2"
+SUITE_VERSION = "v0.5.8-beta3"
 
 EG_PAYLOAD_SIZE = 79_144_341
 EG_FULL_SIZE = 79_144_343  # payload + 2-byte big-endian CRC-16/XMODEM

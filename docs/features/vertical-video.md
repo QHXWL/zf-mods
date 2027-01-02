@@ -2,6 +2,8 @@
 
 # Vertical video rotation
 
+**MENU → Video recording menu → Vertical video rotation**. Look directly below **Anamorphic desqueeze**, two rows below **Video quality** (or **Video bitrate (H.265)**). The default is **Off**. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -9,17 +11,17 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 New in v0.5.8 (beta). Checked in static analysis and emulation only. Not yet tested on a camera.
+> **Status** &nbsp;🟡 Available in v0.5.8-beta3 (Beta Prerelease). Earlier checks covered static analysis and emulation only. Not yet tested on a camera.
 
 ## What it does
 
-Writes the video track's native MOV `tkhd` rotation matrix when recording starts so vertical, overhead, and inverted clips open upright automatically in players and editors without re-encoding or transcoding.
+When recording starts, the camera writes a rotation matrix to the video track’s MOV `tkhd` header. Players and editors that honour the tag can display vertical, overhead and inverted clips upright without re-encoding.
 
 It reuses the camera's own IMU posture sensor for automatic modes and also provides manual angle locks for gimbals, rigs, or overhead mounts where gravity sensing can be ambiguous.
 
 ## How you use it
 
-Open **Video Recording Menu → Vertical video rotation** and choose one of the six modes:
+Open **Vertical video rotation** and choose one of the six modes.
 
 | Option | Summary | Behavior at recording start |
 | --- | --- | --- |
@@ -30,7 +32,7 @@ Open **Video Recording Menu → Vertical video rotation** and choose one of the 
 | **270° (Grip up)** | `270°` | Manually locks the `tkhd` rotation matrix to 270° CW display orientation (bypasses IMU). |
 | **180°** | `180°` | Manually locks the `tkhd` rotation matrix to 180° upside-down display orientation (bypasses IMU). |
 
-- **My Menu:** Enrollable in **My Menu** (Category 2, Video).
+- To add a shortcut, use **My Menu → Add items → Video recording menu → Vertical video rotation**.
 - **Reset:** **Reset video recording menu** and **Setup → Reset all settings** restore **Vertical video rotation** to **Off**.
 
 ## Design notes

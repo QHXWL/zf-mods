@@ -205,7 +205,7 @@ fn guided_usb_screens_fit() {
     for language in ["en-US", "zh-CN", "zh-TW", "ja-JP"] {
         for state in [
             "card", "ready", "connect", "connected", "working", "backup", "verify", "backed-up", "sha", "write", "checked", "finished",
-            "failed", "boot", "original", "lost", "unknown", "recovery", "snor", "snor-unclear", "snor-last", "works", "snor-works", "recovery-start", "snor-start", "caution", "drive", "folder", "reading", "writing", "close", "close-last", "unfinished", "unfinished-settings", "caution-settings", "failed-settings", "finished-settings", "same-settings", "unfinished-older", "erased", "format", "format-last", "gpt", "gpt-format", "gpt-last", "copy", "copy-last", "review", "last",
+            "failed", "boot", "original", "lost", "unknown", "recovery", "snor", "snor-unclear", "snor-last", "works", "snor-works", "recovery-start", "snor-start", "caution", "drive", "folder", "reading", "writing", "close", "close-last", "unfinished", "unfinished-settings", "caution-settings", "failed-settings", "finished-settings", "same", "same-settings", "unfinished-older", "erased", "connect-open", "connect-settings", "connect-older", "unchecked-open", "differs-open", "differs-settings", "outside-open", "outside-settings", "finished-outside", "same-outside", "failed-older", "recovery-older", "connect-boot", "backup-boot", "recovery-boot", "snor-boot", "finished-boot", "unfinished-boot", "format", "format-last", "gpt", "gpt-format", "gpt-last", "copy", "copy-last", "review", "last",
             "agree",
         ] {
             let ctx = Context::default();
@@ -234,6 +234,14 @@ fn guided_usb_screens_fit() {
                 let case = format!("{language} {state} {w}×{h}");
                 // The main action of each screen must be visible without scrolling.
                 let action = match state {
+                    "unfinished-boot" => "Close",
+                    _ if app.boot_alarm => crate::views::sapp_flash::BOOT_CHANGED,
+                    "connect-open" | "connect-settings" | "connect-older" => "2 or 3 blinks: the camera is still in SAPP. Leave it on and only check the connection below.",
+                    "unchecked-open" => "Check again",
+                    "differs-open" => "Check again",
+                    "differs-settings" | "outside-open" | "outside-settings" => "Start recovery",
+                    "failed-older" => "Start recovery",
+                    "recovery-older" => "Check without writing",
                     "card" => "Format card…",
                     "recovery-start" | "snor-start" => "I have a SAPP card",
                     "ready" => "Copy SAPPLED.BIN…",
@@ -258,15 +266,15 @@ fn guided_usb_screens_fit() {
                     "write" | "recovery" | "erased" | "snor" => "Check without writing",
                     "snor-unclear" => "Use this file",
                     "checked" | "unknown" => "Write to camera…",
-                    "finished" => "Start over",
+                    "finished" | "finished-outside" => "Start over",
                     "failed" | "failed-settings" | "finished-settings" | "same-settings" => "Start recovery",
-                    "boot" => crate::views::sapp_flash::BOOT_CHANGED,
                     "format" | "gpt" | "gpt-format" | "copy" | "review" => "Continue",
                     "format-last" if cfg!(windows) => "Open the Windows format window",
                     "gpt-last" if cfg!(windows) => "Open Disk Management",
                     "format-last" | "gpt-last" => "Delete and format",
                     "copy-last" => "Copy SAPPLED.BIN",
                     "last" => "Write to camera now",
+                    "same" | "same-outside" => "Unplug USB-C, take the battery out and put it back in. Turn the lever to photo and switch the camera on without any buttons. If it does not work with this firmware, choose another backup in Recovery.",
                     _ => "I understand and agree",
                 };
                 assert!(
@@ -277,10 +285,10 @@ fn guided_usb_screens_fit() {
                 );
                 // Flash is only in the top bar after a compared backup, and recovery has no mods.
                 let bar: Vec<_> = app.top_steps().iter().map(|s| s.label).collect();
-                let recovery = matches!(state, "recovery" | "erased" | "same-settings" | "snor" | "snor-unclear" | "snor-last" | "works" | "snor-works" | "recovery-start" | "snor-start");
+                let recovery = matches!(state, "recovery" | "recovery-older" | "recovery-boot" | "snor-boot" | "erased" | "same" | "same-settings" | "same-outside" | "snor" | "snor-unclear" | "snor-last" | "works" | "snor-works" | "recovery-start" | "snor-start");
                 assert_eq!(
                     bar.contains(&"Build / Flash"),
-                    matches!(state, "backed-up" | "sha" | "original" | "lost" | "unknown" | "write" | "checked" | "finished" | "finished-settings" | "failed" | "failed-settings" | "boot" | "review" | "last" | "writing" | "close" | "close-last"),
+                    matches!(state, "backed-up" | "sha" | "original" | "lost" | "unknown" | "write" | "checked" | "finished" | "finished-settings" | "finished-outside" | "failed" | "failed-settings" | "failed-older" | "unchecked-open" | "differs-open" | "differs-settings" | "outside-open" | "outside-settings" | "finished-boot" | "boot" | "review" | "last" | "writing" | "close" | "close-last"),
                     "{case} {bar:?}"
                 );
                 assert_eq!(bar == ["Prepare", "Recovery"], recovery, "{case}");
@@ -288,7 +296,7 @@ fn guided_usb_screens_fit() {
                 assert_eq!(
                     output.shapes.iter().any(|s| matches!(&s.shape, Shape::Text(text)
                         if text.galley.text() == t("SD Card FW Build"))),
-                    !recovery && matches!(app.usb_step, UsbStep::Card | UsbStep::Connect),
+                    !recovery && !app.boot_alarm && matches!(app.usb_step, UsbStep::Card | UsbStep::Connect),
                     "{case} SD card"
                 );
                 // Reading and writing show the newest log line and a filled progress bar.
@@ -304,16 +312,28 @@ fn guided_usb_screens_fit() {
                     assert!(bars.iter().flatten().any(|&f| f > 0.3 && f < 0.7), "{case} {bars:?}");
                 }
                 // A changed bootloader is the one failure without a way on: no restart, no recovery.
-                if state == "boot" {
-                    for label in ["Start recovery", "Check again", "Start over", "Write to camera…"] {
+                if app.boot_alarm {
+                    for label in ["Start recovery", "Check again", "Start over", "Write to camera…", "Open Recovery", "The camera already works", "1. Unplug USB-C.", "What the green lamp means"] {
                         assert!(!output.shapes.iter().any(|s| matches!(&s.shape, Shape::Text(text)
                             if text.galley.text() == t(label))), "{case} offers {label}");
                     }
                 }
+                // A check is offered again only after a complete write of the firmware alone.
+                let again = output.shapes.iter().any(|s| matches!(&s.shape, Shape::Text(text) if text.galley.text() == t("Check again")));
+                assert!(!again || matches!(state, "unchecked-open" | "differs-open" | "checked" | "unknown" | "same" | "same-settings" | "same-outside" | "review" | "last" | "snor-last" | "works" | "snor-works"), "{case} Check again");
+                // A found difference has its own page, which never speaks of a restart.
+                let says = |label: &str| output.shapes.iter().any(|s| matches!(&s.shape, Shape::Text(text) if text.galley.text() == t(label)));
+                assert_eq!(says("The camera differs from the new firmware."), state == "differs-open", "{case}");
+                assert_eq!(says("The settings may be wrong."), matches!(state, "differs-settings" | "outside-settings"), "{case}");
+                assert_eq!(says("The firmware is complete. Another area may still differ."), state == "finished-outside", "{case}");
+                assert_eq!(says("An earlier check found a difference in an area outside the firmware. This area was not repaired and may still differ."), matches!(state, "finished-outside" | "same-outside"), "{case}");
+                assert_eq!(says("Everything was written. Only the final check is missing."), state == "unchecked-open", "{case}");
+                assert_eq!(says("An area outside the firmware differs."), state.starts_with("outside"), "{case}");
+                assert!(!(state.starts_with("differs") || state.starts_with("outside")) || !says(crate::views::sapp_flash::FAULT), "{case} restart");
                 // ZFlashKit is the way on when this app fails, but it writes no settings.
                 assert_eq!(
                     output.shapes.iter().any(|s| matches!(&s.shape, Shape::Text(text) if text.galley.text() == t("AnyZcam/ZFlashKit  ↗"))),
-                    matches!(state, "failed" | "failed-settings" | "recovery" | "erased" | "same-settings" | "works"),
+                    matches!(state, "failed" | "differs-open" | "outside-open" | "recovery" | "erased" | "same" | "same-outside" | "works"),
                     "{case} ZFlashKit"
                 );
                 // Recovery is marked on every page, together with the way back.
@@ -326,8 +346,8 @@ fn guided_usb_screens_fit() {
                 // Open settings are named without scrolling, wherever recovery starts or seems done.
                 let left = ["The settings may be half-written too, so choose both files again: the firmware and the settings.",
                     "The firmware is complete, but the settings of the camera whose write stopped may still be half-written. To restore both, connect that camera, not another one, and choose Start recovery."];
-                assert_eq!(left.iter().any(|text| shows(text)), state.ends_with("-settings"), "{case} settings");
-                assert_eq!(shows("If you used the advanced recovery, choose both files again: the firmware and the settings."), state.ends_with("-older"), "{case} older");
+                assert_eq!(left.iter().any(|text| shows(text)), state.ends_with("-settings") && state != "connect-settings", "{case} settings");
+                assert_eq!(shows("If you used the advanced recovery, choose both files again: the firmware and the settings."), matches!(state, "unfinished-older" | "failed-older"), "{case} older");
                 if state == "finished-settings" {
                     assert!(shows("The firmware is complete. The settings are not confirmed."), "{case} title");
                 }
@@ -351,7 +371,7 @@ fn guided_usb_screens_fit() {
                     }
                 }
                 if !app.dialog_open() {
-                    let reads = matches!(state, "working" | "backup" | "verify" | "backed-up" | "reading");
+                    let reads = matches!(state, "working" | "backup" | "backup-boot" | "verify" | "backed-up" | "reading");
                     check_frame(output, screen, &case, !reads);
                 }
             }

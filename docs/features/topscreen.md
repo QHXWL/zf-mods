@@ -2,6 +2,10 @@
 
 # Top display: battery, burst speed and shots left
 
+**Setup menu → WonderLantern → zf-topscreen → Top display**. **WonderLantern** is directly below **Fenestra**. Only the loaded card module adds the **Top screen** page. **Top display** sits above **Status** and defaults to **Battery %**.
+
+[Menu positions for v0.5.8-beta3 (Beta Prerelease)](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -22,11 +26,11 @@ The Zf's small two-digit top display normally shows the aperture. This module le
 
 | Top display choice | What the top display shows | Examples |
 | --- | --- | --- |
+| **Aperture (stock)** | The camera's own aperture readout, unchanged | `5.6` |
 | **Battery %** (default) | Battery level | `84`; `FL` means 100% |
 | **Burst speed** | Frames per second for the current release mode and settings; the self-timer delay flashes instead | `7.8`, `14`, `15`, `30` |
 | **Shots left (K)** | Shots left on the card, in thousands; the buffer while the shutter button is half-pressed | `1.2`, `12`; `43` |
 | **RAW depth (12/14)** | Bit depth of the next RAW file. Always `--` in C15 and C30. Not in the released file yet | `12`, `14`, `--` |
-| **Aperture (stock)** | The camera's own aperture readout, unchanged | `5.6` |
 
 <p align="center"><img src="../images/zf-top-display-84.webp" width="420" alt="Nikon Zf top display showing 84, the battery level, with zf-topscreen"></p>
 
@@ -43,7 +47,7 @@ COPYFILE_DISABLE=1 cp -X zf-topscreen.wlm "/Volumes/<card>/FENESTRA/"
 find "/Volumes/<card>/FENESTRA" -name '._*' -delete
 ```
 
-Then open **Setup → Fenestra → Top screen → Top display** and choose what the top display shows. A change takes effect within about half a second. The **Status** row on the same page shows the value currently on display.
+Once the module loads, open **Setup menu → WonderLantern → zf-topscreen**. On the **Top screen** page, select **Top display** and choose what to show. A change takes effect within about half a second. The **Status** row on the same page shows the value currently on display.
 
 Your choice is saved in `FENESTRA/zfts.sel` and remembered after power-off. To disable the module, remove the `.wlm` file from the card, rename it to `zf-topscreen.wlm.disabled`, or use Fenestra's module manager.
 

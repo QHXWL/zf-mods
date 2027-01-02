@@ -1,26 +1,26 @@
 {
   "format": "ZFMLIB02",
   "schema": "zf-mod-banks/v2",
-  "tag": "v0.5.8-beta2",
+  "tag": "v0.5.8-beta3",
   "base_bank_id": "base-essentials",
   "total_combinations": 256,
   "container_file": "zf-mods-library.zfm",
-  "container_bytes": 26305513,
-  "container_sha256": "49c8806b97050add4a2d3f5b25f52fe4440c44a87a0f870ef802ecc756d0c94b",
-  "raw_payload_bytes": 60911356,
-  "compressed_payload_bytes": 26262846,
+  "container_bytes": 26348677,
+  "container_sha256": "934dd411f7f937a4c1504e1d647a177c735ba65d517ffdee55bc49555a50c473",
+  "raw_payload_bytes": 61039844,
+  "compressed_payload_bytes": 26306043,
   "entry_count": 89,
-  "index_sha256": "cbefdaaa348e6ea13179dfece19dc7fb24fce7f54b1e66c1b1c9ce3571f0cf44",
+  "index_sha256": "bb26f1f6feeaf1acd3ddd5ded098d1173a5357682526df865a3ae8785938d7b9",
   "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
   "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
   "versions": {
     "03.01.00": {
-      "package_sha256": "e2ea1a9068318dbc55dc99998788c2e2a7dafece6896e103f7fa6b3d76aea764",
-      "eg_sha256": "a57d5ceb06ed78ca77a706028fb211b9240a8dada7a20d346d21060fd433bcee"
+      "package_sha256": "5765076f35028f4263949daac3bcc1ba321844baeddb8d2601e3912fe5e7ac26",
+      "eg_sha256": "117cbac495544cd3300677adadd6beddd0d45dfa96ba9a6eb4b67d469ad3c806"
     },
     "03.01.02": {
-      "package_sha256": "82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27",
-      "eg_sha256": "2c15a315f545e96b5947373aa9490bb0e307241e9c91b65e3d5569d656fe0f41"
+      "package_sha256": "600169a8bdbf4f722474d56c2aa9eabfaf72c495736746015fc46483d26b9a69",
+      "eg_sha256": "fb4f160bfbfb848cc15598690edc6e7bab4126869d2c40185b8b035b2dd76b5b"
     }
   },
   "banks": [
@@ -28,15 +28,15 @@
       "id": "base-essentials",
       "name": "Minimum Mod Essentials",
       "tagline": "Always-on base: Fenestra (.wlm loader), 29 languages, Battery %, Focal Length, Pixel Shift, Shutter Sound & core menus",
-      "description": "Mandatory default base included in every build (the Minimum Mod): Fenestra link81 runtime and SD .wlm module loader, all 29 Nikon menu languages, live numeric battery percentage and focal length HUD readouts with Setup toggles, in-camera Pixel Shift multi-shot merge, custom electronic shutter sounds, localized menus, persistent settings, and EXPEED 7 runtime fixes.",
+      "description": "Mandatory default base included in every build (the Minimum Mod): Fenestra link81 runtime and SD .wlm module loader, all 29 Nikon menu languages, live numeric battery percentage and focal length HUD readouts with Setup toggles, in-camera Pixel Shift multi-shot merge, custom shutter sounds, localized menus, persistent settings, and EXPEED 7 runtime fixes.",
       "required": true,
       "glue_bit": null,
       "is_pure_additive": false,
       "uses_af_slots": false,
       "w2_max": 1084036816,
-      "invariant_records": 98,
-      "invariant_bytes": 105841,
-      "sha256": "39c16d943772f5b976fe6106f4a40218a663d31cf31d70dfca3064ef2aa5f617",
+      "invariant_records": 150,
+      "invariant_bytes": 106739,
+      "sha256": "891cc2896bcf80731f3419fc960fbedd75135babe4310941e395a2a23bfc8d6b",
       "features": [
         {
           "id": "00-platform",
@@ -71,14 +71,14 @@
         {
           "id": "26-shutter-sound",
           "title": "Custom shutter sound",
-          "records": 23,
-          "bytes": 2795
+          "records": 75,
+          "bytes": 3158
         },
         {
           "id": "28-localization",
           "title": "Localized labels and language fallback",
           "records": 15,
-          "bytes": 10860
+          "bytes": 11330
         },
         {
           "id": "30-menus",
@@ -113,15 +113,15 @@
       "is_pure_additive": false,
       "uses_af_slots": false,
       "w2_max": 1084148752,
-      "invariant_records": 1265,
-      "invariant_bytes": 209334,
-      "sha256": "4c8ed3427ef4bb91099e1987fe48d575daf20233492053bc661425705e8cf23f",
+      "invariant_records": 1266,
+      "invariant_bytes": 209354,
+      "sha256": "ef7e12ea584766f22e64839214a7af16683b52fa122e67cbd9944b579490ccfc",
       "features": [
         {
           "id": "16-image-area",
           "title": "Photo image areas and Auto DX crop",
-          "records": 856,
-          "bytes": 35200
+          "records": 857,
+          "bytes": 35218
         },
         {
           "id": "17-burst",
@@ -145,7 +145,7 @@
           "id": "48-date-stamp",
           "title": "Photo shooting menu: film-style 7-segment LED date stamp on JPEGs",
           "records": 14,
-          "bytes": 17795
+          "bytes": 17796
         }
       ],
       "antirequisite_modules": [
@@ -157,15 +157,15 @@
       "id": "video-log",
       "name": "Pro Video, Full Log Colors & Vertical Video",
       "tagline": "6K N-RAW, ProRes 422 & RAW, 3:2 Open Gate, 5.4K / 4.8K OG, H.265 Bitrate, S-Log3 & ZR Log3G10, Log NR, Anamorphic & 6-mode Vertical Video rotation",
-      "description": "Full EXPEED 7 cinema, hardened Log color & vertical-video suite (zero photo dependency): 6K/4K 12-bit N-RAW, ProRes 422 10-bit & ProRes RAW 12-bit, 3:2 Open Gate, 5.4K (5376x3024) & 4800x3200 Open Gate, H.265 100%–20% bitrate tiers, Sony S-Log3 (analytical Zf S-Gamut3.Cine) & RED Log3G10 (Nikon ZR tone-3 REDWideGamutRGB calibration adapted to Zf, unclamped 229-knot curve, ZR 2/2/1 H.265 VUI/colr, CPXS cache fixes, shared View Assist concurrency & High ISO Log NR), 1.25x–2.00x Anamorphic desqueeze, and 6-mode Vertical Video / manual MP4 rotation metadata.",
+      "description": "Full EXPEED 7 cinema, hardened Log color & vertical-video suite (zero photo dependency): 6K/4K 12-bit N-RAW, ProRes 422 10-bit & ProRes RAW 12-bit, 3:2 Open Gate, 5.4K (5376x3024) & 4800x3200 Open Gate, H.265 100%–20% bitrate tiers, Sony S-Log3 (analytical Zf S-Gamut3.Cine) & RED Log3G10 (Nikon ZR tone-3 REDWideGamutRGB calibration adapted to Zf, unclamped 229-knot curve, ZR 2/2/1 H.265 VUI/colr, CPXS cache fixes, shared View Assist concurrency & High ISO Log NR), 1.25x–2.00x Anamorphic desqueeze, and 6-mode Vertical Video (rotation flag in the file).",
       "required": false,
       "glue_bit": 1,
       "is_pure_additive": false,
       "uses_af_slots": false,
       "w2_max": 1084202928,
-      "invariant_records": 1287,
-      "invariant_bytes": 196064,
-      "sha256": "2d460fe4768ec5f3587d7bd796023271854c03954032170eb621455ecba34a95",
+      "invariant_records": 1288,
+      "invariant_bytes": 196092,
+      "sha256": "f60c0d26eed514435a6c09df16b9b252896b73b6a96ddd29ef004a3debb61633",
       "features": [
         {
           "id": "10-video-core",
@@ -176,14 +176,14 @@
         {
           "id": "11-nraw",
           "title": "N-RAW recording and playback",
-          "records": 153,
-          "bytes": 7282
+          "records": 154,
+          "bytes": 7307
         },
         {
           "id": "12-open-gate",
           "title": "3:2 Open Gate and DX framing",
           "records": 109,
-          "bytes": 6572
+          "bytes": 6576
         },
         {
           "id": "13-prores",
@@ -223,7 +223,7 @@
         },
         {
           "id": "46-vertical-video",
-          "title": "Video recording menu: vertical and manual MP4 rotation metadata",
+          "title": "Vertical video (rotation flag in the file)",
           "records": 9,
           "bytes": 793
         }
@@ -246,15 +246,15 @@
       "is_pure_additive": false,
       "uses_af_slots": false,
       "w2_max": 1084227584,
-      "invariant_records": 106,
-      "invariant_bytes": 98229,
-      "sha256": "d3725392dff137dc295e15353d9a115863330b7fc62002a62349e0b67a5130fc",
+      "invariant_records": 111,
+      "invariant_bytes": 136635,
+      "sha256": "545fa84ae5b9410e6a390ffbfe994113b25724abe5e36adbd29039cb02ad0b32",
       "features": [
         {
           "id": "38-noncpu-mf-assist",
           "title": "Non-CPU lens manual-focus assist: electronic rangefinder and green focus confirmation",
           "records": 7,
-          "bytes": 868
+          "bytes": 923
         },
         {
           "id": "40-focus-box-color",
@@ -265,20 +265,20 @@
         {
           "id": "47-spaf-subject-detection",
           "title": "Custom Settings a Focus (under a8): Single-point AF subject detection",
-          "records": 22,
-          "bytes": 2597
+          "records": 23,
+          "bytes": 2605
         },
         {
           "id": "50-face-priority",
           "title": "Custom Settings a Focus (under a8): Face priority and registered VIP face AF",
-          "records": 17,
-          "bytes": 19609
+          "records": 19,
+          "bytes": 36929
         },
         {
           "id": "51-ai-af",
           "title": "Custom Settings a Focus (under a3): AI AF tracking policy and threshold tuning",
-          "records": 30,
-          "bytes": 45223
+          "records": 32,
+          "bytes": 60887
         }
       ],
       "antirequisite_modules": []
@@ -1061,66 +1061,66 @@
     290252,
     298328,
     302206,
-    293124,
-    295240,
-    305542,
-    307138,
+    293824,
+    295940,
+    306242,
+    307838,
     292038,
     292968,
     304380,
     304922,
-    297064,
-    297956,
-    309338,
-    309854,
+    297764,
+    298656,
+    310038,
+    310554,
     295194,
     299604,
     307680,
     311558,
-    302476,
-    304592,
-    314894,
-    316490,
+    303176,
+    305292,
+    315594,
+    317190,
     301390,
     302320,
     313732,
     314274,
-    306416,
-    307308,
-    318690,
-    319206,
+    307116,
+    308008,
+    319390,
+    319906,
     287562,
     291972,
     300048,
     303926,
-    294844,
-    296960,
-    307262,
-    308858,
+    295544,
+    297660,
+    307962,
+    309558,
     293758,
     294688,
     306100,
     306642,
-    298784,
-    299676,
-    311058,
-    311574,
+    299484,
+    300376,
+    311758,
+    312274,
     296914,
     301324,
     309400,
     313278,
-    304196,
-    306312,
-    316614,
-    318210,
+    304896,
+    307012,
+    317314,
+    318910,
     303110,
     304040,
     315452,
     315994,
-    308136,
-    309028,
-    320410,
-    320926
+    308836,
+    309728,
+    321110,
+    321626
   ],
   "antirequisite_modules": {
     "zf-afmodels.wlm": "33-afmodels",
@@ -1138,10 +1138,10 @@
     "zf-shutter-shield.wlm": "42-shutter-shield"
   },
   "sapp_files_sha256": {
-    "constants.py": "4f7e7ad433a77ff4b190eced0a38708c2aed07c4c084526778666a94a2cf0166",
-    "rev43_usb.py": "8def1f86b36c7912dcd5fa1970db42e16cb1c013709976105a2c6e5c50bf76ef",
-    "zf_sapp_usb.py": "0726aac64fc1b6c29aad1d25123c59ad62da6adde3e1b855506edf8976f3200b",
-    "eg-references.json": "88c3793a412dd91580fec279b9f53b053545cfbedea1d09f9ca019e5a2db5e93",
+    "constants.py": "f479e14cc339c857b9ef0e72024b0eb8d392f5c6f4625543f54e1260bb33001c",
+    "rev43_usb.py": "b7454493cf6716549b1f2f7f1e40c8a78aca30910ad8057a0cdcc35bf7740924",
+    "zf_sapp_usb.py": "e667eb73f1c4fd446f18eb243cd05e6d65361dff941cd7dab206acd28aee2d08",
+    "eg-references.json": "206342c5164a45e78318706e385fcbd33b6546c0cc3aaf1a3c013108f4514970",
     "SAPPLED.BIN": "f5e90f13be9b2013ad640a120ca506704381459377ed7a6ce532a9742629d2f5"
   },
   "w2_site_va": "0x41147d80",

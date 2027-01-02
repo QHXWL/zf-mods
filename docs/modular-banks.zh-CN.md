@@ -11,13 +11,13 @@
 
 > 📘 **SAPP 与 USB 部分的父项目（AnyZcam）：** [ZFlashKit 应用](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-**`zf-mods v0.5.8-beta2（测试版）`** 将 **40 项内置功能划分为 9 个内聚功能组** —— 1 个必选基础组加 8 个独立可选组，共支持 **256 种零冲突组合**（`2^8`）。所有组合均已通过静态与宿主机校验，确认无补丁、菜单、RAM 或设置键冲突；`v0.5.8-beta2（测试版）` 的真机测试尚未进行（此前机主 Zf 上的真机测试基于 v0.5.5 或更早版本）。
+**`zf-mods v0.5.8-beta3`（Beta 预发布版）**的应用将 **40 项内置功能划分为 9 个功能组**。其中 1 组必选、8 组可独立选择，共有 **256 种组合**（`2^8`）。固件源码将这些功能划分为 13 个内部分组。此版本仍待真机测试。相机中的设置入口见[菜单位置](menu-positions.zh-CN.md)。
 
 ## 9 个功能组（40 项功能）
 
 | 命令行功能组 ID | 类型与数量 | 包含的功能 |
 | --- | :---: | --- |
-| **`base-essentials`** | 必选 · 10 | `00-platform`、`01-language`（全部 13 个销售地区解锁）、`22-battery`（闪光图标闪烁防抖与重叠隐藏）、`29-focal-length`（`>=1000 mm` 整数安全显示）、`19-pixel-shift`（分组标记、I/O 报错、1 秒空闲释放待机、关机取消）、`26-shutter-sound`（CH/H+ 干净重触发、C15 非阻塞、超时保留）、`28-localization`、`30-menus`、`31-settings`（45 个“重设所有设定”键 + 照片/视频/自定义菜单各自重设）、`32-runtime`（Fenestra 加载器） |
+| **`base-essentials`** | 必选 · 10 | `00-platform`（[Fenestra 模块管理器](how-it-works.zh-CN.md#存储卡模块)）、`01-language`（全部 13 个销售地区解锁）、`22-battery`（闪光图标闪烁防抖与重叠隐藏）、`29-focal-length`（`>=1000 mm` 整数安全显示）、`19-pixel-shift`（分组标记、I/O 报错、1 秒空闲释放待机、关机取消）、`26-shutter-sound`（CH/H+ 干净重触发、C15 非阻塞、超时保留）、`28-localization`、`30-menus`、`31-settings`（45 个“重设所有设定”键 + 照片/视频/自定义菜单各自重设）、`32-runtime`（启动时恢复页面，无独立菜单项） |
 | **`photo-shooting`** | 可选 · 5 | `16-image-area`（8 种照片裁切、关闭“保留完整 RAW”时的标准 FX NEF 兼容性、机内 RAW 处理/修剪/叠加、8 行 `d8 限制可选择的图像区域`、DX 镜头畸变解算、回放放大修复、真实比例画中画导览）、`17-burst`（6-SubIFD 对齐 NEF、原厂镜头/尾部记录、`MN 0x0045` 裁切框、双卡剩余张数）、`18-hplus-fps`（加速 H+ 下 14 位无损 RAW 显影、焦距变化拍摄排除）、`27-sub1s-interval`（迟到节拍半按 AF 修复）、**`48-date-stamp`**（仅限 JPEG 的 7 段胶片日期打印） |
 | **`video-log`** | 可选 · 10 | `10-video-core`、`11-nraw`、`12-open-gate`、`13-prores`、`14-video-quality`、`15-log`、`23-log-nr`（独立 Log 高 ISO 降噪）、`21-desqueeze`（排除 HDMI、EVF 偏移、角标跟随）、`34-5k4`、**`46-vertical-video`**（6 模式 MOV 视频旋转） |
 | **`focus-lens`** | 可选 · 5 | `38-noncpu-mf-assist`（按光圈自适应的 PDAF 合焦点容差）、`40-focus-box-color`（`CSM a10`）、**`47-spaf-subject-detection`**（`CSM a 对焦` 中位于 `a8` 下方）、**`50-face-priority`**（`CSM a 对焦` 中位于 `a8` 下方）、**`51-ai-af`**（`CSM a 对焦` 中位于 `a3` 下方） |
@@ -31,7 +31,7 @@
 
 - **设定菜单排列：** 6 个自定义开关（焦距显示、非CPU镜头对焦辅助、Z8 镜头机身 ID、照片即时取景 60 Hz、关机时关闭快门、更换镜头时关闭快门）集中在**电池信息**正上方，仅显示已安装功能组对应的行。
 - **将删除按钮或 Fn 按钮设为“选择图像区域”时，** 同时安装 `photo-shooting` 才能切换到新增的图像区域（`HX`、`4:3`、`2.39:1`、`65:24`）。
-- **重设行为：** **重设所有设定**覆盖全部 45 个新增设置键；**重设照片拍摄菜单**、**重设视频拍摄菜单**和**重设自定义设定**分别重设各菜单中已安装功能组的新增设定。
+- **重设所有设定**使用的重设表**共 45 项**（尼康原有 14 项，新增 31 项，含联动的 RAW 位深）。**重设照片拍摄菜单**、**重设视频拍摄菜单**和**重设自定义设定**分别重设各菜单中已安装功能组的新增设定。
 - **我的菜单：** 全部四个分类（照片拍摄、视频拍摄、自定义设定、设定）均可正常加入新增功能。如果之后增减了功能组，请检查“我的菜单”并重新添加有变化的项目。
 - **移除后重新安装某功能组：** 相机保留已保存的值，重新安装后通常会恢复此前的开关状态。
 - **人脸优先 VIP 模型权重：** `50-face-priority`（位于 `focus-lens` 组）在常规模式下无需额外文件；使用**已注册 VIP 人脸**模式时，需要在存储卡上放置可选的 SD 模型权重文件。详见[人脸优先 AF](features/face-priority.zh-CN.md)。

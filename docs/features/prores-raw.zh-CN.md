@@ -2,6 +2,10 @@
 
 # ProRes RAW
 
+**MENU → 视频拍摄菜单 → 视频文件类型 → ProRes RAW 12位(MOV)**。该项位于 **N-RAW 12位(NEV)** 和 **ProRes 422 10位(MOV)** 之间。
+
+返回视频拍摄菜单，**画面尺寸/帧频**默认为 `[FX] 4032x2268; 30p`。下一行是**视频品质**，默认为 **ProRes RAW Standard**。[菜单位置](../menu-positions.zh-CN.md)
+
 [主页](../../README.zh-CN.md) &nbsp;·&nbsp; [安装](../install-and-flash.zh-CN.md) &nbsp;·&nbsp; [恢复](../recovery.zh-CN.md) &nbsp;·&nbsp; [功能](../features-and-menus.zh-CN.md) &nbsp;·&nbsp; [已知限制](../known-limits.zh-CN.md) &nbsp;·&nbsp; [全部指南](../README.md)
 
 <p align="center"><img src="../images/disclaimer.zh-CN.svg" width="900" alt="高风险，后果自负。此模组可能使您的相机变砖。作者不对任何后果负责。本仓库不提供任何支持。代码和指南 100% 由 AI 生成，可能有错误。对于变砖或损坏的相机，作者不以任何方式或形式提供任何支持。凡涉及相机损坏、但未被证明由具体错误造成的 Issue，都会被移除。作者不会提供任何解密后的尼康代码或任何密钥。下载、构建、安装或使用即表示您同意以上内容。"></p>
@@ -9,7 +13,7 @@
 > [!CAUTION]
 > **重要：[开始前必读](../../README.zh-CN.md#开始前必读)**
 
-> **状态** &nbsp;🟢 已在机主的 Zf 上录出 ProRes RAW 片段。HQ 与标准尚未对比。全部 12 个菜单选项已在模拟器中逐项扫过，传感器表格和停录处理已在模拟中检查。录制出错后，ProRes RAW 不再一直被锁定到重启（仅在模拟中验证）。
+> **状态** &nbsp;🟢 已在机主的 Zf 上录出 ProRes RAW 片段。HQ 与标准尚未对比。全部 12 个菜单选项已在模拟器中逐项扫过，传感器表格和停录处理已在模拟中检查。如果文件保存过程停滞且一直未返回完成信号，相机可能一直无法开始下一次录制。
 
 > [!IMPORTANT]
 > **需要高速存储卡。** 见[存储卡速度](../known-limits.zh-CN.md#存储卡速度)。
@@ -34,11 +38,13 @@ Open Gate 的标称预算（30p / 25p / 24p）约为：FX 3:2 HQ 为 2,647 / 2,2
 
 ## 如何使用
 
-1. 选择**视频拍摄菜单 → 视频文件类型 → ProRes RAW 12-bit (MOV)**。
+1. 选择**视频拍摄菜单 → 视频文件类型 → ProRes RAW 12位(MOV)**。
 2. 用**画面尺寸/帧频**选择 FX 或 DX 尺寸，可选 16:9 或 3:2 Open Gate。`[FX 3:2]` 和 `[DX 3:2]` 条目直接列在画面尺寸列表中。
 3. 用**视频品质**选择 ProRes RAW HQ（`HQ`）或 ProRes RAW Standard（`STD`）。Standard 要求的码率较低；HQ 对存储卡的负担更大。
 
 **在 ProRes RAW 中，电子减震与选择图像区域始终为灰色**，与 [N-RAW](nraw.zh-CN.md#如何使用) 相同。
+
+**microSD 卡。** N-RAW 和 ProRes RAW 现在可以录制到 microSD 卡（尚未在相机上测试）。存储卡必须为 **exFAT** 格式。32 GB 及以下的卡通常为 FAT32，会被拒绝，与 SD 卡槽相同。microSD 卡槽仅支持 UHS-I，总线速度最高 104 MB/s。很多 RAW 尺寸需要的速度超过它。如果存储卡太慢，录制会停止；请选择较小的尺寸或较低的帧频。
 
 Open Gate 条目在不同格式中的用法见[3:2 Open Gate 与 DX 取景](opengate-dx.zh-CN.md)，ProRes 422 见[ProRes 422](prores.zh-CN.md)，6K（最高 30p）或 DX 16:9 的 50p 与 60p 见[N-RAW 12 位](nraw.zh-CN.md)。
 

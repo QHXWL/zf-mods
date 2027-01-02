@@ -191,7 +191,7 @@ pub struct ManifestEntry {
 pub fn manifest_entry(path: &Path) -> Option<ManifestEntry> {
     let mut doc = receipt(&path.with_file_name("SHA256.json"))?;
     let name = path.file_name()?.to_str()?;
-    serde_json::from_value(doc["files"][name].take()).ok()
+    serde_json::from_value(doc.get_mut("files")?.get_mut(name)?.take()).ok()
 }
 
 /// A copy that only this app uses, in the temp folder of the chosen folder.
@@ -857,6 +857,15 @@ pub fn check_preflight(
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn a_damaged_list_of_files_is_no_entry() {
+        let folder = tempfile::tempdir().unwrap();
+        for text in [r#"{"files":[]}"#, r#"{"files":{"x.bin":[]}}"#, "[]", "{}", "1"] {
+            std::fs::write(folder.path().join("SHA256.json"), text).unwrap();
+            assert!(manifest_entry(&folder.path().join("x.bin")).is_none(), "{text}");
+        }
+    }
 
     #[test]
     fn parts_of_a_file_are_hashed_in_one_read() {

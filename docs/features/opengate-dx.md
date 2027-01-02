@@ -2,6 +2,10 @@
 
 # 3:2 Open Gate and DX framing
 
+**MENU → Video recording menu → Frame size/frame rate**. First choose **Video file type**. Open Gate defaults to off. Select a 3:2 size to enable it.
+
+For either RAW format, the first `[FX 3:2]` group follows `[DX] 3984x2240; 24p`. `[DX 3:2]` comes last. For H.265 or ProRes 422, the two `[FX 3:2]` groups sit on either side of `[FX] 5376x3024`, after 1080p. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -22,11 +26,11 @@ New 3:2 Open Gate rows are added across five codecs. Every one is at 30p, 25p or
 
 | File type | 3:2 frame sizes | Frame rates |
 | --- | --- | --- |
-| N-RAW 12-bit | [FX 3:2] 6048×4032, [FX 3:2] 4032×2688, [DX 3:2] 3984×2656 | 30p, 25p, 24p |
-| ProRes RAW 12-bit | [FX 3:2] 4032×2688, [DX 3:2] 3984×2656 | 30p, 25p, 24p |
-| ProRes 422 10-bit | [FX 3:2] 4800×3200, [FX 3:2] 3840×2560 | 30p, 25p, 24p |
-| H.265 10-bit | [FX 3:2] 4800×3200, [FX 3:2] 3840×2560 | 30p, 25p, 24p |
-| H.265 8-bit | [FX 3:2] 4800×3200, [FX 3:2] 3840×2560 | 30p, 25p, 24p |
+| N-RAW 12-bit | `[FX 3:2] 4032x2688`, `[FX 3:2] 6048x4032`, `[DX 3:2] 3984x2656` | 30p, 25p, 24p |
+| ProRes RAW 12-bit | `[FX 3:2] 4032x2688`, `[DX 3:2] 3984x2656` | 30p, 25p, 24p |
+| ProRes 422 10-bit | `[FX 3:2] 3840x2560`, `[FX 3:2] 4800x3200` | 30p, 25p, 24p |
+| H.265 10-bit | `[FX 3:2] 3840x2560`, `[FX 3:2] 4800x3200` | 30p, 25p, 24p |
+| H.265 8-bit | `[FX 3:2] 3840x2560`, `[FX 3:2] 4800x3200` | 30p, 25p, 24p |
 
 H.265 and ProRes 422 have FX 3:2 rows only. For RAW, FX and DX are listed as separate frame sizes.
 

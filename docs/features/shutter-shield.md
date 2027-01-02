@@ -2,6 +2,10 @@
 
 # Shutter Shield
 
+**Setup menu → Power-off shutter shield** and **Setup menu → Close shutter on lens change** are the last two switches above **Battery info**, in that order. In the full build they follow **Photo live view 60 Hz**. Each offers **On** or **Off** (default).
+
+[Menu positions for v0.5.8-beta3 (Beta Prerelease)](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -26,7 +30,7 @@ The shutter opens again when you switch the camera on, also without a lens or wi
 
 <p align="center"><sub>Emulator screenshot of v0.5.7. Both rows are above Battery info.</sub></p>
 
-Open the **Setup menu**. Both switches are directly above **Battery info**. You can add them to **My Menu**.
+You can add either switch to **My Menu**.
 
 If the shutter ever stays closed, press the shutter button once. Up to v0.5.6 the camera could ignore this press after an error; then switch the camera off and on. v0.5.7 ignores the press less often. It can still refuse during a battery or temperature lock, while the camera switches off, and after certain shutter faults (not yet tested on a camera).
 

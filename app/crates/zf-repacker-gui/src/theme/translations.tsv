@@ -279,7 +279,7 @@ Candidate EG	候选 EG	候選 EG	候補 EG
 Auto-detected: {} ({} removable volume(s)).	自动检测到 {}（{} 个可移动卷）。	自動檢測到 {}（{} 個可移動卷）。	{} を検出（リムーバブルボリューム {} 件）。
 Classifying {} dropped item(s)...	正在识别拖放的 {} 个项目…	正在識別拖放的 {} 個專案…	ドロップされた {} 件を判別中…
 STEP {}/{}: {}	步骤 {}/{}：{}	步驟 {}/{}：{}	手順 {}/{}：{}
-Recovery	恢复	還原	復元
+Recovery	恢复	復原	復旧
 Restoring replaces the current camera firmware.	恢复将覆盖相机当前固件。	恢復將覆蓋相機當前韌體。	復元するとカメラの現在の FW が上書きされます。
 SAPP Stock NOR/EG <- {}	SAPP 原厂 NOR/EG：{}	SAPP 原廠 NOR/EG：{}	SAPP 純正 NOR/EG：{}
 SD Mount <- {}	SD 卡路径：{}	SD 卡路徑：{}	SD マウント：{}
@@ -460,21 +460,20 @@ Backup ready · check "Confirm USB NOR write" below, then click "Backup, Build &
 Armed · click "Backup, Build & Flash to Camera" below and keep USB-C connected until Round 2 passes	已解锁 · 点击下方「备份、构建并刷写到相机」，在写后校验通过前请勿拔线	已解鎖 · 點擊下方「備份、建置並寫入到相機」，在寫後校驗通過前請勿拔線	実行可能 · 下の「バックアップ・作成・カメラに書き込み」をクリックし検証完了まで USB を抜かないでください
 Connect camera in SAPP mode (green LED flashing) over USB-C first	请先让相机进入 SAPP 模式（绿灯持续闪烁）并通过 USB-C 连接	請先讓相機進入 SAPP 模式（綠燈持續閃爍）並透過 USB-C 連線	先にカメラを SAPP モード（緑 LED 点滅）にして USB-C で接続してください
 Safety wall: Bootloader (0..21) & SNOR_USER (1230..2047) are strictly read-only and never modified. Existing backups are never deleted.	安全红线：Bootloader（0..21）与 SNOR_USER（1230..2047）严格只读、绝不修改；已有备份绝不删除。	安全紅線：Bootloader（0..21）與 SNOR_USER（1230..2047）嚴格唯讀、絕不修改；既有備份絕不刪除。	保護制限：Bootloader（0..21）と SNOR_USER（1230..2047）は読み取り専用で一切変更しません。既存バックアップも削除しません。
-Recovery · Restore EG to Camera	恢复 · 向相机还原 EG	恢復 · 向相機還原 EG	復元 · カメラへ EG を復元
+Recovery · Restore EG to Camera	恢复 · 向相机还原 EG	復原 · 向相機還原 EG	復旧 · カメラへ EG を復元
 Writes EG units 22..1229 ONLY — Bootloader & SNOR_USER are never touched.	仅写入 EG 单元 22..1229 — 绝不触碰 Bootloader 与 SNOR_USER。	僅寫入 EG 單元 22..1229 — 絕不觸碰 Bootloader 與 SNOR_USER。	EG ユニット 22..1229 のみ書き込み — Bootloader と SNOR_USER は一切触れません。
-Recovery source	恢复来源	恢復來源	復元元
+Recovery source	恢复来源	復原來源	復旧元
 Selected EG / NOR File	已选 EG / NOR 文件	已選 EG / NOR 檔案	選択した EG / NOR ファイル
 Backed-up Stock C 3.01 EG	本机备份的原厂 C 3.01 EG	本機備份的原廠 C 3.01 EG	バックアップ済み純正 C 3.01 EG
-No Backup Selected	未选择恢复文件	未選擇恢復檔案	復元ファイル未選択
+No Backup Selected	未选择恢复文件	未選擇復原檔案	復旧ファイル未選択
 Select an EG or 128 MiB NOR backup file from any folder, or point Backup folder to a Stock backup	可从任意文件夹选择 EG 或 128 MiB NOR 备份文件，或将备份文件夹指向原厂备份	可從任意資料夾選擇 EG 或 128 MiB NOR 備份檔案，或將備份資料夾指向原廠備份	任意のフォルダから EG または 128 MiB NOR ファイルを選択するか、バックアップフォルダを指定してください
 Choose EG / NOR File…	选择 EG / NOR 文件…	選擇 EG / NOR 檔案…	EG / NOR ファイルを選択…
-Select EG (.eg.bin / .bi) or 128 MiB nor-full-128m.bin for Recovery	选择用于恢复的 EG（.eg.bin / .bi）或 128 MiB nor-full-128m.bin	選擇用於恢復的 EG（.eg.bin / .bi）或 128 MiB nor-full-128m.bin	復元用の EG（.eg.bin / .bi）または 128 MiB nor-full-128m.bin を選択
+Select EG (.eg.bin / .bi) or 128 MiB nor-full-128m.bin for Recovery	选择用于恢复的 EG（.eg.bin / .bi）或 128 MiB nor-full-128m.bin	選擇用於復原的 EG（.eg.bin / .bi）或 128 MiB nor-full-128m.bin	復旧用の EG（.eg.bin / .bi）または 128 MiB nor-full-128m.bin を選択
 EG / NOR binary	EG / NOR 镜像	EG / NOR 映象	EG / NOR イメージ
 Use Camera Backup Instead	改用相机备份	改用相機備份	カメラバックアップを使用
-Confirm EG recovery write (backs up current NOR + SNOR first, writes EG 22..1229 only)	确认执行 EG 恢复写入（先备份当前 NOR + SNOR，仅写入 EG 22..1229）	確認執行 EG 恢復寫入（先備份目前 NOR + SNOR，僅寫入 EG 22..1229）	EG 復元書き込みを許可（現在の NOR + SNOR をバックアップ後、EG 22..1229 のみ書き込み）
-Recover Selected EG to Camera	将所选 EG 恢复到相机	將所選 EG 恢復到相機	選択した EG をカメラに復元
+Recover Selected EG to Camera	将所选 EG 恢复到相机	將所選 EG 復原到相機	選択した EG をカメラに復旧
 Restore Stock C 3.01 to Camera	将原厂 C 3.01 还原到相机	將原廠 C 3.01 還原到相機	純正 C 3.01 をカメラに復元
-Selected recovery EG / NOR file was not found.	未找到所选的恢复 EG / NOR 文件。	找不到所選的恢復 EG / NOR 檔案。	選択された復元用 EG / NOR ファイルが見つかりません。
+Selected recovery EG / NOR file was not found.	未找到所选的恢复 EG / NOR 文件。	找不到所選的復原 EG / NOR 檔案。	選択された復旧用 EG / NOR ファイルが見つかりません。
 Open Session Backup	打开本次备份	開啟本次備份	今回のバックアップを開く
 auto-detect (macOS / Linux / Windows)	自动检测（macOS / Linux / Windows）	自動偵測（macOS / Linux / Windows）	自動検出（macOS / Linux / Windows）
 Confirm USB NOR write (Round 1 backup + Write EG 22..1229 + Round 2 readback)	确认通过 USB 写入 NOR（第 1 轮备份 + 仅写 EG 22..1229 + 第 2 轮回读）	確認透過 USB 寫入 NOR（第 1 輪備份 + 僅寫 EG 22..1229 + 第 2 輪迴讀）	USB 経由の NOR 書き込みを許可（初回バックアップ・EG 22..1229 のみ書込・読み戻し検証）
@@ -494,11 +493,10 @@ Incomplete preflight. Check the backup and transfer log.	预检未完成。请�
 Invalid Zf EG image.	Zf EG 镜像无效。	Zf EG 映像無效。	Zf 用の EG イメージが無効です。
 Probe failed or backup unavailable. Check the port and SAPP version.	探测失败或无法备份。请检查端口和 SAPP 版本。	偵測失敗或無法備份。請檢查連接埠與 SAPP 版本。	接続確認またはバックアップができません。ポートと SAPP のバージョンを確認してください。
 Preflight (no camera write)	预检（不写入相机）	預檢（不寫入相機）	事前チェック（カメラへの書き込みなし）
-Recover EG (backup, write and verify)	恢复 EG（备份、写入和校验）	還原 EG（備份、寫入與驗證）	EG を復元（バックアップ、書き込み、検証）
 Settings changed. Run preflight again.	设置已更改。请重新预检。	設定已變更。請重新預檢。	設定が変わりました。事前チェックをやり直してください。
 After write	写入后	寫入後	書き込み後
 Before write	写入前	寫入前	書き込み前
-Back up a stock camera or choose an earlier stock backup folder. For a saved EG, use Recovery.	请备份原厂相机或选择以前的原厂备份文件夹。要使用已保存的 EG，请选择“恢复”。	請備份原廠相機或選擇先前的原廠備份資料夾。如要使用已儲存的 EG，請選擇「還原」。	純正状態のカメラをバックアップするか、以前の純正バックアップフォルダを選んでください。保存した EG は「復元」から選べます。
+Back up a stock camera or choose an earlier stock backup folder. For a saved EG, use Recovery.	请备份原厂相机或选择以前的原厂备份文件夹。要使用已保存的 EG，请选择“恢复”。	請備份原廠相機或選擇先前的原廠備份資料夾。如要使用已儲存的 EG，請選擇「復原」。	純正状態のカメラをバックアップするか、以前の純正バックアップフォルダを選んでください。保存した EG は「復旧」から選べます。
 Camera checked	相机已确认	已確認相機	カメラ確認済み
 Check the camera and port before continuing. Probe is read-only.	请先确认相机和端口。探测仅读取信息。	請先確認相機與連接埠。偵測只會讀取資訊。	カメラとポートを確認してください。接続確認は読み取り専用です。
 Check the selected SD destination.	请检查所选 SD 目标。	請檢查所選 SD 目的地。	SD カードのコピー先を確認してください。
@@ -516,19 +514,19 @@ Preflight backs up the camera and checks the target without writing.	预检会�
 Preflight flash	写入预检	寫入預檢	書き込み前チェック
 Preflight output	预检输出	預檢輸出	事前チェックの出力
 Preflight passed · {} units planned · no camera write yet	预检通过 · 计划写入 {} 个单元 · 尚未写入相机	預檢通過 · 預計寫入 {} 個單元 · 尚未寫入相機	事前チェック完了 · {} ユニットの予定 · カメラへの書き込み前
-Preflight recovery	恢复预检	還原預檢	復元前チェック
+Preflight recovery	恢复预检	復原預檢	復旧前チェック
 Rescan backups	重新扫描备份	重新掃描備份	バックアップを再検索
 Restore EG now	立即恢复 EG	立即還原 EG	EG を復元する
 Restore only the EG. Choose a known-good backup or a file you trust. Mod selections are ignored.	仅恢复 EG。请选择确认可用的备份或可信文件。不会应用所选模组。	僅還原 EG。請選擇確認可用的備份或可信檔案。不會套用所選模組。	EG のみを復元します。動作確認済みのバックアップか信頼できるファイルを選んでください。選択中の変更は適用されません。
-Review EG recovery	确认 EG 恢复	確認 EG 還原	EG 復元の確認
+Review EG recovery	确认 EG 恢复	確認 EG 復原	EG 復旧の確認
 Review camera flash	确认相机写入	確認相機寫入	カメラへの書き込みを確認
 Review flash…	确认写入…	確認寫入…	書き込み内容を確認…
-Review recovery…	确认恢复…	確認還原…	復元内容を確認…
+Review recovery…	确认恢复…	確認復原…	復旧内容を確認…
 Run preflight again	重新预检	重新預檢	再チェック
-Select a recovery EG above. No file is selected automatically.	请在上方选择恢复用 EG。不会自动选择文件。	請在上方選擇還原用 EG。不會自動選擇檔案。	上で復元する EG を選んでください。ファイルは自動選択されません。
+Select a recovery EG above. No file is selected automatically.	请在上方选择恢复用 EG。不会自动选择文件。	請在上方選擇復原用 EG。不會自動選擇檔案。	上で復旧する EG を選んでください。ファイルは自動選択されません。
 Stock EG found. Preflight verifies its contents.	已找到原厂 EG。预检将验证其内容。	找到原廠 EG。預檢將驗證其內容。	純正 EG の候補が見つかりました。事前チェックで内容を検証します。
 This is a custom EG. A checksum cannot confirm it will boot.	这是自定义 EG。校验和不能保证能够启动。	這是自訂 EG。檢查碼無法保證能正常啟動。	カスタム EG です。チェックサムだけでは起動を保証できません。
-To restore an earlier EG, select Recovery.	要恢复以前的 EG，请选择“恢复”。	如要還原先前的 EG，請選擇「還原」。	以前の EG に戻すには「復元」を選んでください。
+To restore an earlier EG, select Recovery.	要恢复以前的 EG，请选择“恢复”。	如要還原先前的 EG，請選擇「復原」。	以前の EG に戻すには「復旧」を選んでください。
 Wait for the SD build to finish.	请等待 SD 构建完成。	請等候 SD 建置完成。	SD ビルドの完了をお待ちください。
 Write EG now	立即写入 EG	立即寫入 EG	EG を書き込む
 Cancel	取消	取消	キャンセル
@@ -564,8 +562,8 @@ Stale CRC	旧版 CRC	舊版 CRC	旧バージョンの CRC
 CRC mismatch	CRC 不匹配	CRC 不符	CRC 不一致
 Preflight checks the selected file.	预检时将验证所选文件。	預檢時會驗證所選檔案。	事前確認で選択したファイルを検証します。
 Release payload verified. CRC rebuilt on a copy only.	固件内容与发行版一致。仅在副本中重建了 CRC。	韌體內容與發行版相符。只在副本中重建了 CRC。	配布版との一致を確認し、コピーのみ CRC を再作成しました。
-CRC missing or invalid. Unknown payload. Recovery blocked.	CRC 缺失或无效，无法确认固件内容。已阻止恢复。	CRC 缺少或無效，無法確認韌體內容。已阻止復原。	CRC がないか無効で、ファームウェアを確認できません。復元を中止しました。
-Captured EG unverified or invalid. Recovery blocked.	备份的 EG 未通过验证，无法恢复。	備份的 EG 未通過驗證，無法復原。	保存した EG を検証できないため復元できません。
+CRC missing or invalid. Unknown payload. Recovery blocked.	CRC 缺失或无效，无法确认固件内容。已阻止恢复。	CRC 缺少或無效，無法確認韌體內容。已阻止復原。	CRC がないか無効で、ファームウェアを確認できません。復旧を中止しました。
+Captured EG unverified or invalid. Recovery blocked.	备份的 EG 未通过验证，无法恢复。	備份的 EG 未通過驗證，無法復原。	保存した EG を検証できないため復旧できません。
 Known payload · erased CRC	已知固件 · CRC 已擦除	已知韌體 · CRC 已清除	既知のファームウェア・CRC 消去済み
 Known payload · stale CRC	已知固件 · 旧版 CRC	已知韌體 · 舊版 CRC	既知のファームウェア・旧版の CRC
 Known payload · CRC mismatch	已知固件 · CRC 不匹配	已知韌體 · CRC 不符	既知のファームウェア・CRC 不一致
@@ -579,7 +577,7 @@ Use the file found by the app	使用应用找到的文件	使用應用程式找�
 Preflight checks the stock C 3.01 SHA-256.	预检将核对原厂 C 3.01 的 SHA-256。	預檢將核對原廠 C 3.01 的 SHA-256。	事前チェックで純正 C 3.01 の SHA-256 と照合します。
 Choose a stock EG or NOR file, or back up a stock camera.	选择原厂 EG 或 NOR 文件，或备份原厂相机。	選擇原廠 EG 或 NOR 檔案，或備份原廠相機。	純正 EG または NOR ファイルを選ぶか、純正状態のカメラをバックアップしてください。
 This is not a stock C 3.01 EG. Choose a stock EG or NOR backup.	不是原厂 C 3.01 EG。请选择原厂 EG 或 NOR 备份。	這不是原廠 C 3.01 EG。請選擇原廠 EG 或 NOR 備份。	純正 C 3.01 EG と一致しません。純正 EG または NOR バックアップを選んでください。
-Recovery EG · {}	恢复 EG · {}	還原 EG · {}	復元用 EG · {}
+Recovery EG · {}	恢复 EG · {}	復原 EG · {}	復旧用 EG · {}
 Stock source · {}	原厂来源 · {}	原廠來源 · {}	純正ファイル · {}
 Windows USB requires sapp.exe in the sapp folder.	Windows USB 需要 sapp 文件夹中的 sapp.exe。	Windows USB 需要 sapp 資料夾中的 sapp.exe。	Windows で USB を使うには sapp フォルダに sapp.exe が必要です。
 Open containing folder	打开所在文件夹	開啟所在資料夾	保存先フォルダーを開く
@@ -589,7 +587,7 @@ USB DRIVE	USB 驱动器	USB 磁碟機	USB ドライブ
 OTHER DRIVE	其他驱动器	其他磁碟機	その他のドライブ
 Preflight	预检	預檢	事前チェック
 Flash	刷写	寫入	書き込み
-Flash recovery	刷写恢复	寫入還原	復元書き込み
+Flash recovery	刷写恢复	寫入復原	復旧書き込み
 Run preflight first before flashing.	请先执行预检再刷写。	請先執行預檢再寫入。	書き込む前にまず事前チェックを実行してください。
 2. Switch the camera off. Hold i + Delete + OK, switch it on, and keep holding for 2 to 5 seconds.	2. 关闭相机。按住 i + 删除 + OK 并开机，继续按住 2 至 5 秒。	2. 關閉相機。按住 i + 刪除 + OK 並開機，繼續按住 2 至 5 秒。	2. カメラの電源を切り、i・削除・OK を押したまま電源を入れ、2～5 秒押し続けます。
 3. The screen stays dark and the green card lamp blinks. Connect USB-C within 30 seconds.	3. 屏幕保持黑屏，绿色存储卡指示灯闪烁。请在 30 秒内连接 USB-C。	3. 螢幕保持黑屏，綠色記憶卡指示燈閃爍。請在 30 秒內連接 USB-C。	3. 画面は暗いままで、緑のカードランプが点滅します。30 秒以内に USB-C を接続してください。
@@ -606,8 +604,8 @@ Another SAPP file is on this card: {}. The camera could start that one. Format t
 The card format could not be read. Format the card in this app, or on the computer as exFAT with Master Boot Record to be sure.	无法读取存储卡格式。为确保可用，请在本应用中格式化，或在电脑上格式化为 exFAT + 主引导记录（MBR）。	無法讀取記憶卡格式。為確保可用，請在本應用程式中格式化，或在電腦上格式化為 exFAT + 主開機記錄（MBR）。	カードの形式を確認できません。念のためこのアプリ、またはパソコンで exFAT・MBR 形式にフォーマットしてください。
 The card format is suitable for SAPP.	存储卡格式适用于 SAPP。	記憶卡格式適用於 SAPP。	カードの形式は SAPP に対応しています。
 This card still holds photos or videos. Back them up, then format the card in this app, or on the computer as exFAT with Master Boot Record.	卡上仍有照片或视频。请先备份，再在本应用中格式化，或在电脑上格式化为 exFAT + 主引导记录（MBR）。	卡上仍有照片或影片。請先備份，再在本應用程式中格式化，或在電腦上格式化為 exFAT + 主開機記錄（MBR）。	カードに写真や動画が残っています。バックアップしてから、このアプリ、またはパソコンで exFAT・MBR 形式にフォーマットしてください。
-Use a fully charged battery. If the camera loses power now, it may not start until you repeat the recovery.	请使用充满电的电池。此时断电，相机可能无法启动，需要重新执行恢复。	請使用充滿電的電池。此時斷電，相機可能無法啟動，需要重新執行還原。	満充電のバッテリーを使ってください。途中で電源が切れると、復元をやり直すまで起動しない場合があります。
-If the write stops, do not start the camera normally. Keep it in SAPP and use Recovery.	如果写入中断，请勿正常启动相机。保持在 SAPP 中并使用恢复。	如果寫入中斷，請勿正常啟動相機。保持在 SAPP 中並使用還原。	書き込みが止まった場合は、カメラを通常起動せず、SAPP のまま復元を使ってください。
+Use a fully charged battery. If the camera loses power now, it may not start until you repeat the recovery.	请使用充满电的电池。此时断电，相机可能无法启动，需要重新执行恢复。	請使用充滿電的電池。此時斷電，相機可能無法啟動，需要重新執行復原。	満充電のバッテリーを使ってください。途中で電源が切れると、復旧をやり直すまで起動しない場合があります。
+If the write stops, do not start the camera normally. Keep it in SAPP and use Recovery.	如果写入中断，请勿正常启动相机。保持在 SAPP 中并使用恢复。	如果寫入中斷，請勿正常啟動相機。保持在 SAPP 中並使用「復原」。	書き込みが止まった場合は、カメラを通常起動せず、SAPP のまま「復旧」を使ってください。
 Choose eg-live-before.bin or nor-full-128m.bin from a backup, or a stock EG. The snor-user and nor-bootloader files are only parts of a backup.	请选择备份中的 eg-live-before.bin 或 nor-full-128m.bin，或原厂 EG。snor-user 和 nor-bootloader 文件只是备份的一部分。	請選擇備份中的 eg-live-before.bin 或 nor-full-128m.bin，或原廠 EG。snor-user 和 nor-bootloader 檔案只是備份的一部分。	バックアップの eg-live-before.bin か nor-full-128m.bin、または純正 EG を選んでください。snor-user と nor-bootloader はバックアップの一部にすぎません。
 File checked: {} · EG {}	文件已检查：{} · EG {}	檔案已檢查：{} · EG {}	ファイル確認済み：{} · EG {}
 This is Nikon's complete update file (Z_f_0301.bin). It only works for the SD card build. Here, choose nor-full-128m.bin from a backup, or eg2110_030100.bi.	这是尼康的完整更新文件（Z_f_0301.bin），仅适用于 SD 卡构建。此处请选择备份中的 nor-full-128m.bin，或 eg2110_030100.bi。	這是 Nikon 的完整更新檔（Z_f_0301.bin），僅適用於 SD 卡建置。此處請選擇備份中的 nor-full-128m.bin，或 eg2110_030100.bi。	これはニコンの更新ファイル全体（Z_f_0301.bin）で、SD カード用のビルドにしか使えません。ここではバックアップの nor-full-128m.bin か eg2110_030100.bi を選んでください。
@@ -626,7 +624,7 @@ Ready. Connect USB-C	已就绪，请连接 USB-C	已就緒，請連接 USB-C	準
 3 blinks, pause	闪 3 下后停顿	閃 3 下後停頓	3 回点滅して休止
 Connected and idle	已连接，空闲	已連接，閒置	接続済み、待機中
 5 blinks, pause	闪 5 下后停顿	閃 5 下後停頓	5 回点滅して休止
-Just connected, or working	刚连接，或正在工作	剛連接，或正在工作	接続直後、または処理中
+Working, or just connected. Wait, do not touch the battery	正在工作，或刚连接。请等待，不要动电池	正在工作，或剛連接。請等待，不要動電池	処理中、または接続直後。待ってください。バッテリーに触れないでください
 1 long, many short	1 次长闪，多次短闪	1 次長閃，多次短閃	長 1 回、短い点滅が多数
 If it repeats, SAPP has stopped. Now it is safe to unplug USB, take the battery out for 10 seconds and start SAPP again. The short blinks are an error code, see the guide	如果反复出现，说明 SAPP 已停止。此时可以安全地拔下 USB，取出电池 10 秒，然后重新启动 SAPP。短闪次数是错误代码，请查看指南	如果反覆出現，表示 SAPP 已停止。此時可以安全地拔下 USB，取出電池 10 秒，然後重新啟動 SAPP。短閃次數是錯誤代碼，請查看指南	繰り返される場合、SAPP は停止しています。この状態なら USB を抜き、バッテリーを 10 秒間外して、SAPP を起動し直しても安全です。短い点滅の回数はエラーコードです。ガイドを参照してください
 Picture on the screen	屏幕正常显示	螢幕正常顯示	画面が表示される
@@ -638,13 +636,13 @@ Done. The new firmware is on the camera.	完成。新固件已写入相机。	�
 The camera was read again and matches.	已重新读取相机，结果一致。	已重新讀取相機，結果一致。	カメラを読み直し、一致を確認しました。
 1. Unplug USB-C.	1. 拔下 USB-C。	1. 拔下 USB-C。	1. USB-C を抜きます。
 2. Take the battery out and put it back in.	2. 取出电池，再装回。	2. 取出電池，再裝回。	2. バッテリーを取り出し、もう一度入れます。
-3. Switch the camera on without holding any buttons.	3. 不按任何按钮，正常开机。	3. 不按任何按鈕，正常開機。	3. ボタンを押さずに電源を入れます。
+3. Turn the photo/video lever to photo. Switch the camera on without holding any buttons.	3. 把照片/视频拨杆拨到照片，然后不按任何按钮开机。	3. 把照片/影片撥桿撥到照片，然後不按任何按鈕開機。	3. 静止画/動画レバーを静止画にしてから、ボタンを押さずに電源を入れます。
 4. Test the camera before you use it for anything important.	4. 用于重要拍摄之前，请先测试相机。	4. 用於重要拍攝之前，請先測試相機。	4. 大切な撮影の前に動作を確認してください。
-Keep the card with SAPPLED.BIN. It is your recovery card.	请保留存有 SAPPLED.BIN 的卡，它是您的恢复卡。	請保留存有 SAPPLED.BIN 的卡，它是您的還原卡。	SAPPLED.BIN の入ったカードは復元用に保管してください。
+Keep the card with SAPPLED.BIN. It is your recovery card.	请保留存有 SAPPLED.BIN 的卡，它是您的恢复卡。	請保留存有 SAPPLED.BIN 的卡，它是您的復原卡。	SAPPLED.BIN の入ったカードは復旧用に保管してください。
 The write did not finish.	写入未完成。	寫入未完成。	書き込みが完了しませんでした。
 Do not start the camera normally. Leave it in SAPP and connected.	请勿正常启动相机。让它保持在 SAPP 中并保持连接。	請勿正常啟動相機。讓它保持在 SAPP 中並保持連接。	カメラを通常起動しないでください。SAPP のまま接続しておいてください。
 Choose the starting point	选择起始固件	選擇起始韌體	元になるファームウェアを選ぶ
-The app adds your mods to Nikon's original C 3.01 firmware. A backup of any Zf with C 3.01 works, even if it already has mods, also from other authors.	应用会在尼康原厂 C 3.01 固件上加入您选择的模组。任何 C 3.01 的 Zf 备份都可以使用，即使其中已装有模组，包括其他作者的模组。	應用程式會在Nikon原廠 C 3.01 韌體上加入您選擇的模組。任何 C 3.01 的 Zf 備份都可以使用，即使其中已裝有模組，包括其他作者的模組。	純正の C 3.01 に選んだ機能を追加します。C 3.01 の Zf のバックアップなら、すでに MOD（他の作者のものも含む）が入っていても使えます。
+The app adds your mods to Nikon's original C 3.01 firmware. A backup of any Zf with C 3.01 works if Nikon's original can be rebuilt from it; the app checks this. It may already have mods, also from other authors.	应用会在尼康原厂 C 3.01 固件上加入您选择的模组。任何 C 3.01 的 Zf 备份，只要能从中重建尼康原厂固件即可使用；应用会检查这一点。备份中可以已装有模组，包括其他作者的模组。	應用程式會在Nikon原廠 C 3.01 韌體上加入您選擇的模組。任何 C 3.01 的 Zf 備份，只要能從中重建 Nikon 原廠韌體即可使用；應用程式會檢查這一點。備份中可以已裝有模組，包括其他作者的模組。	純正の C 3.01 に選んだ機能を追加します。C 3.01 の Zf のバックアップは、ニコンの純正ファームウェアを復元できれば使えます。アプリがこれを確認します。すでに MOD（他の作者のものも含む）が入っていてもかまいません。
 Starting firmware found. It is checked again before use.	已找到起始固件，使用前会再次检查。	已找到起始韌體，使用前會再次檢查。	元になるファームウェアが見つかりました。使用前にもう一度確認します。
 No starting firmware found. Choose nor-full-128m.bin from a backup with C 3.01, or eg2110_030100.bi.	未找到起始固件。请选择 C 3.01 备份中的 nor-full-128m.bin，或 eg2110_030100.bi。	找不到起始韌體。請選擇 C 3.01 備份中的 nor-full-128m.bin，或 eg2110_030100.bi。	元になるファームウェアが見つかりません。C 3.01 のバックアップの nor-full-128m.bin か eg2110_030100.bi を選んでください。
 Version number shown by the camera	相机显示的版本号	相機顯示的版本號	カメラに表示されるバージョン
@@ -661,7 +659,7 @@ Check connection	检查连接	檢查連接	接続を確認
 Keep the camera connected. This only reads from the camera.	请保持相机连接。此步骤只读取相机。	請保持相機連接。此步驟只讀取相機。	カメラを接続したままにしてください。この手順では読み取りだけを行います。
 Back up again	重新备份	重新備份	もう一度バックアップ
 Start over	重新开始	重新開始	最初から
-Start recovery	开始恢复	開始還原	復元を始める
+Start recovery	开始恢复	開始復原	復旧を始める
 First check without writing. The app compares the new firmware with the camera.	请先检查（不写入）。应用会将新固件与相机进行比较。	請先檢查（不寫入）。應用程式會將新韌體與相機進行比較。	まず書き込まずに確認します。新しいファームウェアとカメラの内容を比べます。
 Choose the firmware to restore.	请选择要恢复的固件。	請選擇要還原的韌體。	復元するファームウェアを選んでください。
 Choose the starting firmware first.	请先选择起始固件。	請先選擇起始韌體。	先に元になるファームウェアを選んでください。
@@ -735,15 +733,15 @@ Compare with the camera	与相机比对	與相機比對	カメラと照合する
 1/3 · Reading the camera	1/3 · 读取相机	1/3 · 讀取相機	1/3 · カメラを読み取り中
 1/3 · Comparing the camera with your backup	1/3 · 将相机与备份比对	1/3 · 將相機與備份比對	1/3 · カメラとバックアップを照合中
 Is your camera fully working?	相机是否完全正常？	相機是否完全正常？	カメラは完全に正常ですか？
-Recovery only works if you already have a backup or a dump of the EG firmware, from this Zf or from another Zf with the same firmware version.	只有已经拥有备份或 EG 固件转储文件（来自本机，或来自固件版本相同的另一台 Zf）时，才能恢复。	只有已經擁有備份或 EG 韌體傾印檔（來自本機，或來自韌體版本相同的另一台 Zf）時，才能還原。	復元には、このカメラ、または同じファームウェアバージョンの別の Zf から取ったバックアップか EG ファームウェアのダンプが必要です。
+Recovery only works if you already have a backup or a dump of the EG firmware, from this Zf or from another Zf with the same firmware version.	只有已经拥有备份或 EG 固件转储文件（来自本机，或来自固件版本相同的另一台 Zf）时，才能恢复。	只有已經擁有備份或 EG 韌體傾印檔（來自本機，或來自韌體版本相同的另一台 Zf）時，才能復原。	復旧には、このカメラ、または同じファームウェアバージョンの別の Zf から取ったバックアップか EG ファームウェアのダンプが必要です。
 Compare the backup with the camera	将备份与相机比对	將備份與相機比對	バックアップをカメラと照合する
 The app reads the whole camera a second time and compares it with the saved file, byte by byte. You can only write to the camera if both are identical.	应用会再次读取整个相机，并与保存的文件逐字节比对。只有两者完全一致，才能写入相机。	應用程式會再次讀取整個相機，並與儲存的檔案逐位元組比對。只有兩者完全一致，才能寫入相機。	カメラ全体をもう一度読み取り、保存したファイルと 1 バイトずつ照合します。完全に一致した場合だけ書き込めます。
 This app checked every saved file.	本应用已检查每个已保存的文件。	本應用程式已檢查每個已儲存的檔案。	保存したファイルをすべて確認しました。
 The second read is identical: 134,217,728 of 134,217,728 bytes.	第二次读取完全一致：134,217,728 / 134,217,728 字节。	第二次讀取完全一致：134,217,728 / 134,217,728 位元組。	2 回目の読み取りも完全に一致：134,217,728 / 134,217,728 バイト。
 Choose a backup marked Stock for Nikon's firmware, or Before write of a version that worked. From a backup with mods, the app can also rebuild Nikon's original. No backup is made now, and no mods are installed.	要恢复尼康固件，请选择标有“原厂”的备份；也可选择某个正常版本的“写入前”备份。如果备份中装有模组，应用也能从中重建尼康原厂固件。此处不会备份，也不会安装模组。	要還原 Nikon 韌體，請選擇標有「原廠」的備份；也可選擇某個正常版本的「寫入前」備份。如果備份中裝有模組，應用程式也能從中重建 Nikon 原廠韌體。此處不會備份，也不會安裝模組。	ニコンのファームウェアに戻すには「純正」のバックアップを、または正常に動いた版の「書き込み前」を選びます。MOD 入りのバックアップからは、純正ファームウェアを復元することもできます。ここではバックアップも機能の追加も行いません。
-Choose Start recovery. The app connects again and writes a saved firmware back.	请点击“开始恢复”。应用会重新连接，并写回已保存的固件。	請點選「開始還原」。應用程式會重新連接，並寫回已儲存的韌體。	「復元を始める」を選んでください。再接続して、保存済みのファームウェアを書き戻します。
+Choose Start recovery. The app connects again and writes a saved firmware back.	请点击“开始恢复”。应用会重新连接，并写回已保存的固件。	請點選「開始復原」。應用程式會重新連接，並寫回已儲存的韌體。	「復旧を始める」を選んでください。再接続して、保存済みのファームウェアを書き戻します。
 Choose one.	请选择一项。	請選擇一項。	どちらかを選んでください。
-It is not working · Recovery	相机不正常 · 恢复	相機不正常 · 還原	正常に動かない · 復元
+It is not working · Recovery	相机不正常 · 恢复	相機不正常 · 復原	正常に動かない · 復旧
 THE CAMERA IS FULLY WORKING	相机完全正常	相機完全正常	カメラは完全に正常です
 The backup is saved. Now it must be compared with the camera.	备份已保存。接下来必须与相机比对。	備份已儲存。接下來必須與相機比對。	バックアップを保存しました。次にカメラと照合します。
 Back up now	立即备份	立即備份	今すぐバックアップ
@@ -811,7 +809,7 @@ Only use a backup of this exact camera. The app also compares the file with the 
 Other drives, not SD cards ({})	其他驱动器，非 SD 卡（{}）	其他磁碟機，非 SD 卡（{}）	SD カード以外のドライブ（{}）
 Recovery · Restore firmware (EG)…	恢复 · 还原固件（EG）…	復原 · 還原韌體（EG）…	復旧 · ファームウェアを戻す（EG）…
 SHA256.json in this folder says that this file must not be flashed. Choose another file.	此文件夹中的 SHA256.json 注明该文件不得刷写。请选择其他文件。	此資料夾中的 SHA256.json 註明該檔案不得刷寫。請選擇其他檔案。	このフォルダーの SHA256.json によると、このファイルは書き込めません。別のファイルを選んでください。
-SNOR file checked: size, content and saved SHA-256.	SNOR 文件已检查：大小、内容和已保存的 SHA-256。	SNOR 檔案已檢查：大小、內容和已儲存的 SHA-256。	SNOR ファイルを確認しました：サイズ、内容、保存済みの SHA-256。
+SNOR file checked: size, content, and the saved SHA-256 if there is one.	SNOR 文件已检查：大小、内容，以及已保存的 SHA-256（如有）。	SNOR 檔案已檢查：大小、內容，以及已儲存的 SHA-256（如有）。	SNOR ファイルを確認しました：サイズ、内容、保存済みの SHA-256（ある場合）。
 SNOR holds the settings and the factory calibration of one single camera. Data from another camera, or a damaged file, can potentially brick it.	SNOR 保存着某一台相机专属的设置和出厂校准数据。使用另一台相机的数据或损坏的文件，可能会使相机变砖。	SNOR 儲存著某一台相機專屬的設定和出廠校正資料。使用另一台相機的資料或損壞的檔案，可能會使相機變磚。	SNOR には、そのカメラ 1 台だけの設定と工場調整データが入っています。別のカメラのデータや壊れたファイルを使うと、カメラが文鎮化するおそれがあります。
 SNOR: the settings and the factory calibration of this camera.	SNOR：这台相机的设置和出厂校准数据。	SNOR：這台相機的設定和出廠校正資料。	SNOR：このカメラの設定と工場調整データ。
 The SNOR file changed. Choose it again.	SNOR 文件已更改。请重新选择。	SNOR 檔案已變更。請重新選擇。	SNOR ファイルが変わりました。もう一度選んでください。
@@ -856,7 +854,7 @@ No backup is made.	不会制作备份。	不會製作備份。	バックアッ�
 The backup should come from a camera that starts, takes pictures and shows its menus as usual. Then it can bring the camera back later.	备份应来自能正常开机、拍照并显示菜单的相机。这样以后才能用它恢复相机。	備份應來自能正常開機、拍照並顯示選單的相機。這樣以後才能用它復原相機。	起動、撮影、メニュー表示が普段どおりできるカメラをバックアップしてください。そうすれば、あとでカメラを元に戻せます。
 If the camera does not work, go to Recovery. For that you need an earlier backup.	如果相机不正常，请前往“恢复”。恢复需要以前制作的备份。	如果相機不正常，請前往「復原」。復原需要以前製作的備份。	カメラが正常に動かない場合は「復旧」へ進んでください。以前に作ったバックアップが必要です。
 The saved firmware (EG) is valid. Version {}.	已保存的固件（EG）有效。版本 {}。	已儲存的韌體（EG）有效。版本 {}。	保存したファームウェア（EG）は有効です。バージョン {}。
-It holds mods. The app can still install another version from it, or rebuild Nikon's original in Recovery. Keep your first backup as well.	其中装有模组。应用仍可以用它安装其他版本，或在恢复模式中重建尼康原厂固件。请同时保留您的第一份备份。	其中裝有模組。應用程式仍可用它安裝其他版本，或在還原模式中重建 Nikon 原廠韌體。請同時保留您的第一份備份。	機能追加済みのファームウェアです。これを元に別の版を入れることも、復元モードで純正に戻すこともできます。最初のバックアップも保管してください。
+It holds mods. The app can still install another version from it, or rebuild Nikon's original in Recovery. Keep your first backup as well.	其中装有模组。应用仍可以用它安装其他版本，或在恢复模式中重建尼康原厂固件。请同时保留您的第一份备份。	其中裝有模組。應用程式仍可用它安裝其他版本，或在復原模式中重建 Nikon 原廠韌體。請同時保留您的第一份備份。	機能追加済みのファームウェアです。これを元に別の版を入れることも、復旧モードで純正に戻すこともできます。最初のバックアップも保管してください。
 The backup is complete. To install the mods, first update the camera to C 3.01 with Nikon's file, then back up again.	备份已完成。如需安装模组，请先用尼康官方文件将相机更新到 C 3.01，然后重新备份。	備份已完成。如需安裝模組，請先用尼康官方檔案將相機更新到 C 3.01，然後重新備份。	バックアップは完了しました。MOD を入れるには、先にニコンのファイルで C 3.01 に更新し、もう一度バックアップしてください。
 The mods need a camera with C 3.01. Update it with Nikon's file, then back up again.	模组需要运行 C 3.01 的相机。请用尼康官方文件更新，然后重新备份。	模組需要執行 C 3.01 的相機。請用尼康官方檔案更新，然後重新備份。	MOD には C 3.01 のカメラが必要です。ニコンのファイルで更新し、もう一度バックアップしてください。
 The saved firmware (EG) is not valid. The files are kept, but they cannot open Build / Flash. Check that the camera really works, then back up again.	已保存的固件（EG）无效。文件已保留，但不能用来开放“构建 / 刷写”。请确认相机确实正常，然后重新备份。	已儲存的韌體（EG）無效。檔案已保留，但不能用來開放「建置 / 刷寫」。請確認相機確實正常，然後重新備份。	保存したファームウェア（EG）は有効ではありません。ファイルは残っていますが、「ビルド / 書き込み」は使えません。カメラが正常に動くことを確かめて、もう一度バックアップしてください。
@@ -884,7 +882,7 @@ Close the app now	立即关闭应用	立即關閉應用程式	今すぐ終了
 The last write was not confirmed	上次写入未确认	上次寫入未確認	前回の書き込みは確認できていません
 The app was closed during a write, or the write stopped. The camera may hold a half-written firmware.	应用在写入时被关闭，或写入中断。相机中的固件可能只写入了一半。	應用程式在寫入時被關閉，或寫入中斷。相機中的韌體可能只寫入了一半。	書き込み中にアプリが終了したか、書き込みが止まりました。ファームウェアが書きかけの可能性があります。
 The write may still be running in the background. Wait while the green lamp blinks 5 times and pauses.	写入可能仍在后台进行。绿灯闪 5 下后停顿时，请等待。	寫入可能仍在背景進行。綠燈閃 5 下後停頓時，請等待。	書き込みが裏で続いている可能性があります。緑のランプが 5 回点滅して休む間は待ってください。
-When it blinks 3 times and pauses, the camera is idle. Then open Recovery and write a saved firmware back.	闪 3 下后停顿表示相机空闲。此时请打开“恢复”，写回已保存的固件。	閃 3 下後停頓表示相機閒置。此時請開啟「復原」，寫回已儲存的韌體。	3 回点滅して休む状態になれば待機中です。「復旧」を開き、保存したファームウェアを戻してください。
+When it blinks 2 or 3 times and pauses, the camera is idle. Leave it on, open Recovery and write a saved firmware back.	闪 2 下或 3 下后停顿表示相机空闲。请保持开机，打开“恢复”，写回已保存的固件。	閃 2 下或 3 下後停頓表示相機閒置。請保持開機，開啟「復原」，寫回已儲存的韌體。	2 回か 3 回点滅して休む状態になれば待機中です。電源を入れたまま「復旧」を開き、保存したファームウェアを戻してください。
 Open Recovery	打开恢复	開啟復原	復旧を開く
 The camera already works	相机已正常工作	相機已正常運作	カメラはもう正常です
 Before you start	开始之前	開始之前	始める前に
@@ -895,7 +893,8 @@ Nikon's original, rebuilt from it	从中重建的尼康原厂固件	從中重建
 Nikon's original C 3.01 could not be rebuilt from this file. It is damaged, belongs to another firmware version, or holds mods that changed too much.	无法从此文件重建尼康原厂 C 3.01。文件已损坏、属于其他固件版本，或其中的模组改动过多。	無法從此檔案重建Nikon原廠 C 3.01。檔案已損壞、屬於其他韌體版本，或其中的模組改動過多。	このファイルからニコン純正 C 3.01 を復元できませんでした。破損しているか、別のファームウェアのバージョンか、MOD による変更が多すぎます。
 The app needs Nikon's original C 3.01	需要尼康原厂 C 3.01	需要Nikon原廠 C 3.01	ニコン純正の C 3.01 が必要です
 install Nikon's C 3.01 on the camera first	先在相机上重新安装尼康 C 3.01	先在相機上重新安裝Nikon C 3.01	先にカメラへニコンの C 3.01 を入れ直す
-Put Nikon's unmodified Z_f_0301.bin on an SD card that was formatted in this app, or on the computer as exFAT with Master Boot Record. On the camera, choose Setup menu → Firmware version → Update. Then make a new backup here.	将尼康未修改的 Z_f_0301.bin 放到已格式化的 SD 卡上（在本应用中格式化，或在电脑上格式化为 exFAT + 主引导记录（MBR））。在相机上选择设定菜单 → 固件版本 → 更新。然后在这里重新备份。	將Nikon未修改的 Z_f_0301.bin 放到已格式化的 SD 卡上（在本應用程式中格式化，或在電腦上格式化為 exFAT + 主開機記錄（MBR））。在相機上選擇設定選單 → 韌體版本 → 更新。然後在這裡重新備份。	このアプリ、またはパソコンで exFAT・MBR 形式にフォーマットした SD カードに、ニコンの未変更の Z_f_0301.bin を入れます。カメラでセットアップメニュー → ファームウェアバージョン → バージョンアップを選びます。その後、ここで新しいバックアップを作ります。
+If the camera still works: first set Video file type to H.264 or H.265, Image area to FX for photo and video, and d6 Shutter type to anything but Electronic shutter. Turn the lever to photo and switch off normally.	如果相机仍能正常工作：请先将视频文件类型设为 H.264 或 H.265，将照片和视频的图像区域都设为 FX，并将 d6 快门类型设为电子快门以外的类型。把拨杆拨到照片，然后正常关机。	如果相機仍能正常運作：請先將視訊檔案類型設為 H.264 或 H.265，將照片和影片的影像區域都設為 FX，並將 d6 快門類型設為電子快門以外的類型。把撥桿撥到照片，然後正常關機。	カメラが正常に動く場合は、先に動画記録ファイル形式を H.264 か H.265 に、静止画と動画の撮像範囲を FX に、d6 シャッター方式を電子シャッター以外に設定してください。レバーを静止画にして、通常どおり電源を切ります。
+Put Nikon's unmodified Z_f_0301.bin on an SD card that was formatted in this app, or on the computer as exFAT with Master Boot Record. Turn the photo/video lever to photo. On the camera, choose Setup menu → Firmware version → Update. Then make a new backup here.	将尼康未修改的 Z_f_0301.bin 放到已格式化的 SD 卡上（在本应用中格式化，或在电脑上格式化为 exFAT + 主引导记录（MBR））。把照片/视频拨杆拨到照片。在相机上选择设定菜单 → 固件版本 → 更新。然后在这里重新备份。	將Nikon未修改的 Z_f_0301.bin 放到已格式化的 SD 卡上（在本應用程式中格式化，或在電腦上格式化為 exFAT + 主開機記錄（MBR））。把照片/影片撥桿撥到照片。在相機上選擇設定選單 → 韌體版本 → 更新。然後在這裡重新備份。	このアプリ、またはパソコンで exFAT・MBR 形式にフォーマットした SD カードに、ニコンの未変更の Z_f_0301.bin を入れます。静止画/動画切り換えレバーを静止画にします。カメラでセットアップメニュー → ファームウェアバージョン → バージョンアップを選びます。その後、ここで新しいバックアップを作ります。
 choose a file with the original C 3.01 EG	选择含有原厂 C 3.01 EG 的文件	選擇含有原廠 C 3.01 EG 的檔案	純正 C 3.01 の EG が入ったファイルを選ぶ
 This can be eg2110_030100.bi, or nor-full-128m.bin from a backup made with Nikon's firmware. The app accepts it only if its EG has exactly this SHA-256:	可以是 eg2110_030100.bi，或在尼康原厂固件下所做备份中的 nor-full-128m.bin。只有其中的 EG 与此 SHA-256 完全一致，应用才会接受：	可以是 eg2110_030100.bi，或在Nikon原廠韌體下所做備份中的 nor-full-128m.bin。只有其中的 EG 與此 SHA-256 完全一致，應用程式才會接受：	eg2110_030100.bi、または純正ファームウェアで作ったバックアップの nor-full-128m.bin が使えます。EG の SHA-256 が次の値と完全に一致する場合だけ受け付けます：
 Choose the original C 3.01…	选择原厂 C 3.01…	選擇原廠 C 3.01…	純正 C 3.01 を選ぶ…
@@ -946,10 +945,10 @@ Copying the file and reading it back	正在复制文件并回读检查	正在複
 The app reads the whole firmware, but writes only the blocks that differ. It checks every block right after writing it.	应用会读取整个固件，但只写入有差异的区块，并在写入后立即校验每个区块。	應用程式會讀取整個韌體，但只寫入有差異的區塊，並在寫入後立即校驗每個區塊。	アプリはファームウェア全体を読み取りますが、書き込むのは異なるブロックだけです。各ブロックは書き込み直後に検証されます。
 2/3 · Writing the firmware	2/3 · 写入固件	2/3 · 寫入韌體	2/3 · ファームウェアの書き込み
 2/3 · Writing only the changed blocks	2/3 · 仅写入有变化的区块	2/3 · 僅寫入有變化的區塊	2/3 · 変更されたブロックのみ書き込み中
-The camera stopped answering over USB. Take the battery out for a few seconds, start SAPP again with i + Delete + OK, and plug the cable directly into the computer, without a hub.	相机不再响应 USB。请取出电池几秒，再按住 i + 删除 + OK 重新启动 SAPP，并将数据线直接插到电脑上，不要使用集线器。	相機不再回應 USB。請取出電池幾秒，再按住 i + 刪除 + OK 重新啟動 SAPP，並將傳輸線直接插到電腦上，不要使用集線器。	カメラが USB に応答しなくなりました。バッテリーを数秒間取り外し、i + 削除 + OK で SAPP を再起動し、ハブを使わずケーブルをパソコンに直接接続してください。
-The USB connection broke off. Plug the cable directly into the computer, without a hub, then repeat this step.	USB 连接中断。请将数据线直接插到电脑上，不要使用集线器，然后重复此步骤。	USB 連線中斷。請將傳輸線直接插到電腦上，不要使用集線器，然後重複此步驟。	USB 接続が切れました。ハブを使わずケーブルをパソコンに直接接続し、この手順をもう一度行ってください。
-Another program, or a write that still runs in the background, is using the camera's USB port. Wait a minute, then repeat this step. If this message comes back, close the other program.	另一个程序或仍在后台运行的写入正在使用相机的 USB 端口。请等待一分钟，然后重复此步骤。如果此消息再次出现，请关闭另一个程序。	另一個程式或仍在背景執行的寫入正在使用相機的 USB 連接埠。請等待一分鐘，然後重複此步驟。如果此訊息再次出現，請關閉另一個程式。	別のプログラム、またはバックグラウンドで続いている書き込みが、カメラの USB ポートを使用しています。1 分ほど待ってから、この手順をやり直してください。このメッセージが再び表示される場合は、別のプログラムを終了してください。
-The computer was too busy to receive all data from the camera. Close other programs, then repeat this step.	电脑过于繁忙，未能接收相机的全部数据。请关闭其他程序，然后重复此步骤。	電腦過於忙碌，未能接收相機的全部資料。請關閉其他程式，然後重複此步驟。	パソコンの負荷が高く、カメラからのデータをすべて受信できませんでした。ほかのプログラムを閉じてから、この手順をもう一度行ってください。
+The camera stopped answering over USB. While the green lamp shows 5 blinks, wait and do not touch the battery. Otherwise leave it on and try another cable or USB port first, without a hub. If it still does not answer, take the battery out for 10 seconds and start SAPP again with i + Delete + OK.	相机不再响应 USB。只要绿色指示灯仍是连闪 5 下，就请等待，不要动电池。否则请保持开机，先换一根数据线或换一个 USB 端口，不要使用集线器。如果仍无响应，请取出电池 10 秒，按住 i + 删除 + OK 重新启动 SAPP。	相機不再回應 USB。只要綠色指示燈仍是連閃 5 下，就請等待，不要動電池。否則請保持開機，先換一條傳輸線或換一個 USB 連接埠，不要使用集線器。如果仍無回應，請取出電池 10 秒，按住 i + 刪除 + OK 重新啟動 SAPP。	カメラが USB に応答しなくなりました。緑のランプが 5 回点滅している間は、待ってください。バッテリーに触れないでください。それ以外の場合は電源を入れたまま、まず別のケーブルか USB ポートをハブなしで試してください。それでも応答がなければ、バッテリーを 10 秒間外し、i + 削除 + OK で SAPP を再起動してください。
+The USB connection broke off. Look at the green lamp first. With 5 blinks, wait and touch neither the battery nor the cable; if the cable is already out, plug it back in. With 2 or 3 blinks, leave the camera on, plug the cable directly into the computer, without a hub, and check the connection again. Repeat this step only if nothing was written yet.	USB 连接中断。请先看绿色指示灯。闪 5 下时，请等待，不要动电池或数据线；如果数据线已经拔出，请插回。闪 2 下或 3 下时，请保持相机开机，将数据线直接插到电脑上（不要使用集线器），并重新检查连接。只有尚未写入任何内容时，才重复此步骤。	USB 連線中斷。請先看綠色指示燈。閃 5 下時，請等待，不要動電池或傳輸線；如果傳輸線已經拔出，請插回。閃 2 下或 3 下時，請保持相機開機，將傳輸線直接插到電腦上（不要使用集線器），並重新檢查連接。只有尚未寫入任何內容時，才重複此步驟。	USB 接続が切れました。まず緑のランプを確認してください。5 回点滅している間は待ち、バッテリーにもケーブルにも触れないでください。ケーブルがすでに抜けている場合は挿し直してください。2 回か 3 回の点滅なら、カメラの電源を入れたまま、ハブを使わずケーブルをパソコンに直接接続し、接続を確認し直してください。この手順をやり直すのは、まだ何も書き込まれていない場合だけにしてください。
+Another program, or a write that still runs in the background, is using the camera's USB port. Leave the camera on, wait a minute and check the connection again. As long as this message comes back, keep waiting. Never stop or close a copy of this app that may still be writing.	另一个程序或仍在后台运行的写入正在使用相机的 USB 端口。请保持相机开机，等待一分钟，然后重新检查连接。只要仍出现此消息，就继续等待。切勿中止或关闭可能仍在写入的本应用副本。	另一個程式或仍在背景執行的寫入正在使用相機的 USB 連接埠。請保持相機開機，等待一分鐘，然後重新檢查連接。只要仍出現此訊息，就繼續等待。切勿中止或關閉可能仍在寫入的本應用程式副本。	別のプログラム、またはバックグラウンドで続いている書き込みが、カメラの USB ポートを使用しています。カメラの電源を入れたまま 1 分ほど待ち、接続を確認し直してください。このメッセージが出る間は待ち続けてください。書き込み中かもしれないこのアプリを、止めたり閉じたりしないでください。
+The computer was too busy to receive all data from the camera. Leave the camera on. Close other programs, but no copy of this app. Then let the app read again.	电脑过于繁忙，未能接收相机的全部数据。请保持相机开机。请关闭其他程序，但不要关闭本应用的任何副本。然后让应用重新读取。	電腦過於忙碌，未能接收相機的全部資料。請保持相機開機。請關閉其他程式，但不要關閉本應用程式的任何副本。然後讓應用程式重新讀取。	パソコンの負荷が高く、カメラからのデータをすべて受信できませんでした。カメラの電源は入れたままにしてください。ほかのプログラムを閉じてください。ただし、このアプリは閉じないでください。その後、もう一度読み取ってください。
 The SAPP on this card cannot read and write single blocks. Copy SAPPLED.BIN from this app to the card, start SAPP again and repeat this step.	此卡上的 SAPP 无法读写单个区块。请把本应用的 SAPPLED.BIN 复制到卡上，重新启动 SAPP，然后重复此步骤。	此卡上的 SAPP 無法讀寫單個區塊。請把本應用程式的 SAPPLED.BIN 複製到卡上，重新啟動 SAPP，然後重複此步驟。	このカードの SAPP はブロック単位の読み書きができません。このアプリの SAPPLED.BIN をカードにコピーし、SAPP を再起動してから、この手順をもう一度行ってください。
 The SAPPLED.BIN of this app is damaged or was replaced. Download the app again.	本应用的 SAPPLED.BIN 已损坏或被替换。请重新下载应用。	本應用程式的 SAPPLED.BIN 已損壞或被替換。請重新下載應用程式。	このアプリの SAPPLED.BIN は破損しているか、置き換えられています。アプリを再度ダウンロードしてください。
 The camera already has exactly this firmware. Nothing needs to be written.	相机中已是完全相同的固件，无需写入。	相機中已是完全相同的韌體，無需寫入。	カメラにはすでに同一のファームウェアが入っています。書き込みは不要です。
@@ -957,18 +956,17 @@ Nothing was written to the camera.	没有向相机写入任何内容。	沒有�
 Another copy of this app, or a write that still runs in the background, is using the camera. Wait until it is done, then try again.	另一个应用副本，或仍在后台进行的写入，正在使用相机。请等它完成后再试。	另一個應用程式副本，或仍在背景進行的寫入，正在使用相機。請等它完成後再試。	このアプリの別のコピー、またはバックグラウンドで続いている書き込みがカメラを使用中です。終わるまで待ってから、もう一度お試しください。
 Everything was written. Only the final check is missing.	已全部写入，只差最后的检查。	已全部寫入，只差最後的檢查。	すべて書き込まれました。残りは最後の確認だけです。
 Do not start the camera normally yet.	请先不要正常启动相机。	請先不要正常啟動相機。	まだカメラを通常起動しないでください。
-Take the battery out for a few seconds, start SAPP again and connect the cable directly, without a hub. Then choose Check again. If the check finds a difference, use Recovery.	取出电池几秒，重新启动 SAPP，并将线缆直接连接电脑，不要经过集线器。然后选择“再次检查”。如果检查发现差异，请使用恢复。	取出電池幾秒，重新啟動 SAPP，並將線纜直接連接電腦，不要經過集線器。然後選擇「再次檢查」。如果檢查發現差異，請使用恢復。	バッテリーを数秒外し、SAPP を再起動して、ハブを使わずケーブルを直接接続します。その後「再確認」を選びます。差異が見つかった場合はリカバリーを使ってください。
+Leave the camera on in SAPP. While the green lamp shows 5 blinks, wait. With 2 or 3 blinks, connect the cable directly, without a hub, and choose Check again. If it finds a difference, restore a saved firmware from there.	请让相机在 SAPP 中保持开机。绿色指示灯闪 5 下时，请等待。闪 2 下或 3 下时，请将数据线直接连接电脑，不要使用集线器，然后选择“重新检查”。如果发现差异，请在那里恢复已保存的固件。	請讓相機在 SAPP 中保持開機。綠色指示燈閃 5 下時，請等待。閃 2 下或 3 下時，請將傳輸線直接連接電腦，不要使用集線器，然後選擇「重新檢查」。如果發現差異，請在那裡復原已儲存的韌體。	カメラは SAPP のまま電源を入れておいてください。緑のランプが 5 回点滅している間は待ってください。2 回か 3 回の点滅なら、ハブを使わずケーブルを直接接続し、「もう一度確認」を選びます。違いが見つかった場合は、その画面から保存済みのファームウェアを復元してください。
 This is the version that was just written. Check it, nothing is written now.	这是刚刚写入的版本。请检查，现在不会写入任何内容。	這是剛剛寫入的版本。請檢查，現在不會寫入任何內容。	これは今書き込んだバージョンです。確認してください。ここでは何も書き込みません。
-No backup record shows that this file was read from a camera. Recovery installs no mods, so only Nikon's original can go back.	没有备份记录能证明此文件是从相机读取的。恢复模式不安装模组，因此只能写回尼康原厂固件。	沒有備份記錄能證明此檔案是從相機讀取的。恢復模式不安裝模組，因此只能寫回尼康原廠韌體。	このファイルがカメラから読み取られたことを示すバックアップ記録がありません。リカバリーでは MOD を導入しないため、戻せるのはニコン純正ファームウェアだけです。
-The camera does not hold the complete version. Choose a backup or Nikon's original above and restore it.	相机中的版本不完整。请在上方选择一个备份或尼康原厂固件并恢复。	相機中的版本不完整。請在上方選擇一個備份或尼康原廠韌體並恢復。	カメラ内のバージョンは完全ではありません。上でバックアップまたはニコン純正を選び、復元してください。
+No backup record shows that this file was read from a camera. Recovery installs no mods, so only Nikon's original can go back.	没有备份记录能证明此文件是从相机读取的。恢复模式不安装模组，因此只能写回尼康原厂固件。	沒有備份記錄能證明此檔案是從相機讀取的。復原模式不安裝模組，因此只能寫回尼康原廠韌體。	このファイルがカメラから読み取られたことを示すバックアップ記録がありません。「復旧」では MOD を導入しないため、戻せるのはニコン純正ファームウェアだけです。
 One long blink followed by many short ones, again and again, is a confirmed fault: SAPP has stopped. Now it is safe to unplug USB, take the battery out for 10 seconds and start SAPP again.	反复出现一次长闪加多次短闪，即为确认的故障：SAPP 已停止。此时可以安全地拔下 USB，取出电池 10 秒，然后重新启动 SAPP。	反覆出現一次長閃加多次短閃，即為確認的故障：SAPP 已停止。此時可以安全地拔下 USB，取出電池 10 秒，然後重新啟動 SAPP。	長い点滅 1 回と多数の短い点滅が繰り返される場合は、故障が確定し、SAPP は停止しています。この状態なら USB を抜き、バッテリーを 10 秒間外して、SAPP を起動し直しても安全です。
-This firmware holds mods, and no backup record shows that it was read from a camera. Recovery only writes Nikon's original or a backup back. To install mods, make a backup first.	此固件含有模组，且没有备份记录能证明它是从相机读取的。恢复模式只写回尼康原厂固件或备份。要安装模组，请先备份。	此韌體含有模組，且沒有備份記錄能證明它是從相機讀取的。恢復模式只寫回尼康原廠韌體或備份。要安裝模組，請先備份。	このファームウェアには MOD が含まれ、カメラから読み取られたことを示すバックアップ記録がありません。リカバリーで書き戻せるのはニコン純正またはバックアップだけです。MOD を導入するには、先にバックアップを作成してください。
-The camera reports that a flash operation failed earlier. Take the battery out for a few seconds, start SAPP again and repeat this step. If this message comes back, do not write to this camera.	相机报告之前有一次闪存操作失败。请取出电池几秒，重新启动 SAPP，然后重复此步骤。如果再次出现此提示，请不要对这台相机进行写入。	相機報告先前有一次快閃記憶體操作失敗。請取出電池幾秒，重新啟動 SAPP，然後重複此步驟。如果再次出現此提示，請不要對這台相機進行寫入。	以前のフラッシュ操作が失敗したとカメラが報告しています。バッテリーを数秒外し、SAPP を再起動してこの手順をやり直してください。同じ表示が再び出る場合は、このカメラに書き込まないでください。
-The step stopped with an unexpected message. Check the cable, start SAPP again and repeat the step.	此步骤因意外信息而停止。请检查数据线，重新启动 SAPP，然后重试此步骤。	此步驟因意外訊息而停止。請檢查傳輸線，重新啟動 SAPP，然後重試此步驟。	予期しないメッセージのため、この手順は停止しました。ケーブルを確認し、SAPP を起動し直して、もう一度実行してください。
+This firmware holds mods, and no backup record shows that it was read from a camera. Recovery only writes Nikon's original or a backup back. To install mods, make a backup first.	此固件含有模组，且没有备份记录能证明它是从相机读取的。恢复模式只写回尼康原厂固件或备份。要安装模组，请先备份。	此韌體含有模組，且沒有備份記錄能證明它是從相機讀取的。復原模式只寫回尼康原廠韌體或備份。要安裝模組，請先備份。	このファームウェアには MOD が含まれ、カメラから読み取られたことを示すバックアップ記録がありません。「復旧」で書き戻せるのはニコン純正またはバックアップだけです。MOD を導入するには、先にバックアップを作成してください。
+The camera reports that a flash operation failed earlier. While the green lamp shows 5 blinks, wait and do not touch the battery. Then take it out for 10 seconds and start SAPP again. Repeat this step only if nothing was written yet. If this message comes back, do not write to this camera.	相机报告之前有一次闪存操作失败。只要绿色指示灯仍是连闪 5 下，就请等待，不要动电池。然后取出电池 10 秒，重新启动 SAPP。只有尚未写入任何内容时，才重复此步骤。如果再次出现此提示，请不要对这台相机进行写入。	相機報告先前有一次快閃記憶體操作失敗。只要綠色指示燈仍是連閃 5 下，就請等待，不要動電池。然後取出電池 10 秒，重新啟動 SAPP。只有尚未寫入任何內容時，才重複此步驟。如果再次出現此提示，請不要對這台相機進行寫入。	以前のフラッシュ操作が失敗したとカメラが報告しています。緑のランプが 5 回点滅している間は、待ってください。バッテリーに触れないでください。その後バッテリーを 10 秒間外し、SAPP を再起動してください。この手順をやり直すのは、まだ何も書き込まれていない場合だけにしてください。同じ表示が再び出る場合は、このカメラに書き込まないでください。
+The step stopped with an unexpected message. Look at the green lamp first. With 5 blinks, wait and touch neither the battery nor the cable; if the cable is already out, plug it back in. With 2 or 3 blinks, leave the camera on, check the cable and check the connection again.	此步骤因意外信息而停止。请先看绿色指示灯。闪 5 下时，请等待，不要动电池或数据线；如果数据线已经拔出，请插回。闪 2 下或 3 下时，请保持相机开机，检查数据线，并重新检查连接。	此步驟因意外訊息而停止。請先看綠色指示燈。閃 5 下時，請等待，不要動電池或傳輸線；如果傳輸線已經拔出，請插回。閃 2 下或 3 下時，請保持相機開機，檢查傳輸線，並重新檢查連接。	予期しないメッセージで手順が停止しました。まず緑のランプを確認してください。5 回点滅している間は待ち、バッテリーにもケーブルにも触れないでください。ケーブルがすでに抜けている場合は挿し直してください。2 回か 3 回の点滅なら、カメラの電源を入れたまま、ケーブルを確認し、接続を確認し直してください。
 The backup files changed after they were compared with the camera. Make a new backup.	备份文件在与相机比对之后发生了变化。请重新备份。	備份檔案在與相機比對之後發生了變化。請重新備份。	カメラとの比較後に、バックアップのファイルが変わりました。バックアップを作り直してください。
 The camera changed after the check. Run the check again.	检查之后相机内容发生了变化。请重新检查。	檢查之後相機內容發生了變化。請重新檢查。	確認後にカメラの内容が変わりました。もう一度確認してください。
-A block does not match after writing. Do not start the camera normally. Use Recovery.	写入后有一个区块不一致。请勿正常启动相机。请使用恢复。	寫入後有一個區塊不一致。請勿正常啟動相機。請使用還原。	書き込み後に一致しないブロックがあります。カメラを通常起動しないでください。復元を使ってください。
-The final check found a difference. Do not start the camera normally. Use Recovery.	最终检查发现差异。请勿正常启动相机。请使用恢复。	最終檢查發現差異。請勿正常啟動相機。請使用還原。	最終確認で違いが見つかりました。カメラを通常起動しないでください。復元を使ってください。
+A block does not match after writing. Do not start the camera normally. Use Recovery.	写入后有一个区块不一致。请勿正常启动相机。请使用恢复。	寫入後有一個區塊不一致。請勿正常啟動相機。請使用「復原」。	書き込み後に一致しないブロックがあります。カメラを通常起動しないでください。「復旧」を使ってください。
+The final check found a difference. Do not start the camera normally. Leave it switched on in SAPP and read it again once. If it still differs, use Recovery.	最终检查发现差异。请勿正常启动相机。请让它在 SAPP 中保持开机，并重新读取一次。如果仍有差异，请使用“恢复”。	最終檢查發現差異。請勿正常啟動相機。請讓它在 SAPP 中保持開機，並重新讀取一次。如果仍有差異，請使用「復原」。	最終確認で違いが見つかりました。カメラを通常起動しないでください。SAPP のまま電源を入れておき、もう一度だけ読み取ってください。まだ違いがあれば「復旧」を使ってください。
 The backup differs from the camera. Do not use it. Check the cable and make a new one.	备份与相机内容不一致。请勿使用此备份。请检查数据线并重新备份。	備份與相機內容不一致。請勿使用此備份。請檢查傳輸線並重新備份。	バックアップがカメラの内容と違います。使用しないでください。ケーブルを確認し、作り直してください。
 Not enough free space for the backup. Free some space or choose another folder.	可用空间不足，无法备份。请释放空间或选择其他文件夹。	可用空間不足，無法備份。請釋放空間或選擇其他資料夾。	バックアップ用の空き容量が足りません。空きを増やすか、別のフォルダを選んでください。
 The chosen file is damaged or was changed.	所选文件已损坏或被更改。	所選檔案已損壞或遭變更。	選んだファイルは破損しているか、変更されています。
@@ -978,17 +976,17 @@ This backup folder was moved. Make a new backup.	此备份文件夹已被移动�
 This backup was already used for a write. Make a new backup.	此备份已用于一次写入。请重新备份。	此備份已用於一次寫入。請重新備份。	このバックアップはすでに書き込みに使われました。バックアップを作り直してください。
 The second read differs from the backup. Make a new backup.	第二次读取与备份不一致。请重新备份。	第二次讀取與備份不一致。請重新備份。	2 回目の読み取りがバックアップと違います。バックアップを作り直してください。
 This backup was not compared with the camera yet. Verify the backup first.	此备份尚未与相机比对。请先验证备份。	此備份尚未與相機比對。請先驗證備份。	このバックアップはまだカメラと比較されていません。先に確認してください。
-The camera flash reads back blank. Check the connection and start SAPP again.	读取到的相机闪存为空。请检查连接并重新启动 SAPP。	讀取到的相機快閃記憶體為空。請檢查連線並重新啟動 SAPP。	カメラのフラッシュが空として読まれました。接続を確認し、SAPP を起動し直してください。
+The camera flash reads back blank. Leave the camera switched on. Check the cable and the connection, then check again.	读取到的相机闪存为空。请让相机保持开机。请检查数据线和连接，然后重新检查。	讀取到的相機快閃記憶體為空。請讓相機保持開機。請檢查傳輸線和連接，然後重新檢查。	カメラのフラッシュを読むと空でした。カメラの電源は入れたままにしてください。ケーブルと接続を確認してから、もう一度チェックしてください。
 The camera is still busy with its last job.	相机仍在执行上一个任务。	相機仍在執行上一個工作。	カメラは前の処理をまだ実行中です。
 The firmware file on the memory card differs from the checked file.	存储卡上的固件文件与已检查的文件不一致。	記憶卡上的韌體檔案與已檢查的檔案不一致。	メモリーカードのファームウェアが、確認済みのファイルと違います。
 The firmware file changed after the check. Run the check again.	固件文件在检查之后发生了变化。请重新检查。	韌體檔案在檢查之後發生了變化。請重新檢查。	確認後にファームウェアのファイルが変わりました。もう一度確認してください。
 The camera cannot be read. Check the SAPP version.	无法读取相机。请检查 SAPP 版本。	無法讀取相機。請檢查 SAPP 版本。	カメラを読み取れません。SAPP のバージョンを確認してください。
 The SNOR file is blank.	此 SNOR 文件为空。	此 SNOR 檔案為空。	この SNOR ファイルは空です。
-The backup is saved, but the camera does not hold a complete C 3.01 firmware. If it runs another version, update it to C 3.01 with Nikon's file first. If an earlier write was interrupted, use Recovery instead of Install.	备份已保存，但相机中没有完整的 C 3.01 固件。如果相机运行其他版本，请先用尼康的文件更新到 C 3.01。如果之前的写入被中断，请使用恢复，而不是安装。	備份已儲存，但相機中沒有完整的 C 3.01 韌體。如果相機執行其他版本，請先用尼康的檔案更新到 C 3.01。如果先前的寫入被中斷，請使用還原，而不是安裝。	バックアップは保存されましたが、カメラに完全な C 3.01 ファームウェアがありません。別のバージョンの場合は、先にニコンのファイルで C 3.01 に更新してください。以前の書き込みが中断された場合は、インストールではなく復元を使ってください。
+The backup is saved, but the camera does not hold a complete C 3.01 firmware. If it runs another version, update it to C 3.01 with Nikon's file first. If an earlier write was interrupted, use Recovery instead of Install.	备份已保存，但相机中没有完整的 C 3.01 固件。如果相机运行其他版本，请先用尼康的文件更新到 C 3.01。如果之前的写入被中断，请使用恢复，而不是安装。	備份已儲存，但相機中沒有完整的 C 3.01 韌體。如果相機執行其他版本，請先用尼康的檔案更新到 C 3.01。如果先前的寫入被中斷，請使用「復原」，而不是安裝。	バックアップは保存されましたが、カメラに完全な C 3.01 ファームウェアがありません。別のバージョンの場合は、先にニコンのファイルで C 3.01 に更新してください。以前の書き込みが中断された場合は、インストールではなく「復旧」を使ってください。
 The key does not fit Nikon's C 3.01 package. Check the key file.	此密钥与尼康 C 3.01 固件包不匹配。请检查密钥文件。	此金鑰與尼康 C 3.01 韌體套件不符。請檢查金鑰檔案。	このキーはニコンの C 3.01 パッケージに合いません。キーファイルを確認してください。
 A SHA-256 has 64 characters. Paste or type all of them.	SHA-256 有 64 个字符。请粘贴或输入全部字符。	SHA-256 有 64 個字元。請貼上或輸入全部字元。	SHA-256 は 64 文字です。すべて貼り付けるか入力してください。
 Does this backup work?	这个备份能正常使用吗？	這個備份能正常使用嗎？	このバックアップは正常に動きますか？
-Recovery writes exactly what you chose. The app can check that the file is complete, but not that a camera works with it.	恢复会原样写入您选择的文件。应用可以检查文件是否完整，但无法检查相机用它能否正常工作。	還原會原樣寫入您選擇的檔案。應用程式可以檢查檔案是否完整，但無法檢查相機用它能否正常運作。	復元では、選んだ内容がそのまま書き込まれます。アプリはファイルが完全かどうかは確認できますが、カメラが正常に動くかどうかは確認できません。
+Recovery writes exactly what you chose. The app can check that the file is complete, but not that a camera works with it.	恢复会原样写入您选择的文件。应用可以检查文件是否完整，但无法检查相机用它能否正常工作。	復原會原樣寫入您選擇的檔案。應用程式可以檢查檔案是否完整，但無法檢查相機用它能否正常運作。	復旧では、選んだ内容がそのまま書き込まれます。アプリはファイルが完全かどうかは確認できますが、カメラが正常に動くかどうかは確認できません。
 This is Nikon's original C 3.01. Its SHA-256 is correct.	这是尼康原厂 C 3.01。它的 SHA-256 正确。	這是尼康原廠 C 3.01。它的 SHA-256 正確。	ニコン純正の C 3.01 です。SHA-256 は一致しています。
 This backup was saved right after a write. It proves a correct copy, not that the camera started with it.	这个备份是在写入后立即保存的。它只能证明复制无误，不能证明相机曾用它正常启动。	這個備份是在寫入後立即儲存的。它只能證明複製無誤，不能證明相機曾用它正常啟動。	このバックアップは書き込みの直後に保存されたものです。正しくコピーされたことは分かりますが、カメラが起動したかどうかは分かりません。
 Not sure? Choose a backup marked Stock instead.	不确定？请改选标有“原厂”的备份。	不確定？請改選標有「原廠」的備份。	分からない場合は、「純正」と表示されたバックアップを選んでください。
@@ -1000,21 +998,20 @@ This app cannot write the bootloader. The guide SAPP: lamp codes and errors expl
 SAPP is ready to use. You do not need to rebuild it for recovery.	SAPP 已可直接使用，恢复时不需要重新构建。	SAPP 已可直接使用，復原時不需要重新建置。	SAPP はそのまま使えます。復旧のために再ビルドする必要はありません。
 If this app fails, use the ZFlashKit app. Give it eg-live-before.bin from your backup folder.	如果本应用失败，请使用 ZFlashKit 应用，并选择备份文件夹中的 eg-live-before.bin。	如果本應用程式失敗，請使用 ZFlashKit 應用程式，並選擇備份資料夾中的 eg-live-before.bin。	このアプリで失敗した場合は、ZFlashKit アプリを使い、バックアップフォルダの eg-live-before.bin を指定してください。
 AnyZcam/ZFlashKit  ↗	AnyZcam/ZFlashKit  ↗	AnyZcam/ZFlashKit  ↗	AnyZcam/ZFlashKit  ↗
-Another camera is connected now. Nothing was written to it. Connect the first camera again. If this is the same camera, leave it switched on and use Recovery.	现在连接的是另一台相机。没有向它写入任何内容。请重新连接第一台相机。如果是同一台相机，请不要关机，并使用“恢复”。	現在連接的是另一台相機。沒有向它寫入任何內容。請重新連接第一台相機。如果是同一台相機，請不要關機，並使用「還原」。	現在は別のカメラが接続されています。そのカメラには何も書き込まれていません。最初のカメラをもう一度接続してください。同じカメラの場合は、電源を切らずに「復元」を使ってください。
+Another camera is connected now. Nothing was written to it. Connect the first camera again. If this is the same camera, leave it switched on and use Recovery.	现在连接的是另一台相机。没有向它写入任何内容。请重新连接第一台相机。如果是同一台相机，请不要关机，并使用“恢复”。	現在連接的是另一台相機。沒有向它寫入任何內容。請重新連接第一台相機。如果是同一台相機，請不要關機，並使用「復原」。	現在は別のカメラが接続されています。そのカメラには何も書き込まれていません。最初のカメラをもう一度接続してください。同じカメラの場合は、電源を切らずに「復旧」を使ってください。
 The app cannot tell whether this is the same camera. Nothing more was written. Start again.	应用无法判断这是否是同一台相机。没有再写入任何内容。请重新开始。	應用程式無法判斷這是否是同一台相機。沒有再寫入任何內容。請重新開始。	同じカメラかどうかを判断できません。これ以上は書き込まれていません。もう一度開始してください。
 The backup is damaged. Choose another backup.	备份已损坏。请选择另一个备份。	備份已損壞。請選擇另一個備份。	バックアップが壊れています。別のバックアップを選んでください。
 Nothing shows that this SNOR file is undamaged. Choose another backup.	无法证明此 SNOR 文件完好无损。请选择另一个备份。	無法證明此 SNOR 檔案完好無損。請選擇另一個備份。	この SNOR ファイルが壊れていないことを確認できません。別のバックアップを選んでください。
-A different camera is connected now. Connect the camera that was written, then run the check again. If this is the same camera, leave it switched on and use Recovery.	现在连接的是另一台相机。请连接刚写入的那台相机，然后重新检查。如果是同一台相机，请不要关机，并使用“恢复”。	現在連接的是另一台相機。請連接剛寫入的那台相機，然後重新檢查。如果是同一台相機，請不要關機，並使用「還原」。	現在は別のカメラが接続されています。書き込んだカメラを接続して、もう一度確認してください。同じカメラの場合は、電源を切らずに「復元」を使ってください。
 The settings that were read are not those of the camera that was connected at the start. Nothing was written. Connect that camera and start again.	读取到的设置不属于开始时连接的那台相机。没有写入任何内容。请连接那台相机并重新开始。	讀取到的設定不屬於開始時連接的那台相機。沒有寫入任何內容。請連接那台相機並重新開始。	読み取った設定は、最初に接続されていたカメラのものではありません。何も書き込まれていません。そのカメラを接続して、もう一度開始してください。
 The app cannot reach the backup folder. Connect its drive or choose another folder, then repeat this step.	应用无法访问备份文件夹。请连接其所在的驱动器或选择其他文件夹，然后重复此步骤。	應用程式無法存取備份資料夾。請連接其所在的磁碟機或選擇其他資料夾，然後重複此步驟。	バックアップフォルダーにアクセスできません。ドライブを接続するか、別のフォルダーを選んでから、この手順をもう一度行ってください。
 The app cannot read this card. Insert it again and choose it again, then repeat this step.	应用无法读取此卡。请重新插入并重新选择，然后重复此步骤。	應用程式無法讀取此卡。請重新插入並重新選擇，然後重複此步驟。	このカードを読み取れません。カードを入れ直して選び直してから、この手順をもう一度行ってください。
 The backup folder could not be reached during the write, so this check saved no files there.	写入期间无法访问备份文件夹，因此本次检查没有在其中保存文件。	寫入期間無法存取備份資料夾，因此本次檢查沒有在其中儲存檔案。	書き込み中にバックアップフォルダーにアクセスできなかったため、この確認のファイルは保存されていません。
 The settings may be half-written too, so choose both files again: the firmware and the settings.	设置也可能只写入了一半，请重新选择两个文件：固件和设置。	設定也可能只寫入了一半，請重新選擇兩個檔案：韌體和設定。	設定も書きかけの可能性があるため、ファームウェアと設定の 2 つのファイルを選び直してください。
-The firmware is complete, but the settings of the camera whose write stopped may still be half-written. To restore both, connect that camera, not another one, and choose Start recovery.	固件已完整，但写入中断的那台相机的设置可能仍只写入了一半。要将两者都还原，请连接那台相机（不要连接其他相机），然后点击“开始恢复”。	韌體已完整，但寫入中斷的那台相機的設定可能仍只寫入了一半。要將兩者都還原，請連接那台相機（不要連接其他相機），然後點選「開始還原」。	ファームウェアは完全ですが、書き込みが中断したカメラの設定は書きかけのままの可能性があります。両方を復元するには、別のカメラではなくそのカメラを接続して、「復元を始める」を選んでください。
+The firmware is complete, but the settings of the camera whose write stopped may still be half-written. To restore both, connect that camera, not another one, and choose Start recovery.	固件已完整，但写入中断的那台相机的设置可能仍只写入了一半。要将两者都还原，请连接那台相机（不要连接其他相机），然后点击“开始恢复”。	韌體已完整，但寫入中斷的那台相機的設定可能仍只寫入了一半。要將兩者都還原，請連接那台相機（不要連接其他相機），然後點選「開始復原」。	ファームウェアは完全ですが、書き込みが中断したカメラの設定は書きかけのままの可能性があります。両方を復元するには、別のカメラではなくそのカメラを接続して、「復旧を始める」を選んでください。
 This copy cannot be written as it is, because its checksum is missing.	此副本缺少校验和，因此无法原样写入。	此副本缺少檢查碼，因此無法原樣寫入。	このコピーにはチェックサムがないため、このまま書き込むことはできません。
 Nikon's original C 3.01 was rebuilt from this file, and its SHA-256 is correct.	已从此文件重建尼康原厂 C 3.01，其 SHA-256 正确。	已從此檔案重建 Nikon 原廠 C 3.01，其 SHA-256 正確。	このファイルからニコン純正の C 3.01 を復元し、SHA-256 も正しいことを確認しました。
 The firmware is complete. The settings are not confirmed.	固件已完整。设置尚未确认。	韌體已完整。設定尚未確認。	ファームウェアは完全です。設定は未確認です。
-If you used the advanced recovery, choose both files again: the firmware and the settings.	如果你使用的是高级恢复，请重新选择两个文件：固件和设置。	如果你使用的是進階還原，請重新選擇兩個檔案：韌體和設定。	高度な復元を使った場合は、ファームウェアと設定の 2 つのファイルを選び直してください。
+If you used the advanced recovery, choose both files again: the firmware and the settings.	如果你使用的是高级恢复，请重新选择两个文件：固件和设置。	如果你使用的是進階復原，請重新選擇兩個檔案：韌體和設定。	高度な復旧を使った場合は、ファームウェアと設定の 2 つのファイルを選び直してください。
 This backup was made after a write that did not finish, so its settings may be incomplete. Choose an earlier backup. If the camera already works normally, close the app, open it again and choose “The camera already works”.	此备份是在一次未完成的写入之后生成的，其中的设置可能不完整。请选择更早的备份。如果相机已能正常使用，请关闭应用后重新打开，并选择“相机已正常工作”。	此備份是在一次未完成的寫入之後產生的，其中的設定可能不完整。請選擇更早的備份。如果相機已能正常使用，請關閉應用程式後重新開啟，並選擇「相機已正常運作」。	このバックアップは、完了しなかった書き込みの後に作られたため、設定が不完全な可能性があります。より前のバックアップを選んでください。カメラがすでに正常に動く場合は、アプリを閉じて開き直し、「カメラはもう正常です」を選んでください。
 The date of this backup is unclear, so its settings may come from an unfinished write. Choose an earlier backup if there is one, or confirm to use it anyway.	此备份的日期无法确定，其中的设置可能来自一次未完成的写入。如果有更早的备份，请选择它；否则请确认仍要使用此备份。	此備份的日期無法確定，其中的設定可能來自一次未完成的寫入。如果有更早的備份，請選擇它；否則請確認仍要使用此備份。	このバックアップの日付がはっきりしないため、設定は完了しなかった書き込みのものかもしれません。より前のバックアップがあれば選んでください。なければ、このまま使うことを確認してください。
 The date of this backup is unclear	此备份的日期无法确定	此備份的日期無法確定	このバックアップの日付がはっきりしません
@@ -1022,20 +1019,41 @@ I want to use this file anyway.	我仍要使用此文件。	我仍要使用此�
 Use this file	使用此文件	使用此檔案	このファイルを使う
 This file has no checksum, so nobody knows whether its AF model is complete. The app will not copy it.	此文件没有校验和，无法确定其中的 AF 模型是否完整。应用不会复制它。	此檔案沒有檢查碼，無法確定其中的 AF 模型是否完整。應用程式不會複製它。	このファイルにはチェックサムがないため、AF モデルが完全かどうかは分かりません。アプリはコピーしません。
 Complete stills, burst, interval & date-stamp upgrade bank (zero video dependency): 4 new photo image areas with exact lens correction and Retain Full RAW in crop, Auto DX crop toggle, C15/C30 RAW and RAW+JPEG bursts with pre-release capture, Recall Shooting Functions, Continuous H+ 14–17 fps, sub-second (0.1–0.9 s) interval timer shooting, and film-style 7-segment LED date stamp on JPEGs only.	完整的照片、连拍、间隔与日期戳升级组（不依赖视频）：4 项新影像区域及精确镜头校正、裁切时保留完整 RAW、自动 DX 裁切开关、C15/C30 RAW 与 RAW+JPEG 预拍摄连拍、调用拍摄功能、H+ 14–17 fps 连拍、0.1–0.9 秒间隔拍摄，以及仅限 JPEG 的胶片风格 7 段 LED 日期戳。	完整的照片、連拍、間隔與日期戳升級組（不依賴影片）：4 項新影像區域及精確鏡頭校正、裁切時保留完整 RAW、自動 DX 裁切開關、C15/C30 RAW 與 RAW+JPEG 預拍攝連拍、叫用拍攝功能、H+ 14–17 fps 連拍、0.1–0.9 秒間隔拍攝，以及僅限 JPEG 的底片風格 7 段 LED 日期戳。	動画に依存しない静止画・連写・インターバル・日付写し込み強化グループ：正確なレンズ補正付きの 4 種の新撮像範囲とフル RAW 保持、自動 DX クロップ切替、C15/C30 RAW・RAW+JPEG プリキャプチャー連写、撮影機能の呼び出し、H+ 14–17 コマ/秒、0.1–0.9 秒間隔撮影、JPEG 専用のフィルム風 7 セグメント LED 日付写し込み。
-Full EXPEED 7 cinema, hardened Log color & vertical-video suite (zero photo dependency): 6K/4K 12-bit N-RAW, ProRes 422 10-bit & ProRes RAW 12-bit, 3:2 Open Gate, 5.4K (5376x3024) & 4800x3200 Open Gate, H.265 100%–20% bitrate tiers, Sony S-Log3 (analytical Zf S-Gamut3.Cine) & RED Log3G10 (Nikon ZR tone-3 REDWideGamutRGB calibration adapted to Zf, unclamped 229-knot curve, ZR 2/2/1 H.265 VUI/colr, CPXS cache fixes, shared View Assist concurrency & High ISO Log NR), 1.25x–2.00x Anamorphic desqueeze, and 6-mode Vertical Video / manual MP4 rotation metadata.	完整的 EXPEED 7 电影、增强 Log 色彩与竖拍视频套件（不依赖照片）：6K/4K 12-bit N-RAW、ProRes 422 10-bit 与 ProRes RAW 12-bit、3:2 全开门、5.4K（5376×3024）与 4800×3200 全开门、H.265 100%–20% 码率档位、Sony S-Log3（Zf 解析 S-Gamut3.Cine）与 RED Log3G10（适配 Zf 的 ZR tone-3 REDWideGamutRGB 校准、未裁剪 229 节点曲线、ZR 2/2/1 H.265 VUI/colr、CPXS 缓存修复、共享监看辅助并发与高 ISO Log 降噪）、1.25×–2.00× 变形宽银幕还原，以及 6 模式竖拍视频/手动 MP4 旋转元数据。	完整的 EXPEED 7 電影、增強 Log 色彩與直式影片套件（不依賴照片）：6K/4K 12-bit N-RAW、ProRes 422 10-bit 與 ProRes RAW 12-bit、3:2 全開門、5.4K（5376×3024）與 4800×3200 全開門、H.265 100%–20% 位元速率檔位、Sony S-Log3（Zf 解析 S-Gamut3.Cine）與 RED Log3G10（適配 Zf 的 ZR tone-3 REDWideGamutRGB 校準、未裁剪 229 節點曲線、ZR 2/2/1 H.265 VUI/colr、CPXS 快取修復、共用監看輔助並發與高 ISO Log 降噪）、1.25×–2.00× 變形寬銀幕還原，以及 6 模式直式影片/手動 MP4 旋轉後設資料。	静止画に依存しない EXPEED 7 シネマ・強化 Log カラー・縦動画スイート：6K/4K 12-bit N-RAW、ProRes 422 10-bit・ProRes RAW 12-bit、3:2 オープンゲート、5.4K（5376×3024）・4800×3200 オープンゲート、H.265 100%–20% ビットレート、Sony S-Log3（Zf 解析 S-Gamut3.Cine）・RED Log3G10（Zf 適応 ZR tone-3 REDWideGamutRGB 校正、229 ノット曲線、ZR 2/2/1 H.265 VUI/colr、CPXS キャッシュ修正、ビューアシスト共有と高感度 Log ノイズ低減）、1.25×–2.00× アナモフィック補正、6 モード縦動画・手動 MP4 回転メタデータ。
+Full EXPEED 7 cinema, hardened Log color & vertical-video suite (zero photo dependency): 6K/4K 12-bit N-RAW, ProRes 422 10-bit & ProRes RAW 12-bit, 3:2 Open Gate, 5.4K (5376x3024) & 4800x3200 Open Gate, H.265 100%–20% bitrate tiers, Sony S-Log3 (analytical Zf S-Gamut3.Cine) & RED Log3G10 (Nikon ZR tone-3 REDWideGamutRGB calibration adapted to Zf, unclamped 229-knot curve, ZR 2/2/1 H.265 VUI/colr, CPXS cache fixes, shared View Assist concurrency & High ISO Log NR), 1.25x–2.00x Anamorphic desqueeze, and 6-mode Vertical Video (rotation flag in the file).	完整的 EXPEED 7 电影、增强 Log 色彩与竖拍视频套件（不依赖照片）：6K/4K 12-bit N-RAW、ProRes 422 10-bit 与 ProRes RAW 12-bit、3:2 全开门、5.4K（5376×3024）与 4800×3200 全开门、H.265 100%–20% 码率档位、Sony S-Log3（Zf 解析 S-Gamut3.Cine）与 RED Log3G10（适配 Zf 的 ZR tone-3 REDWideGamutRGB 校准、未裁剪 229 节点曲线、ZR 2/2/1 H.265 VUI/colr、CPXS 缓存修复、共享监看辅助并发与高 ISO Log 降噪）、1.25×–2.00× 变形宽银幕还原，以及 6 模式竖拍视频（在文件中写入旋转标记）。	完整的 EXPEED 7 電影、增強 Log 色彩與直式影片套件（不依賴照片）：6K/4K 12-bit N-RAW、ProRes 422 10-bit 與 ProRes RAW 12-bit、3:2 全開門、5.4K（5376×3024）與 4800×3200 全開門、H.265 100%–20% 位元速率檔位、Sony S-Log3（Zf 解析 S-Gamut3.Cine）與 RED Log3G10（適配 Zf 的 ZR tone-3 REDWideGamutRGB 校準、未裁剪 229 節點曲線、ZR 2/2/1 H.265 VUI/colr、CPXS 快取修復、共用監看輔助並發與高 ISO Log 降噪）、1.25×–2.00× 變形寬銀幕還原，以及 6 模式直式影片（在檔案中寫入旋轉標記）。	静止画に依存しない EXPEED 7 シネマ・強化 Log カラー・縦動画スイート：6K/4K 12-bit N-RAW、ProRes 422 10-bit・ProRes RAW 12-bit、3:2 オープンゲート、5.4K（5376×3024）・4800×3200 オープンゲート、H.265 100%–20% ビットレート、Sony S-Log3（Zf 解析 S-Gamut3.Cine）・RED Log3G10（Zf 適応 ZR tone-3 REDWideGamutRGB 校正、クランプなしの229ノット曲線、ZR 2/2/1 H.265 VUI/colr、CPXS キャッシュ修正、共有ビューアシストの同時実行対応、高感度 Log ノイズ低減）、1.25×–2.00× アナモフィック補正、6 モード縦動画（ファイルに回転フラグを記録）。
 Grouped manual-focus, focus-display & AF-behavior suite: Non-CPU manual lens PDAF rangefinder and green focus confirmation, Custom Settings a10 Focus point display (Red or OLED White with black inner/outer borders), and CSM a Focus entries under a3/a8 for Single-point AF subject detection, Face priority with registered VIP face AF, and AI AF tracking policy and threshold tuning.	手动对焦、对焦显示与 AF 行为组合：非 CPU 手动镜头相位测距与绿色合焦提示、自定义设定 a10 对焦点显示（带内外黑边的红/OLED 白色框），以及自定义设定 a 对焦（a3/a8）中的单点 AF 主体侦测、含已注册 VIP 人脸的人脸优先 AF 与 AI AF 跟踪策略及阈值微调。	手動對焦、對焦顯示與 AF 行為組合：非 CPU 手動鏡頭相位測距與綠色合焦提示、自訂設定 a10 對焦點顯示（帶內外黑邊的紅/OLED 白色框），以及自訂設定 a 對焦（a3/a8）中的單點 AF 主體偵測、含已註冊 VIP 人臉的人臉優先 AF 與 AI AF 追蹤策略及閾值微調。	マニュアルフォーカス・フォーカス表示・AF 動作グループ：非 CPU レンズの電子距離計と緑色合焦表示、カスタムメニュー a10 フォーカスポイント表示（内外黒縁の赤/OLED 白）、カスタムメニュー a フォーカス（a3/a8）のシングルポイント AF 被写体検出、登録 VIP 顔対応の顔優先 AF、AI AF 追尾ポリシー・しきい値調整。
 Grouped Picture Control, custom-button, metadata & i-Menu suite: Manage Picture Control Cloud slots 1–9, runtime Hide Creative 1–20 toggle, independent Delete button customization in f2 (photo) and g2 (movie), AUTO mode unlock for Picture Controls (Photo/Video/HLG) and Shutter Type (d6), Clean NEF Film Grain toggle (save grain in RAW metadata off/on), and 2-page 24-slot Photo and Video i-Menu with Store-B persistence.	优化校准、自定义按钮、元数据与 i 菜单组合：管理优化校准云端槽位 1–9、隐藏创意 1–20 运行时开关、f2（照片）与 g2（视频）独立的删除按钮自定义、解锁 AUTO 模式下的优化校准（照片/视频/HLG）与快门类型（d6）、纯净 NEF 胶片颗粒开关（控制是否在 RAW 元数据中保存颗粒），以及支持 Store-B 持久化的双页 24 格照片/视频 i 菜单。	Picture Control、自訂按鈕、後設資料與 i 選單組合：管理 Picture Control 雲端槽位 1–9、隱藏創意 1–20 執行時開關、f2（照片）與 g2（影片）獨立的刪除按鈕自訂、解鎖 AUTO 模式下的 Picture Control（照片/影片/HLG）與快門型別（d6）、純淨 NEF 底片顆粒開關（控制是否在 RAW 後設資料中儲存顆粒），以及支援 Store-B 持久化的雙頁 24 格照片/影片 i 選單。	ピクチャーコントロール・カスタムボタン・メタデータ・i メニューグループ：クラウド槽 1–9 管理、クリエイティブ 1–20 非表示切替、f2（静止画）/g2（動画）削除ボタン設定、AUTO モードでのピクチャーコントロール（静止画/動画/HLG）とシャッター方式（d6）制限解除、クリーン NEF フィルムグレイン切替（RAW メタデータへの記録オン/オフ）、Store-B 保存対応の 2 ページ 24 枠静止画/動画 i メニュー。
 Film grain options: Save grain in RAW toggle for clean NEF metadata	胶片颗粒选项：在 RAW 中保存颗粒开关（纯净 NEF 元数据）	底片顆粒選項：在 RAW 中儲存顆粒開關（純淨 NEF 後設資料）	フィルムグレイン設定：RAW にグレインを保存する切替（クリーン NEF メタデータ）
-Video recording menu: vertical and manual MP4 rotation metadata	视频拍摄菜单：竖拍与手动 MP4 旋转元数据	影片拍攝選單：直式與手動 MP4 旋轉後設資料	動画撮影メニュー：縦動画と手動 MP4 回転メタデータ
 Custom Settings a Focus (under a8): Single-point AF subject detection	自定义设定 a 对焦（a8 下）：单点 AF 主体侦测	自訂設定 a 對焦（a8 下）：單點 AF 主體偵測	カスタム設定 a フォーカス（a8 の下）：シングルポイント AF 被写体検出
 Photo shooting menu: film-style 7-segment LED date stamp on JPEGs	照片拍摄菜单：仅在 JPEG 上添加胶片风格 7 段 LED 日期戳	照片拍攝選單：僅在 JPEG 上新增底片風格 7 段 LED 日期戳	静止画撮影メニュー：JPEG にフィルム風 7 セグメント LED 日付写し込み
 Two-page 24-slot Photo and Video i-Menu with Store-B persistence	双页 24 格照片与视频 i 菜单（支持 Store-B 持久化）	雙頁 24 格照片與影片 i 選單（支援 Store-B 持久化）	2 ページ 24 枠の静止画・動画 i メニュー（Store-B 保存対応）
 Custom Settings a Focus (under a8): Face priority and registered VIP face AF	自定义设定 a 对焦（a8 下）：人脸优先与已注册 VIP 人脸 AF	自訂設定 a 對焦（a8 下）：人臉優先與已註冊 VIP 人臉 AF	カスタム設定 a フォーカス（a8 の下）：顔優先と登録 VIP 顔 AF
 Custom Settings a Focus (under a3): AI AF tracking policy and threshold tuning	自定义设定 a 对焦（a3 下）：AI AF 跟踪策略与阈值微调	自訂設定 a 對焦（a3 下）：AI AF 追蹤策略與閾值微調	カスタム設定 a フォーカス（a3 の下）：AI AF 追尾ポリシーとしきい値調整
 Adds a Save grain in RAW toggle under Film grain options for clean NEF metadata.	在胶片颗粒选项下添加“在 RAW 中保存颗粒”开关，以保持 NEF 元数据纯净。	在底片顆粒選項下新增「在 RAW 中儲存顆粒」開關，以保持 NEF 後設資料純淨。	フィルムグレイン設定に「RAW にグレインを保存」切替を追加し、NEF メタデータをクリーンに保てます。
-Adds a 6-mode vertical and manual MP4 rotation metadata option in the Video recording menu.	在视频拍摄菜单中添加 6 模式竖拍与手动 MP4 旋转元数据选项。	在影片拍攝選單中新增 6 模式直式與手動 MP4 旋轉後設資料選項。	動画撮影メニューに 6 モードの縦動画・手動 MP4 回転メタデータ設定を追加します。
-Adds Single-point AF subject detection (Off/On) under Custom Settings a Focus (a8).	在自定义设定 a 对焦（a8）下添加单点 AF 主体侦测（关/开）。	在自訂設定 a 對焦（a8）下新增單點 AF 主體偵測（關/開）。	カスタム設定 a フォーカス（a8）にシングルポイント AF 被写体検出（オフ/オン）を追加します。
+Adds a 6-mode vertical video option (rotation flag in the file) in the Video recording menu.	在视频拍摄菜单中添加 6 模式竖拍选项（在文件中写入旋转标记）。	在影片拍攝選單中新增 6 模式直式選項（在檔案中寫入旋轉標記）。	動画撮影メニューに 6 モードの縦動画設定（ファイルに回転フラグを記録）を追加します。
+Adds Single-point AF subject detection (Off/On) under Custom Settings a Focus (a8). It shows the subject box; the lens still focuses on your own focus point.	在自定义设定 a 对焦（a8）下添加单点 AF 主体侦测（关/开）。它显示主体框；镜头仍对焦于您自己的对焦点。	在自訂設定 a 對焦（a8）下新增單點 AF 主體偵測（關/開）。它顯示主體框；鏡頭仍對焦於您自己的對焦點。	カスタム設定 a フォーカス（a8）にシングルポイント AF 被写体検出（オフ/オン）を追加します。被写体の枠を表示します。レンズは指定したフォーカスポイントにピントを合わせます。
 Adds a film-style 7-segment LED date stamp option for JPEGs only in the Photo shooting menu (6 formats, stamp color & film glow).	在照片拍摄菜单中添加仅适用于 JPEG 的胶片风格 7 段 LED 日期戳（6 种格式、印字颜色与胶片辉光）。	在照片拍攝選單中新增僅適用於 JPEG 的底片風格 7 段 LED 日期戳（6 種格式、印字顏色與底片輝光）。	静止画撮影メニューに JPEG 専用のフィルム風 7 セグメント LED 日付写し込み（6 形式・色・グロウ）を追加します。
 Expands the Photo and Video i-Menu to two pages (24 customizable slots) with Store-B persistence.	将照片和视频 i 菜单扩展为双页（24 个可自定义槽位），并支持 Store-B 持久化。	將照片和影片 i 選單擴展為雙頁（24 個可自訂槽位），並支援 Store-B 持久化。	静止画と動画の i メニューを 2 ページ（24 枠）に拡張し、Store-B への保存に対応します。
 Adds Face priority (Left/Right/Largest) and registered VIP face AF under Custom Settings a Focus (a8).	在自定义设定 a 对焦（a8）下添加人脸优先（左/右/最大）及已注册 VIP 人脸 AF。	在自訂設定 a 對焦（a8）下新增人臉優先（左/右/最大）及已註冊 VIP 人臉 AF。	カスタム設定 a フォーカス（a8）に顔優先（左/右/最大）と登録 VIP 顔 AF を追加します。
 Adds AI AF tracking policy, hysteresis, and detection threshold tuning under Custom Settings a Focus (a3).	在自定义设定 a 对焦（a3）下添加 AI AF 跟踪策略、滞后控制与检测阈值微调。	在自訂設定 a 對焦（a3）下新增 AI AF 追蹤策略、滯後控制與檢測閾值微調。	カスタム設定 a フォーカス（a3）に AI AF 追尾ポリシー・ヒステリシス・検出しきい値調整を追加します。
+A write is not confirmed. Look at the green lamp first.	有一次写入未确认。请先看绿色指示灯。	有一次寫入未確認。請先看綠色指示燈。	確認されていない書き込みがあります。まず緑のランプを見てください。
+2 or 3 blinks: the camera is still in SAPP. Leave it on and only check the connection below.	闪 2 下或 3 下：相机仍在 SAPP 中。请保持开机，只需在下方检查连接。	閃 2 下或 3 下：相機仍在 SAPP 中。請保持開機，只需在下方檢查連接。	2 回か 3 回の点滅：カメラはまだ SAPP で動いています。電源を入れたまま、下で接続の確認だけを行ってください。
+5 blinks: it is still working. Wait, and do not touch the battery or the cable. If the cable is already out, plug it back in.	闪 5 下：仍在工作。请等待，不要动电池或数据线。如果数据线已经拔出，请插回。	閃 5 下：仍在工作。請等待，不要動電池或傳輸線。如果傳輸線已經拔出，請插回。	5 回の点滅：まだ処理中です。待ってください。バッテリーやケーブルに触れないでください。ケーブルがすでに抜けている場合は挿し直してください。
+The start steps are only for a camera that is off, that repeats one long and many short blinks, or that does not answer over USB and does not show 5 blinks.	只有在相机已关闭、反复出现一次长闪加多次短闪，或 USB 无响应且没有闪 5 下时，才执行启动步骤。	只有在相機已關閉、反覆出現一次長閃加多次短閃，或 USB 無回應且沒有閃 5 下時，才執行啟動步驟。	起動の手順は、電源が切れている場合、長い点滅 1 回と多数の短い点滅を繰り返す場合、または USB に応答せず 5 回点滅でもない場合だけ行ってください。
+The camera differs from the new firmware.	相机内容与新固件不一致。	相機內容與新韌體不一致。	カメラの内容が新しいファームウェアと一致しません。
+Choose Check again. It only reads the camera and compares it with the new firmware. If it finds a difference again, restore a saved firmware from there.	请点击“重新检查”。它只读取相机，并与新固件比较。如果再次发现差异，请在那里恢复已保存的固件。	請點選「重新檢查」。它只讀取相機，並與新韌體比較。如果再次發現差異，請在那裡復原已儲存的韌體。	「もう一度確認」を選んでください。カメラを読み取り、新しいファームウェアと比べるだけです。再び違いが見つかった場合は、その画面から保存済みのファームウェアを復元してください。
+Normal recovery (EG) is only for people without a settings file. The settings then stay half-written.	“普通恢复（EG）”只适用于没有设置文件的情况。此时设置仍只写入了一半。	「一般復原（EG）」只適用於沒有設定檔案的情況。此時設定仍只寫入了一半。	「通常の復旧（EG）」は、設定ファイルがない場合だけ使ってください。その場合、設定は書きかけのまま残ります。
+The bootloader was repaired and checked, or this is another camera.	引导程序已修复并检查过，或这是另一台相机。	開機載入程式已修復並檢查過，或這是另一台相機。	ブートローダーを修復して確認しました。または、これは別のカメラです。
+The final check found a difference outside the firmware. Do not start the camera normally. Leave it switched on in SAPP and use Recovery.	最终检查在固件以外的区域发现差异。请勿正常启动相机。请让它在 SAPP 中保持开机，并使用“恢复”。	最終檢查在韌體以外的區域發現差異。請勿正常啟動相機。請讓它在 SAPP 中保持開機，並使用「復原」。	最終確認で、ファームウェア以外の領域に違いが見つかりました。カメラを通常起動しないでください。SAPP のまま電源を入れておき、「復旧」を使ってください。
+The final check found a difference, and the settings may be wrong too. Do not start the camera normally. Leave it switched on in SAPP and use the advanced recovery with both files. If another camera is connected now, connect the first one again.	最终检查发现差异，设置也可能有误。请勿正常启动相机。请让它在 SAPP 中保持开机，并使用需要两个文件的高级恢复。如果现在连接的是另一台相机，请重新连接第一台相机。	最終檢查發現差異，設定也可能有誤。請勿正常啟動相機。請讓它在 SAPP 中保持開機，並使用需要兩個檔案的進階復原。如果現在連接的是另一台相機，請重新連接第一台相機。	最終確認で違いが見つかりました。設定も正しくない可能性があります。カメラを通常起動しないでください。SAPP のまま電源を入れておき、両方のファイルを使う高度な復旧を行ってください。別のカメラが接続されている場合は、最初のカメラを接続し直してください。
+An area outside the firmware differs.	固件以外的区域存在差异。	韌體以外的區域存在差異。	ファームウェア以外の領域に違いがあります。
+The settings may be wrong.	设置可能有误。	設定可能有誤。	設定が正しくない可能性があります。
+The firmware is complete. Another area may still differ.	固件已完整。另一个区域可能仍有差异。	韌體已完整。另一個區域可能仍有差異。	ファームウェアは完全です。別の領域にまだ違いがある可能性があります。
+An earlier check found a difference in an area outside the firmware. This area was not repaired and may still differ.	之前的检查在固件以外的区域发现了差异。该区域未被修复，可能仍有差异。	先前的檢查在韌體以外的區域發現了差異。該區域未被修復，可能仍有差異。	以前の確認で、ファームウェア以外の領域に違いが見つかりました。この領域は修復されておらず、まだ違いがある可能性があります。
+Recovery writes the firmware again, but not that area.	“恢复”会重新写入固件，但不会写入该区域。	「復原」會重新寫入韌體，但不會寫入該區域。	「復旧」はファームウェアを書き直しますが、その領域には書き込みません。
+Unplug USB-C, take the battery out and put it back in. Turn the lever to photo and switch the camera on without any buttons. If it does not work with this firmware, choose another backup in Recovery.	请拔下 USB-C，取出电池再装回。将拨杆转到照片位置，不按任何按钮打开相机。如果相机使用此固件无法工作，请在“恢复”中选择另一个备份。	請拔下 USB-C，取出電池再裝回。將撥桿轉到照片位置，不按任何按鈕開啟相機。如果相機使用此韌體無法運作，請在「復原」中選擇另一個備份。	USB-C を抜き、バッテリーを取り出して入れ直してください。レバーを静止画に合わせ、ボタンを押さずにカメラの電源を入れます。このファームウェアで動作しない場合は、「復旧」で別のバックアップを選んでください。
+Adds the photo image areas HX, 4:3, 2.39:1 and 65:24, plus Auto DX crop controls.	增加照片影像区域 HX、4:3、2.39:1 和 65:24，以及自动 DX 裁切控制。	增加照片影像區域 HX、4:3、2.39:1 和 65:24，以及自動 DX 裁切控制。	静止画の撮像範囲 HX、4:3、2.39:1、65:24 と、自動 DX クロップの設定を追加します。
+Plays your own shutter sound from the card and adds Electronic shutter as a choice of its own in d6 Shutter type.	播放存储卡上您自己的快门音，并在 d6 快门类型中增加独立的“电子快门”选项。	播放記憶卡上您自己的快門音，並在 d6 快門類型中增加獨立的「電子快門」選項。	カード内の独自のシャッター音を再生し、d6 シャッター方式に電子シャッターを独立した選択肢として追加します。
+Enables internal N-RAW video recording, also to the microSD card (exFAT), and in-camera N-RAW playback.	启用机内 N-RAW 视频录制（也可录到 exFAT 格式的 microSD 卡）和机内 N-RAW 回放。	啟用機內 N-RAW 影片錄製（也可錄到 exFAT 格式的 microSD 卡）和機內 N-RAW 播放。	N-RAW 動画の内部記録（exFAT の microSD カードにも可）とカメラ内再生を有効にします。
+Enables internal ProRes 422 and ProRes RAW video recording. ProRes RAW can now also go to the microSD card (exFAT).	启用机内 ProRes 422 和 ProRes RAW 视频录制。ProRes RAW 现在也可录到 microSD 卡（exFAT）。	啟用機內 ProRes 422 和 ProRes RAW 影片錄製。ProRes RAW 現在也可錄到 microSD 卡（exFAT）。	ProRes 422 と ProRes RAW 動画の内部記録を有効にします。ProRes RAW は microSD カード（exFAT）にも記録できるようになりました。
+Vertical video (rotation flag in the file)	竖拍视频（在文件中写入旋转标记）	直式影片（在檔案中寫入旋轉標記）	縦動画（ファイルに回転フラグを記録）
+Optimized subject detection models	优化的主体侦测模型	最佳化的主體偵測模型	最適化された被写体検出モデル

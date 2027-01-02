@@ -2,6 +2,10 @@
 
 # 过热控制：80 °C 温度上限
 
+**设定菜单 → WonderLantern → zf-overheat → Mode**。**WonderLantern** 紧接在 **Fenestra** 下方。只有加载存储卡模块后才会出现 **Overheat 80C** 页面。**Mode** 位于 **Status** 和 **Guard** 上方。没有已保存的选择时，默认为 **High: 80C Limit**。使用前请先阅读下方的高温风险警告。
+
+[v0.5.8-beta3 (Beta Prerelease) 菜单位置](../menu-positions.zh-CN.md)
+
 [主页](../../README.zh-CN.md) &nbsp;·&nbsp; [安装](../install-and-flash.zh-CN.md) &nbsp;·&nbsp; [恢复](../recovery.zh-CN.md) &nbsp;·&nbsp; [功能](../features-and-menus.zh-CN.md) &nbsp;·&nbsp; [已知限制](../known-limits.zh-CN.md) &nbsp;·&nbsp; [全部指南](../README.md)
 
 <p align="center"><img src="../images/disclaimer.zh-CN.svg" width="900" alt="高风险，后果自负。此模组可能使您的相机变砖。作者不对任何后果负责。本仓库不提供任何支持。代码和指南 100% 由 AI 生成，可能有错误。对于变砖或损坏的相机，作者不以任何方式或形式提供任何支持。凡涉及相机损坏、但未被证明由具体错误造成的 Issue，都会被移除。作者不会提供任何解密后的尼康代码或任何密钥。下载、构建、安装或使用即表示您同意以上内容。"></p>
@@ -55,7 +59,7 @@ COPYFILE_DISABLE=1 cp -X zf-overheat.wlm "/Volumes/<card>/FENESTRA/"
 find "/Volumes/<card>/FENESTRA" -name '._*' -delete
 ```
 
-然后打开 **设定菜单 → Fenestra → Overheat 80C → Mode**，按上表选择模式。同一页面的 **Status** 显示影像传感器（`SZ`）和主板（`M`）的温度，**Guard** 显示电池温度。其中的 `70C` 是尼康自己的电池上限，始终不变。你的选择保存在 `FENESTRA/zfoh.sel` 中，关机后仍会记住。
+模块加载后，打开 **设定菜单 → WonderLantern → zf-overheat**。在 **Overheat 80C** 页面中选择 **Mode**，按上表选择模式。**Status** 显示影像传感器（`SZ`）和主板（`M`）的温度，**Guard** 显示电池温度。其中的 `70C` 是尼康自己的电池上限，始终不变。你的选择保存在 `FENESTRA/zfoh.sel` 中，关机后仍会记住。
 
 要回到尼康的上限，请把 **Mode** 设为 **Off (Stock)**，或移除模块并重新启动相机。如果只是拔出存储卡，模块设定的上限会一直保留到重新启动。
 
