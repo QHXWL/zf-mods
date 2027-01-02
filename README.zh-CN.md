@@ -5,12 +5,12 @@
 <div align="center">
 
 ![适用固件 C 3.01](https://img.shields.io/badge/%E9%80%82%E7%94%A8%E4%BA%8E%E5%B0%BC%E5%BA%B7_Zf-C_3.01-111111?style=flat-square)
-![版本 v0.5.8-beta2 测试版](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v0.5.8--beta2_(Beta)-4E5F8A?style=flat-square)
+![版本 v0.5.8-beta3 测试版](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v0.5.8--beta3_(Beta_Prerelease)-4E5F8A?style=flat-square)
 ![40 项功能 · 9 个功能组](https://img.shields.io/badge/%E5%8A%9F%E8%83%BD-40_%E9%A1%B9_%C2%B7_9_%E7%BB%84_(256_%E7%BB%84%E5%90%88)-454A6B?style=flat-square)
 ![高风险](https://img.shields.io/badge/%E9%AB%98%E9%A3%8E%E9%99%A9-%E5%90%8E%E6%9E%9C%E8%87%AA%E8%B4%9F-C61E1E?style=flat-square)
 [![AI 生成的代码](https://img.shields.io/badge/100%25_AI_生成-可能有错误-C61E1E?style=flat-square)](#开始前必读)
 
-**[下载](https://github.com/QHXWL/zf-mods/releases/latest)** &nbsp;·&nbsp; **[安装](docs/install-and-flash.zh-CN.md)** &nbsp;·&nbsp; **[恢复](docs/recovery.zh-CN.md)** &nbsp;·&nbsp; **[全部功能](docs/features-and-menus.zh-CN.md)** &nbsp;·&nbsp; **[已知限制](docs/known-limits.zh-CN.md)**
+**[下载](https://github.com/QHXWL/zf-mods/releases/latest)** &nbsp;·&nbsp; **[安装](docs/install-and-flash.zh-CN.md)** &nbsp;·&nbsp; **[恢复](docs/recovery.zh-CN.md)** &nbsp;·&nbsp; **[全部功能](docs/features-and-menus.zh-CN.md)** &nbsp;·&nbsp; **[已知限制](docs/known-limits.zh-CN.md)** &nbsp;·&nbsp; **[机内菜单位置](docs/menu-positions.zh-CN.md)**
 
 </div>
 
@@ -34,24 +34,70 @@
 
 <br>
 
-## v0.5.8-beta2（测试版）包含的内容
+## v0.5.8-beta3（Beta 预发布版）
 
-共 **40 项内置功能、9 个内聚功能组（256 种零冲突组合）**，另加 7 槽位 AF 模型（16 个可选变体）与可选 Wi-Fi 区域设定。所有新选项均融入 Zf 的常规菜单中，关机后保留，您可以自由选择要装入哪些功能组。
+**40 项内置功能，另有可选的 Wi-Fi 区域设定**。新增菜单支持英文（EN）、简体中文（zh-CN）和繁體中文（zh-TW）。[机内菜单位置](docs/menu-positions.zh-CN.md)按菜单列出选项、顺序和默认值。
 
-> [!NOTE]
-> **`v0.5.8-beta2` 核心修复（318/318 自动化校验 + `zf-qemu` 实测通过）：**
-> - **修复菜单点击卡死 / ~10 秒看门狗重启（`48-date-stamp`、`50-face-priority`、`51-ai-af`）：** 修正弹窗动作号（`0x00901005 → 0x0010100D`，`0x00040004`）导致的 `libpng` Data Abort，已在 `zf-qemu` 中实机模拟验证通过。
-> - **修复预拍摄纯 RAW 回放放大（`17-burst`）：** 补全回放元数据发布（`0x406c09bc`）并恢复有效平面尺寸与 `thumb_bytes`。
-> - **修复单点 AF 对象侦测（`47-spaf-subject-detection`）：** 修复 `AF_CFG+0x14 == 0 && +0xC0 == 0` 枚举判断、菜单切换时立即触发 `0x40E8A8A8` 仲裁器刷新以及双框 `0x0A0337418C` 同步。
-> - **纯净 NEF（`45`）、日期打印（`48`）、人脸优先（`50`）、AI AF（`51`）：** 修复未挂载的 NEF `0x006B` 路径（`45`）；修复第 7 行触控保护与 BT.601 调色板（`48`）；修复 6 块残差 ReLU、`sh>0`、`SS+0x159C=0` 共存、宽区域 S 启用、`1.20×` ROI 并与上游 `YCX81/z8-extended` 达到 `0-diff` 一致（`50`）；修复 `0..9` AF 区域枚举、运动/交通工具预设、B1→L4 槽位切换同步与零深度前导保护（`51`）。
+### [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 第二阶段自动对焦更新
 
-| | |
+**[人脸优先AF](docs/features/face-priority.zh-CN.md) · `50-face-priority`** 位于**自定义设定菜单 → a 对焦**，在 `a8` 下方，紧接单点AF侦测。`PT[0x621]` 菜单共 11 行，全部 53 条文字均有英、简、繁三个版本。从 0 开始计数，第 9 行为**识别灵敏度 / 識別靈敏度 / Match sensitivity**（标准、宽容、精确），第 10 行为**自动更新 / 自動更新 / Auto learn**（默认关闭）。
+
+- **注册人脸**采用 P0 纯人脸重识别（Re-ID）状态机，对 1–3 帧的得分进行平滑处理。人脸交叉时如有歧义则暂停切换，换人前需两次探测确认。遮挡时最多预测 32 帧的位置。系统隔离旁人，检查位置突跳和跟踪代次 ID 复用，并优先裁取需要复核的人脸。
+- **注册当前人脸**以连续采集 5 个样本为目标。画面中只能有一张脸，尺寸至少 20×20 像素，清晰度 ≥90，中心位置需稳定。关键点模型检查正脸和侧脸几何关系。以中心样本（medoid）剔除离群值后，至少要有 3 个一致样本。失败时会显示“不够清晰”“请保持静止”等本地化提示。
+- **FPG3 人脸库**占 4 KiB，可存 8 人 × 4 个姿态（正面、左侧、右侧、额外），自动迁移 FPG2、FPG1 和 Z5VG。原子保存按 `GALLERY.BAK` → `GALLERY.BIN` 顺序写入并回读校验，再尝试镜像到 `VIP_GAL.BIN`。
+- **安全自动更新**始终保留姿态 0 的正脸基准。更新时与该基准的相似度须 ≥0.65，且比与其他每位 VIP 的相似度至少高 0.13。冷却时间为 1,800 帧（60 Hz 下约 30 秒）。
+
+**[智能对焦微调](docs/features/ai-af.zh-CN.md) · `51-ai-af`** 位于 **a 对焦**中 `a3` 正下方。`depth_style` / `motion_style` 确认矩阵有四种组合。标准均不启用，锁定优先使用深度，灵敏响应使用运动，均衡同时使用两者。
+
+Hook B1 可恢复受遮挡部位的对焦区域（`b1_rescue_occluded_prec_roi`），稳定子框采样范围（`b1_stabilize_subbox_aperture`），并结合零延迟 PDAF 轮廓细化（`b1_pdaf_zero_lag_refine`）与 α-β 深度滤波（`b1_pdaf_ab_step`）。运动预测受父框速度和回摆保护约束。PDAF 分析会排除目标重叠及背景干扰，在此路径上仅经 PDAF 确认才维持 KLT 跟踪。即使对象侦测选为“自动”，CVT1 也保留鸟类专用 ROM 槽位 30–35。
+
+### 按功能查找菜单
+
+下表用照片、视频、自定义、设定分别简称照片拍摄菜单、视频拍摄菜单、自定义设定菜单、设定菜单。仅显示已安装的项目。
+
+| 功能与指南 | 菜单与位置 |
 | --- | --- |
-| 🎬 **视频** | [N-RAW 12 位，最高 6K](docs/features/nraw.zh-CN.md) · [5.4K 视频](docs/features/video-5k4.zh-CN.md) · [3:2 片门全开](docs/features/opengate-dx.zh-CN.md) · [4.8K 片门全开](docs/features/video-5k4.zh-CN.md) · [ProRes 422 10 位](docs/features/prores.zh-CN.md) · [ProRes RAW 12 位](docs/features/prores-raw.zh-CN.md) · [S-Log3 与 Log3G10](docs/features/log.zh-CN.md) · [Log 高 ISO 降噪](docs/features/log.zh-CN.md) · [H.265 码率](docs/features/h265-quality.zh-CN.md) · [变形镜头画面展宽](docs/features/anamorphic.zh-CN.md) · **[竖拍视频旋转（新增）](docs/features/vertical-video.zh-CN.md)** |
-| 📷 **照片** | [图像区域 HX、4:3、2.39:1、65:24](docs/features/crop.zh-CN.md) · [C15/C30 RAW](docs/features/burst.zh-CN.md) · [更快的 H+](docs/features/hplus-fps.zh-CN.md) · [像素位移合成](docs/features/pixelshift.zh-CN.md) · [自动 DX 裁切](docs/features/auto-dx-crop.zh-CN.md) · [短间隔拍摄](docs/features/interval.zh-CN.md) · [调用拍摄功能](docs/features/recall-shooting.zh-CN.md) · **[日期打印（新增）](docs/features/date-stamp.zh-CN.md)** |
-| 🎯 **对焦** | [更好的主体侦测](docs/features/subject-models.zh-CN.md) · [手动镜头辅助](docs/features/noncpu-mf-assist.zh-CN.md) · [对焦点颜色](docs/features/focus-box-color.zh-CN.md) · [60 Hz 取景与 Z8 镜头 ID](docs/features/focus-spoof.zh-CN.md) · **[单点 AF 对象侦测（新增）](docs/features/spaf-subject-detection.zh-CN.md)** · **[人脸优先 AF（新增）](docs/features/face-priority.zh-CN.md)** · **[AI AF 调优（新增）](docs/features/ai-af.zh-CN.md)** |
-| 🎛 **操控** | [快门保护](docs/features/shutter-shield.zh-CN.md) · [QWERTY 键盘](docs/features/qwerty-keyboard.zh-CN.md) · [删除按钮](docs/features/delete-button.zh-CN.md) · [云端优化校准](docs/features/cloud-slots.zh-CN.md) · [隐藏创意优化校准 1–20](docs/features/hide-creative20.zh-CN.md) · [AUTO 模式更多控制](docs/features/auto-unlock.zh-CN.md) · **[RAW 中保存胶片颗粒（新增）](docs/features/clean-nef-grain.zh-CN.md)** · **[双页 `i` 菜单（新增）](docs/features/imenu-page2.zh-CN.md)** |
-| 🔋 **显示、声音与区域** | [电量百分比](docs/features/battery.zh-CN.md) · [焦距显示](docs/features/focal-length.zh-CN.md) · [快门声](docs/features/shutter-sound.zh-CN.md) · [29 种语言（全部 13 个销售地区解锁）](docs/features/localization.zh-CN.md) · [Wi-Fi 区域（可选）](docs/features/wifi-region.zh-CN.md) |
+| [`16-image-area`](docs/features/crop.zh-CN.md) | 照片 → 图像区域 → 选择图像区域（8 种）、自动DX裁切（视频共用）、裁切时保留完整 RAW。自定义 `d8` 限制可选项。 |
+| [`18-hplus-fps`](docs/features/hplus-fps.zh-CN.md) | 照片 → H+连拍速度，紧接 RAW录制 |
+| [`17-burst`](docs/features/burst.zh-CN.md) | 照片 → C15/C30连拍速度，位于 H+连拍速度下方。在图像品质选 RAW。自定义 `d3` 设预拍，`f2` 分配[重新调用拍摄功能](docs/features/recall-shooting.zh-CN.md)。 |
+| [`48-date-stamp`](docs/features/date-stamp.zh-CN.md) | 照片 → 日期印记，紧接 C15/C30连拍速度（仅 JPEG） |
+| [`45-clean-nef-grain`](docs/features/clean-nef-grain.zh-CN.md) | 照片 → 胶片颗粒选项 → 在RAW中保存胶片颗粒（第 4 行） |
+| [`27-sub1s-interval`](docs/features/interval.zh-CN.md) | 照片 → 间隔拍摄 → 间隔时间 → 秒（0.1–0.9 秒） |
+| [`19-pixel-shift`](docs/features/pixelshift.zh-CN.md) | 照片 → 像素位移合成，紧接像素位移拍摄 |
+| [`35-picctrl`](docs/features/cloud-slots.zh-CN.md) | 照片或视频 → 管理优化校准 → 保存/编辑 → 另存为、重新命名、删除或载入/保存 → 复制到存储卡。云端槽位位于 C-9 之后。 |
+| [`39-hide-creative20`](docs/features/hide-creative20.zh-CN.md) | 照片或视频 → 管理优化校准 → 隐藏创意优化校准（第 5 行，紧接载入/保存） |
+| [`37-auto-unlock`](docs/features/auto-unlock.zh-CN.md) | AUTO 下开放照片和视频 → 设定优化校准、视频 → HLG品质、对应的 `i` 菜单项和自定义 `d6` 快门类型。 |
+| [`10-video-core`](docs/features/nraw.zh-CN.md) | 视频 → 视频文件类型、画面尺寸/帧频（各格式共用） |
+| [`11-nraw`](docs/features/nraw.zh-CN.md) | 视频 → 视频文件类型 → N-RAW 12位(NEV)，位于 ProRes RAW 之前 |
+| [`13-prores`](docs/features/prores.zh-CN.md) | 视频 → 视频文件类型 → [ProRes RAW 12位](docs/features/prores-raw.zh-CN.md) 或 ProRes 422 10位(MOV)，位于 H.265 之前 |
+| [`12-open-gate`](docs/features/opengate-dx.zh-CN.md) | 视频 → 画面尺寸/帧频 → `[FX 3:2]` / `[DX 3:2]`（全开画幅） |
+| [`34-5k4`](docs/features/video-5k4.zh-CN.md) | 视频 → 画面尺寸/帧频 → 3840×2560 下方的 `[FX] 5376×3024` 和 `[FX 3:2] 4800×3200` |
+| [`14-video-quality`](docs/features/h265-quality.zh-CN.md) | 视频 → 视频品质或视频比特率 (H.265)，紧接画面尺寸/帧频 |
+| [`21-desqueeze`](docs/features/anamorphic.zh-CN.md) | 视频 → 变形镜头画面展宽，位于品质/比特率行下方 |
+| [`46-vertical-video`](docs/features/vertical-video.zh-CN.md) | 视频 → 竖拍视频旋转，位于变形镜头画面展宽与图像区域之间 |
+| [`15-log`](docs/features/log.zh-CN.md) | 视频 → 视频文件类型 → 按右键 → 色调模式 → N-Log 后的 S-Log3 / Log3G10。自定义 `g11` 视图辅助。 |
+| [`23-log-nr`](docs/features/log.zh-CN.md) | 视频 → 高ISO降噪（H.265 10 位及 ProRes 422 的 Log 模式） |
+| [`51-ai-af`](docs/features/ai-af.zh-CN.md) | 自定义 → a 对焦 → 智能对焦微调，紧接 `a3` 锁定跟踪对焦 |
+| [`47-spaf-subject-detection`](docs/features/spaf-subject-detection.zh-CN.md) | 自定义 → a 对焦 → 单点AF侦测，紧接 `a8` 限制 AF 区域模式选择 |
+| [`50-face-priority`](docs/features/face-priority.zh-CN.md) | 自定义 → a 对焦 → 人脸优先AF，在 `a8` 与 `a9` 之间，紧接单点AF侦测 |
+| [`40-focus-box-color`](docs/features/focus-box-color.zh-CN.md) | 自定义 → a 对焦 → `a10` 对焦点显示 → 对焦点颜色（第 6 行） |
+| [`49-imenu-page2`](docs/features/imenu-page2.zh-CN.md) | 自定义 → `f1`（照片）/ `g1`（视频）→ 自定义 `i` 菜单。在顶行按上或底行按下切换至第 2/2 页。 |
+| [`36-delete-button`](docs/features/delete-button.zh-CN.md) | 自定义 → `f2` 自定义控制（拍摄）/ `g2` 自定义控制 → 删除按钮（末项） |
+| [`00-platform`](docs/how-it-works.zh-CN.md) | 设定菜单顶部 → Fenestra → Modules（模块管理），或设定 → WonderLantern（模块设置） |
+| [`01-language`](docs/features/localization.zh-CN.md) | 设定 → 语言。全部 13 个销售地区均可选 29 种语言。 |
+| [`26-shutter-sound`](docs/features/shutter-sound.zh-CN.md) | 设定 → 照相机声音 → 快门音来源（第 6 行） |
+| [`29-focal-length`](docs/features/focal-length.zh-CN.md) | 设定 → 焦距显示（电池信息上方 6 个开关中的第 1 个） |
+| [`38-noncpu-mf-assist`](docs/features/noncpu-mf-assist.zh-CN.md) | 设定 → 非CPU镜头对焦辅助（电池信息上方开关组从上数第 2 个） |
+| [`41-focus-spoof`](docs/features/focus-spoof.zh-CN.md) | 设定 → Z8 镜头机身 ID、照片即时取景 60 Hz（电池信息上方开关组第 3、4 个） |
+| [`42-shutter-shield`](docs/features/shutter-shield.zh-CN.md) | 设定 → 关机时关闭快门、更换镜头时关闭快门（第 5、6 个，紧邻电池信息上方） |
+| [`22-battery`](docs/features/battery.zh-CN.md) | 设定 → 电池信息 → 电池电量(%) |
+| [`28-localization`](docs/features/localization.zh-CN.md) | 新增菜单文字与状态提示自动跟随设定 → 语言。 |
+| [`30-menus`](docs/menu-positions.zh-CN.md) | 我的菜单 → 添加项目 → 照片拍摄、视频拍摄、自定义设定或设定 |
+| [`31-settings`](docs/how-it-works.zh-CN.md) | 设定 → 重设所有设定，以及照片拍摄、视频拍摄和自定义设定各自的重设项 |
+| [`32-runtime`](docs/how-it-works.zh-CN.md) | 启动和唤醒时自动恢复，无独立菜单项。 |
+| [`33-afmodels`](docs/features/subject-models.zh-CN.md) | 应用 → AF 模型（7 个槽位、16 个变体）。照片或视频 → AF/MF 侦测对象选项选择对象。 |
+| [`43-qwerty-keyboard`](docs/features/qwerty-keyboard.zh-CN.md) | 文字输入时自动使用 QWERTY，文件名和 IP 地址除外，无开关。 |
+| [`44-wifi-region`](docs/features/wifi-region.zh-CN.md) | 独立于 40 项之外。应用 → 选择模组 → Wi-Fi 区域。默认关闭，无机内菜单项。 |
 
 **[查看每项功能、菜单位置和测试情况 →](docs/features-and-menus.zh-CN.md)**
 
@@ -77,7 +123,7 @@
 🟡 &nbsp;仅通过静态检查、宿主机 ASan/UBSan、Unicorn 及/或 `zf-qemu` 模拟验证，**尚未**在相机上测试<br>
 📦 &nbsp;需复制到存储卡的可选模块
 
-机主 Zf 上的真机测试使用的是 v0.5.5 或更早版本。**`v0.5.8-beta2（测试版）`——包括全部 7 项新功能以及 v0.5.7/v0.5.8/v0.5.8-beta2 修复——已通过静态检查、宿主机 ASan/UBSan、Unicorn 与 `zf-qemu` 验证，尚未在真实相机上运行。**
+机主 Zf 的真机测试仅覆盖 v0.5.5 或更早版本。**v0.5.8-beta3 尚待真机验证。**
 
 [功能列表](docs/features-and-menus.zh-CN.md)为每项功能标出了对应状态，各功能页面写明了仍待真机确认的细节。
 
@@ -135,7 +181,7 @@
 | [RdWing/z63patch](https://github.com/RdWing/z63patch)、[XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) | 视频与 Log 研究 |
 | [NNIIYYYX/e7.5-preview](https://github.com/NNIIYYYX/e7.5-preview)、[YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) | 主体侦测数据 |
 | [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch) | 人脸优先 AF 参考 |
-| [YCX81/z8-extended](https://github.com/YCX81/z8-extended) | 单点 AF 主体侦测与 AI AF 调优参考 |
+| [YCX81/z8-extended](https://github.com/YCX81/z8-extended) | 单点 AF 侦测、人脸优先 AF 与智能对焦微调参考 |
 
 <details>
 <summary><b>项目文件夹</b></summary>

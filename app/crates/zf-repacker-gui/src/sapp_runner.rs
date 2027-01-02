@@ -48,8 +48,15 @@ impl SappJobKind {
 /// The helper ends with this line when an error came before the first change.
 const BOOT_CHANGED: &str = "The bootloader has changed.";
 pub const NOTHING_WRITTEN: &str = "Nothing was written to the camera.";
-/// The helper starts its last line with this when only the final comparison is missing.
+/// The helper starts its last line with this when the final comparison could not run.
 pub const ALL_WRITTEN: &str = "All units were written";
+/// The final comparison ran and found a difference. The helper's own words.
+const DIFFERS: &str = "The final check found a difference";
+const SETTINGS_DIFFER: &str = "and the settings may be wrong too";
+/// Alone, or in a line after wrong settings.
+const OUTSIDE_DIFFERS: &str = "difference outside the firmware";
+/// Checksums of everything but the firmware, as the write should leave it.
+const REST: &str = "[AFTER WRITE] ";
 
 #[derive(Debug, Clone)]
 pub enum SappJobEvent {
@@ -158,6 +165,8 @@ pub struct SappBackgroundJob {
     pub backup: Option<crate::sapp_guard::BackupInfo>,
     /// The helper's own explanation of a failure.
     pub error: String,
+    /// What the camera should hold beside the firmware after this write.
+    pub rest: Option<String>,
     pub rejection: Option<&'static str>,
     phase_started: Instant,
     pub stages: [StageProgress; 3],
@@ -424,6 +433,7 @@ impl SappBackgroundJob {
             checked: None,
             backup: None,
             error: String::new(),
+            rest: None,
             rejection: None,
             label,
             rx,
@@ -465,6 +475,25 @@ impl SappBackgroundJob {
     /// Every block was written and checked, but the final comparison did not finish.
     pub fn all_written(&self) -> bool {
         self.error.contains(ALL_WRITTEN)
+    }
+
+    /// Every block was written, but the camera does not hold what it should.
+    pub fn final_difference(&self) -> bool {
+        self.error.contains(DIFFERS)
+    }
+
+    /// Nothing but the firmware differs.
+    pub fn only_firmware_differs(&self) -> bool {
+        self.error.contains(&format!("{DIFFERS}."))
+    }
+
+    /// An area that no recovery writes differs.
+    pub fn outside_differs(&self) -> bool {
+        self.error.contains(OUTSIDE_DIFFERS)
+    }
+
+    pub fn settings_differ(&self) -> bool {
+        self.error.contains(SETTINGS_DIFFER)
     }
 
     pub fn elapsed_secs(&self) -> f32 {
@@ -804,6 +833,9 @@ impl SappBackgroundJob {
                 }
                 SappJobEvent::Line(line) => {
                     self.update_telemetry_from_line(&line);
+                    if let Some(rest) = line.strip_prefix(REST) {
+                        self.rest = Some(rest.trim().into());
+                    }
                     if let Some(text) = line.strip_prefix("[stderr] ") {
                         if let Some(first) = text.strip_prefix("error: ") {
                             self.error = first.into();

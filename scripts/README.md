@@ -7,7 +7,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../README.md#read-before-you-start)**
 
-All scripts in `scripts/` need **Python 3.9 or newer** (and Windows PowerShell 5.1 or newer for the `.ps1` file). They target **`zf-mods v0.5.8-beta2`** (**40 features, 9 banks, 256 zero-conflict combinations**) and contain **no Nikon firmware and no keys**. `merge.py` needs Nikon's original `Z_f_0301.bin` and **your own keys**. The USB tools need no key.
+All scripts in `scripts/` need **Python 3.9 or newer** (and Windows PowerShell 5.1 or newer for the `.ps1` file). They target **`zf-mods v0.5.8-beta3` (Beta Prerelease)** with 40 features, 9 banks and 256 combinations. They contain **no Nikon firmware and no keys**. `merge.py` needs Nikon's original `Z_f_0301.bin` and **your own keys**. The USB tools need no key.
 
 ## Directory Layout
 

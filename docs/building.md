@@ -58,12 +58,12 @@ python3 scripts/merge.py /path/to/Z_f_0301.bin --version 03.01.02 --key-json /pa
 - `--version`: the update target, `03.01.00` or `03.01.02`. The default is `03.01.02`.
 - `--out` (optional): a new folder for the output. It defaults to `build/<version>`. `merge.py` refuses to write into a folder that already exists.
 
-When the build works, `merge.py` prints a short summary and writes two files:
+When the build succeeds, `merge.py` prints a short summary and writes two files. This is the output on macOS. The last line differs on Windows and Linux.
 
 <!-- zf:output -->
 ```text
-Nikon Zf C3.01 | v0.5.8-beta2 | 03.01.02 | 40 features
-SHA-256 82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27
+Nikon Zf C3.01 | v0.5.8-beta3 | 03.01.02 | 40 features
+SHA-256 600169a8bdbf4f722474d56c2aa9eabfaf72c495736746015fc46483d26b9a69
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 Check the result: shasum -a 256 -c RELEASE-HASHES.txt
@@ -102,19 +102,17 @@ Every build has the same file name, `Z_f_0301.bin`. Keep Nikon's original, the `
 8. **Readback.** After writing, `merge.py` reads the file back from disk and checks its hash again before it writes `receipt.json`.
 
 <!-- zf:counts -->
-The release has 3,624 changed records and 6,480,005 changed bytes, in 40 feature files.
+The release has 3,683 changed records and 6,513,933 changed bytes, in 40 feature files.
 <!-- /zf:counts -->
 
 ## Check your result
-
-The same input always gives the same output, on any computer. From Nikon's original file the SHA-256 values are:
 
 <!-- zf:hashes -->
 | File | SHA-256 |
 | --- | --- |
 | Nikon's `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `e2ea1a9068318dbc55dc99998788c2e2a7dafece6896e103f7fa6b3d76aea764` |
-| `build/03.01.02/Z_f_0301.bin` | `82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27` |
+| `build/03.01.00/Z_f_0301.bin` | `5765076f35028f4263949daac3bcc1ba321844baeddb8d2601e3912fe5e7ac26` |
+| `build/03.01.02/Z_f_0301.bin` | `600169a8bdbf4f722474d56c2aa9eabfaf72c495736746015fc46483d26b9a69` |
 <!-- /zf:hashes -->
 
 To check one file:
@@ -160,15 +158,15 @@ find /Volumes/YOURCARD -name '._*' -delete
 
 Replace `YOURCARD` with the name of your card. On Windows and Linux, a plain copy is enough. The file must be called `Z_f_0301.bin`, and it goes in the top folder of the card.
 
-In the camera, open **Setup, Firmware version** and start the update from there.
+Before you start the update, remove the older card modules that duplicate built-in features (`zf-afmodels.wlm`, `zf-battery.wlm`, `zf-anamorphic.wlm`, `zf-crop.wlm`, `zf-burst.wlm`, `zf-nraw.wlm`, `zf-prores.wlm`, `zf-prores-raw.wlm`, `zf-log.wlm`, `zf-focus-spoof.wlm`, `zf-shutter-shield.wlm`, `zf-shield.wlm`, `zf-keyboard.wlm`) from the card's `FENESTRA/` folder. See [Old card modules to delete](install-and-flash.md#old-card-modules-to-delete).
 
-Before you install, remove the older card modules that duplicate built-in features (`zf-afmodels.wlm`, `zf-battery.wlm`, `zf-anamorphic.wlm`, `zf-crop.wlm`, `zf-burst.wlm`, `zf-nraw.wlm`, `zf-prores.wlm`, `zf-prores-raw.wlm`, `zf-log.wlm`, `zf-focus-spoof.wlm`, `zf-shutter-shield.wlm`, `zf-shield.wlm`, `zf-keyboard.wlm`) from the card's `FENESTRA/` folder. See [Old card modules to delete](install-and-flash.md#old-card-modules-to-delete).
+In the camera, open **Setup, Firmware version** and start the update from there. Use a fully charged battery and unplug USB. Until the camera says it is finished, do not switch it off and do not open the battery or card door.
 
 ## Go back to stock
 
-Install Nikon's unmodified `Z_f_0301.bin` (`03.01.00`) from a card the same way.
+First do the checklist in [Go back to Nikon's firmware](recovery.md#go-back-to-nikons-firmware). Then install Nikon's unmodified `Z_f_0301.bin` (`03.01.00`) from a card the same way.
 
-Try Nikon's stock file first. If the camera does not take it, install the other target of this firmware first, then Nikon's stock file.
+If the camera refuses Nikon's file, use [USB recovery](recovery.md#go-back-to-nikons-firmware).
 
 Going back this way has not been tested on a camera.
 

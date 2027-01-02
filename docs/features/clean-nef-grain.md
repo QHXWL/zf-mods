@@ -2,6 +2,10 @@
 
 # Save grain in RAW (Clean NEF)
 
+**Photo shooting menu → Film grain options → Save grain in RAW** is the fourth and last row, directly below Nikon's three film grain controls.
+
+Leave it **ON** (default) to save grain settings in RAW. Choose **OFF** for a clean NEF while keeping the grain effect in JPEG and HEIF. [Menu positions](../menu-positions.md) · v0.5.8-beta3 (Beta Prerelease)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -9,7 +13,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 New in v0.5.8, updated in `v0.5.8-beta2` (fixed unhooked NEF `MakerNote 0x006B` path). Checked in static analysis and emulation only. Not yet tested on a camera.
+> **Status** &nbsp;🟡 Introduced in v0.5.8. An earlier fix covered a second NEF `MakerNote 0x006B` path. Testing to date covers static analysis and emulation only. Camera testing is pending.
 
 ## What it does
 
@@ -49,11 +53,11 @@ Open **Photo Shooting Menu → Film grain options → Save grain in RAW** and to
 - **Bank:** `controls-picctrl`
 - **Menu:** Extends stock **Photo Shooting Menu → Film grain options** (`PT[0x079]`) from 3 rows to 4 rows, adding inline toggle row **Save grain in RAW** (`0x5E80`).
 - **Storage:** Store B DSID `0x06001E21` (bit 0: `0` = ON stock default, `1` = OFF clean NEF; bits `[31:1]` preserved across reads, toggles, and summaries). Enrolled in **Reset photo shooting menu** and **Reset all settings**.
-- **Cave:** `0x40998000..0x40998420` (`0x420` B inside `W2_LO`: 4-row table, 4 event pointers, 16-record inline-toggle EVG, and pure AArch64 handlers).
+- The `0x450` bytes at `0x40998000..0x40998450` in `W2_LO` hold the 4-row table, 4 event pointers, 16-record inline-toggle EVG and AArch64 handlers.
 - **Hooks:**
   - `0x410DB3FC` — NEF XMP `crd:Grain*` emission gate (preserves scratch grain fields needed by JPEG/HEIF `ShotInfo 0x0091`).
   - `0x406EA5E4` — NEF-only `ShotInfo 0x0091` slot-4 post-copy zero gate.
-  - `0x406E9BAC` — NEF-only `MakerNote 0x006B` grain post-zero gate (zeroes intensity, size, and active/version bytes).
+  - `0x406E9BAC` and `0x406ED68C` clear the `MakerNote 0x006B` grain fields on both NEF writer paths.
 
 ### Tested so far
 

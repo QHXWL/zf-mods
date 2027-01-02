@@ -2,6 +2,10 @@
 
 # Live focal length
 
+**Setup menu → Focal length display**. In the full build, this is the first of six switches above **Battery info**. The next row is **Focus assist for non-CPU lens**. Choose **On** (default) or **Off** for the display.
+
+[Menu positions for v0.5.8-beta3 (Beta Prerelease)](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -9,7 +13,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 Checked in simulation only. The firmware with this feature starts on the owner's Zf, but the feature itself has not been tested on a camera.
+> **Status** &nbsp;🟡 Checked in simulation only. An earlier release with this feature started on the owner's Zf. Nothing of v0.5.8-beta3 has run on a camera, and the feature itself has not been tested on one.
 
 ## What it does
 
@@ -23,7 +27,7 @@ The setting is **On** by default.
 
 <p align="center"><sub>Emulator screenshot of v0.5.6. In v0.5.7 / v0.5.8, more added rows stand between Focal length display and Battery info.</sub></p>
 
-Turn it on or off under **Setup menu → Focal length display**. It is the first of the added rows above **Battery info** and can be added to **My Menu**.
+You can add **Focal length display** to **My Menu**.
 
 It applies to Live View in both photo and movie modes. As with Nikon's own power-zoom indicator, it is hidden while a movie is recording and returns afterwards, and it does not show on a movie DISP page that Nikon displays clean. On genuine Power Zoom (PZ) lenses, Nikon's native power-zoom indicator always takes precedence.
 

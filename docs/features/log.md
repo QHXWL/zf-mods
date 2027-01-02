@@ -2,6 +2,10 @@
 
 # Log curves, colour spaces, and High ISO NR in Log
 
+**MENU → Video recording menu → Video file type**. Highlight N-RAW, ProRes RAW, ProRes 422 or H.265 10-bit and press **▶** for **Tone mode**. **S-Log3** and **Log3G10** follow **N-Log**, the default Log profile for each format.
+
+For display, use **MENU → Custom Settings menu → g Video → g11 View assist**, just before the zebra settings. For H.265 10-bit and ProRes 422 in Log, use **MENU → Video recording menu → High ISO NR** (default **Off**). [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -13,7 +17,7 @@
 
 ## What it does
 
-The Zf's only stock Log option is **N-Log** with BT.2020. This adds two more Log profiles next to it. A Log choice here is not only a curve: each profile is a log curve together with its own colour space, and choosing it changes both in the recording.
+The Zf's stock Log option is **N-Log** with BT.2020. The two added profiles each pair a curve with a colour space. In H.265 10-bit and ProRes 422 the choice changes both in the recording. In N-RAW and ProRes RAW it identifies the profile in metadata and leaves the linear RAW data unchanged.
 
 | Log profile | Log curve | Colour space |
 | --- | --- | --- |
@@ -43,7 +47,7 @@ Log also gets its own **High ISO NR** level (High / Normal / Low / Off) in **H.2
 
 *The Tone mode page. Emulator screenshot of v0.5.7.*
 
-Each of the four supported formats remembers its own Log choice. The default for every format is **N-Log**. Switching a format to SDR or HLG keeps your remembered Log choice for next time, and you cannot commit a change while recording. H.265 8-bit and H.264 have no Log.
+Each supported format remembers its own Log profile. Switching to SDR or HLG keeps the remembered profile for next time. You cannot commit a change while recording. H.265 8-bit and H.264 have no Log.
 
 A tone set to Log from outside the camera (a USB program, or loaded menu settings) uses the Log type you chose last, for example S-Log3, not always N-Log.
 

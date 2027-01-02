@@ -27,7 +27,7 @@
 - **全系统仿真器：** [WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu) 提供实验性尼康 Zf QEMU 全系统仿真器，用于启动、菜单、显示与硬件安全验证。
 - **EXPEED 7 固件与 Log 研究：** [RdWing/z63patch](https://github.com/RdWing/z63patch) 与 [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) 为 EXPEED 7 视频、RAW 与 Log 工程、功能构想及文档提供了重要参考。
 - **人脸优先 AF 参考（`50-face-priority`）：** **BCLWC** 的 [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch) 为人脸优先 AF 的设计与实现提供了参考。
-- **单点 AF 主体侦测与 AI AF 调优参考（`47-spaf-subject-detection`、`51-ai-af`）：** **YCX81** 的 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 为单点 AF 主体侦测与 AI AF 调优提供了参考。
+- **YCX81** 的 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 为单点 AF 主体侦测（`47-spaf-subject-detection`）与智能对焦微调（`51-ai-af`）提供了参考。`v0.5.8-beta3` 的人脸优先 AF（`50-face-priority`）与智能对焦微调第二阶段升级也参考了该项目。
 - **默认鸟类（744）AF 权重（`E7.5-preview`）：** 基于 **Hayes** 重训的 EXPEED 7 鸟类检测权重 — [NNIIYYYX/e7.5-preview](https://github.com/NNIIYYYX/e7.5-preview)（[CC BY-NC-SA 4.0](https://github.com/NNIIYYYX/e7.5-preview/blob/main/LICENSE)；原样嵌入尼康 Zf `C 3.01` NOR 744 槽位并在 `ZfFirmwareRepacker` 中提供选择）。
 - **优化 EXPEED 7 主体识别权重：** 人物、动物、鸟类（`V4`/`V3_CAL`/`V3`/`V2`）、车辆、飞机、自动动物与自动车辆权重来自 **YCX81** 的 [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models)（CC BY-NC-SA 4.0，另附商业摄影许可；与 [QHXWL/zf-afmodels](https://github.com/QHXWL/zf-afmodels) 相同模型集）。
 - **独立键盘参考仓库：** QWERTY 屏幕键盘亦曾以 [QHXWL/zf-keyboard](https://github.com/QHXWL/zf-keyboard) 独立发布。

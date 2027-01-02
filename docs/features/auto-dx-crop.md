@@ -2,6 +2,10 @@
 
 # Auto DX crop
 
+**Photo shooting menu → Image area → Auto DX crop** is the third row, between **DX crop alert** and **Retain full RAW in crop**.
+
+**Video recording menu → Image area → Auto DX crop** is the last row, directly below **DX crop alert**. Both menus share one On/Off switch. It defaults to **Off**. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -15,10 +19,10 @@
 
 When you mount a DX lens, Nikon's own behaviour is to switch to the DX image area. This project adds one setting, **Auto DX crop**, that lets you turn that off.
 
-- **Off (the default in this project):** a DX lens keeps the full frame, in photo and in video. The corners are dark, because a DX lens does not cover the full frame. This holds after a power cycle and after you change lenses.
+- **Off (default)** lets you keep your chosen image area in photo and video. With a DX lens, the corners of an FX frame may be dark. The switch keeps its setting across power cycles and lens changes.
 - **On:** Nikon's normal behaviour. A DX lens selects DX.
 
-**After installing, the setting is Off.** To get Nikon's behaviour back, switch it on once.
+To restore Nikon's automatic switch to DX, select **On** in either menu.
 
 **Reset photo shooting menu** and **Reset all settings** put it back to Off. **Reset video recording menu** leaves it alone.
 

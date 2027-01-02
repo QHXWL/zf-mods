@@ -717,7 +717,7 @@ fn feature_metadata(id: &str, title: &str) -> (FeatureCategory, String) {
         ),
         "16-image-area" => (
             FeatureCategory::Photo,
-            "Adds custom photo image-area crop modes (including 1:1/16:9/2:1/XPAN-style) and Auto DX crop controls."
+            "Adds the photo image areas HX, 4:3, 2.39:1 and 65:24, plus Auto DX crop controls."
                 .to_string(),
         ),
         "22-battery" => (
@@ -744,7 +744,7 @@ fn feature_metadata(id: &str, title: &str) -> (FeatureCategory, String) {
         ),
         "26-shutter-sound" => (
             FeatureCategory::Photo,
-            "Enables custom electronic shutter sound selection in the shooting menu.".to_string(),
+            "Plays your own shutter sound from the card and adds Electronic shutter as a choice of its own in d6 Shutter type.".to_string(),
         ),
         "27-sub1s-interval" => (
             FeatureCategory::Photo,
@@ -757,7 +757,7 @@ fn feature_metadata(id: &str, title: &str) -> (FeatureCategory, String) {
         ),
         "11-nraw" => (
             FeatureCategory::Video,
-            "Enables internal N-RAW video recording and in-camera N-RAW playback.".to_string(),
+            "Enables internal N-RAW video recording, also to the microSD card (exFAT), and in-camera N-RAW playback.".to_string(),
         ),
         "12-open-gate" => (
             FeatureCategory::Video,
@@ -765,7 +765,7 @@ fn feature_metadata(id: &str, title: &str) -> (FeatureCategory, String) {
         ),
         "13-prores" => (
             FeatureCategory::Video,
-            "Enables internal ProRes 422 HQ and ProRes RAW HQ video recording.".to_string(),
+            "Enables internal ProRes 422 and ProRes RAW video recording. ProRes RAW can now also go to the microSD card (exFAT).".to_string(),
         ),
         "14-video-quality" => (
             FeatureCategory::Video,
@@ -866,12 +866,12 @@ fn feature_metadata(id: &str, title: &str) -> (FeatureCategory, String) {
         ),
         "46-vertical-video" => (
             FeatureCategory::Video,
-            "Adds a 6-mode vertical and manual MP4 rotation metadata option in the Video recording menu."
+            "Adds a 6-mode vertical video option (rotation flag in the file) in the Video recording menu."
                 .to_string(),
         ),
         "47-spaf-subject-detection" => (
             FeatureCategory::MenusAndControls,
-            "Adds Single-point AF subject detection (Off/On) under Custom Settings a Focus (a8)."
+            "Adds Single-point AF subject detection (Off/On) under Custom Settings a Focus (a8). It shows the subject box; the lens still focuses on your own focus point."
                 .to_string(),
         ),
         "48-date-stamp" => (

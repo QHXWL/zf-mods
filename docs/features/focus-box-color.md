@@ -1,15 +1,19 @@
 <p align="right"><b>English</b> | <a href="focus-box-color.zh-CN.md">简体中文</a></p>
 
-# Focus point color (`a10`): Red / White with black borders
+# Focus point color (`a10`)
 
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
+
+**Custom Settings Menu → a Focus → a10 Focus point display → Focus point color**
+
+Look at the bottom of **a10**, after the five original rows. Choose **Red** (default) or **White**. [Menu positions](../menu-positions.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
 
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 Checked in simulation only. The firmware with this feature starts on the owner's Zf, but the feature itself has not been tested on a camera.
+> **Status** &nbsp;🟡 Checked in simulation only. An earlier release with this feature started on the owner's Zf. Nothing of v0.5.8-beta3 has run on a camera, and the feature itself has not been tested on one.
 
 ## What it does
 
@@ -19,11 +23,11 @@ Only the resting focus point changes, in photo and video. While the camera searc
 
 ## How you use it
 
-Open **Custom Settings → a10 Focus point display → Focus point color** and choose **Red** (default) or **White**. **Reset custom settings** (v0.5.7 / v0.5.8) and **Reset all settings** go back to Red.
+Choose **White** for a white focus point with black borders. **Reset custom settings** and **Reset all settings** restore **Red**.
 
 You can add Focus point color to **My Menu** (v0.5.7 / v0.5.8).
 
-In v0.5.8, **a10 Focus point display** holds only **Focus point color** among the added controls, keeping `a10` clean while the newer autofocus features — **Single-point AF detection** (`47`), **Face priority AF** (`50`), and **AI AF tuning** (`51`) — sit directly as their own rows in **Custom Settings → a Focus**.
+**Focus point color** is the only addition inside **a10**. One level up in **a Focus**, **AI AF tuning** follows **a3 Focus tracking with lock-on**. **Single-point AF detection** and **Face priority AF** follow **a8 Limit AF-area mode selection**, in that order.
 
 ## Not yet tested on a camera
 

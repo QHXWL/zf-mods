@@ -5,12 +5,12 @@
 <div align="center">
 
 ![For firmware C 3.01](https://img.shields.io/badge/for_Nikon_Zf-C_3.01-111111?style=flat-square)
-![Version v0.5.8-beta2](https://img.shields.io/badge/version-v0.5.8--beta2_(Beta)-4E5F8A?style=flat-square)
+![Version v0.5.8-beta3](https://img.shields.io/badge/version-v0.5.8--beta3_(Beta_Prerelease)-4E5F8A?style=flat-square)
 ![40 features · 9 banks](https://img.shields.io/badge/features-40_in_9_banks_(256_combos)-454A6B?style=flat-square)
 ![High risk](https://img.shields.io/badge/HIGH_RISK-at_your_own_risk-C61E1E?style=flat-square)
 [![AI-generated code](https://img.shields.io/badge/100%25_AI--GENERATED-might_contain_errors-C61E1E?style=flat-square)](#read-before-you-start)
 
-**[Download](https://github.com/QHXWL/zf-mods/releases/latest)** &nbsp;·&nbsp; **[Install](docs/install-and-flash.md)** &nbsp;·&nbsp; **[Recovery](docs/recovery.md)** &nbsp;·&nbsp; **[All features](docs/features-and-menus.md)** &nbsp;·&nbsp; **[Known limits](docs/known-limits.md)**
+**[Download](https://github.com/QHXWL/zf-mods/releases/latest)** &nbsp;·&nbsp; **[Install](docs/install-and-flash.md)** &nbsp;·&nbsp; **[Recovery](docs/recovery.md)** &nbsp;·&nbsp; **[All features](docs/features-and-menus.md)** &nbsp;·&nbsp; **[Known limits](docs/known-limits.md)** &nbsp;·&nbsp; **[Menu positions](docs/menu-positions.md)**
 
 </div>
 
@@ -34,24 +34,70 @@
 
 <br>
 
-## What you get in v0.5.8-beta2 (Beta)
+## What you get in v0.5.8-beta3 (Beta Prerelease)
 
-**40 integrated features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in Wi-Fi region selection. The new options sit inside the Zf's normal menus and stay after power-off. You choose which banks go into your camera.
+**40 integrated features plus optional Wi-Fi region selection.** Added menu text supports English (EN), Simplified Chinese (zh-CN) and Traditional Chinese (zh-TW). [Menu positions](docs/menu-positions.md) lists the choices and defaults by tab.
 
-> [!NOTE]
-> **Key fixes in `v0.5.8-beta2` (318/318 automated checks + live `zf-qemu` verified):**
-> - **Menu click freeze / ~10 s watchdog reboot fixed (`48-date-stamp`, `50-face-priority`, `51-ai-af`):** fixed modal menu action (`0x00901005 → 0x0010100D`, `0x00040004`) that caused a `libpng` Data Abort, verified live in `zf-qemu`.
-> - **Pre-Capture RAW-only playback zoom fixed (`17-burst`):** publishes playback metadata (`0x406c09bc`) and restores active-plane dimensions & `thumb_bytes`.
-> - **Single-point AF subject detection fixed (`47-spaf-subject-detection`):** fixed `AF_CFG+0x14 == 0 && +0xC0 == 0` enum check, added immediate `0x40E8A8A8` Arbitrator refresh on menu toggle, and fixed dual-box `0x0A0337418C` sync.
-> - **Clean NEF (`45`), Date stamp (`48`), Face priority (`50`), AI AF (`51`):** fixed unhooked NEF `0x006B` path (`45`); fixed row-7 touch guard & BT.601 palettes (`48`); fixed 6-block residual ReLU, `sh>0`, `SS+0x159C=0` coexistence, Wide-S enable, `1.20×` ROI & `0-diff` parity vs upstream `YCX81/z8-extended` (`50`); fixed `0..9` AF-area enum, Sports & Vehicle presets, B1→L4 slot-switch sync & zero-depth lead guard (`51`).
+### Phase 2 autofocus changes from [YCX81/z8-extended](https://github.com/YCX81/z8-extended)
 
-| | |
+**[Face priority AF](docs/features/face-priority.md) · `50-face-priority`** is under **Custom Settings → a Focus**, below `a8` and Single-point AF detection. The 11-row `PT[0x621]` menu has 53 strings in all three languages. Counting from zero, row 9 is **Match sensitivity / 识别灵敏度 / 識別靈敏度** (Standard, Loose, Strict). Row 10 is **Auto learn / 自动更新 / 自動更新** (default OFF).
+
+- **Registered face** uses a P0 pure-face Re-ID state machine (FSM). It smooths scores over 1–3 frames, pauses on ambiguous crossings and requires two probes to confirm a swap. A shadow track predicts the face position through up to 32 frames of occlusion. The tracker quarantines bystanders, rejects sudden jumps and recycled generation IDs, and gives the cropper priority targets to check again.
+- **Registration** aims for a five-frame burst of one isolated face, at least 20×20 pixels, with sharpness ≥90 and a stable center. The landmark model checks frontal and side geometry. Medoid filtering rejects outliers and requires at least three consistent samples. Localized prompts explain failures such as **Blurry** or **Hold still**.
+- **FPG3** stores 8 people × 4 poses (Front, Left, Right, Extra) in 4 KiB. It migrates FPG2, FPG1 and Z5VG galleries. The atomic save sequence verifies `GALLERY.BAK` → `GALLERY.BIN`, then attempts a `VIP_GAL.BIN` mirror.
+- **Safe Auto Learn** keeps the pose-0 frontal anchor immutable. An update needs similarity ≥0.65 to that anchor and a margin ≥0.13 over every other VIP. The cooldown is 1,800 frames (about 30 s at 60 Hz).
+
+**[AI AF tuning](docs/features/ai-af.md) · `51-ai-af`** is directly below `a3` in **a Focus**. The `depth_style` / `motion_style` confirmation matrix uses neither flag for Standard, depth for Locked-on, motion for Responsive and both for Balanced.
+
+Hook B1 rescues occluded parts (`b1_rescue_occluded_prec_roi`), stabilizes the sub-box aperture (`b1_stabilize_subbox_aperture`) and refines the PDAF silhouette without lag (`b1_pdaf_zero_lag_refine`) using an alpha-beta depth filter (`b1_pdaf_ab_step`). Parent velocity and recoil checks constrain motion lead. The PDAF analyzer guards against overlapping subjects and background contamination. KLT tracking stays alive only with PDAF confirmation on this path. CVT1 preserves Bird-only ROM slots 30–35 even when subject detection is set to Auto.
+
+### Find a feature on the camera
+
+Photo, Video, Custom and Setup refer to the Photo Shooting, Video Recording, Custom Settings and Setup menus. Only installed features appear.
+
+| Feature and guide | Camera tab and position |
 | --- | --- |
-| 🎬 **Video** | [N-RAW 12-bit up to 6K](docs/features/nraw.md) · [5.4K video](docs/features/video-5k4.md) · [3:2 open gate](docs/features/opengate-dx.md) · [4.8K open gate](docs/features/video-5k4.md) · [ProRes 422 10-bit](docs/features/prores.md) · [ProRes RAW 12-bit](docs/features/prores-raw.md) · [S-Log3 and Log3G10](docs/features/log.md) · [High ISO NR in Log](docs/features/log.md) · [H.265 bitrate](docs/features/h265-quality.md) · [Anamorphic desqueeze](docs/features/anamorphic.md) · **[Vertical video (NEW)](docs/features/vertical-video.md)** |
-| 📷 **Photo** | [Image areas HX, 4:3, 2.39:1, 65:24](docs/features/crop.md) · [RAW in C15 and C30](docs/features/burst.md) · [Faster H+](docs/features/hplus-fps.md) · [Pixel Shift merge](docs/features/pixelshift.md) · [Auto DX crop](docs/features/auto-dx-crop.md) · [Short intervals](docs/features/interval.md) · [Recall shooting functions](docs/features/recall-shooting.md) · **[Date stamp (NEW)](docs/features/date-stamp.md)** |
-| 🎯 **Focus** | [Better subject detection](docs/features/subject-models.md) · [Manual lens assist](docs/features/noncpu-mf-assist.md) · [Focus point color](docs/features/focus-box-color.md) · [60 Hz live view and Z8 lens ID](docs/features/focus-spoof.md) · **[Single-point AF detection (NEW)](docs/features/spaf-subject-detection.md)** · **[Face priority AF (NEW)](docs/features/face-priority.md)** · **[AI AF tuning (NEW)](docs/features/ai-af.md)** |
-| 🎛 **Controls** | [Shutter Shield](docs/features/shutter-shield.md) · [QWERTY keyboard](docs/features/qwerty-keyboard.md) · [Delete button](docs/features/delete-button.md) · [Cloud Picture Controls](docs/features/cloud-slots.md) · [Hide Creative 1–20](docs/features/hide-creative20.md) · [More control in AUTO](docs/features/auto-unlock.md) · **[Save grain in RAW (NEW)](docs/features/clean-nef-grain.md)** · **[2-page `i` menu (NEW)](docs/features/imenu-page2.md)** |
-| 🔋 **Display, sound and region** | [Battery percentage](docs/features/battery.md) · [Focal length](docs/features/focal-length.md) · [Shutter sound](docs/features/shutter-sound.md) · [29 languages (all 13 sales regions)](docs/features/localization.md) · [Wi-Fi region (opt-in)](docs/features/wifi-region.md) |
+| [`16-image-area`](docs/features/crop.md) | Photo → Image area → Choose image area (8 formats), Auto DX crop (also Video), Retain full RAW in crop. Custom `d8` limits the list. |
+| [`18-hplus-fps`](docs/features/hplus-fps.md) | Photo → H+ fps, immediately after RAW recording |
+| [`17-burst`](docs/features/burst.md) | Photo → C15/C30 speeds, below H+ fps. Set RAW in Image quality. Custom `d3` for pre-release, `f2` for [Recall shooting functions](docs/features/recall-shooting.md). |
+| [`48-date-stamp`](docs/features/date-stamp.md) | Photo → Date stamp, immediately below C15/C30 speeds (JPEG) |
+| [`45-clean-nef-grain`](docs/features/clean-nef-grain.md) | Photo → Film grain options → Save grain in RAW (fourth row) |
+| [`27-sub1s-interval`](docs/features/interval.md) | Photo → Interval timer shooting → Interval → seconds (0.1–0.9 s) |
+| [`19-pixel-shift`](docs/features/pixelshift.md) | Photo → Pixel shift merge, immediately below Pixel shift shooting |
+| [`35-picctrl`](docs/features/cloud-slots.md) | Photo or Video → Manage Picture Control → Save/edit → Save as, Rename, Delete or Load/save → Copy to card. Cloud slots follow C-9. |
+| [`39-hide-creative20`](docs/features/hide-creative20.md) | Photo or Video → Manage Picture Control → Hide Creative 1-20 (fifth, after Load/save) |
+| [`37-auto-unlock`](docs/features/auto-unlock.md) | AUTO unlocks Photo and Video → Set Picture Control, Video → HLG quality, the `i` menu controls and Custom `d6` Shutter type. |
+| [`10-video-core`](docs/features/nraw.md) | Video → Video file type and Frame size/frame rate (shared format controls) |
+| [`11-nraw`](docs/features/nraw.md) | Video → Video file type → N-RAW 12-bit (NEV), before ProRes RAW |
+| [`13-prores`](docs/features/prores.md) | Video → Video file type → [ProRes RAW 12-bit](docs/features/prores-raw.md) or ProRes 422 10-bit (MOV), before H.265 |
+| [`12-open-gate`](docs/features/opengate-dx.md) | Video → Frame size/frame rate → `[FX 3:2]` / `[DX 3:2]` (open gate) |
+| [`34-5k4`](docs/features/video-5k4.md) | Video → Frame size/frame rate → `[FX] 5376×3024` and `[FX 3:2] 4800×3200` after 3840×2560 |
+| [`14-video-quality`](docs/features/h265-quality.md) | Video → Video quality or Video bitrate (H.265), immediately below Frame size/frame rate |
+| [`21-desqueeze`](docs/features/anamorphic.md) | Video → Anamorphic desqueeze, below the quality/bitrate row |
+| [`46-vertical-video`](docs/features/vertical-video.md) | Video → Vertical video rotation, between Anamorphic desqueeze and Image area |
+| [`15-log`](docs/features/log.md) | Video → Video file type → press right → Tone mode → S-Log3 / Log3G10 after N-Log. Custom `g11` View assist. |
+| [`23-log-nr`](docs/features/log.md) | Video → High ISO NR in Log (H.265 10-bit and ProRes 422) |
+| [`51-ai-af`](docs/features/ai-af.md) | Custom → a Focus → AI AF tuning, directly below `a3` Focus tracking with lock-on |
+| [`47-spaf-subject-detection`](docs/features/spaf-subject-detection.md) | Custom → a Focus → Single-point AF detection, directly below `a8` Limit AF-area mode selection |
+| [`50-face-priority`](docs/features/face-priority.md) | Custom → a Focus → Face priority AF, below Single-point AF detection between `a8` and `a9` |
+| [`40-focus-box-color`](docs/features/focus-box-color.md) | Custom → a Focus → `a10` Focus point display → Focus point color (sixth row) |
+| [`49-imenu-page2`](docs/features/imenu-page2.md) | Custom → `f1` (Photo) / `g1` (Video) → Customize `i` menu. Press Up at the top or Down at the bottom for page 2/2. |
+| [`36-delete-button`](docs/features/delete-button.md) | Custom → `f2` Custom controls (shooting) / `g2` Custom controls → Delete button (last) |
+| [`00-platform`](docs/how-it-works.md) | Setup → Fenestra → Modules (manager) and Setup → WonderLantern (module settings), at the top |
+| [`01-language`](docs/features/localization.md) | Setup → Language. All 29 languages available across 13 regions. |
+| [`26-shutter-sound`](docs/features/shutter-sound.md) | Setup → Camera sounds → Shutter sound source (sixth row) |
+| [`29-focal-length`](docs/features/focal-length.md) | Setup → Focal length display (1st of six switches above Battery info) |
+| [`38-noncpu-mf-assist`](docs/features/noncpu-mf-assist.md) | Setup → Focus assist for non-CPU lens (2nd in the group above Battery info) |
+| [`41-focus-spoof`](docs/features/focus-spoof.md) | Setup → Z8 lens body ID and Photo live view 60 Hz (3rd and 4th in the group above Battery info) |
+| [`42-shutter-shield`](docs/features/shutter-shield.md) | Setup → Power-off shutter shield and Close shutter on lens change (5th and 6th, just above Battery info) |
+| [`22-battery`](docs/features/battery.md) | Setup → Battery info → Battery percentage |
+| [`28-localization`](docs/features/localization.md) | Automatic labels and status text follow Setup → Language. |
+| [`30-menus`](docs/menu-positions.md) | My Menu → Add items → Photo, Video, Custom Settings or Setup |
+| [`31-settings`](docs/how-it-works.md) | Setup → Reset all settings, plus the reset commands in Photo, Video and Custom Settings |
+| [`32-runtime`](docs/how-it-works.md) | Automatic startup and wake restoration. No camera control. |
+| [`33-afmodels`](docs/features/subject-models.md) | App → AF Models (7 slots, 16 variants). Photo or Video → AF/MF subject detection options selects the subject. |
+| [`43-qwerty-keyboard`](docs/features/qwerty-keyboard.md) | Automatic during text entry, except file names and IP addresses. No switch. |
+| [`44-wifi-region`](docs/features/wifi-region.md) | Optional, outside the 40. App → Select Mods → Wi-Fi region. Off by default, no camera entry. |
 
 **[See every feature, menu location and test status →](docs/features-and-menus.md)**
 
@@ -77,7 +123,7 @@
 🟡 &nbsp;checked with static, host ASan/UBSan, Unicorn and/or `zf-qemu` simulation only, **not** yet on a camera<br>
 📦 &nbsp;optional module that you copy to the memory card
 
-Earlier camera tests on the owner's Zf ran with v0.5.5 or earlier. **`v0.5.8-beta2` — including all 7 new features and the v0.5.7/v0.5.8/v0.5.8-beta2 fixes — has passed static, host ASan/UBSan, Unicorn and `zf-qemu` verification, and has not run on a physical camera yet.**
+Camera tests on the owner’s Zf cover v0.5.5 and earlier. **Physical testing of v0.5.8-beta3 is pending.**
 
 The [feature list](docs/features-and-menus.md) shows the status for each feature. Each feature page explains what is still pending hardware confirmation.
 
@@ -135,7 +181,7 @@ This project builds on the work of others. See [Credits](docs/credits.md) and [N
 | [RdWing/z63patch](https://github.com/RdWing/z63patch), [XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) | Video and Log research |
 | [NNIIYYYX/e7.5-preview](https://github.com/NNIIYYYX/e7.5-preview), [YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) | Subject detection data |
 | [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch) | Face priority AF reference |
-| [YCX81/z8-extended](https://github.com/YCX81/z8-extended) | Single-point AF subject detection and AI AF tuning reference |
+| [YCX81/z8-extended](https://github.com/YCX81/z8-extended) | Single-point AF detection, Face priority AF and AI AF tuning |
 
 <details>
 <summary><b>Folders in this project</b></summary>

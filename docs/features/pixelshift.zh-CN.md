@@ -2,6 +2,10 @@
 
 # 像素变化拍摄与相机内合成
 
+**照片拍摄菜单 → 像素位移合成** 位于 **像素变化拍摄** 正下方。请先使用 **FX** 画幅和 **无损压缩** 拍摄整组照片。
+
+先选 **扫描存储卡**，再选 **合成全部组**。选 **取消合成** 可停止正在进行的合成。第四行显示实时状态，此页没有开关。[菜单位置](../menu-positions.zh-CN.md)
+
 [主页](../../README.zh-CN.md) &nbsp;·&nbsp; [安装](../install-and-flash.zh-CN.md) &nbsp;·&nbsp; [恢复](../recovery.zh-CN.md) &nbsp;·&nbsp; [功能](../features-and-menus.zh-CN.md) &nbsp;·&nbsp; [已知限制](../known-limits.zh-CN.md) &nbsp;·&nbsp; [全部指南](../README.md)
 
 <p align="center"><img src="../images/disclaimer.zh-CN.svg" width="900" alt="高风险，后果自负。此模组可能使您的相机变砖。作者不对任何后果负责。本仓库不提供任何支持。代码和指南 100% 由 AI 生成，可能有错误。对于变砖或损坏的相机，作者不以任何方式或形式提供任何支持。凡涉及相机损坏、但未被证明由具体错误造成的 Issue，都会被移除。作者不会提供任何解密后的尼康代码或任何密钥。下载、构建、安装或使用即表示您同意以上内容。"></p>

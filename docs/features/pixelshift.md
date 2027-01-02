@@ -2,6 +2,10 @@
 
 # Pixel Shift shooting and in-camera merge
 
+**Photo shooting menu → Pixel shift merge** is directly below **Pixel shift shooting**. Shoot the sequence first using **FX** and **Lossless compression**.
+
+Choose **Scan cards**, then **Merge all groups**. **Cancel merge** stops a running job. The fourth row shows live status. There is no On/Off setting. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>

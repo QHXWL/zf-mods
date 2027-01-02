@@ -2,6 +2,10 @@
 
 # H.265 bitrate tiers
 
+**MENU → Video recording menu → Video bitrate (H.265)**. Under **Video file type**, first select **H.265 10-bit (MOV)** or **H.265 8-bit (MOV)**.
+
+The **Video quality** row between **Frame size/frame rate** and **Anamorphic desqueeze** changes to **Video bitrate (H.265)**. The default is **100%**. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>

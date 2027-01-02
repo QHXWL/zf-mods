@@ -14,7 +14,7 @@
 SAPP is the small program that the camera starts from the memory card. The screen stays dark, so the **green card lamp** is its only sign.
 
 > [!TIP]
-> **After a confirmed fault it is safe to unplug USB, take the battery out and start SAPP again.** SAPP has stopped by then and writes nothing. The bootloader, which starts SAPP, is never written by the app.
+> **After a confirmed fault it is safe to unplug USB, take the battery out and start SAPP again.** SAPP has stopped by then and writes nothing. The bootloader, which starts SAPP, is never written by the app. Two exceptions are [below](#restart-sapp-or-leave-it-on).
 
 ## When is it safe to unplug and restart?
 
@@ -38,20 +38,25 @@ If a write was unfinished, "safe" means a restart **into SAPP**, not a normal st
 
 **To restart SAPP:** unplug USB, take the battery out for 10 seconds, insert a full battery, then hold **`i`, Delete and `OK`** and switch on. Do not start the camera normally in between.
 
+> [!IMPORTANT]
+> **Two exceptions, whatever else is on the screen:**
+> - **5 blinks:** wait, and do not touch the battery or the cable.
+> - **The app said [The bootloader has changed](#the-bootloader-has-changed):** never switch the camera off, unplug USB or take the battery out.
+
 | What you see | What to do |
 | --- | --- |
 | **5 blinks**, and the app shows progress | 🟢 **Leave it on.** It is working. Do not touch the battery or the cable |
 | The app closed or the computer slept, and the lamp shows **5 blinks** | 🟢 **Leave it on.** The camera may still be writing. Wait until it shows 2 or 3 blinks, then open the app again |
 | **2 or 3 blinks** after a write stopped | 🟢 **Leave it on.** Check the cable, then follow [The write stopped halfway](recovery.md#the-write-stopped-halfway) |
-| "Another program, or a write that still runs in the background, is using the camera's USB port" | 🟢 **Leave it on.** Another program uses the camera. Wait, or close that program |
-| "The camera reports that a flash operation failed earlier" | 🔄 **Restart SAPP** once and repeat the step. If the message comes back, do not write to this camera. This guide has no further step for that |
-| The app says that the camera differs after a write | 🟢 **Leave it on.** Read again, or restore a backup, before you switch off |
+| "Another program, or a write that still runs in the background, is using the camera's USB port" | 🟢 **Leave it on.** Wait until the message no longer comes. Never stop or close a copy of this app that may still be writing |
+| "The camera reports that a flash operation failed earlier" | 🔄 **Restart SAPP** once, as above. Repeat the step only if nothing was written yet. After a write, use [Recovery](recovery.md#the-write-stopped-halfway). If the message comes back, do not write to this camera. This guide has no further step for that |
+| The app says that the camera differs after a write | 🟢 **Leave it on.** If the app shows **Check again**, click it. It only reads. If it finds a difference again, click **Start recovery** and restore a backup before you switch off. If there is no **Check again**, an area outside the firmware differs, the settings may be wrong, or it was an [advanced recovery](recovery.md#advanced-recovery-snor--eg): click **Start recovery**. If the app asks for both files, choose the firmware and the settings |
 | **1 long blink, then 10 or more short ones**, again and again | 🔄 **Restart SAPP.** It has stopped and does not come back by itself |
 | 1 long blink and 26 short ones, **only once**, then normal blinking | 🟢 **Leave it on.** SAPP could not read the card, but it runs and USB works |
 | The lamp shows **2 or 3 blinks**, but the app gets no answer (`no_hello`) | Try another cable or port first. No answer after that: 🔄 **Restart SAPP**. With 5 blinks, leave it on and wait |
-| The cable was off for more than 30 seconds | 🔄 **Restart SAPP** if the lamp shows code 23 |
+| The cable was off for more than 30 seconds | 🔄 **Restart SAPP** only if the lamp shows code 23. With 2 or 3 blinks, leave it on and connect the cable |
 | The camera switched off, or the battery ran empty | 🔄 **Restart SAPP** with a full battery |
-| Another pattern of long and short blinks, or no blinking at all, and the app shows no progress | 🔄 **Restart SAPP** |
+| Another pattern of long and short blinks, or no blinking at all, and the app shows no progress | Watch or film the lamp for one minute. If it stays that way: 🔄 **Restart SAPP** |
 
 After a write that stopped halfway, always go back **into SAPP** and finish the [recovery](recovery.md#the-write-stopped-halfway) before you start the camera normally.
 
@@ -61,9 +66,10 @@ After a write that stopped halfway, always go back **into SAPP** and finish the 
 
 This has never happened to us, and the app never writes there. It checks the bootloader after every write, also after one that stopped, because this is the one case in which a restart can make things worse. If the camera no longer answers, for example after a lamp code, this check is not possible.
 
-1. **Leave the camera on and connected.** Do not take the battery out. While SAPP runs, the bootloader can still be repaired.
+1. **Leave the camera on and connected.** Do not switch it off, do not unplug USB and do not take the battery out, whatever else is on the screen. While SAPP runs, the bootloader can still be repaired.
 2. Keep the computer awake and keep your backup folder.
 3. Our app has no option to write the bootloader. The parent project describes the check and the repair, block by block with `nor-push`, in its [developer guide](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/docs/GUIDE-DEV.md#72-mandatory-post-write-boot-integrity-sweep). You need `nor-bootloader-0x00000000.bin` from a backup of **this** camera. Do this only if you understand every step.
+4. The app shows only this warning, also after you open it again. Confirm **The bootloader was repaired and checked, or this is another camera** only if that is true.
 
 ## Normal lamp signals
 
@@ -73,7 +79,7 @@ This has never happened to us, and the app never writes there. It checks the boo
 | --- | --- |
 | Fast flicker | SAPP is starting |
 | 2 blinks, pause | Ready. Connect USB-C |
-| 5 blinks, pause | Just connected, or working |
+| 5 blinks, pause | Working, or just connected. Wait, do not touch the battery |
 | 3 blinks, pause | Connected and idle |
 
 > [!IMPORTANT]
@@ -109,7 +115,7 @@ With any of these codes except 26, SAPP has stopped. **No write is running any m
 | 29 | `QUEUE` | The receive buffer for USB data was wrong | B |
 | 30 | – | The camera's clock counter stands still | A |
 
-The names come from the [list of USB failures in ZFlashCore](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/payload/usb/usb.h#L24-L42), for exactly the SAPP version in the app. The advice below is ours.
+The names come from the [list of USB failures in ZFlashCore](https://github.com/AnyZcam/ZFlashCore/blob/a4e9eb9/payload/usb/usb.h#L24-L42), for exactly the SAPP version in the app. The advice below is ours. How to restart, and when not to: [Restart SAPP, or leave it on?](#restart-sapp-or-leave-it-on)
 
 - **A · At the start:** restart SAPP with a full battery. If the same code returns, copy `SAPPLED.BIN` from the app to the card again, then restart.
 - **B · During the connection:** restart SAPP. Then use another cable, plug it directly into the computer without a hub, and keep the computer awake. Repeat the step. After a write that stopped, use [Recovery](recovery.md#the-write-stopped-halfway) instead.

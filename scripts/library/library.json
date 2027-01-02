@@ -1,9 +1,9 @@
 {
  "schema": "zf-mod-library/v2",
- "layout_sha256": "c47a5e28e987c29bb9d91c18b1b0e30e3b2f1628b091f6c8ad36a98cdd43c0b0",
+ "layout_sha256": "5b4c62daca1da58bcce423fedc500526465dbef55a2139c29aa295a2dd1f0ba2",
  "stock_eg_sha256": "0b53631396314e17e5b5a46a6758a35ae521c1e8bddc2fb59b61bcf72e4889f8",
  "stock_package_sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
- "reference_sha256": "a57d5ceb06ed78ca77a706028fb211b9240a8dada7a20d346d21060fd433bcee",
+ "reference_sha256": "117cbac495544cd3300677adadd6beddd0d45dfa96ba9a6eb4b67d469ad3c806",
  "reference_version": "03.01.00",
  "features": [
   {
@@ -23,9 +23,9 @@
   {
    "id": "16-image-area",
    "title": "Photo image areas and Auto DX crop",
-   "records": 856,
-   "bytes": 35200,
-   "sha256": "b7a6ca74ab36429402bb70e71d0255ab0e031374efd2bcd69d67e661462ccdf8"
+   "records": 857,
+   "bytes": 35218,
+   "sha256": "05b61dd1203b5342620403dcbb9b921371b05428b149fa3e7f28496c62e509fb"
   },
   {
    "id": "22-battery",
@@ -65,9 +65,9 @@
   {
    "id": "26-shutter-sound",
    "title": "Custom shutter sound",
-   "records": 23,
-   "bytes": 2795,
-   "sha256": "c7afcce29fa8887131b3ed2f538e21397fe4bc2456ffdad1fd9eb83e154290d7"
+   "records": 75,
+   "bytes": 3158,
+   "sha256": "a8a6c541d159c5a139ea28c1d307a521ff22b59d7948926a75f774d2964bba36"
   },
   {
    "id": "27-sub1s-interval",
@@ -86,16 +86,16 @@
   {
    "id": "11-nraw",
    "title": "N-RAW recording and playback",
-   "records": 153,
-   "bytes": 7282,
-   "sha256": "60f3d86ca9bc38df33e3e4a08a07aa7ea8fe8c3aafd01725d995b5352fd2eb39"
+   "records": 154,
+   "bytes": 7307,
+   "sha256": "431ef96a2d104d9e490346fbe7706d28226c1b78f0c3224e20a40cf459a2d765"
   },
   {
    "id": "12-open-gate",
    "title": "3:2 Open Gate and DX framing",
    "records": 109,
-   "bytes": 6572,
-   "sha256": "09481974b0db7a251ffde0ea94258f1c9f3db687b1d1d1e3070def4889b970f8"
+   "bytes": 6576,
+   "sha256": "50d16b8cf499815bafa21491c904c14d98e373888fdec9ad0b0f5f26c07edcb5"
   },
   {
    "id": "13-prores",
@@ -136,8 +136,8 @@
    "id": "28-localization",
    "title": "Localized labels and language fallback",
    "records": 15,
-   "bytes": 10860,
-   "sha256": "986be5184b68d240efeb7fcf60e6972450fb3f0718e786f4a860c2661d943755"
+   "bytes": 11330,
+   "sha256": "b737f62a5ad80819294ff172b6bd9b5524e14f46d95a964f2c695344b6ab0e5e"
   },
   {
    "id": "30-menus",
@@ -199,8 +199,8 @@
    "id": "38-noncpu-mf-assist",
    "title": "Non-CPU lens manual-focus assist: electronic rangefinder and green focus confirmation",
    "records": 7,
-   "bytes": 868,
-   "sha256": "599019e69c4f89af396c34cf4825a1e40fbcd91f52b6be4146f503148fda27cb"
+   "bytes": 923,
+   "sha256": "48d35206c33047bd6ddb6ebdb7b9422abea123f5c51785f18c7cbeb91af7379d"
   },
   {
    "id": "39-hide-creative20",
@@ -246,7 +246,7 @@
   },
   {
    "id": "46-vertical-video",
-   "title": "Video recording menu: vertical and manual MP4 rotation metadata",
+   "title": "Vertical video (rotation flag in the file)",
    "records": 9,
    "bytes": 793,
    "sha256": "748a46a78308a0f3103800a03f93181a609c4bc78d78159aafda6abd29c198fd"
@@ -254,16 +254,16 @@
   {
    "id": "47-spaf-subject-detection",
    "title": "Custom Settings a Focus (under a8): Single-point AF subject detection",
-   "records": 22,
-   "bytes": 2597,
-   "sha256": "106510fc9d59f86ef33f76dd11677b469a5cbc8c1d0a11a3a0a5820bcc6793d5"
+   "records": 23,
+   "bytes": 2605,
+   "sha256": "ae7aba1742141ff732f69af7b3cb3fd32ae1f283066b2125d811938efbcb9e83"
   },
   {
    "id": "48-date-stamp",
    "title": "Photo shooting menu: film-style 7-segment LED date stamp on JPEGs",
    "records": 14,
-   "bytes": 17795,
-   "sha256": "da88d67983f63fc0e5bfdc421171056e0a6882c0184cbd0ae263a9c15f94de64"
+   "bytes": 17796,
+   "sha256": "b8775452e582de2b7579d7630f5e42ed12cc515fce9a9ef7eae3ad30b8d7a5df"
   },
   {
    "id": "49-imenu-page2",
@@ -275,40 +275,40 @@
   {
    "id": "50-face-priority",
    "title": "Custom Settings a Focus (under a8): Face priority and registered VIP face AF",
-   "records": 17,
-   "bytes": 19609,
-   "sha256": "6e76c787955dcab798d9464214ded5069f830b86eac5a34d7820ba74d97b861a"
+   "records": 19,
+   "bytes": 36929,
+   "sha256": "bc1c7b31221e10b3ad5c9f8e9848cde27b95999d6fc14e51d0b565f66f0e2289"
   },
   {
    "id": "51-ai-af",
    "title": "Custom Settings a Focus (under a3): AI AF tracking policy and threshold tuning",
-   "records": 30,
-   "bytes": 45223,
-   "sha256": "ad04b05defc41f77fc2225c0fff00a40e8a50c7db83bc677ba6a03cdb2a6d3df"
+   "records": 32,
+   "bytes": 60887,
+   "sha256": "ecb8d49185764fdc05855182e61d7f55ed3b2d0c467609f18c5da37a1700b7b9"
   }
  ],
  "versions": {
   "03.01.00": {
-   "eg_sha256": "a57d5ceb06ed78ca77a706028fb211b9240a8dada7a20d346d21060fd433bcee",
-   "package_sha256": "e2ea1a9068318dbc55dc99998788c2e2a7dafece6896e103f7fa6b3d76aea764",
+   "eg_sha256": "117cbac495544cd3300677adadd6beddd0d45dfa96ba9a6eb4b67d469ad3c806",
+   "package_sha256": "5765076f35028f4263949daac3bcc1ba321844baeddb8d2601e3912fe5e7ac26",
    "fields": [
     [
      576,
-     "6b67917440ca3b988f4fd0f0d6e4d845cfd2e623ef749e63ddc4c908fd762d1d"
+     "7805bdb519c6b5266807996307d19b7b711342b7fc7c82b39a65c2371ac475be"
     ],
     [
      79726793,
-     "16bf"
+     "a09c"
     ]
    ]
   },
   "03.01.02": {
-   "eg_sha256": "2c15a315f545e96b5947373aa9490bb0e307241e9c91b65e3d5569d656fe0f41",
-   "package_sha256": "82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27",
+   "eg_sha256": "fb4f160bfbfb848cc15598690edc6e7bab4126869d2c40185b8b035b2dd76b5b",
+   "package_sha256": "600169a8bdbf4f722474d56c2aa9eabfaf72c495736746015fc46483d26b9a69",
    "fields": [
     [
      576,
-     "1063f0185f2bd9589d010e0861b56e63742d5230889193bbd154584bb3ee931c"
+     "8c983e59268124aedc7637439d0667b7180dbc7ae1653b39d851c8ffa3f55da6"
     ],
     [
      720,
@@ -328,7 +328,7 @@
     ],
     [
      79726793,
-     "ecf0"
+     "5ad3"
     ],
     [
      107820245,
@@ -337,6 +337,6 @@
    ]
   }
  },
- "hook_targets": 893,
+ "hook_targets": 898,
  "pngs": 168
 }

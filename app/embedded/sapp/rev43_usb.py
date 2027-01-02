@@ -83,29 +83,59 @@ on_read = None
 CHANGED_BACKUP = "The backup files changed after they were compared with the camera. Make a new backup."
 CHANGED_CAMERA = "The camera changed after the check. Run the check again."
 BAD_BLOCK = "A block does not match after writing. Do not start the camera normally. Use Recovery."
-BAD_FINAL_CHECK = "The final check found a difference. Do not start the camera normally. Use Recovery."
+BAD_FINAL_CHECK = (
+    "The final check found a difference. Do not start the camera normally. "
+    "Leave it switched on in SAPP and read it again once. If it still differs, use Recovery."
+)
+BAD_OTHER_AREA = (
+    "The final check found a difference outside the firmware. Do not start the camera normally. "
+    "Leave it switched on in SAPP and use Recovery."
+)
+# The app looks for "difference outside the firmware" in this line and in BAD_OTHER_AREA.
+ALSO_OUTSIDE = "There is also a difference outside the firmware and the settings."
+BAD_SETTINGS = (
+    "The final check found a difference, and the settings may be wrong too. Do not start the camera normally. "
+    "Leave it switched on in SAPP and use the advanced recovery with both files. "
+    "If another camera is connected now, connect the first one again."
+)
 BOOT_CHANGED = (
     "The bootloader has changed. Do not switch the camera off, do not take the battery out and do not "
     "unplug USB. Without its bootloader the camera may never start again, not even in SAPP."
 )
 FLASH_ERROR = (
-    "The camera reports that a flash operation failed earlier. Take the battery out for a few seconds, "
-    "start SAPP again and repeat this step. If this message comes back, do not write to this camera."
+    "The camera reports that a flash operation failed earlier. While the green lamp shows 5 blinks, "
+    "wait and do not touch the battery. Then take it out for 10 seconds and start SAPP again. Repeat this step "
+    "only if nothing was written yet. If this message comes back, do not write to this camera."
 )
 
 
 SILENT = (
-    "The camera stopped answering over USB. Take the battery out for a few seconds, start SAPP again "
-    "with i + Delete + OK, and plug the cable directly into the computer, without a hub."
+    "The camera stopped answering over USB. While the green lamp shows 5 blinks, wait and do not "
+    "touch the battery. Otherwise leave it on and try another cable or USB port first, without a hub. If it "
+    "still does not answer, take the battery out for 10 seconds and start SAPP again with i + Delete + OK."
 )
 LOST = (
-    "The USB connection broke off. Plug the cable directly into the computer, without a hub, "
-    "then repeat this step."
+    "The USB connection broke off. Look at the green lamp first. With 5 blinks, wait and touch neither the "
+    "battery nor the cable; if the cable is already out, plug it back in. With 2 or 3 blinks, leave the camera "
+    "on, plug the cable directly into the computer, without a hub, and check the connection again. "
+    "Repeat this step only if nothing was written yet."
 )
 
 
 class Rev43ProtocolError(RuntimeError):
     """Raised on framing, CRC, or safety-wall violations on the rev43 USB shell."""
+
+
+def anchor_parts(name: str) -> list[str]:
+    """The parts of the flash in an anchor block. The last firmware block also holds the padding."""
+    return ["eg", "padding"] if name == "eg_unit_1229" else [name.split("_")[0]]
+
+
+class Mismatch(Rev43ProtocolError):
+    """A check ran to its end and found a difference. Any other error means that it could not run."""
+    def __init__(self, text, parts=()):
+        super().__init__(text)
+        self.parts = tuple(parts)  # of the flash, where it is known
 
 
 def _is_char_device(path: str) -> bool:
@@ -685,8 +715,9 @@ def _validate_saved_nor_file(nor_path: Path, ch: Rev43Channel, *, label: str) ->
         disk_crc = _crc32_hex(memoryview(raw)[off : off + EG_UNIT])
         hw_crc = ch.nor_hash(off, EG_UNIT)
         if disk_crc != hw_crc:
-            raise Rev43ProtocolError(
-                f"{label}: HW cross-check failed on {name} (0x{off:x}): disk={disk_crc} != hw={hw_crc}"
+            raise Mismatch(
+                f"{label}: HW cross-check failed on {name} (0x{off:x}): disk={disk_crc} != hw={hw_crc}",
+                anchor_parts(name),
             )
         anchor_checks.append({"name": name, "unit": unit_idx, "offset": f"0x{off:08x}", "crc32": hw_crc, "match": True})
 
@@ -808,8 +839,10 @@ def check_manifest(path: Path, data: bytes) -> None:
     manifest = path.with_name(MANIFEST_FILE)
     if not manifest.is_file():
         return
-    entry = json.loads(manifest.read_text(encoding="utf-8")).get("files", {}).get(path.name)
-    if entry and entry.get("sha256") != _sha256_bytes(data):
+    doc = json.loads(manifest.read_text(encoding="utf-8"))
+    files = doc.get("files") if isinstance(doc, dict) else None
+    entry = files.get(path.name) if isinstance(files, dict) else None
+    if isinstance(entry, dict) and entry.get("sha256") != _sha256_bytes(data):
         raise ValueError(f"The chosen file is damaged or was changed.\n{path.name} does not match its entry in {MANIFEST_FILE}.")
 
 

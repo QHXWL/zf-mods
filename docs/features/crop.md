@@ -2,6 +2,12 @@
 
 # Image areas and Auto DX crop
 
+**Photo shooting menu → Image area → Choose image area** is the first row, above **DX crop alert**. The list runs FX, HX, DX, 4:3, 1:1, 16:9, 2.39:1, 65:24.
+
+**Photo shooting menu → Image area → Retain full RAW in crop** is the fourth row, just below **Auto DX crop**. Retain defaults to **On** and Auto DX crop to **Off**.
+
+**Custom Settings menu → d Shooting/display → d8 Limit selectable image area** starts with all eight areas selected. FX stays selected. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -26,7 +32,7 @@ This expands Photo **Choose image area** from Nikon's 4 stock choices to **8 are
 | **2.39:1 (36×15) (new)** | 2.39:1 | 6064 × 4040, crop noted | 6048 × 2528 (L), 4528 × 1896 (M), 3024 × 1264 (S) |
 | **65:24 (36×13) (new)** | 65:24 | 6064 × 4040, crop noted | 6048 × 2232 (L), 4528 × 1672 (M), 3024 × 1104 (S) |
 
-Auto DX crop, a separate setting, has its own page: [Auto DX crop](auto-dx-crop.md). It is Off after installing, so a DX lens gives dark corners until you switch it on.
+[Auto DX crop](auto-dx-crop.md) defaults to Off. With a DX lens, the corners of an FX frame may be dark.
 
 ## How you use it
 
@@ -50,7 +56,7 @@ Choose an area under **Photo shooting menu → Image area → Choose image area*
 
 ### Full-size or cropped RAW
 
-**Retain full RAW in crop**, on the Image area page, is On after installing.
+**Retain full RAW in crop** defaults to On and applies to photos only.
 
 - **On:** the RAW keeps the full 6064 × 4040 picture and carries the crop as an instruction. JPEG and HEIF are cropped. The number of shots remaining counts full-size RAW files.
 - **Off:** in DX, 1:1 and 16:9 the RAW is as small as the area. In HX, 4:3, 2.39:1 and 65:24 the camera saves the full 6064 × 4040 RAW and notes the crop in the file (new in v0.5.7).

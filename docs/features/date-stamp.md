@@ -2,6 +2,10 @@
 
 # Film-style date stamp (JPEG only)
 
+**Photo shooting menu → Date stamp** is the third row below **RAW recording**, immediately after **H+ fps** and **C15/C30 speeds**.
+
+Rows 1–6 select a format (default **OFF**). Row 7 cycles **Stamp color** (default **Amber**). Row 8 toggles **Film glow** (default **OFF**). [Menu positions](../menu-positions.md) · v0.5.8-beta3 (Beta Prerelease)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -9,7 +13,7 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 New in v0.5.8, updated in `v0.5.8-beta2` (fixed modal menu click freeze / watchdog reboot `0x00901005 → 0x0010100D` (`0x00040004`) verified live in `zf-qemu`, row-7 touch guard, and BT.601 palettes). Checked in static analysis and emulation only. Not yet tested on a camera.
+> **Status** &nbsp;🟡 Introduced in v0.5.8. An earlier `zf-qemu` run verified the fix for a menu freeze and watchdog restart. Other changes include a touch guard for **Film glow** and BT.601 color palettes. Testing to date covers static analysis and emulation only. Camera testing is pending.
 
 ## What it does
 
@@ -64,9 +68,9 @@ Open **Photo Shooting Menu → Date stamp**:
 ### Implementation summary
 
 - **Bank:** `photo-shooting` (unwraps `16-image-area` encoder wrapper LR, uses `f18_photo_add`, and preserves Type-5 modal in `30-menus`).
-- **Menu:** **Photo Shooting Menu → Date stamp** (`0x5C40`, My Menu proxy `0x5C50`) opens Type-5 modal `PT[0x620]` with 8 rows (`0x5C41..0x5C46` formats, `0x5C47` in-place color cycler, `0x5C48` in-place Film glow toggle).
+- **Photo shooting menu → Date stamp** (`0x5C40`, My Menu proxy `0x5C50`) opens the eight-row Type-2 menu `PT[0x620]`. The first six rows (`0x5C41..0x5C46`) select the format. **Stamp color** (`0x5C47`) and **Film glow** (`0x5C48`) change in place. The original Type-5 record remains available for display modes 4 and 5.
 - **Storage:** Store B DSID `0x06001E7E` (`[2:0]` format `0..5`, `[4:3]` color `0..3`, `[5]` Film glow `0..1`; ROM default `0`). Enrolled in **Reset photo shooting menu** and **Reset all settings**.
-- **Cave:** `0x40966980..0x40971980` (44 KiB `W2`: pure integer code, read-only slanted 7-segment glyph/halo tables, palettes, and `PT[0x620]` menu tables).
+- The code, glyphs, palettes and menu tables occupy `0x40966980..0x4096E8A0` within the 44 KiB `W2` allocation.
 - **BSS:** `0x0A04D83D80..0x0A04D83E80` (256 B runtime telemetry).
 - **Hooks:**
   - `0x40E46170` (`JPEG_SUBMIT`) — fast-path bypass when format is `0`; strict caller allowlist (`MAIN`/`SEC`/`HD`/`VGA`/`THUMB`), quality gate (including `17-burst` per-frame `fr->qual`), save/render/restore wrapper.

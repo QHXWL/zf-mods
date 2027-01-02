@@ -2,6 +2,7 @@ use super::*;
 use eframe::App;
 use std::fs;
 use std::time::{Duration, Instant};
+use crate::views::sapp_flash::{BAD_SETTINGS, DIFFERENCE, OTHER_AREA};
 use zf_repacker_core::constants::{EG_PAYLOAD_SIZE, VERSION_SITES};
 
 fn setup(ctx: &egui::Context, folder: &Path, language: &str) -> RepackerApp {
@@ -125,17 +126,24 @@ if '--snor' in args:
     assert len(snor)==40370176
     extra=dict(target_snor_sha256=hashlib.sha256(snor).hexdigest(),snor_units_to_write=0 if Path('same').exists() else 1)
     if '--apply' in args: Path('snor-applied').write_text(extra['target_snor_sha256'])
+Path('compared').write_text(str('--expected-rest' in args))
 if '--apply' in args:
+    assert '--expected-rest' not in args
     assert Path('reviewed').read_text()==digest
     if Path('refuse').exists():
         sys.exit('error: Another camera\nNothing was written to the camera.')
     if Path('stop').exists():
         sys.exit('error: USB connection lost\nThe camera now holds a mix of old and new firmware.')
     if Path('cut').exists():  # every block written, then the last comparison breaks off
-        sys.exit('error: USB connection lost\nAll units were written, but the final check did not pass.')
+        print('[AFTER WRITE] rest of the flash')
+        sys.exit('error: USB connection lost\nAll units were written, but the final check could not be completed.')
     Path('applied').write_text(digest)
     print('[VALIDATE ROUND 2 PASS]')
 else:
+    if '--expected-rest' in args:  # as strict as the real helper
+        assert value('--expected-rest')=='rest of the flash' and '--snor' not in args
+        if Path('differs').exists(): sys.exit('error: '+Path('differs').read_text())
+        print('[VALIDATE ROUND 2 PASS]')
     folder=Path(value('--backup-dir'))/'zf-recovery-test'
     folder.mkdir(exist_ok=True)
     with (folder/'camera-before-recovery-UNVERIFIED.bin').open('wb') as f: f.truncate(134217728)
@@ -305,24 +313,20 @@ fn recovery_dry_run_and_one_shot_confirmation_with_fake_helper() {
     app.confirm_sapp_review(&ctx);
     finish(&mut app, &ctx);
     assert!(app.write_failed() && !applied.exists());
-    assert_eq!(app.recheck.as_ref().map(|s| &s.path), Some(&path));
+    assert_eq!(app.recheck.as_ref().map(|r| &r.source.path), Some(&path));
     app.start_recheck();
     app.start_sapp_probe(&ctx);
     finish(&mut app, &ctx);
+    fs::write(root.path().join("differs"), DIFFERENCE).unwrap();
     app.preflight(&ctx);
     finish(&mut app, &ctx);
-    assert!(app.rechecking() && app.checked_write().is_some() && !app.write_finished());
+    assert!(app.rechecking() && app.write_failed());
     confirm(&mut app, Review::Write);
     app.confirm_sapp_review(&ctx);
     assert!(!app.is_sapp_running() && !applied.exists(), "a second check never writes");
-    // No differing block: the write is confirmed after all.
-    fs::write(root.path().join("same"), "").unwrap();
-    app.preflight(&ctx);
+    app.enter_recovery(false);
+    app.start_sapp_probe(&ctx);
     finish(&mut app, &ctx);
-    assert!(app.write_finished() && !app.write_marker().is_file());
-    fs::remove_file(root.path().join("same")).unwrap();
-    app.recheck = None;
-    assert!(!app.write_finished());
     fs::remove_file(root.path().join("cut")).unwrap();
     app.sapp_recovery = Some(EgSource { path: path.clone(), expected: None, capture: None });
     app.recovery_record = Some(path.clone());
@@ -334,6 +338,154 @@ fn recovery_dry_run_and_one_shot_confirmation_with_fake_helper() {
     assert!(app.write_finished());
     assert!(applied.exists() && app.sapp_job.as_ref().unwrap().round2_passed);
     assert!(!app.sapp_confirmed && app.sapp_review.is_none() && app.checked_write().is_none());
+}
+
+/// What Check again needs lives and dies as a whole, and only that check hands it to the helper.
+#[test]
+fn check_again_confirms_everything_or_leads_to_recovery() {
+    let root = tempfile::tempdir_in(std::env::current_dir().unwrap()).unwrap();
+    let ctx = egui::Context::default();
+    let mut app = setup(&ctx, root.path(), "en-US");
+    fs::write(root.path().join("fake.py"), FAKE_HELPER).unwrap();
+    let (eg, snor) = write_backup(root.path());
+    // Its receipt is that of a real backup, but the file was cut off.
+    let refused = root.path().join("refused").join("eg-live-before.bin");
+    fs::create_dir(refused.parent().unwrap()).unwrap();
+    fs::copy(root.path().join("backup-receipt.json"), refused.with_file_name("backup-receipt.json")).unwrap();
+    fs::write(&refused, "cut off").unwrap();
+    assert!(EgSource::stock(refused.clone()).read_from_camera());
+    let mark = |name: &str, text: Option<&str>| match text {
+        Some(text) => fs::write(root.path().join(name), text).unwrap(),
+        None => _ = fs::remove_file(root.path().join(name)),
+    };
+    let compared = || fs::read_to_string(root.path().join("compared")).unwrap() == "True";
+    let check = |app: &mut RepackerApp| {
+        app.start_sapp_probe(&ctx);
+        finish(app, &ctx);
+        app.preflight(&ctx);
+        finish(app, &ctx);
+    };
+    let recover = |app: &mut RepackerApp, settings: bool| {
+        mark("same", None);
+        app.enter_recovery(settings);
+        app.pick_eg(&eg);
+        if settings {
+            app.pick_snor(&snor);
+        }
+        check(app);
+        assert!(!compared());
+        confirm(app, Review::Write);
+        app.confirm_sapp_review(&ctx);
+        finish(app, &ctx);
+    };
+    // Every block is written, then the final check breaks off.
+    let cut = |app: &mut RepackerApp, settings: bool| {
+        mark("cut", Some(""));
+        recover(app, settings);
+        mark("cut", None);
+        assert!(app.write_failed() && app.write_marker().is_file());
+        assert_eq!(app.recheck.is_some(), !settings);
+    };
+    let check_again = |app: &mut RepackerApp, differs: Option<&str>| {
+        mark("differs", differs);
+        mark("same", differs.is_none().then_some(""));
+        app.start_recheck();
+        // Another language drops the result of a check, but not what it has to compare.
+        app.language_changed();
+        // Neither does a file that the app refuses.
+        app.pick_eg(&refused);
+        assert!(app.sapp_pick.as_ref().is_some_and(|(good, _)| !good) && app.rechecking());
+        check(app);
+        assert!(compared());
+    };
+
+    // The same difference again: no headline of a passed check, and the camera can be read once more.
+    cut(&mut app, false);
+    check_again(&mut app, Some(DIFFERENCE));
+    let shown = texts(&mut app, &ctx);
+    assert!(app.write_failed() && !app.write_finished() && app.write_marker().is_file());
+    assert!(shown.contains("The camera differs from the new firmware.") && shown.contains("Check again"), "{shown}");
+    assert!(!shown.contains("Check passed") && !shown.contains("Unplug USB-C"), "{shown}");
+    // All is equal: done, also in another language, and nothing is left to check again.
+    check_again(&mut app, None);
+    for _ in 0..2 {
+        assert!(app.write_finished() && app.recheck.is_none() && !app.write_marker().exists());
+        assert!(texts(&mut app, &ctx).contains("Done. The new firmware is on the camera."));
+        app.language_changed();
+    }
+    app.start_sapp_probe(&ctx);
+    finish(&mut app, &ctx);
+    app.preflight(&ctx);
+    assert!(!app.is_sapp_running() && !app.write_finished());
+
+    // Everything that leads elsewhere drops it, and no other check compares with the old write.
+    let leave: [fn(&mut RepackerApp, &Path); 5] = [
+        |app, eg| {
+            app.start_recheck();
+            app.pick_eg(eg);
+        },
+        |app, _| app.set_recovery_mode(false),
+        |app, _| app.resume_recovery(),
+        |app, _| app.enter_recovery(true),
+        |app, _| app.refresh_sapp_backup_status(),
+    ];
+    for leave in leave {
+        cut(&mut app, false);
+        leave(&mut app, &eg);
+        assert!(app.recheck.is_none() && !app.rechecking());
+        app.enter_recovery(false);
+        app.pick_eg(&eg);
+        check(&mut app);
+        assert!(app.checked_write().is_some() && !compared());
+    }
+    cut(&mut app, false);
+    recover(&mut app, false);
+    assert!(app.write_finished() && app.recheck.is_none(), "a new write");
+
+    // A write with settings whose check could not run has only one way on.
+    cut(&mut app, true);
+    assert!(app.settings_open.is_some());
+    let shown = texts(&mut app, &ctx);
+    assert!(shown.contains("choose both files again") && !shown.contains("Check again"), "{shown}");
+    app.resume_recovery();
+    assert!(app.snor_caution.take().is_some());
+    recover(&mut app, true);
+    assert!(app.write_finished() && app.settings_open.is_none());
+
+    // A wider difference: no success, no other check, and an area that recovery never writes is remembered.
+    let both = format!("{BAD_SETTINGS}\nThere is also a difference outside the firmware and the settings.");
+    for (error, settings, outside, title) in [
+        (BAD_SETTINGS, true, false, "The settings may be wrong."),
+        (OTHER_AREA, false, true, "An area outside the firmware differs."),
+        (both.as_str(), true, true, "The settings may be wrong."),
+    ] {
+        cut(&mut app, false);
+        check_again(&mut app, Some(error));
+        assert!(app.write_failed() && app.recheck.is_none() && app.write_marker().is_file(), "{error}");
+        assert_eq!((app.settings_open.is_some(), app.outside_differs), (settings, outside), "{error}");
+        let shown = texts(&mut app, &ctx);
+        assert!(shown.contains(title) && shown.contains("Start recovery"), "{shown}");
+        assert_eq!(shown.contains("but not that area"), outside, "{shown}");
+        for wrong in ["Check again", "Check passed", "Unplug USB-C", "The camera differs from the new firmware."] {
+            assert!(!shown.contains(wrong), "{wrong}: {shown}");
+        }
+        app.resume_recovery();
+        assert_eq!(app.snor_caution.take().is_some(), settings);
+        recover(&mut app, settings);
+        let done = texts(&mut app, &ctx);
+        // The same again when there is nothing to write.
+        mark("same", Some(""));
+        app.enter_recovery(false);
+        app.pick_eg(&eg);
+        check(&mut app);
+        let equal = texts(&mut app, &ctx);
+        for shown in [&done, &equal] {
+            assert_eq!(shown.contains("This area was not repaired and may still differ."), outside, "{shown}");
+        }
+        assert_eq!(done.contains("Done. The new firmware is on the camera."), !outside, "{done}");
+        assert_eq!(equal.contains("already has exactly this firmware"), !outside, "{equal}");
+        assert!(!app.write_marker().exists());
+    }
 }
 
 /// A small valid EG file for the stand-in helper.
@@ -488,7 +640,7 @@ fn half_written_settings_stay_open_until_they_are_confirmed() {
     assert!(app.checked_write().is_some() && note(&app) == Some(true));
     assert!(shows(&mut app, LEFT) && !shows(&mut app, "already has exactly this firmware"));
     mark("same", false);
-    // Written completely, but not compared: the second check knows only the firmware.
+    // Written completely, but not compared: the second check proves nothing about the earlier settings.
     mark("cut", true);
     run(&mut app, false);
     app.start_recheck();
@@ -497,7 +649,7 @@ fn half_written_settings_stay_open_until_they_are_confirmed() {
     mark("same", true);
     app.preflight(&ctx);
     finish(&mut app, &ctx);
-    assert!(app.rechecking() && app.write_finished() && note(&app) == Some(true));
+    assert!(app.recheck.is_none() && app.write_finished() && note(&app) == Some(true));
     assert!(shows(&mut app, LEFT));
     // Start recovery leads to the advanced one, through its own question.
     app.resume_recovery();
@@ -536,12 +688,12 @@ fn half_written_settings_survive_a_restart_and_a_new_folder() {
     app.resume_recovery();
     assert!(app.sapp_recovery_mode && !app.snor_mode && app.snor_caution.is_none() && !app.unfinished_write);
 
-    let firmware = Note { settings: None, older: None };
+    let firmware = Note { settings: None, older: None, boot: false };
     app.note_open_write(&firmware).unwrap();
     let mut app = start(root.path());
     assert!(app.unfinished_write && app.older_note.is_none() && app.open_write() == Some(firmware));
 
-    let settings = Note { settings: Some("20261223-101500".into()), older: None };
+    let settings = Note { settings: Some("20261223-101500".into()), older: None, boot: false };
     app.note_open_write(&settings).unwrap();
     let mut app = start(root.path());
     assert!(app.unfinished_write && app.settings_open == settings.settings);
@@ -688,8 +840,8 @@ fn backup_dates_are_before_after_or_unclear() {
         assert_eq!(ages(format!("x\n{OLDER_NOTE}{bad}\n").as_bytes()), [Unclear; 6], "older {bad:?}");
     }
     // A later write does not hide that an earlier start is unknown.
-    let joined = Note { settings: Some("soon".into()), older: None }
-        .and(Note { settings: Some(started(start)), older: None });
+    let joined = Note { settings: Some("soon".into()), older: None, boot: false }
+        .and(Note { settings: Some(started(start)), older: None, boot: false });
     assert_eq!(joined.settings.as_deref(), Some("soon"));
 }
 
@@ -980,7 +1132,7 @@ fn a_file_chosen_again_after_a_broken_write_can_be_restored() {
     let ctx = egui::Context::default();
     let mut app = setup(&ctx, work.path(), "en-US");
     for advanced in [false, true] {
-        app.recheck = Some(EgSource::stock(file.clone()));
+        app.recheck = Some(Recheck { source: EgSource::stock(file.clone()), rest: String::new() });
         app.start_recheck();
         assert!(app.rechecking());
         app.enter_recovery(advanced);
@@ -1875,7 +2027,7 @@ fn a_refused_write_is_not_a_broken_write() {
         let mut app = RepackerApp::from_prefs(&cc, UserPrefs::default(), vec![], vec![]);
         app.open_folder(&ctx, temp.path());
         fs::write(app.write_marker(), "x").unwrap();
-        app.earlier_write = earlier.then_some(Note { settings: None, older: Some("20261223-101500".into()) });
+        app.earlier_write = earlier.then_some(Note { settings: None, older: Some("20261223-101500".into()), boot: false });
         app.sapp_verified = true;
         app.usb_step = UsbStep::Write;
         let (tx, rx) = mpsc::channel();
@@ -1896,6 +2048,7 @@ fn a_refused_write_is_not_a_broken_write() {
         assert_eq!(app.usb_step == UsbStep::Verify, !broken);
     }
 }
+
 
 /// USB broke off in the final comparison: a new check is offered, and it closes the case.
 #[test]
@@ -1922,14 +2075,26 @@ fn a_complete_write_can_be_checked_again() {
         keep_unknown_models: false,
         record: None,
     };
-    for (line, again) in [
-        ("The camera now holds a mix of old and new firmware.", false),
-        ("All units were written, but the final check did not pass.", true),
+    let other_area = format!("error: {OTHER_AREA}");
+    for (line, rest, again) in [
+        ("The camera now holds a mix of old and new firmware.", true, false),
+        ("error: The final check found a difference. Do not start the camera normally.", true, true),
+        // Only the firmware could be compared again.
+        ("error: The final check found a difference. Do not start the camera normally.", false, false),
+        ("All units were written, but the final check could not be completed.", false, false),
+        (other_area.as_str(), true, false),
+        ("All units were written, but the final check could not be completed.", true, true),
     ] {
         app.sapp_writing = Some(plan.clone());
         let (tx, rx) = mpsc::channel();
         app.sapp_job = Some(SappBackgroundJob::new(SappJobKind::ApplyFlash, rx));
-        for line in [&format!("error: {}", "x".repeat(700)), line] {
+        let differs = line.starts_with("error:");
+        let long = "x".repeat(700);
+        let usb = format!("error: {long}");
+        if rest {
+            tx.send(crate::sapp_runner::SappJobEvent::Line("[AFTER WRITE] boot=1 snor=2".into())).unwrap();
+        }
+        for line in if differs { [line, long.as_str()] } else { [usb.as_str(), line] } {
             tx.send(crate::sapp_runner::SappJobEvent::Line(format!("[stderr] {line}"))).unwrap();
         }
         tx.send(crate::sapp_runner::SappJobEvent::Finished {
@@ -1940,7 +2105,8 @@ fn a_complete_write_can_be_checked_again() {
         .unwrap();
         finish(&mut app, &ctx);
         assert!(app.write_failed() && app.write_marker().is_file());
-        assert_eq!(app.recheck.is_some(), again);
+        assert_eq!(app.recheck.is_some(), again, "{line}");
+        assert_eq!(app.sapp_job.as_ref().unwrap().final_difference(), differs);
     }
     app.start_recheck();
     assert!(app.sapp_recovery_mode && app.sapp_job.is_none());
@@ -2301,7 +2467,7 @@ fn a_write_protected_note_does_not_stop_a_recovery() {
     rights.set_readonly(true);
     fs::set_permissions(app.write_marker(), rights).unwrap();
 
-    let note = Note { settings: Some("20261224-045636".into()), older: None };
+    let note = Note { settings: Some("20261224-045636".into()), older: None, boot: false };
     app.note_open_write(&note).unwrap();
     assert_eq!(app.open_write(), Some(note));
 }
@@ -2321,4 +2487,229 @@ fn a_confirmed_note_that_was_in_use_is_deleted_when_the_app_closes() {
     drop(held);
     app.delete_stale_notes();
     assert!(!app.write_marker().exists());
+}
+
+/// Every text of the page, drawn as on a screen.
+fn texts(app: &mut RepackerApp, ctx: &egui::Context) -> String {
+    let mut frame = eframe::Frame::_new_kittest();
+    let mut all = String::new();
+    for _ in 0..3 {
+        app.sapp_last_port_scan = Instant::now();
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1280., 900.));
+        let input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+        let output = ctx.run(input, |ctx| app.update(ctx, &mut frame));
+        all = output.shapes.iter().filter_map(|s| match &s.shape {
+            egui::Shape::Text(text) => Some(format!("{}\n", text.galley.text())),
+            _ => None,
+        }).collect();
+    }
+    all
+}
+
+/// The alarm stays on every page, in every mode and after a new start, until it is confirmed.
+#[test]
+fn the_bootloader_alarm_hides_every_other_advice() {
+    use crate::views::sapp_flash::BOOT_CHANGED;
+    let temp = tempfile::tempdir_in(std::env::current_dir().unwrap()).unwrap();
+    let ctx = egui::Context::default();
+    let cc = eframe::CreationContext::_new_kittest(ctx.clone());
+    let start = || {
+        let prefs = UserPrefs { language: "en-US".into(), reduce_motion: true, ..Default::default() };
+        let mut app = RepackerApp::from_prefs(&cc, prefs, vec![], vec![]);
+        app.open_folder(&ctx, temp.path());
+        app.agreed = true;
+        app.folder_chosen = true;
+        app.set_tab(ActiveTab::SappFlash);
+        app
+    };
+    let only_the_alarm = |app: &mut RepackerApp, case: &str| {
+        let shown = texts(app, &ctx);
+        assert!(shown.contains(BOOT_CHANGED), "{case}: {shown}");
+        let rest = shown.replace(BOOT_CHANGED, "").to_lowercase();
+        for wrong in ["switch the camera off", "switch it on", "unplug", "battery", "start sapp", "start recovery", "zflashkit", "already works"] {
+            assert!(!rest.contains(wrong), "{case} says {wrong}: {shown}");
+        }
+    };
+    // The line that the helper adds is the one that the app looks for.
+    let helper = include_str!("../../../../../scripts/sapp/zf_sapp_usb.py");
+    assert!(helper.contains(&format!("\nBOOT_NOTE = {BOOT_NOTE:?}\n")));
+    assert!(helper.contains(&format!("\nWRITE_NOTE = {WRITE_NOTE:?}\n")));
+    for settings in [false, true] {
+        let mut app = start();
+        // Without a helper no job could start anyway.
+        app.sapp_bundle = setup(&ctx, temp.path(), "en-US").sapp_bundle.clone();
+        fs::write(temp.path().join("fake.py"), FAKE_HELPER).unwrap();
+        let since = settings.then(|| "20261223-101500".to_string());
+        app.note_open_write(&Note { settings: since.clone(), older: None, boot: false }).unwrap();
+        app.usb_step = UsbStep::Write;
+        let (tx, rx) = mpsc::channel();
+        app.sapp_job = Some(SappBackgroundJob::new(SappJobKind::ApplyFlash, rx));
+        // The log holds other advice from before the alarm.
+        for line in ["Take it out for 10 seconds, start SAPP again".to_string(), format!("error: {BOOT_CHANGED}")] {
+            tx.send(crate::sapp_runner::SappJobEvent::Line(format!("[stderr] {line}"))).unwrap();
+        }
+        tx.send(crate::sapp_runner::SappJobEvent::Finished { kind: SappJobKind::ApplyFlash, success: false, exit_code: 1 }).unwrap();
+        finish(&mut app, &ctx);
+        assert!(app.boot_alarm && fs::read_to_string(app.write_marker()).unwrap().contains(BOOT_NOTE));
+        only_the_alarm(&mut app, "after the write");
+        // The Tools menu, both recoveries and the way back to the normal mode.
+        app.resume_recovery();
+        assert!(!app.sapp_recovery_mode && app.snor_caution.is_none());
+        only_the_alarm(&mut app, "recovery");
+        app.enter_recovery(true);
+        only_the_alarm(&mut app, "advanced recovery");
+        app.set_recovery_mode(false);
+        for step in [UsbStep::Card, UsbStep::Connect, UsbStep::Backup, UsbStep::Verify, UsbStep::Write] {
+            app.usb_step = step;
+            only_the_alarm(&mut app, "step");
+        }
+        for tab in [ActiveTab::ModStudio, ActiveTab::AfModels, ActiveTab::BuildEg, ActiveTab::SappFlash] {
+            app.set_tab(tab);
+            only_the_alarm(&mut app, "tab");
+            assert!(texts(&mut app, &ctx).contains("The bootloader was repaired and checked"), "no way out");
+            // No question opens over it.
+            app.unusable_eg = Some((temp.path().join("x.bin"), crate::sapp_guard::NOT_REBUILT));
+            app.snor_caution = Some(false);
+            app.snor_unclear = Some((SnorSource { path: temp.path().into(), sha256: String::new() }, false));
+            app.sha_check = Some(ShaCheck::default());
+            (app.gpt_open, app.sd_backup_ask, app.fw_copy_review) = (true, true, true);
+            app.open_review(Review::Write);
+            only_the_alarm(&mut app, "questions");
+            assert!(!app.dialog_open(), "the way out stays usable");
+            // A dropped file is not looked at.
+            let class = classify_input(temp.path());
+            app.probe_tx.send(ProbeWorkerMsg::DroppedClassified { tab, items: vec![class] }).unwrap();
+            app.status_hint = None;
+            let folder = app.sapp_backup_dir.clone();
+            app.poll_workers(&ctx);
+            assert!(app.status_hint.is_none() && app.sapp_backup_dir == folder);
+        }
+        app.sapp_tty_override = "test-only".into();
+        app.start_sapp_probe(&ctx);
+        assert!(!app.is_sapp_running(), "no job starts");
+
+        // A new start asks first, then shows the same page.
+        let mut app = start();
+        assert!(app.boot_alarm && app.unfinished_write && app.settings_open == since);
+        only_the_alarm(&mut app, "reopened");
+        app.unfinished_write = false;
+        only_the_alarm(&mut app, "reopened page");
+
+        // The way out ends the alarm, but not the unfinished write.
+        app.clear_boot_alarm();
+        assert!(!app.boot_alarm && app.unfinished_write && app.settings_open == since);
+        assert!(!fs::read_to_string(app.write_marker()).unwrap().contains(BOOT_NOTE));
+        assert!(texts(&mut app, &ctx).contains("The camera already works"));
+        // Now the same job does start.
+        app.sapp_bundle = setup(&ctx, temp.path(), "en-US").sapp_bundle.clone();
+        app.sapp_tty_override = "test-only".into();
+        app.start_sapp_probe(&ctx);
+        assert!(app.is_sapp_running());
+        finish(&mut app, &ctx);
+        let mut app = start();
+        assert!(!app.boot_alarm && app.unfinished_write);
+        app.forget_unfinished_write();
+        assert!(!app.write_open && !app.write_marker().exists());
+    }
+}
+
+/// An unconfirmed write: the camera may still be in SAPP, so the start steps do not come first.
+#[test]
+fn the_connect_step_asks_for_the_lamp_while_a_write_is_open() {
+    let temp = tempfile::tempdir_in(std::env::current_dir().unwrap()).unwrap();
+    let ctx = egui::Context::default();
+    let mut app = setup(&ctx, temp.path(), "en-US");
+    app.agreed = true;
+    app.folder_chosen = true;
+    app.sapp_recovery_mode = false;
+    for (note, open) in [
+        (None, false),
+        (Some(Note { settings: None, older: None, boot: false }), true),
+        (Some(Note { settings: Some("20261223-101500".into()), older: None, boot: false }), true),
+        (Some(Note { settings: None, older: Some("20261223-101500".into()), boot: false }), true),
+    ] {
+        match &note {
+            Some(note) => app.note_open_write(note).unwrap(),
+            None => app.forget_unfinished_write(),
+        }
+        app.usb_step = UsbStep::Connect;
+        let shown = texts(&mut app, &ctx);
+        let lamp = shown.find("the camera is still in SAPP. Leave it on");
+        assert_eq!(lamp.is_some(), open, "{note:?}: {shown}");
+        assert!(!open || lamp < shown.find("2. Switch the camera off."), "{note:?}");
+    }
+}
+
+/// The Tools menu goes the same way as Start recovery.
+#[test]
+fn recovery_from_the_tools_menu_asks_for_the_settings_too() {
+    use egui::accesskit::{Action, ActionRequest, NodeId};
+    let temp = tempfile::tempdir_in(std::env::current_dir().unwrap()).unwrap();
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut app = setup(&ctx, temp.path(), "en-US");
+    app.agreed = true;
+    app.folder_chosen = true;
+    app.sapp_recovery_mode = false;
+    app.usb_step = UsbStep::Connect;
+    let mut frame = eframe::Frame::_new_kittest();
+    let mut press = |app: &mut RepackerApp, label: &str| {
+        let mut draw = |app: &mut RepackerApp, target: Option<NodeId>| {
+            app.sapp_last_port_scan = Instant::now();
+            let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1280., 900.));
+            let mut input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+            input.events.extend(target.map(|target| {
+                egui::Event::AccessKitActionRequest(ActionRequest { action: Action::Click, target, data: None })
+            }));
+            let output = ctx.run(input, |ctx| app.update(ctx, &mut frame));
+            let tree = output.platform_output.accesskit_update.expect("accessibility tree");
+            tree.nodes.iter().find(|(_, node)| node.label() == Some(label)).map(|(id, _)| *id)
+        };
+        draw(app, None);
+        let button = draw(app, None).unwrap_or_else(|| panic!("no {label}"));
+        draw(app, Some(button));
+    };
+    for settings in [true, false] {
+        app.settings_open = settings.then(|| "20261223-101500".into());
+        press(&mut app, "Tools ▼");
+        press(&mut app, "Recovery · Restore firmware (EG)…");
+        assert_eq!(app.snor_caution.is_some(), settings);
+        assert_eq!(app.sapp_recovery_mode, !settings);
+        if settings {
+            assert!(texts(&mut app, &ctx).contains("The settings then stay half-written."));
+            app.snor_caution = None;
+        }
+    }
+}
+
+/// The app was closed during the write. Its helper goes on, finds the change and adds it to the note.
+#[test]
+fn an_alarm_that_the_helper_noted_is_shown() {
+    let temp = tempfile::tempdir_in(std::env::current_dir().unwrap()).unwrap();
+    let ctx = egui::Context::default();
+    let mut app = setup(&ctx, temp.path(), "en-US");
+    let sapp = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../scripts/sapp");
+    let helper = |app: &RepackerApp| {
+        let run = "import sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1])
+import pathlib, zf_sapp_usb; zf_sapp_usb._note_boot_changed(pathlib.Path(sys.argv[2]))";
+        let python = &app.sapp_bundle.as_ref().unwrap().python_bin;
+        let done = std::process::Command::new(python).args(["-c", run]).arg(&sapp).arg(temp.path()).status();
+        assert!(done.unwrap().success());
+    };
+    helper(&app);
+    assert!(!app.write_marker().exists(), "only the app makes the note");
+    for settings in [None, Some("20261223-101500".to_string())] {
+        let note = Note { settings, older: None, boot: false };
+        app.forget_unfinished_write();
+        app.note_open_write(&note).unwrap();
+        helper(&app);
+        // An app that was opened before the helper ended sees it as well.
+        assert!(!app.boot_alarm);
+        app.last_note_look -= Duration::from_secs(2);
+        app.poll_workers(&ctx);
+        assert!(app.boot_alarm && app.settings_open == note.settings);
+        let mut next = setup(&ctx, temp.path(), "en-US");
+        next.open_folder(&ctx, temp.path());
+        assert!(next.boot_alarm && next.unfinished_write && next.settings_open == note.settings);
+    }
 }

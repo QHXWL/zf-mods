@@ -2,6 +2,10 @@
 
 # AUTO mode: unlock Picture Controls and Shutter type (`d6`)
 
+Turn the dial to **AUTO**. Use **Photo shooting menu → Set Picture Control** or **Video recording menu → Set Picture Control**. The existing **Video recording menu → HLG quality** row is also available when the recording settings allow it.
+
+Under **Custom Settings menu → d Shooting/display → d6 Shutter type**, choose **Auto**, **Mechanical shutter** or **Electronic front-curtain shutter**. The list also has [**Electronic shutter**](shutter-sound.md#electronic-shutter-with-sound), which the shutter sound feature adds. AUTO shares the d6 setting with P/S/A/M. There is no new row or unlock switch. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -9,14 +13,14 @@
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 Checked in simulation only. The firmware with this feature starts on the owner's Zf, but the feature itself has not been tested on a camera.
+> **Status** &nbsp;🟡 Checked in simulation only. An earlier release with this feature started on the owner's Zf. Nothing of v0.5.8-beta3 has run on a camera, and the feature itself has not been tested on one.
 
 ## What it does
 
 In AUTO mode, Nikon locks the Picture Controls and the shutter type. This mod unlocks both.
 
 - **Picture Controls** work in AUTO for photo and video: in the menus, in the i menu, and with a button and the dial. This includes the [Cloud slots 1–9](cloud-slots.md).
-- **d6 Shutter type** works in AUTO: Auto, mechanical, or electronic front-curtain. AUTO and P, S, A and M share one setting.
+- **d6 Shutter type** works in AUTO: Auto, mechanical, electronic front-curtain, or Electronic shutter. AUTO and P, S, A and M share one setting.
 - Nikon's other rules stay. Silent mode, C15/C30, interval shooting and some lenses still decide the shutter themselves.
 
 ## How you use it
@@ -31,7 +35,7 @@ To use a button, set it to **Set Picture Control**. Then hold it and turn the di
 
 - In AUTO, a button and the dial can now change the Picture Control, too.
 - In AUTO, Video **HLG quality** can now also be set in the *i* menu.
-- **d6 Shutter type** `(0, 2)` normalization: Nikon's stock `(0, 2)` state in AUTO is normalized as Auto across every dial setting (while `(1, 2)` keeps Mechanical/EFCS), so the shutter always follows the type that **d6** shows.
+- **d6 Shutter type** `(0, 2)` normalization: Nikon's stock `(0, 2)` state in AUTO is normalized as Auto across every dial setting (while `(1, 2)` keeps Mechanical/EFCS), so the shutter follows the type that **d6** shows, except where Silent mode, C15/C30, interval shooting or the lens decide it.
 
 ## Not yet tested on a camera
 

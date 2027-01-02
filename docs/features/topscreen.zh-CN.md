@@ -2,6 +2,10 @@
 
 # 顶部显示屏：电量、连拍速度与剩余张数
 
+**设定菜单 → WonderLantern → zf-topscreen → Top display**。**WonderLantern** 紧接在 **Fenestra** 下方。只有加载存储卡模块后才会出现 **Top screen** 页面。**Top display** 位于 **Status** 上方，默认为 **Battery %**。
+
+[v0.5.8-beta3 (Beta Prerelease) 菜单位置](../menu-positions.zh-CN.md)
+
 [主页](../../README.zh-CN.md) &nbsp;·&nbsp; [安装](../install-and-flash.zh-CN.md) &nbsp;·&nbsp; [恢复](../recovery.zh-CN.md) &nbsp;·&nbsp; [功能](../features-and-menus.zh-CN.md) &nbsp;·&nbsp; [已知限制](../known-limits.zh-CN.md) &nbsp;·&nbsp; [全部指南](../README.md)
 
 <p align="center"><img src="../images/disclaimer.zh-CN.svg" width="900" alt="高风险，后果自负。此模组可能使您的相机变砖。作者不对任何后果负责。本仓库不提供任何支持。代码和指南 100% 由 AI 生成，可能有错误。对于变砖或损坏的相机，作者不以任何方式或形式提供任何支持。凡涉及相机损坏、但未被证明由具体错误造成的 Issue，都会被移除。作者不会提供任何解密后的尼康代码或任何密钥。下载、构建、安装或使用即表示您同意以上内容。"></p>
@@ -22,11 +26,11 @@ Zf 的小型两位数顶部显示屏通常显示光圈。这个模块可以让�
 
 | Top display 选项 | 顶部显示屏显示的内容 | 示例 |
 | --- | --- | --- |
+| **Aperture (stock)** | 原样显示相机自身的光圈读数 | `5.6` |
 | **Battery %**（默认） | 电池电量 | `84`；`FL` 表示 100% |
 | **Burst speed** | 当前释放模式和设置对应的连拍速度（帧/秒）；选中自拍模式时改为闪烁显示延时 | `7.8`、`14`、`15`、`30` |
 | **Shots left (K)** | 存储卡上剩余可拍张数（以千计）；半按快门时显示缓冲张数 | `1.2`、`12`；`43` |
 | **RAW depth (12/14)** | 下一张 RAW 文件的位深。在 C15 和 C30 下始终为 `--`。已发布的文件尚无此功能 | `12`、`14`、`--` |
-| **Aperture (stock)** | 原样显示相机自身的光圈读数 | `5.6` |
 
 <p align="center"><img src="../images/zf-top-display-84.webp" width="420" alt="尼康 Zf 顶部显示屏显示 84，即电量 84%，使用 zf-topscreen 模块"></p>
 
@@ -43,7 +47,7 @@ COPYFILE_DISABLE=1 cp -X zf-topscreen.wlm "/Volumes/<card>/FENESTRA/"
 find "/Volumes/<card>/FENESTRA" -name '._*' -delete
 ```
 
-然后打开 **设定菜单 → Fenestra → Top screen → Top display**，选择顶部显示屏要显示的内容。更改约在半秒内生效。同一页面的 **Status** 一行会显示当前正在显示的数值。
+模块加载后，打开 **设定菜单 → WonderLantern → zf-topscreen**。在 **Top screen** 页面中选择 **Top display**，设定顶部显示屏要显示的内容。更改约在半秒内生效。同一页面的 **Status** 一行会显示当前正在显示的数值。
 
 你的选择保存在 `FENESTRA/zfts.sel` 中，关机后仍会记住。要停用这个模块，把存储卡上的 `.wlm` 文件删除、改名为 `zf-topscreen.wlm.disabled`，或使用 Fenestra 的模块管理器。
 

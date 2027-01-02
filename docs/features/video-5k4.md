@@ -2,6 +2,10 @@
 
 # 5.4K video and 4800×3200 open gate
 
+**MENU → Video recording menu → Frame size/frame rate**. First set **Video file type** to H.265 8-bit, H.265 10-bit or ProRes 422 10-bit (MOV).
+
+Scroll past `[FX 3:2] 3840x2560` to the last two groups, `[FX] 5376x3024` then `[FX 3:2] 4800x3200`. Each offers 30p, 25p and 24p. The default is 3840×2160 at 30p. [Menu positions](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -21,12 +25,12 @@
 
 ## What it does
 
-Two new frame sizes sit in **Frame size/frame rate** next to Nikon's 4K rows. The 4K rows stay as they are.
+Both sizes appear at the end of **Frame size/frame rate**. The standard 4K and 1080p rows stay at the top.
 
 | Menu | File | File types | Frame rates |
 | --- | --- | --- | --- |
-| `[FX] 5376×3024` (5.4K, 16:9) | 5376×3024 | H.265 8-bit, H.265 10-bit, ProRes 422 10-bit (HQ, 422, LT, Proxy) | 30p, 25p, 24p |
-| `[FX 3:2] 4800×3200` (4.8K open gate) | 4800×3200 | H.265 8-bit, H.265 10-bit, ProRes 422 10-bit (HQ, 422, LT, Proxy) | 30p, 25p, 24p |
+| `[FX] 5376x3024` (5.4K, 16:9) | 5376×3024 | H.265 8-bit, H.265 10-bit, ProRes 422 10-bit (HQ, 422, LT, Proxy) | 30p, 25p, 24p |
+| `[FX 3:2] 4800x3200` (4.8K open gate) | 4800×3200 | H.265 8-bit, H.265 10-bit, ProRes 422 10-bit (HQ, 422, LT, Proxy) | 30p, 25p, 24p |
 
 30p, 25p and 24p are 29.97p, 25p and 23.976p, as in Nikon's own rows. There is no 50p or 60p at these sizes, no H.264 and no DX version.
 
@@ -34,10 +38,10 @@ Two new frame sizes sit in **Frame size/frame rate** next to Nikon's 4K rows. Th
 
 <p align="center"><img src="../images/menu-new-sizes.png" width="420" alt="Frame sizes for H.265 10-bit with 3840x2560, 5376x3024 and 4800x3200"> <img src="../images/menu-new-sizes-2.png" width="420" alt="Frame sizes for H.265 10-bit with 3840x2560, 5376x3024 and 4800x3200"></p>
 
-<p align="center"><sub>The new H.265 sizes. Emulator screenshot of the current firmware.</sub></p>
+<p align="center"><sub>Emulator screenshots of the added H.265 sizes.</sub></p>
 
 1. Choose **Video recording menu → Video file type**: H.265 8-bit, H.265 10-bit or ProRes 422 10-bit.
-2. In **Frame size/frame rate**, choose a `[FX] 5376×3024` or `[FX 3:2] 4800×3200` row.
+2. In **Frame size/frame rate**, choose a `[FX] 5376x3024` or `[FX 3:2] 4800x3200` row.
 3. For ProRes 422, choose the grade in **Video quality**. For H.265, the [bitrate tiers](h265-quality.md) apply to these rows too.
 
 The 5.4K rows show Nikon's own ZR badges for this size, copied pixel for pixel. They read 3024. The 4800×3200 rows show new 4.8K badges in the OG and O★ forms, made from Nikon's badge art. Both come at 30p, 25p and 24p in the menu, live view and tile sizes.

@@ -2,6 +2,10 @@
 
 # Wi-Fi region
 
+**App → Select Mods → Wi-Fi region**. Look below the optional mod banks. There is no camera menu row. The override is **Off** by default, so the camera keeps its own region. The picker starts at **4-6** when first enabled. Check local restrictions before choosing a group.
+
+[Menu positions for v0.5.8-beta3 (Beta Prerelease)](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -14,8 +18,6 @@
 ## What it does
 
 Nikon stores a Wi-Fi region number in every Zf. It decides which Wi-Fi channels the camera uses. This is why a Zf from one country may not find a 5 GHz network in another: the Wi-Fi chip can use it, but the region does not allow it.
-
-With this option you choose the region in the app. It is **off** unless you turn it on.
 
 > [!IMPORTANT]
 > **Choose a number that is allowed where you are.** Channels and power limits are set by law and differ by country. A wrong region can be illegal and can disturb other radio users such as weather radar.

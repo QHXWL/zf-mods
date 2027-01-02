@@ -2,6 +2,10 @@
 
 # Overheat control: 80 °C heat limits
 
+**Setup menu → WonderLantern → zf-overheat → Mode**. **WonderLantern** is directly below **Fenestra**. Only the loaded card module adds the **Overheat 80C** page. **Mode** is above **Status** and **Guard**. With no saved choice, it starts at **High: 80C Limit**. Read the heat warning below before use.
+
+[Menu positions for v0.5.8-beta3 (Beta Prerelease)](../menu-positions.md)
+
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
@@ -55,7 +59,7 @@ COPYFILE_DISABLE=1 cp -X zf-overheat.wlm "/Volumes/<card>/FENESTRA/"
 find "/Volumes/<card>/FENESTRA" -name '._*' -delete
 ```
 
-Then open **Setup → Fenestra → Overheat 80C → Mode** and choose a mode as described above. On the same page, **Status** shows the temperature of the image sensor (`SZ`) and the main board (`M`). **Guard** shows the battery. Its `70C` is Nikon's own battery limit and never changes. Your choice is saved in `FENESTRA/zfoh.sel` and remembered across power-off.
+Once the module loads, open **Setup menu → WonderLantern → zf-overheat**. On the **Overheat 80C** page, select **Mode** and choose a setting from the table above. **Status** shows the temperature of the image sensor (`SZ`) and the main board (`M`). **Guard** shows the battery. Its `70C` is Nikon's own battery limit and never changes. Your choice is saved in `FENESTRA/zfoh.sel` and remembered across power-off.
 
 To go back to Nikon's limits, set **Mode** to **Off (Stock)**, or remove the module and restart the camera. If you only pull the card out, the module's limits stay until a restart.
 

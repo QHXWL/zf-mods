@@ -28,7 +28,7 @@ You need 64-bit Windows 10 or 11 on a normal PC processor (x64). There is no ver
 The app is not signed, so Windows may show a warning about an unknown publisher. Only continue if the SHA-256 is correct.
 
 > [!NOTE]
-> **v0.5.8-beta2 has not been tested on a Windows PC or a physical camera yet.** The `v0.5.8-beta2` firmware passed static checks, host ASan/UBSan tests, Unicorn emulation and `zf-qemu` verification only.
+> **`v0.5.8-beta3` (Beta Prerelease) awaits testing on a Windows PC and a physical camera.** See [Known limits](known-limits.md) for test coverage by release.
 >
 > v0.5.6 was tested on one Windows 11 PC with the owner's Zf: many backups and comparisons, **one write of 3 blocks**, after which the camera started and worked normally, and later **a full way back to Nikon's original and a full installation**, 341 blocks each. A new backup after each of the two was correct, byte for byte. After the installation the camera started normally, with version 03.01.02 and the mod menus. It was not started with Nikon's original in between. The app's own USB tool made these writes, not the window.
 >

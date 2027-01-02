@@ -692,6 +692,9 @@ class Camera:
             data[E + 5 - off] ^= 1  # one wrong bit, sent with a CRC that matches it
         return bytes(data)
 
+    def crc(self, off, size):
+        return f"{zlib.crc32(self.nor[off:off + size]):08x}"
+
     def push(self, off, data):
         assert E <= off < usb.NOR_EG_END_ALIGNED or (self.snor_open and off >= usb.NOR_SNOR_USER_BASE)
         assert len(data) == U
@@ -732,7 +735,7 @@ class Camera:
             return {"data": dict(activity_name=name, operation="0x17", result_name=self.job, done=7, total=1208)}
         off, size = int(args[1], 0), int(args[2], 0)
         if op == "nor-hash":
-            return {"data": {"crc32": f"{zlib.crc32(self.nor[off:off + size]):08x}"}}
+            return {"data": {"crc32": self.crc(off, size)}}
         assert op == "nor-pull"
         data = self.read(off, size)
         Path(args[4]).write_bytes(data)
@@ -744,7 +747,7 @@ class Camera:
     def hello(self): return "test"
     def nor_id(self): return "JEDEC test"
     def nor_stat(self): return f"poisoned={int(self.poisoned)}", self.poisoned
-    def nor_hash(self, off, size): return f"{zlib.crc32(self.nor[off:off + size]):08x}"
+    def nor_hash(self, off, size): return self.crc(off, size)
 
     def nor_pull_bytes(self, off, size):
         data = self.read(off, size)
@@ -1369,9 +1372,9 @@ class Faults(unittest.TestCase):
         with patch.object(usb, "run_sapp", sapp), patch.object(usb, "run_sapp_chain", chain_of(sapp)):
             code, log = self.write(self.new, "--apply")
         self.assertEqual((code, second.written), (1, 0), log[-900:])
-        self.assertIn(usb.ANOTHER_AT_THE_END, log)
-        self.assertIn("All units were written", log)
-        self.assertNotIn(usb.BAD_FINAL_CHECK, log)
+        self.assertIn(f"error: {usb.BAD_SETTINGS}", log)
+        for wrong in ("could not be completed", "All units were written", usb.BAD_FINAL_CHECK):
+            self.assertNotIn(wrong, log)
 
     def test_blank_settings_still_tell_that_the_cable_moved_before_the_first_write(self):
         camera, second = Camera(self.old), Camera(self.old)
@@ -1529,14 +1532,180 @@ class Faults(unittest.TestCase):
         self.assertIn("The backup files changed", log)
         self.assertEqual(camera.written, 0)
 
-    def test_write_outside_the_firmware_area_fails_the_final_check(self):
-        camera = Camera(self.old)
-        self.run_camera(camera, "sap1")
-        camera.stray_write = usb.NOR_SNOR_USER_BASE + 99
-        code, log = self.write(self.new, "--apply")
-        self.assertEqual(code, 1)
-        self.assertIn("final check did not pass", log)
-        self.assertNotIn("Nothing was written", log)
+    PADDING, BETWEEN = usb.NOR_EG_BASE + usb.EG_FULL_SIZE, usb.NOR_EG_END_ALIGNED + 2 * U
+    FIRMWARE, SETTINGS = E + 500 * U, usb.NOR_SNOR_USER_BASE + 3 * U
+    # (bytes that change, the first line of the message, its second line names an area outside both files)
+    DIFFERENCES = (
+        ((FIRMWARE,), usb.BAD_FINAL_CHECK, False),
+        ((PADDING,), usb.BAD_OTHER_AREA, False),
+        ((BETWEEN,), usb.BAD_OTHER_AREA, False),
+        ((SETTINGS,), usb.BAD_SETTINGS, False),
+        ((FIRMWARE, PADDING), usb.BAD_OTHER_AREA, False),
+        ((FIRMWARE, SETTINGS), usb.BAD_SETTINGS, False),
+        ((FIRMWARE, BETWEEN, SETTINGS), usb.BAD_SETTINGS, True),
+        ((1234, FIRMWARE, PADDING, SETTINGS), usb.BOOT_CHANGED, False),
+    )
+
+    def assert_difference(self, code, log, said, also):
+        """The widest area decides, and a changed bootloader comes before everything."""
+        self.assertEqual(code, 1, log[-900:])
+        self.assertIn(f"error: {said}", log)
+        self.assertEqual(usb.ALSO_OUTSIDE in log, also)
+        for wrong in ("Nothing was written", "All units were written", "could not be completed", "ROUND 2 PASS", "start SAPP again"):
+            self.assertNotIn(wrong, log)
+
+    def test_the_final_check_names_the_widest_area_that_differs(self):
+        """Also without any block to write. Only a difference in nothing but the firmware asks for another check."""
+        for protocol in ("sap1", "rev43"):
+            for target in (self.new, self.old):
+                for changed, said, also in self.DIFFERENCES:
+                    with self.subTest(protocol, blocks=target is self.new, changed=changed):
+                        camera = Camera(self.old)
+                        self.run_camera(camera, protocol)
+                        read, starts = camera.read, []
+
+                        def stray(off, size):
+                            starts.extend([1] if off == 0 else [])
+                            if off == 0 and len(starts) == 2:  # the read after the write
+                                for at in changed:
+                                    camera.nor[at] ^= 1
+                            return read(off, size)
+
+                        camera.read = stray
+                        code, log = self.write(target, "--apply", "--skip-backup", *self.record(target))
+                        self.assertEqual(camera.written, 4 if target is self.new else 0)
+                        self.assert_difference(code, log, said, also)
+                        self.assertEqual("Run Preflight again" in log, said == usb.BAD_FINAL_CHECK)
+                        self.assertEqual("both files again" in log, said == usb.BAD_SETTINGS)
+
+    def test_a_check_after_a_write_compares_everything(self):
+        """The final check could not run. The same check later passes only if all five parts are right."""
+        for protocol in ("sap1", "rev43"):
+            camera = Camera(self.old)
+            self.run_camera(camera, protocol)
+            with patch.object(usb, "_check_boot", side_effect=usb.LinkLost(usb.LOST)):
+                code, log = self.write(self.new, "--apply")
+            self.assertEqual((code, "All units were written" in log), (1, True), log[-900:])
+            rest = re.search(r"^\[AFTER WRITE\] (.+)$", log, re.M)[1]
+            good = bytes(camera.nor)
+            check = lambda *extra: self.write(self.new, *extra, "--expected-rest", rest)  # noqa: E731
+            code, log = check("--skip-backup")
+            self.assertEqual(code, 0, log[-900:])
+            self.assertIn("\n[VALIDATE ROUND 2 PASS]", log)
+            self.assertIn('"units_to_write": 0', log)
+            erased = (range(4096), usb.BOOT_CHANGED, False)  # reads back blank
+            for changed, said, also in (*self.DIFFERENCES, erased):
+                with self.subTest(protocol, changed=changed):
+                    camera.nor[:] = good
+                    for at in changed:
+                        camera.nor[at] = 0xFF if changed is erased[0] else camera.nor[at] ^ 1
+                    self.assert_difference(*check("--skip-backup"), said, also)
+            # It never belongs to a write, to settings or to a new installation.
+            camera.nor[:], camera.written = good, 0
+            settings = "--snor", str(self.saved_settings(good[usb.NOR_SNOR_USER_BASE:]))
+            for extra in (("--skip-backup", "--apply", *self.record(self.new)), ("--skip-backup", *settings), ()):
+                code, log = check(*extra)
+                self.assertEqual((code, "--expected-rest only checks" in log), (1, True), log[-900:])
+            with self.assertRaises(SystemExit):
+                self.write(self.new, "--skip-backup", "--expected-rest", "boot=1")
+            self.assertEqual(camera.written, 0)
+
+    def test_a_blank_camera_is_never_restarted(self):
+        """An erased bootloader looks the same as a bad connection."""
+        for protocol in ("sap1", "rev43"):
+            with self.subTest(protocol):
+                camera = Camera(self.old)
+                self.run_camera(camera, protocol)
+                camera.nor[:4096] = b"\xff" * 4096
+                code, log = self.write(self.old, "--skip-backup")
+                self.assertEqual((code, f"error: {usb.BLANK}\n" in log), (1, True), log[-900:])
+                self.assertIn("Leave the camera switched on", usb.BLANK)
+
+    def test_the_bootloader_comes_before_every_other_final_check(self):
+        """It changes after the read-back: the camera's own checksums tell, even if only one of them arrives."""
+        for protocol in ("sap1", "rev43"):
+            for answers in (True, False):
+                with self.subTest(protocol, answers=answers):
+                    camera = Camera(self.old)
+                    self.run_camera(camera, protocol)
+                    read, crc, done = camera.read, camera.crc, []
+
+                    def last(off, size):
+                        data = read(off, size)
+                        if camera.written == 4 and off + size == usb.NOR_FULL_SIZE:
+                            camera.nor[4321] ^= 1
+                            done.append(1)
+                        return data
+
+                    def silent(off, size):
+                        if done and size == usb.NOR_EG_BASE and not answers:
+                            raise usb.LinkLost(usb.LOST)
+                        return crc(off, size)
+
+                    camera.read, camera.crc = last, silent
+                    code, log = self.write(self.new, "--apply")
+                    self.assertEqual((code, len(done)), (1, 1), log[-900:])
+                    self.assertIn(f"error: {usb.BOOT_CHANGED}", log)
+
+    def test_a_damaged_read_back_file_says_nothing_about_the_camera(self):
+        """rev43 reads its file from the disk again. Only the camera's own checksum can then raise the alarm."""
+        import rev43_usb
+        pull = rev43_usb._pull_full_nor_to_file
+        for broken, said in ((False, "All units were written, but the final check could not be completed"),
+                             (True, f"error: {usb.BOOT_CHANGED}")):
+            with self.subTest(broken=broken):
+                camera = Camera(self.old)
+                self.run_camera(camera, "rev43")
+
+                def damaged(ch, path, label):
+                    done = pull(ch, path, label)
+                    if label.startswith("POST"):
+                        with path.open("r+b") as saved:
+                            saved.write(b"x")
+                        camera.nor[1234] ^= broken
+                    return done
+
+                with patch.object(rev43_usb, "_pull_full_nor_to_file", damaged):
+                    code, log = self.write(self.new, "--apply")
+                self.assertEqual((code, said in log), (1, True), log[-900:])
+                self.assertEqual(usb.BOOT_CHANGED in log, broken)
+
+    def test_the_app_finds_the_words_of_the_helper(self):
+        source = Path(__file__).resolve().parents[1] / "crates/zf-repacker-gui/src"
+        code = (source / "sapp_runner.rs").read_text(encoding="utf-8") + (source / "views/sapp_flash.rs").read_text(encoding="utf-8")
+        word = lambda name: re.search(rf'const {name}: &str = "(.+?)";', code)[1]  # noqa: E731
+        for name, text in (("DIFFERENCE", usb.BAD_FINAL_CHECK), ("OTHER_AREA", usb.BAD_OTHER_AREA), ("BAD_SETTINGS", usb.BAD_SETTINGS)):
+            self.assertEqual(word(name), text)
+            self.assertIn(word("DIFFERS"), text)
+            self.assertEqual(word("SETTINGS_DIFFER") in text, name == "BAD_SETTINGS")
+            self.assertEqual(word("OUTSIDE_DIFFERS") in text, name == "OTHER_AREA")
+        self.assertIn(word("OUTSIDE_DIFFERS"), usb.ALSO_OUTSIDE)
+        self.assertIn(f"\n{usb.BLANK}\t", (source / "theme/translations.tsv").read_text(encoding="utf-8"))
+
+    def test_usb_dies_between_the_last_block_and_the_check(self):
+        for protocol in ("sap1", "rev43"):
+            for settings in (False, True):
+                with self.subTest(protocol, settings=settings):
+                    camera = Camera(self.old)
+                    camera.snor_open = settings
+                    self.run_camera(camera, protocol)
+                    extra = ()
+                    if settings:
+                        saved = camera.nor[usb.NOR_SNOR_USER_BASE:]
+                        saved[7 * U] ^= 1
+                        extra = "--snor", str(self.saved_settings(saved))
+
+                    def dead(read_crc, expected):
+                        raise usb.LinkLost(usb.LOST)
+
+                    with patch.object(usb, "_check_boot", dead):
+                        code, log = self.write(self.new, "--apply", "--skip-backup", *self.record(self.new), *extra)
+                    self.assertEqual((code, camera.written), (1, 4 + settings), log[-900:])
+                    self.assertIn("All units were written, but the final check could not be completed", log)
+                    self.assertNotIn("mix of old and new", log)
+                    self.assertNotIn("The bootloader is unchanged", log)
+                    self.assertEqual("both files again" in log, settings)
+                    self.assertEqual("run Preflight again" in log, not settings)
 
     def test_a_changed_bootloader_keeps_the_camera_switched_on(self):
         for protocol in ("sap1", "rev43"):
@@ -1550,6 +1719,70 @@ class Faults(unittest.TestCase):
                     self.assertIn(usb.BOOT_CHANGED, log)
                     for wrong in ("start SAPP again", "Use Recovery", "Nothing was written"):
                         self.assertNotIn(wrong, log.split(usb.BOOT_CHANGED)[1])
+
+    def test_a_found_difference_is_not_a_check_that_could_not_run(self):
+        holds = usb.file_holds
+        for protocol in ("sap1", "rev43"):
+            for difference in (True, False):
+                with self.subTest(protocol, difference=difference):
+                    camera = Camera(self.old)
+                    self.run_camera(camera, protocol)
+                    if difference:
+                        camera.stray_write = usb.NOR_EG_BASE + 500 * usb.EG_UNIT
+                        broken = contextlib.nullcontext()
+                    else:
+                        broken = patch.object(usb, "file_holds", lambda p, d: p.name != "eg-live-after.bin" and holds(p, d))
+                    with broken:
+                        code, log = self.write(self.new, "--apply")
+                    self.assertEqual(code, 1)
+                    self.assertEqual(usb.BAD_FINAL_CHECK in log, difference, log[-900:])
+                    self.assertEqual("All units were written" in log, not difference, log[-900:])
+
+    def test_a_stopped_write_with_settings_names_both_files(self):
+        for finished, fault in ((False, usb.Mismatch), (True, usb.Mismatch), (True, usb.LinkLost)):
+            for settings in (False, True):
+                with self.subTest(finished=finished, fault=fault, settings=settings):
+                    with self.assertRaises(RuntimeError) as caught, usb._WriteGuard(settings) as guard:
+                        guard.started, guard.finished = True, finished
+                        raise fault("x")
+                    self.assertEqual("both files again, the firmware and the settings" in str(caught.exception), settings)
+                    if fault is usb.Mismatch:
+                        self.assertEqual("a backup or a stock EG" in str(caught.exception), not settings)
+
+    def test_the_messages_for_a_busy_port_and_a_lost_link_are_careful(self):
+        self.assertIn("Never stop or close a copy of this app", usb.PORT_BUSY)
+        for text in (usb.LOST, usb.FLASH_ERROR):
+            self.assertIn("only if nothing was written yet", text)
+
+    def test_a_changed_bootloader_is_added_to_the_note_of_the_app(self):
+        note = self.root / usb.WRITE_NOTE
+        for protocol in ("sap1", "rev43"):
+            for before in (None, b"Only the firmware (EG) was part of this write.\n", b"no line end"):
+                with self.subTest(protocol, before=before):
+                    note.unlink(missing_ok=True)
+                    if before is not None:
+                        note.write_bytes(before)
+                    camera = Camera(self.old)
+                    self.run_camera(camera, protocol)
+                    camera.stray_write = 1234
+                    code, log = self.write(self.new, "--apply")
+                    self.assertEqual((code, usb.BOOT_CHANGED in log), (1, True), log[-900:])
+                    if before is None:
+                        self.assertFalse(note.exists())
+                        continue
+                    lines = note.read_text().splitlines()
+                    self.assertEqual(lines, [*before.decode().splitlines(), usb.BOOT_NOTE.strip()])
+                    usb._note_boot_changed(self.root)
+                    self.assertEqual(note.read_text().splitlines(), lines, "added once")
+
+    def test_a_note_that_cannot_be_written_never_hides_the_bootloader_alarm(self):
+        (self.root / usb.WRITE_NOTE).mkdir()
+        camera = Camera(self.old)
+        self.run_camera(camera, "sap1")
+        camera.stray_write = 1234
+        code, log = self.write(self.new, "--apply")
+        self.assertEqual((code, f"error: {usb.BOOT_CHANGED}" in log), (1, True), log[-900:])
+        self.assertNotIn("Nothing was written", log)
 
     def test_bootloader_is_checked_after_a_broken_write(self):
         for protocol in ("sap1", "rev43"):
@@ -2027,7 +2260,7 @@ class FolderGone(unittest.TestCase):
         self.assertIn("[BOOT CHECK] The bootloader is unchanged.", log)
         self.assertNotIn("mix of old and new", log)
         self.assertFalse(self.drive.exists())  # nothing made it again
-        whole = [c for _, c, _ in self.tool.chains if len(c) == 32 and {x[2] for x in c} == {"0x400000"}]
+        whole = [c for _, c, _ in self.tool.chains if sum(int(x[2], 0) for x in c if x[0] == "nor-hash") == usb.NOR_FULL_SIZE]
         self.assertEqual(len(whole), 1)
         lock, commands, sent = self.tool.chains[-1]
         self.assertTrue(lock and Path(lock).is_file())
@@ -2075,7 +2308,7 @@ class FolderGone(unittest.TestCase):
 
     def test_the_checks_still_hold_without_the_folder(self):
         for case, said in (("camera", "Another camera is connected now"), ("boot", usb.BOOT_CHANGED),
-                           ("flash", "The final check found a difference")):
+                           ("flash", f"error: {usb.BAD_FINAL_CHECK}"), ("padding", f"error: {usb.BAD_OTHER_AREA}")):
             with self.subTest(case):
                 camera = self.start()
                 self.unplug_at(camera, 20)
@@ -2089,6 +2322,16 @@ class FolderGone(unittest.TestCase):
                         push(off, data)
 
                     camera.push = swapped
+                elif case == "padding":  # it shares its block with the firmware, so only the last check can find it
+                    final = usb._check_without_folder
+
+                    def changed(*args):
+                        camera.nor[E + usb.EG_FULL_SIZE] ^= 1
+                        return final(*args)
+
+                    patcher = patch.object(usb, "_check_without_folder", changed)
+                    patcher.start()
+                    self.addCleanup(patcher.stop)
                 else:  # a byte that no block check reads
                     camera.stray_write = 1234 if case == "boot" else E + 500 * U
                 code, log = self.install()
@@ -2097,8 +2340,9 @@ class FolderGone(unittest.TestCase):
                 self.assertNotIn(self.DONE, log)
                 if case == "camera":
                     self.assertEqual(camera.written, 100)
-                if case == "flash":
-                    self.assertIn("All units were written", log)
+                if case in ("flash", "padding"):  # a found difference is not a check that is missing
+                    self.assertNotIn("All units were written", log)
+                    self.assertIn("The camera does not equal the target. Leave it on in SAPP.", log)
             self.setUp()
 
     def test_a_recovery_goes_on_without_the_folder(self):

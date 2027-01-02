@@ -116,6 +116,13 @@ fn card_step(app: &mut RepackerApp, ui: &mut Ui) {
 }
 
 fn connect_step(app: &mut RepackerApp, ui: &mut Ui) {
+    if app.write_open {
+        card(ui, t("A write is not confirmed. Look at the green lamp first."), |ui| {
+            note(ui, theme::verify_fail(), t("2 or 3 blinks: the camera is still in SAPP. Leave it on and only check the connection below."));
+            note(ui, theme::verify_fail(), t("5 blinks: it is still working. Wait, and do not touch the battery or the cable. If the cable is already out, plug it back in."));
+            lines(ui, &["The start steps are only for a camera that is off, that repeats one long and many short blinks, or that does not answer over USB and does not show 5 blinks."]);
+        });
+    }
     card(ui, t("Start SAPP and connect the camera"), |ui| {
         lines(
             ui,
@@ -141,7 +148,7 @@ fn connect_step(app: &mut RepackerApp, ui: &mut Ui) {
                     ("Fast flicker", "SAPP is starting"),
                     ("2 blinks, pause", "Ready. Connect USB-C"),
                     ("3 blinks, pause", "Connected and idle"),
-                    ("5 blinks, pause", "Just connected, or working"),
+                    ("5 blinks, pause", "Working, or just connected. Wait, do not touch the battery"),
                     ("1 long, many short", "If it repeats, SAPP has stopped. Now it is safe to unplug USB, take the battery out for 10 seconds and start SAPP again. The short blinks are an error code, see the guide"),
                     ("Picture on the screen", "SAPP did not start. Check the slot, the buttons and the card"),
                 ] {
@@ -331,7 +338,10 @@ pub fn unusable_eg(app: &mut RepackerApp, ctx: &egui::Context) {
             lines(ui, &["The AF model in the camera stays, and all other mods are installed. Another AF model cannot be written here, because every AF model of the app is based on Nikon's original."]);
         }
         title(ui, "install Nikon's C 3.01 on the camera first");
-        lines(ui, &["Put Nikon's unmodified Z_f_0301.bin on an SD card that was formatted in this app, or on the computer as exFAT with Master Boot Record. On the camera, choose Setup menu → Firmware version → Update. Then make a new backup here."]);
+        if !app.write_open {
+            lines(ui, &[GO_BACK_FIRST]);
+        }
+        lines(ui, &["Put Nikon's unmodified Z_f_0301.bin on an SD card that was formatted in this app, or on the computer as exFAT with Master Boot Record. Turn the photo/video lever to photo. On the camera, choose Setup menu → Firmware version → Update. Then make a new backup here."]);
         title(ui, "choose a file with the original C 3.01 EG");
         lines(ui, &["This can be eg2110_030100.bi, or nor-full-128m.bin from a backup made with Nikon's firmware. The app accepts it only if its EG has exactly this SHA-256:"]);
         ui.add(
@@ -367,6 +377,8 @@ fn write_step(app: &mut RepackerApp, ui: &mut Ui) {
     if app.write_finished() {
         let title = if app.settings_open.is_some() {
             "The firmware is complete. The settings are not confirmed."
+        } else if app.outside_differs {
+            "The firmware is complete. Another area may still differ."
         } else {
             "Done. The new firmware is on the camera."
         };
@@ -376,13 +388,17 @@ fn write_step(app: &mut RepackerApp, ui: &mut Ui) {
                 note(ui, theme::verify_fail(), t(STAY_IN_SAPP));
                 return;
             }
-            done(ui, t("The camera was read again and matches."));
+            if app.outside_differs {
+                note(ui, theme::verify_warn(), t(OUTSIDE_LEFT));
+            } else {
+                done(ui, t("The camera was read again and matches."));
+            }
             lines(
                 ui,
                 &[
                     "1. Unplug USB-C.",
                     "2. Take the battery out and put it back in.",
-                    "3. Switch the camera on without holding any buttons.",
+                    "3. Turn the photo/video lever to photo. Switch the camera on without holding any buttons.",
                     "4. Test the camera before you use it for anything important.",
                 ],
             );
@@ -394,28 +410,49 @@ fn write_step(app: &mut RepackerApp, ui: &mut Ui) {
         });
         return;
     }
-    if app.boot_changed() {
-        card(ui, t("The write did not finish."), |ui| {
-            widgets::red_box(ui, &[t(BOOT_CHANGED).into()]);
-            lines(ui, &["This app cannot write the bootloader. The guide SAPP: lamp codes and errors explains what to do now."]);
-        });
-        return;
-    }
-    if app.write_failed() && app.recheck.is_some() {
+    let differs = app.sapp_job.as_ref().is_some_and(SappBackgroundJob::final_difference);
+    if app.write_failed() && app.recheck.is_some() && !differs {
         card(ui, t("Everything was written. Only the final check is missing."), |ui| {
             note(ui, theme::verify_warn(), t("Do not start the camera normally yet."));
-            lines(ui, &["Take the battery out for a few seconds, start SAPP again and connect the cable directly, without a hub. Then choose Check again. If the check finds a difference, use Recovery."]);
+            lines(ui, &["Leave the camera on in SAPP. While the green lamp shows 5 blinks, wait. With 2 or 3 blinks, connect the cable directly, without a hub, and choose Check again. If it finds a difference, restore a saved firmware from there.", FAULT]);
         });
         return;
     }
     if app.write_failed() {
-        card(ui, t("The write did not finish."), |ui| {
+        let job = app.sapp_job.as_ref();
+        let settings = job.is_some_and(SappBackgroundJob::settings_differ);
+        let outside = job.is_some_and(SappBackgroundJob::outside_differs);
+        let title = if settings {
+            "The settings may be wrong."
+        } else if outside {
+            "An area outside the firmware differs."
+        } else if differs {
+            "The camera differs from the new firmware."
+        } else if job.is_some_and(SappBackgroundJob::all_written) {
+            "Everything was written. Only the final check is missing."
+        } else {
+            "The write did not finish."
+        };
+        let next = if app.recheck.is_some() {
+            "Choose Check again. It only reads the camera and compares it with the new firmware. If it finds a difference again, restore a saved firmware from there."
+        } else {
+            "Choose Start recovery. The app connects again and writes a saved firmware back."
+        };
+        card(ui, t(title), |ui| {
             note(ui, theme::verify_fail(), t(STAY_IN_SAPP));
-            if app.settings_open.is_some() {
-                note(ui, theme::verify_fail(), t(SETTINGS_OPEN));
+            settings_hint(app, ui);
+            lines(ui, &[next]);
+            if outside && settings {
+                lines(ui, &["An area outside the firmware differs."]);
             }
-            lines(ui, &["Choose Start recovery. The app connects again and writes a saved firmware back.", FAULT]);
-            use_zflashkit(ui);
+            if outside {
+                lines(ui, &["Recovery writes the firmware again, but not that area."]);
+            }
+            // SAPP has just answered, so nothing here speaks of a restart.
+            if !differs {
+                lines(ui, &[FAULT]);
+            }
+            use_zflashkit(app, ui);
         });
         return;
     }
@@ -434,7 +471,7 @@ fn write_step(app: &mut RepackerApp, ui: &mut Ui) {
 
 fn stock_source(app: &mut RepackerApp, ui: &mut Ui) {
     card(ui, t("Choose the starting point"), |ui| {
-        lines(ui, &["The app adds your mods to Nikon's original C 3.01 firmware. A backup of any Zf with C 3.01 works, even if it already has mods, also from other authors."]);
+        lines(ui, &["The app adds your mods to Nikon's original C 3.01 firmware. A backup of any Zf with C 3.01 works if Nikon's original can be rebuilt from it; the app checks this. It may already have mods, also from other authors."]);
         match app.stock_source() {
             Some(stock) if stock.path.is_file() => {
                 done(ui, t("Starting firmware found. It is checked again before use."));
@@ -518,8 +555,16 @@ fn unknown_models(app: &mut RepackerApp, ui: &mut Ui) {
     }));
 }
 
+/// The settings to change before an older firmware goes back. Only for a camera that works.
+const GO_BACK_FIRST: &str = "If the camera still works: first set Video file type to H.264 or H.265, Image area to FX for photo and video, and d6 Shutter type to anything but Electronic shutter. Turn the lever to photo and switch off normally.";
+
 /// The way back when this app fails. ZFlashKit writes firmware only, no settings.
-fn use_zflashkit(ui: &mut Ui) {
+fn use_zflashkit(app: &RepackerApp, ui: &mut Ui) {
+    // After a stopped advanced recovery it would leave the settings half-written. An older note
+    // does not say whether it was one.
+    if app.settings_open.is_some() || app.older_note.is_some() {
+        return;
+    }
     quiet(ui, t("If this app fails, use the ZFlashKit app. Give it eg-live-before.bin from your backup folder."));
     let link = ui.hyperlink_to(t("AnyZcam/ZFlashKit  ↗"), "https://github.com/AnyZcam/ZFlashKit");
     widgets::feedback(ui, &link);
@@ -532,7 +577,10 @@ fn recovery_source(app: &mut RepackerApp, ui: &mut Ui) {
         }
         lines(ui, &["Choose a backup marked Stock for Nikon's firmware, or Before write of a version that worked. From a backup with mods, the app can also rebuild Nikon's original. No backup is made now, and no mods are installed."]);
         if !app.snor_mode {
-            use_zflashkit(ui);
+            use_zflashkit(app, ui);
+        }
+        if !app.write_open {
+            lines(ui, &[GO_BACK_FIRST]);
         }
         let mut chosen = None;
         ui.horizontal_wrapped(|ui| {
@@ -721,6 +769,9 @@ pub fn snor_caution(app: &mut RepackerApp, ctx: &egui::Context) {
             ],
         );
         lines(ui, &["You need a backup of this exact camera that was made while it was working."]);
+        if app.settings_open.is_some() {
+            lines(ui, &["Normal recovery (EG) is only for people without a settings file. The settings then stay half-written."]);
+        }
         widgets::checkbox(ui, &mut sure, RichText::new(t("My backup is from this exact camera.")), true);
         ui.horizontal_wrapped(|ui| {
             back = widgets::outline_cta(ui, t("Go back"), true).clicked();
@@ -770,19 +821,69 @@ pub fn snor_unclear(app: &mut RepackerApp, ctx: &egui::Context) {
 const STAY_IN_SAPP: &str = "Do not start the camera normally. Leave it in SAPP and connected.";
 
 /// When it is safe to pull the plug.
-const FAULT: &str = "One long blink followed by many short ones, again and again, is a confirmed fault: SAPP has stopped. Now it is safe to unplug USB, take the battery out for 10 seconds and start SAPP again.";
+pub(crate) const FAULT: &str = "One long blink followed by many short ones, again and again, is a confirmed fault: SAPP has stopped. Now it is safe to unplug USB, take the battery out for 10 seconds and start SAPP again.";
 
 /// The helper's own words, see rev43_usb.py.
+pub(crate) const DIFFERENCE: &str = "The final check found a difference. Do not start the camera normally. Leave it switched on in SAPP and read it again once. If it still differs, use Recovery.";
+pub(crate) const OTHER_AREA: &str = "The final check found a difference outside the firmware. Do not start the camera normally. Leave it switched on in SAPP and use Recovery.";
+pub(crate) const BAD_SETTINGS: &str = "The final check found a difference, and the settings may be wrong too. Do not start the camera normally. Leave it switched on in SAPP and use the advanced recovery with both files. If another camera is connected now, connect the first one again.";
 pub(crate) const BOOT_CHANGED: &str = "The bootloader has changed. Do not switch the camera off, do not take the battery out and do not unplug USB. Without its bootloader the camera may never start again, not even in SAPP.";
+
+const BOOT_GUIDE: &str = "This app cannot write the bootloader. The guide SAPP: lamp codes and errors explains what to do now.";
+
+/// The whole page while the bootloader alarm is set. No other text may say anything else.
+pub fn boot_page(ui: &mut Ui) {
+    widgets::red_box(ui, &[t(BOOT_CHANGED).into()]);
+    lines(ui, &[BOOT_GUIDE]);
+}
+
+/// The only way out of the alarm.
+pub fn boot_dock(app: &mut RepackerApp, ui: &mut Ui) {
+    let label = RichText::new(t("The bootloader was repaired and checked, or this is another camera."));
+    widgets::checkbox(ui, &mut app.boot_sure, label, true);
+    if widgets::outline_cta(ui, t("Continue"), app.boot_sure).clicked() {
+        app.clear_boot_alarm();
+    }
+}
 
 /// The write that stopped included settings.
 const SETTINGS_OPEN: &str = "The settings may be half-written too, so choose both files again: the firmware and the settings.";
 
+/// An older app did not note whether settings were written.
+fn settings_hint(app: &RepackerApp, ui: &mut Ui) {
+    if app.settings_open.is_some() {
+        note(ui, theme::verify_fail(), t(SETTINGS_OPEN));
+    }
+    if app.older_note.is_some() {
+        note(ui, theme::verify_fail(), t("If you used the advanced recovery, choose both files again: the firmware and the settings."));
+    }
+}
+
 /// The firmware is confirmed, but settings of an earlier write are not.
 const SETTINGS_LEFT: &str = "The firmware is complete, but the settings of the camera whose write stopped may still be half-written. To restore both, connect that camera, not another one, and choose Start recovery.";
 
+/// Recovery confirmed its own files, but no area that it does not write.
+const OUTSIDE_LEFT: &str = "An earlier check found a difference in an area outside the firmware. This area was not repaired and may still differ.";
+
 /// After a force quit, a crash or a failed write.
 pub fn unfinished(app: &mut RepackerApp, ctx: &egui::Context) {
+    if app.boot_alarm {
+        let mut close = false;
+        widgets::dialog(ctx, egui::Id::new("unfinished_write"), 620., |ui| {
+            ui.label(
+                RichText::new(t("The last write was not confirmed"))
+                    .font(theme::font_display())
+                    .color(theme::engrave()),
+            );
+            boot_page(ui);
+            close = widgets::outline_cta(ui, t("Close"), true).clicked();
+        });
+        if close {
+            app.unfinished_write = false;
+            app.set_tab(crate::app::ActiveTab::SappFlash);
+        }
+        return;
+    }
     let (mut recover, mut fine) = (false, false);
     widgets::dialog(ctx, egui::Id::new("unfinished_write"), 620., |ui| {
         ui.label(
@@ -801,16 +902,11 @@ pub fn unfinished(app: &mut RepackerApp, ctx: &egui::Context) {
             ui,
             &[
                 "The write may still be running in the background. Wait while the green lamp blinks 5 times and pauses.",
-                "When it blinks 3 times and pauses, the camera is idle. Then open Recovery and write a saved firmware back.",
+                "When it blinks 2 or 3 times and pauses, the camera is idle. Leave it on, open Recovery and write a saved firmware back.",
                 FAULT,
             ],
         );
-        if app.settings_open.is_some() {
-            note(ui, theme::verify_fail(), t(SETTINGS_OPEN));
-        }
-        if app.older_note.is_some() {
-            note(ui, theme::verify_fail(), t("If you used the advanced recovery, choose both files again: the firmware and the settings."));
-        }
+        settings_hint(app, ui);
         ui.horizontal_wrapped(|ui| {
             recover = widgets::primary_shutter_cta(ui, t("Open Recovery"), true).clicked();
             fine = widgets::outline_cta(ui, t("The camera already works"), true).clicked();
@@ -1105,7 +1201,7 @@ pub fn dock(app: &mut RepackerApp, ctx: &egui::Context, ui: &mut Ui) {
             Some(reason) => t(reason),
             // The first line says what to do, the rest is for the log.
             None if first.is_empty() || known(first) => t(first),
-            None => t("The step stopped with an unexpected message. Check the cable, start SAPP again and repeat the step."),
+            None => t("The step stopped with an unexpected message. Look at the green lamp first. With 5 blinks, wait and touch neither the battery nor the cable; if the cable is already out, plug it back in. With 2 or 3 blinks, leave the camera on, check the cable and check the connection again."),
         };
         if !text.is_empty() {
             egui::ScrollArea::vertical()
@@ -1227,7 +1323,7 @@ fn backup_dock(app: &mut RepackerApp, ctx: &egui::Context, ui: &mut Ui) {
                 app.camera_works = true;
             }
             if cta(ui, t("It is not working · Recovery"), true, false) {
-                app.enter_recovery(false);
+                app.resume_recovery();
             }
         });
         return;
@@ -1291,17 +1387,13 @@ fn write_dock(app: &mut RepackerApp, ctx: &egui::Context, ui: &mut Ui) {
                 app.resume_recovery();
             }
             if widgets::outline_cta(ui, t("Start over"), true).clicked() {
-                app.sapp_job = None;
-                if app.rechecking() {
-                    app.recheck = None;
+                // Check again only borrowed the recovery page.
+                if app.sapp_job.take().is_some_and(|j| !j.kind.is_full_flash()) {
                     app.set_recovery_mode(false);
                 }
                 app.usb_step = UsbStep::Connect;
             }
         });
-        return;
-    }
-    if app.boot_changed() {
         return;
     }
     if app.write_failed() {
@@ -1327,11 +1419,18 @@ fn write_dock(app: &mut RepackerApp, ctx: &egui::Context, ui: &mut Ui) {
     let settings_left = app.settings_open.is_some() && checked.as_ref().is_some_and(|c| c.units == 0);
     match &checked {
         Some(_) if settings_left => note(ui, theme::verify_fail(), t(SETTINGS_LEFT)),
-        Some(c) if c.units == 0 => note(
-            ui,
-            theme::verify_pass(),
-            t("The camera already has exactly this firmware. Nothing needs to be written."),
-        ),
+        Some(c) if c.units == 0 => {
+            if app.outside_differs {
+                note(ui, theme::verify_warn(), t(OUTSIDE_LEFT));
+            } else {
+                note(
+                    ui,
+                    theme::verify_pass(),
+                    t("The camera already has exactly this firmware. Nothing needs to be written."),
+                );
+            }
+            ui.label(t("Unplug USB-C, take the battery out and put it back in. Turn the lever to photo and switch the camera on without any buttons. If it does not work with this firmware, choose another backup in Recovery."));
+        }
         Some(c) => {
             let total = app.sapp_preflight.as_ref().map_or(0, |p| p.total_units());
             ui.label(fill(
@@ -1363,10 +1462,6 @@ fn write_dock(app: &mut RepackerApp, ctx: &egui::Context, ui: &mut Ui) {
     }
     let ready = checked.is_some();
     let changes = checked.is_some_and(|c| c.units > 0);
-    let differs = app.rechecking() && changes;
-    if differs {
-        note(ui, theme::verify_fail(), t("The camera does not hold the complete version. Choose a backup or Nikon's original above and restore it."));
-    }
     ui.horizontal_wrapped(|ui| {
         if cta(ui, t("Back"), true, false) {
             app.usb_step = if recovery {

@@ -2,6 +2,10 @@
 
 # 亚秒间隔拍摄
 
+**照片拍摄菜单 → 间隔拍摄 → 间隔时间** 沿用原有的秒数栏。将小时和分钟设为零，再转动拨盘，以 **0.1 秒** 为步长选择 **0.1 至 0.9 秒**。
+
+尼康原有的 **0.5 秒** 仍可选择。此功能不新增菜单行，也不改变默认间隔。[菜单位置](../menu-positions.zh-CN.md)
+
 [主页](../../README.zh-CN.md) &nbsp;·&nbsp; [安装](../install-and-flash.zh-CN.md) &nbsp;·&nbsp; [恢复](../recovery.zh-CN.md) &nbsp;·&nbsp; [功能](../features-and-menus.zh-CN.md) &nbsp;·&nbsp; [已知限制](../known-limits.zh-CN.md) &nbsp;·&nbsp; [全部指南](../README.md)
 
 <p align="center"><img src="../images/disclaimer.zh-CN.svg" width="900" alt="高风险，后果自负。此模组可能使您的相机变砖。作者不对任何后果负责。本仓库不提供任何支持。代码和指南 100% 由 AI 生成，可能有错误。对于变砖或损坏的相机，作者不以任何方式或形式提供任何支持。凡涉及相机损坏、但未被证明由具体错误造成的 Issue，都会被移除。作者不会提供任何解密后的尼康代码或任何密钥。下载、构建、安装或使用即表示您同意以上内容。"></p>

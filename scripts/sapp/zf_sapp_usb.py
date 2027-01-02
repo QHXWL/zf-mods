@@ -73,8 +73,11 @@ from constants import (  # noqa: E402
 )
 import rev43_usb  # noqa: E402
 from rev43_usb import (  # noqa: E402
+    ALSO_OUTSIDE,
     BAD_BLOCK,
     BAD_FINAL_CHECK,
+    BAD_OTHER_AREA,
+    BAD_SETTINGS,
     BOOT_CHANGED,
     CHANGED_BACKUP,
     CHANGED_CAMERA,
@@ -102,7 +105,9 @@ from rev43_usb import (  # noqa: E402
     file_holds,
     patiently,
     LOST,
+    Mismatch,
     SILENT,
+    anchor_parts,
 )
 
 OP_NOR_STAT = 0x31
@@ -368,11 +373,53 @@ class BootChanged(RuntimeError):
     """The one case in which the camera must stay switched on."""
 
 
+# The app's note of an unconfirmed write, and its line for this case. Both as in app.rs.
+WRITE_NOTE = "WRITE-NOT-CONFIRMED.txt"
+BOOT_NOTE = "The bootloader has changed. Do not switch the camera off.\n"
+
+
+def _note_boot_changed(folder: Path) -> None:
+    """Tell an app that is opened later. Only the app makes the note, and no error here may hide the alarm."""
+    with suppress(Exception):
+        with patiently(lambda: (folder.expanduser() / WRITE_NOTE).open("r+b")) as note:
+            text = note.read()
+            if BOOT_NOTE.strip().encode() not in (line.strip() for line in text.splitlines()):
+                note.write((b"" if text.endswith(b"\n") or not text else b"\n") + BOOT_NOTE.encode())
+                note.flush()
+                os.fsync(note.fileno())
+
+
+# An erased bootloader looks the same, so this never advises a restart.
+BLANK = (
+    "The camera flash reads back blank. Leave the camera switched on. Check the cable and the connection, "
+    "then check again."
+)
+ADVANCED = "the advanced recovery with both files again, the firmware and the settings"
+
+
+def _difference_text(exc: Mismatch, settings: bool = False) -> str:
+    """The widest area that differs decides. Only the firmware alone is worth another check."""
+    parts = set(exc.parts)
+    if settings or "snor" in parts:
+        return f"{BAD_SETTINGS}\n{ALSO_OUTSIDE}" if parts - {"eg", "snor"} else BAD_SETTINGS
+    return BAD_FINAL_CHECK if parts == {"eg"} else BAD_OTHER_AREA
+
+
+def _refuse_difference(parts: dict[str, str], expected: dict[str, str]) -> None:
+    """A changed bootloader comes before everything else."""
+    differs = [name for name in expected if parts[name] != expected[name]]
+    if "boot" in differs:
+        raise BootChanged(BOOT_CHANGED)
+    if differs:
+        raise Mismatch(f"NOR readback mismatch: {', '.join(differs)}", differs)
+
+
 class _WriteGuard:
     """Turn any failure during a camera write into a message that says what state the camera is in."""
     entered = False  # an error before the first guard cannot have changed the camera
 
-    def __init__(self):
+    def __init__(self, settings=False):
+        self.settings = settings  # the write also holds SNOR
         self.started = False  # a unit may have been erased
         self.finished = False  # every unit was written, only the final check is left
 
@@ -383,25 +430,38 @@ class _WriteGuard:
     def __exit__(self, kind, exc, _trace):
         if not isinstance(exc, Exception) or isinstance(exc, BootChanged):
             return False
-        if not self.started:
+        # A write without any block to write can still fail its final check.
+        if not (self.started or self.finished):
             if isinstance(exc, OSError):
                 raise RuntimeError(f"{exc}\nNothing was written to the camera.") from exc
             exc.args = (f"{exc}\nNothing was written to the camera.",)
             return False
+        what, recovery = "firmware", "Recovery with a backup or a stock EG"
+        if self.settings:
+            what = "firmware or settings"
+            recovery = ADVANCED
+        if self.finished and isinstance(exc, Mismatch):
+            text, then = _difference_text(exc, self.settings), f"Use {recovery}."
+            if text == BAD_FINAL_CHECK:
+                then = f"Run Preflight again once, it only reads. If it still finds a difference, use {recovery}."
+            elif text.startswith(BAD_SETTINGS):
+                then = f"Use {ADVANCED}."
+            raise RuntimeError(
+                f"{text}\n{exc}\nThe camera does not equal the target. Leave it on in SAPP. {then}"
+            ) from exc
         if self.finished:
+            then = f"use {recovery}" if self.settings else "run Preflight again to compare it with the target"
             state = (
-                "All units were written, but the final check did not pass. Do not start the camera "
-                "normally yet. Keep it in SAPP and run Preflight again to compare it with the target."
-            )
-        elif type(exc) is AnotherCamera:
-            state = (
-                "The first camera now holds a mix of old and new firmware or settings. Do not start it "
-                "normally. Keep it in SAPP, or start SAPP again, then use Recovery on it with a backup or a stock EG."
+                "All units were written, but the final check could not be completed. Do not start the camera "
+                f"normally yet. Leave it on in SAPP and {then}."
             )
         else:
+            camera = "The first camera" if type(exc) is AnotherCamera else "The camera"
             state = (
-                "The camera now holds a mix of old and new firmware. Do not start it normally. "
-                "Keep it in SAPP, or start SAPP again, then use Recovery with a backup or a stock EG."
+                f"{camera} now holds a mix of old and new {what}. Do not start it normally. Leave it on in SAPP. "
+                "While the green lamp shows 5 blinks, wait and do not touch the battery. "
+                f"Then use {recovery}. Start SAPP again only if the camera is off, if the lamp repeats one long "
+                "and many short blinks, or if USB does not answer."
             )
         raise RuntimeError(f"{exc}\n{state}") from exc
 
@@ -624,9 +684,13 @@ def _capture_progress(cmd, phase, *, base_bytes=0, total_bytes=0, emit_bounds=Tr
 
 PORT_BUSY = (
     "Another program, or a write that still runs in the background, is using the camera's USB port. "
-    "Wait a minute, then repeat this step. If this message comes back, close the other program."
+    "Leave the camera on, wait a minute and check the connection again. As long as this message comes back, keep "
+    "waiting. Never stop or close a copy of this app that may still be writing."
 )
-PC_BUSY = "The computer was too busy to receive all data from the camera. Close other programs, then repeat this step."
+PC_BUSY = (
+    "The computer was too busy to receive all data from the camera. Leave the camera on. "
+    "Close other programs, but no copy of this app. Then let the app read again."
+)
 USB_TRIES = 3
 # On a busy computer about half of the 16 MiB reads lost some bytes. The camera is fine then.
 READ_TRIES = 8
@@ -959,8 +1023,9 @@ def _run_sap1_hw_anchor_checks(sapp_bin: Path, tty: str, raw: bytes, label: str)
         disk_crc = f"{zlib.crc32(memoryview(raw)[off : off + EG_UNIT]) & 0xFFFFFFFF:08x}"
         hw_crc = _parse_sapp_crc32(answer)
         if disk_crc != hw_crc:
-            raise RuntimeError(
-                f"{label}: SAP1 HW anchor mismatch on {name} (0x{off:08x}): disk={disk_crc} != hw={hw_crc}"
+            raise Mismatch(
+                f"{label}: SAP1 HW anchor mismatch on {name} (0x{off:08x}): disk={disk_crc} != hw={hw_crc}",
+                anchor_parts(name),
             )
         checks.append({"name": name, "unit": unit_idx, "offset": f"0x{off:08x}", "crc32": hw_crc, "match": True})
     return checks
@@ -1281,8 +1346,11 @@ def _camera_checksums(sapp_bin: Path, tty: str, pieces: list[tuple[int, int]]) -
     return [_parse_sapp_crc32(answer) for answer in answers]
 
 
-def read_for_recovery(tty: str, sapp_bin: Path | None, status: dict, root: Path) -> dict:
-    """Read the camera once so that a recovery knows which blocks differ. This is NOT a backup."""
+def read_for_recovery(tty: str, sapp_bin: Path | None, status: dict, root: Path, rest: dict | None) -> dict:
+    """Read the camera once so that a recovery knows which blocks differ. This is NOT a backup.
+
+    With `rest`, the checksums of an earlier write, a changed bootloader comes before every other message.
+    """
     session = _make_unique_session_dir(root, "zf-recovery-")
     path = session / "camera-before-recovery-UNVERIFIED.bin"
     print(f"[RECOVERY] Reading the camera once, without a backup -> {session}", flush=True)
@@ -1290,8 +1358,10 @@ def read_for_recovery(tty: str, sapp_bin: Path | None, status: dict, root: Path)
         from rev43_usb import _pull_full_nor_to_file
         with _reading("backup"), open_rev43_channel(tty, timeout=120.0) as ch:
             ch.hello()
-            _pull_full_nor_to_file(ch, path, "BACKUP 128MiB")
+            pulled = _pull_full_nor_to_file(ch, path, "BACKUP 128MiB")
         raw = path.read_bytes()
+        if sha256_bytes(raw) != pulled["sha256"]:
+            raise RuntimeError("The saved file differs from what was read from the camera.")
     else:
         if sapp_bin is None or not status.get("supports_nor_pull"):
             raise RuntimeError("The camera cannot be read. Check the SAPP version.")
@@ -1303,8 +1373,10 @@ def read_for_recovery(tty: str, sapp_bin: Path | None, status: dict, root: Path)
                 "The settings that were read are not those of the camera that was connected at the start. "
                 "Nothing was written. Connect that camera and start again."
             )
+    if rest:
+        _refuse_difference({"boot": sha256_bytes(raw[:NOR_EG_BASE])}, {"boot": rest["boot"]})
     if not any(b not in (0x00, 0xFF) for b in raw[:4096]):
-        raise RuntimeError("The camera flash reads back blank. Check the connection and start SAPP again.")
+        raise RuntimeError(BLANK)
     backup = {
         "recovery_read": True,
         "backup_dir": str(session),
@@ -1496,10 +1568,6 @@ SNOR_SAME_CAMERA_UNITS = 500
 
 DAMAGED_RECEIPT = "The backup is damaged. Choose another backup."
 NO_SNOR_CHECKSUM = "Nothing shows that this SNOR file is undamaged. Choose another backup."
-ANOTHER_AT_THE_END = (
-    "A different camera is connected now. Connect the camera that was written, then run the check again. "
-    "If this is the same camera, leave it switched on and use Recovery."
-)
 
 
 def _read_receipt(path: Path) -> dict:
@@ -1618,6 +1686,28 @@ def _plan_write(live_nor: bytes, target_eg: bytes, target_snor: bytes | None) ->
     return changed, parts, f"{zlib.crc32(memoryview(live_nor)[:NOR_EG_BASE]):08x}"
 
 
+def _print_rest(expected: dict[str, str]) -> None:
+    """Everything but the firmware. A later check gets it back as `--expected-rest`."""
+    print("[AFTER WRITE] " + " ".join(f"{k}={v}" for k, v in expected.items() if k != "eg"), flush=True)
+
+
+def _rest(text: str) -> dict[str, str]:
+    """The value of `--expected-rest`."""
+    rest = dict(pair.split("=", 1) for pair in text.split())
+    if set(rest) != {"boot", "padding", "between", "snor"}:
+        raise ValueError("--expected-rest is not complete")
+    return rest
+
+
+def _check_again(nor: bytes, expected: dict[str, str]) -> None:
+    """The final check of a write, made later. All parts must fit."""
+    try:
+        _refuse_difference(_nor_parts(nor), expected)
+    except Mismatch as exc:
+        raise Mismatch(f"{_difference_text(exc)}\n{exc}", exc.parts) from exc
+    print("[VALIDATE ROUND 2 PASS] The whole flash is as the last write should have left it.", flush=True)
+
+
 def _flash_eg_rev43_using_existing_backup(
     tty: str,
     backup: dict,
@@ -1658,8 +1748,9 @@ def _flash_eg_rev43_using_existing_backup(
     # Import helpers from rev43_usb for write + Round 2 readback
     from rev43_usb import _pull_full_nor_to_file, _validate_saved_nor_file
 
+    _print_rest(expected)
     pushed_log = []
-    with _WriteGuard() as guard, open_rev43_channel(tty, timeout=120.0) as ch:
+    with _WriteGuard(target_snor is not None) as guard, open_rev43_channel(tty, timeout=120.0) as ch:
         ch.hello()
         stat_before, poisoned = ch.nor_stat()
         if poisoned:
@@ -1711,10 +1802,10 @@ def _flash_eg_rev43_using_existing_backup(
         except Exception:
             _check_boot_after_failure(guard, ch.nor_hash, boot_crc)
             raise
+        guard.finished = True
         if total_u:
             _check_boot(ch.nor_hash, boot_crc)
 
-        guard.finished = True
         stat_after, poisoned_after = ch.nor_stat()
         if poisoned_after:
             raise Rev43ProtocolError(f"{FLASH_ERROR}\npoisoned=1 after the write: {stat_after}")
@@ -1724,29 +1815,24 @@ def _flash_eg_rev43_using_existing_backup(
         post_eg_path = session_dir / "eg-live-after.bin"
         with _reading("verify"):
             post_pull = _pull_full_nor_to_file(ch, post_nor_path, "POST-VERIFY 128MiB")
-        post_val = _validate_saved_nor_file(post_nor_path, ch, label="POST-WRITE VALIDATION")
-
-    post_nor = post_nor_path.read_bytes()
-    post_view = memoryview(post_nor)
-    post_eg_full = post_view[NOR_EG_BASE : NOR_EG_BASE + EG_FULL_SIZE]
-    post_eg_path.write_bytes(post_eg_full)
-    if post_pull["sha256"] != post_val["full_nor_sha256"] or not file_holds(post_eg_path, post_eg_full):
-        raise RuntimeError(f"{BAD_FINAL_CHECK}\nPost-write readback differs from the saved files")
-
-    parts = _nor_parts(post_nor)
-    boot_identical = parts["boot"] == expected["boot"]
-    upper_identical = parts["between"] == expected["between"] and parts["snor"] == expected["snor"]
-    eg_full_identical = parts["eg"] == expected["eg"]
-    eg_region_identical = eg_full_identical and parts["padding"] == expected["padding"]
-
-    if not boot_identical:
-        raise BootChanged(BOOT_CHANGED)
-    if not (boot_identical and upper_identical and eg_region_identical and eg_full_identical and post_val["passed"]):
-        raise Rev43ProtocolError(
-            f"{BAD_FINAL_CHECK}\nPOST-WRITE VALIDATION FAILED: "
-            f"boot={boot_identical}, upper={upper_identical}, eg_region={eg_region_identical}, "
-            f"eg_full={eg_full_identical}, anchors={post_val['passed']}"
-        )
+        # Only a saved file that equals the transfer says something about the camera.
+        post_nor = post_nor_path.read_bytes()
+        if sha256_bytes(post_nor) != post_pull["sha256"]:
+            _check_boot_after_failure(guard, ch.nor_hash, boot_crc)
+            raise RuntimeError("Post-write readback differs from the saved file")
+        _refuse_difference(_nor_parts(post_nor), expected)
+        post_eg_full = post_nor[NOR_EG_BASE : NOR_EG_BASE + EG_FULL_SIZE]
+        del post_nor  # before the file is read again
+        post_eg_path.write_bytes(post_eg_full)
+        if not file_holds(post_eg_path, post_eg_full):
+            raise RuntimeError("Post-write readback differs from the saved files")
+        try:
+            post_val = _validate_saved_nor_file(post_nor_path, ch, label="POST-WRITE VALIDATION")
+        except Mismatch as exc:
+            _refuse_changed_boot(exc, guard, ch.nor_hash, boot_crc)
+            raise
+        if not post_val["passed"] or post_val["full_nor_sha256"] != post_pull["sha256"]:
+            raise RuntimeError("The saved read-back did not pass its checks")
 
     post_receipt = {
         "protocol": "rev43-usb-shell",
@@ -1763,10 +1849,10 @@ def _flash_eg_rev43_using_existing_backup(
         "post_pull": post_pull,
         "validation_round2": {
             **post_val,
-            "boot_units_0_21_byte_identical": boot_identical,
-            "upper_nor_1230_2047_byte_identical": upper_identical,
-            "eg_region_byte_identical": eg_region_identical,
-            "eg_full_byte_identical": eg_full_identical,
+            "boot_units_0_21_byte_identical": True,
+            "upper_nor_1230_2047_byte_identical": True,
+            "eg_region_byte_identical": True,
+            "eg_full_byte_identical": True,
             "all_checks_passed": True,
         },
         "postverify_full_nor_file": str(post_nor_path),
@@ -1931,7 +2017,7 @@ def _check_boot(read_crc, expected: str) -> None:
 
 def _check_boot_after_failure(guard, read_crc, expected: str) -> None:
     """After a broken write. A camera that no longer answers has stopped and cannot be asked."""
-    if not guard.started:
+    if not (guard.started or guard.finished):
         return
     try:
         _check_boot(read_crc, expected)
@@ -1939,6 +2025,13 @@ def _check_boot_after_failure(guard, read_crc, expected: str) -> None:
         raise
     except Exception as exc:
         print(f"[BOOT CHECK] Not possible, the camera does not answer: {str(exc).splitlines()[0]}", flush=True)
+
+
+def _refuse_changed_boot(exc: Mismatch, guard, read_crc, expected: str) -> None:
+    """After a wrong anchor. What was read is right, so a wrong one in the bootloader is an alarm."""
+    if "boot" in exc.parts:
+        raise BootChanged(f"{BOOT_CHANGED}\n{exc}") from exc
+    _check_boot_after_failure(guard, read_crc, expected)
 
 
 def _wait_until_idle(sapp_bin: Path, tty: str, limit: float = 60.0) -> dict:
@@ -2022,14 +2115,21 @@ def _blocks_after_dropout(
 HASH_PIECE = 4 * 1024 * 1024
 
 
-def _flash_after_write(nor: bytes, units: list[dict]) -> list[tuple[int, str]]:
-    """(offset, CRC-32) of every piece of the whole flash once all blocks are written."""
+def _flash_after_write(nor: bytes, units: list[dict]) -> list[tuple[str, int, int, str]]:
+    """(part, offset, size, CRC-32) of every piece of the whole flash once all blocks are written."""
     new, view, pieces = {u["offset_int"]: u["data"] for u in units}, memoryview(nor), []
-    for off in range(0, NOR_FULL_SIZE, HASH_PIECE):
-        crc = 0
-        for at in range(off, off + HASH_PIECE, EG_UNIT):
-            crc = zlib.crc32(new[at] if at in new else view[at:at + EG_UNIT], crc)
-        pieces.append((off, f"{crc:08x}"))
+    eg_end = NOR_EG_BASE + EG_FULL_SIZE
+    for part, start, end in (
+        ("boot", 0, NOR_EG_BASE), ("eg", NOR_EG_BASE, eg_end), ("padding", eg_end, NOR_EG_END_ALIGNED),
+        ("between", NOR_EG_END_ALIGNED, NOR_SNOR_USER_BASE), ("snor", NOR_SNOR_USER_BASE, NOR_FULL_SIZE),
+    ):
+        for off in range(start, end, HASH_PIECE):
+            size, crc = min(HASH_PIECE, end - off), 0
+            # The firmware ends inside a block.
+            for unit in range(off - off % EG_UNIT, off + size, EG_UNIT):
+                block = new[unit] if unit in new else view[unit:unit + EG_UNIT]
+                crc = zlib.crc32(block[max(off - unit, 0):off + size - unit], crc)
+            pieces.append((part, off, size, f"{crc:08x}"))
     return pieces
 
 
@@ -2050,17 +2150,13 @@ def _check_without_folder(sapp_bin: Path, status: dict, backup: dict) -> dict:
     _sap1_check_nor_ready(sapp_bin, tty, status, "after the write")
     print("[VALIDATE ROUND 2] The camera computes the CRC-32 of its whole flash...", flush=True)
     answers = run_sapp_chain(
-        sapp_bin, tty, [["nor-hash", f"0x{off:x}", f"0x{HASH_PIECE:x}"] for off, _ in _Folder.after_write]
+        sapp_bin, tty, [["nor-hash", f"0x{off:x}", f"0x{size:x}"] for _, off, size, _ in _Folder.after_write]
     )
-    differs = [
-        f"0x{off:08x}" for (off, crc), answer in _zip_exact(_Folder.after_write, answers)
-        if _parse_sapp_crc32(answer) != crc
-    ]
-    if differs:
-        _check_boot(lambda off, size: _sap1_nor_hash(sapp_bin, tty, off, size), _Folder.boot_crc)
-        if _settings_differ(sapp_bin, tty):
-            raise AnotherCamera(ANOTHER_AT_THE_END)
-        raise RuntimeError(f"{BAD_FINAL_CHECK}\nSAP1 flash CRC-32 differs in the pieces at {', '.join(differs)}")
+    found = [(*piece[:3], _parse_sapp_crc32(answer)) for piece, answer in _zip_exact(_Folder.after_write, answers)]
+    _refuse_difference(*(
+        {part: [piece for piece in pieces if piece[0] == part] for part in ("boot", "eg", "padding", "between", "snor")}
+        for pieces in (found, _Folder.after_write)
+    ))
     print(
         "[VALIDATE ROUND 2 PASS] All blocks are written and checked, the whole flash matches and the bootloader "
         "is unchanged. The backup folder cannot be reached, so no verification files were saved.",
@@ -2091,7 +2187,7 @@ def _flash_eg_sap1(
     """Write EG on SAP1 block by block over USB: only the changed blocks."""
     _Folder.writing, _Folder.lost = apply, False
     try:
-        with _WriteGuard() if apply else nullcontext() as guard:
+        with _WriteGuard(target_snor is not None) if apply else nullcontext() as guard:
             try:
                 return _flash_eg_sap1_guarded(
                     sapp_bin, tty, status, backup, session_dir, eg_path, target_eg_bytes, guard,
@@ -2151,6 +2247,7 @@ def _flash_eg_sap1_guarded(
             "planned_command": f"sap1 nor-push ({len(units)} units)",
         }
 
+    _print_rest(expected)
     # The cable may be in another camera since the read. A recovery reads only once, so this is checked here.
     _refuse_another_camera(sapp_bin, tty, unwritten=True)
 
@@ -2216,52 +2313,42 @@ def _flash_eg_sap1_guarded(
         except Exception:
             _check_boot_after_failure(guard, read_crc, boot_expected_crc)
             raise
-        _check_boot(read_crc, boot_expected_crc)
     flash_out = {"method": "sap1-nor-push", "units_written": len(pushed_log), "pushed_units": pushed_log}
     guard.finished = True
+    if total_u:
+        _check_boot(read_crc, boot_expected_crc)
     _sap1_check_nor_ready(sapp_bin, tty, status, "after the write")
     print("[VALIDATE ROUND 2] Pulling full 128 MiB NOR after write for byte-for-byte verification...", flush=True)
     post_nor_path = session_dir / "nor-postverify-128m.bin"
     post_eg_path = session_dir / "eg-live-after.bin"
     post_nor, post_pull_info = _pull_full_nor_sap1(sapp_bin, tty, post_nor_path, "verify", "POST-VERIFY 128MiB")
-    post_view = memoryview(post_nor)
-    got = post_view[NOR_EG_BASE : NOR_EG_BASE + EG_FULL_SIZE]
+    _refuse_difference(_nor_parts(post_nor), expected)
+    got = memoryview(post_nor)[NOR_EG_BASE : NOR_EG_BASE + EG_FULL_SIZE]
     post_eg_path.write_bytes(got)
     if not file_holds(post_eg_path, got):
         raise RuntimeError("SAP1 saved EG differs from NOR readback")
-    parts = _nor_parts(post_nor)
-    boot_identical = parts["boot"] == expected["boot"]
-    snor_identical = parts["snor"] == expected["snor"]
-    upper_identical = parts["between"] == expected["between"] and snor_identical
-    padding_identical = parts["padding"] == expected["padding"]
-    eg_full_identical = parts["eg"] == expected["eg"]
-    payload_identical = (sha256_bytes(got[:EG_PAYLOAD_SIZE])
-                         == sha256_bytes(memoryview(target_eg_bytes)[:EG_PAYLOAD_SIZE]))
-    verified = (boot_identical and upper_identical and snor_identical and padding_identical
-                and eg_full_identical)
-    post_hw_anchors: list[dict] = []
-    post_hw_verified = False
-    if status.get("supports_nor_hash"):
+    try:
         post_hw_anchors = _run_sap1_hw_anchor_checks(sapp_bin, tty, post_nor, "SAP1 ROUND 2")
-        post_hw_verified = bool(post_hw_anchors) and all(a["match"] for a in post_hw_anchors)
+    except Mismatch as exc:
+        _refuse_changed_boot(exc, guard, read_crc, boot_expected_crc)
+        raise
     post_full_sha = post_pull_info["sha256"]
     post_eg_meta = _classify_eg_slice(got)
     post_eg_sha = post_eg_meta["eg_full_sha256"]
-    post_snor_sha = parts["snor"]
     post = {
         "full_nor_sha256": post_full_sha,
-        "boot_units_0_21_byte_identical": boot_identical,
-        "upper_nor_1230_2047_byte_identical": upper_identical,
-        "snor_user_byte_identical": snor_identical,
-        "snor_user_sha256": post_snor_sha,
-        "eg_full_byte_identical": eg_full_identical,
-        "eg_payload_byte_identical": payload_identical,
-        "eg_padding_byte_identical": padding_identical,
-        "eg_trailer_accepted": eg_full_identical,
+        "boot_units_0_21_byte_identical": True,
+        "upper_nor_1230_2047_byte_identical": True,
+        "snor_user_byte_identical": True,
+        "snor_user_sha256": expected["snor"],
+        "eg_full_byte_identical": True,
+        "eg_payload_byte_identical": True,
+        "eg_padding_byte_identical": True,
+        "eg_trailer_accepted": True,
         **post_eg_meta,
         "hw_anchor_checks": post_hw_anchors,
-        "hw_anchors_verified": post_hw_verified,
-        "all_checks_passed": verified,
+        "hw_anchors_verified": True,
+        "all_checks_passed": True,
     }
     post_receipt = {
         "protocol": "sap1",
@@ -2274,19 +2361,12 @@ def _flash_eg_sap1_guarded(
         "postverify_eg_file": str(post_eg_path),
         "pull": post_pull_info,
         "validation_round2": post,
-        "passed": verified,
+        "passed": True,
     }
     write_text(
         session_dir / "post-flash-validation-receipt.json", json.dumps(post_receipt, indent=2, sort_keys=True) + "\n"
     )
     _record_post_hashes(session_dir, post)
-    if not boot_identical:
-        raise BootChanged(BOOT_CHANGED)
-    if not snor_identical:
-        raise AnotherCamera(ANOTHER_AT_THE_END)
-    if not verified:
-        raise RuntimeError(f"{BAD_FINAL_CHECK}\nSAP1 readback mismatch: payload={payload_identical}, checksum={eg_full_identical}, "
-                           f"boot={boot_identical}, upper={upper_identical}, padding={padding_identical}")
     print(f"[VALIDATE ROUND 2 PASS] EG payload matched. Trailer={post_eg_meta['eg_crc16_trailer_status']} "
           f"EG SHA-256={post_eg_sha} Everything outside the target is unchanged.", flush=True)
 
@@ -2402,6 +2482,9 @@ def cmd_flash_eg(args: argparse.Namespace) -> int:
         _refuse_mods_without_a_record(explicit_eg, _expand_path(args.camera_record))
     if args.snor is not None and not args.skip_backup:
         raise ValueError("--snor is only for recovery: use it with --skip-backup and --eg.")
+    if args.expected_rest and (args.apply or args.snor is not None or not args.skip_backup):
+        raise ValueError("--expected-rest only checks the firmware after a write: use it with --skip-backup and "
+                         "--eg, without --apply and --snor.")
     # Step 1: Mandatory Round 1 Pre-Write Backup & Validation (BOTH full 128 MiB NOR and SNOR_USER)
     with _keep_system_awake():
         return _cmd_flash_eg_inner(args, tty, sapp_bin, backup_dir, explicit_eg, repacker_cli, explicit_stock_eg, status)
@@ -2418,7 +2501,7 @@ def _cmd_flash_eg_inner(
     status: dict,
 ) -> int:
     if args.skip_backup:
-        backup = read_for_recovery(tty, sapp_bin, status, backup_dir)
+        backup = read_for_recovery(tty, sapp_bin, status, backup_dir, args.expected_rest)
     elif args.backup_session is not None:
         backup = reuse_backup(args.backup_session, tty, sapp_bin, status)
     elif status.get("protocol") == "rev43-usb-shell":
@@ -2498,6 +2581,9 @@ def _cmd_flash_eg_inner(
             _expand_path(args.snor), backup, allow_different=args.allow_different_snor,
             expected_sha256=args.expected_snor_sha256,
         )
+
+    if args.expected_rest:
+        _check_again(_checked_backup_nor(backup), {"eg": sha256_bytes(target_eg_bytes), **args.expected_rest})
 
     # Step 3: Flash + Round 2 Validation
     if status.get("protocol") == "rev43-usb-shell":
@@ -2710,6 +2796,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     sp.add_argument("--expected-snor-sha256", help="SHA-256 of the settings area that was checked")
     sp.add_argument(
+        "--expected-rest", type=_rest,
+        help="The final check of a write, made later: what the log of that write names after [AFTER WRITE].",
+    )
+    sp.add_argument(
         "--expected-payload-sha256",
         type=str,
         default=None,
@@ -2749,6 +2839,8 @@ def main(argv: list[str] | None = None) -> int:
         with nullcontext() if args.func is cmd_stage_sappled else _only_one_job():
             return int(args.func(args))
     except (OSError, ValueError, RuntimeError) as exc:
+        if isinstance(exc, BootChanged):
+            _note_boot_changed(args.backup_dir)
         first = f"{NO_FOLDER}\n" if _folder_failed(exc, args) else ""
         sys.stderr.write(f"error: {first}{exc}\n")
         if getattr(args, "apply", False) and not _WriteGuard.entered:

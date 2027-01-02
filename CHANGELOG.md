@@ -5,6 +5,86 @@
 > [!CAUTION]
 > **Important: [Read before you start](README.md#read-before-you-start)**
 
+## v0.5.8-beta3 (Beta Prerelease)
+
+### English
+
+**Nothing new or fixed in this release was tested on a camera.** All 168 check groups of the final firmware passed, in simulation and code only.
+
+#### New
+
+- **Electronic shutter with sound** as its own choice in **d6 Shutter type** ([shutter sound](docs/features/shutter-sound.md), `26`). Before you go back to Nikon's firmware or an older release, choose another shutter type.
+- **N-RAW and ProRes RAW to the microSD card** (exFAT). See [Card speed](docs/known-limits.md#card-speed).
+
+This release adapts Phase 2 of [YCX81/z8-extended](https://github.com/YCX81/z8-extended) for two features in the `focus-lens` bank. See [Menu positions](docs/menu-positions.md) for the camera controls. **Real-camera testing is pending** for both upgrades. The test results under beta2 apply to that release.
+
+#### [Face priority AF](docs/features/face-priority.md) · `50-face-priority`
+
+- **Two new controls** appear under **Custom Settings → a Focus → Face priority AF** below `a8`. The 11 rows of `PT[0x621]` are numbered from zero. Row 9 cycles **Match sensitivity** through **Standard**, **Loose** and **Strict**. Row 10 toggles **Auto learn**, which defaults to **OFF**. All 53 strings have English, Simplified Chinese and Traditional Chinese versions (`EN`, `zh-CN`, `zh-TW`).
+- **Registered face tracking** uses the P0 pure-face Re-ID state machine (FSM). It smooths scores over 1–3 frames, pauses on ambiguous crossings and requires two fresh probes to confirm a crossing swap. When the face disappears, it predicts motion with damping for up to 32 frames and quarantines bystanders. Checks for sudden position jumps (teleports) and recycled track generation IDs prevent stale matches. The H3 live-view cropper prioritizes requested tracks and the primary subject, then rotates through other candidates. It uses face crops or a tight head fallback and excludes body-only detections.
+- **Face registration** collects up to five distinct frames within 180 frames. Keep one face in view, selected as the primary subject if one is set. The face must measure at least 20 × 20 pixels, score at least 90 for sharpness and move at most 10% of its box width per axis between samples. With the L5 model loaded, five landmarks must fit the facial geometry checks, with absolute yaw (Q8) ≤36 for the first frontal pose and ≤80 for later poses. The worker checks the track generation again after extraction and restarts sampling if the subject changes. At five samples or timeout, it averages at least three samples with cosine similarity ≥0.72 to the medoid. Otherwise it requests a retry.
+- **Registration feedback** includes **Ready**, **Registering**, **Saved**, **Pose saved**, **No card**, **Too small**, **Blurry**, **Face front**, **Hold still**, **Single face**, **No face** and **Retry**.
+- **The FPG3 gallery** stores eight people with four poses each (front, left, right and extra) in 4 KiB (4,096 bytes). It imports FPG2, FPG1 and Z5VG galleries. An atomic save writes and reads back `GALLERY.BAK` before writing and verifying `GALLERY.BIN`, then attempts a mirror to `FACE_VIP/VIP_GAL.BIN` on the card. If one of the two gallery files could not be read, that one is written first.
+- **Safe Auto Learn** updates only extra pose 3 and the centroid. Pose 0 remains the immutable frontal reference. Learning requires five fresh locked probes outside a crossing, an aligned face of at least 24 × 24 pixels and sharpness ≥90. Similarity to pose 0 must reach 0.65 and beat every other identity by at least 0.13. A match ≥0.85 to the same slot is too similar to learn. Each slot has a cooldown of 1,800 frames (about 30 seconds at 60 Hz).
+
+#### [AI AF tuning](docs/features/ai-af.md) · `51-ai-af`
+
+- **Tracking style** below `a3` combines `depth_style` and `motion_style`. **Standard** uses neither, **Locked-on** uses depth, **Responsive** uses motion and **Balanced** combines both. Registered faces and user-defined AF areas retain priority.
+- **Hook B1** recovers an occluded precision AF region (`b1_rescue_occluded_prec_roi`), stabilizes the sub-box PDAF sampling area (`b1_stabilize_subbox_aperture`) and refines motion prediction with `b1_pdaf_zero_lag_refine` and the alpha-beta filter `b1_pdaf_ab_step`. Parent-box velocity limits lead, and recoil correction is disabled for vehicles. The depth analyzer checks overlapping subjects and guards against background samples corrupting its depth estimate.
+- **KLT keep-alive** requires confirmation from the live 37 × 25 phase-detection AF (PDAF) grid. **CVT1** extends the Birds exemption to Auto Bird slots `30..35`, preserving stock detection thresholds there.
+
+#### Fixes
+
+- Your shutter sound now also plays at slow shutter speeds and in Bulb, once, at the start.
+- Single-point AF detection now works in AF-S: it finds the subject and shows its box. The lens still focuses on your focus point, not on the face or the eye.
+- Single-point AF detection: with manual focus the box could be drawn in the wrong place.
+- AI AF reads your focus point at the right place, follows it in Dynamic-area AF and leaves Pinpoint AF alone.
+- Face priority: a power cut during saving no longer destroys the only good copy of your saved faces. After a card change, the camera reads the faces of the new card first.
+- Lenses without contacts: at f/11 the in-focus range now equals that of a lens with contacts.
+- 3.8K 3:2 clips no longer play with the height of another clip after you step between clips.
+- Date stamp, Face priority and AI AF pages: the highlight stays on the row you changed.
+- Held upright, Film glow and the Single-point AF detection rows are no longer blank.
+- A hidden image area that is still in use is now grey in the live view list too.
+
+### 简体中文
+
+**本版本的任何新增功能和修复都未在相机上测试。** 最终固件的全部 168 组检查均通过，仅限模拟和代码检查。
+
+#### 新功能
+
+- **d6 快门类型**中新增独立的**带快门音的电子快门**选项（[快门声](docs/features/shutter-sound.zh-CN.md)，`26`）。恢复尼康固件或旧版本之前，请先选择其他快门类型。
+- **N-RAW 和 ProRes RAW 可录到 microSD 卡**（exFAT）。见[存储卡速度](docs/known-limits.zh-CN.md#存储卡速度)。
+
+本次 Beta 预发布版将 [YCX81/z8-extended](https://github.com/YCX81/z8-extended) 第二阶段（Phase 2）的改进移植到 `focus-lens` 功能组中的两项功能。操作入口见[菜单位置](docs/menu-positions.zh-CN.md)。**两项升级均待真机测试。** 下方 beta2 的测试结果仅适用于该版本。
+
+#### [人脸优先 AF](docs/features/face-priority.zh-CN.md) · `50-face-priority`
+
+- **新增两个选项**。在**自定义设定 → a 对焦**中，打开 `a8` 下方的**人脸优先AF**。`PT[0x621]` 共 11 行，从 0 开始计数。第 9 行**识别灵敏度**可在**标准、宽容、精确**之间切换。第 10 行**自动更新**默认**关闭**。全部 53 条文本均提供英语、简体中文和繁体中文版本（`EN`、`zh-CN`、`zh-TW`）。
+- **注册人脸跟踪**采用 P0 纯人脸重识别（Re-ID）状态机（FSM），对 1–3 帧的评分取滑动平均。多人交叉且身份难以区分时暂停判定，切换跟踪目标前需两次新的探测确认。人脸消失后按衰减速度预测位置，最长 32 帧，同时隔离旁人。系统检查位置突跳和跟踪代次 ID，防止误用旧结果。H3 即时取景裁切器优先处理状态机指定的目标与主要对象，再轮流处理其他候选。优先裁取人脸，必要时使用紧贴头部的裁切框，排除仅检测到身体的对象。
+- **注册当前人脸**在 180 帧内采集最多 5 个不同帧的样本。画面中只能有一张脸，如已指定主要对象，人脸须与其一致。人脸至少为 20 × 20 像素，清晰度评分 ≥90，相邻采样中心在每个方向的位移均不得超过框宽的 10%。加载 L5 模型后，还会检查五个关键点的面部几何关系。首次正脸的偏航绝对值（Q8）须 ≤36，后续姿态须 ≤80。提取特征后再次核对跟踪代次，换人时重新采样。收满 5 帧或超时后，至少要有 3 个样本与中心样本的余弦相似度 ≥0.72，才会取平均值保存，否则提示重试。
+- **注册提示**包括**准备、注册中、已保存、已添加、无存储卡、人脸过小、不够清晰、请正对镜头、请保持静止、仅限单人、未检测到、请重试**。
+- **FPG3 人脸库**占 4 KiB（4,096 字节），可存 8 人，每人 4 种姿态（正脸、左侧、右侧、补充），支持从 FPG2、FPG1 和 Z5VG 迁移。原子保存时先写入并回读校验 `GALLERY.BAK`，再写入并校验 `GALLERY.BIN`，最后尝试在存储卡的 `FACE_VIP/VIP_GAL.BIN` 创建镜像。如果两个人脸库文件中有一个无法读取，则先写入该文件。
+- **安全自动学习（自动更新）**仅更新补充姿态 3 和特征中心，正脸基准姿态 0 保持不变。须在非交叉期间锁定并取得 5 次新的探测结果，人脸对齐后至少为 24 × 24 像素，清晰度 ≥90。与姿态 0 的相似度须 ≥0.65，且比其他任何人的匹配分数至少高 0.13。与本槽已有样本的匹配分数 ≥0.85 时跳过更新。每个槽位的更新间隔至少为 1,800 帧（60 Hz 下约 30 秒）。
+
+#### [智能对焦微调](docs/features/ai-af.zh-CN.md) · `51-ai-af`
+
+- `a3` 下方的**跟踪风格**组合使用 `depth_style` 和 `motion_style`。**标准**均不启用，**锁定优先**使用深度，**灵敏响应**使用运动，**均衡**同时使用两者。已注册人脸和用户指定的 AF 区域优先。
+- **Hook B1** 恢复被遮挡的精细对焦区域（`b1_rescue_occluded_prec_roi`），稳定子框的 PDAF 采样范围（`b1_stabilize_subbox_aperture`），并用 `b1_pdaf_zero_lag_refine` 和 α-β 滤波器 `b1_pdaf_ab_step` 修正运动预测。系统根据父框速度限制预测提前量，对车辆禁用反向回调。深度分析器检查主体重叠情况，防止背景样本干扰深度估计。
+- **KLT 跟踪续期**须经实时 37 × 25 相位检测自动对焦（PDAF）网格确认。**CVT1** 将鸟类豁免范围扩展到自动模式下的鸟类槽位 `30..35`，这些槽位沿用原厂侦测阈值。
+
+#### 修复
+
+- 慢速快门和 B 门时，现在也会播放您的快门音，仅在开始时播放一次。
+- 单点 AF 侦测现在在 AF-S 下起作用：寻找主体并显示其对焦框。镜头仍对焦于您的对焦点，而不是人脸或眼睛。
+- 单点 AF 侦测：手动对焦时，对焦框可能画在错误位置，现已修复。
+- AI AF 现在在正确位置读取对焦点，动态区域 AF 中跟随对焦点，微点 AF 不受影响。
+- 人脸优先：保存过程中断电不再会损坏唯一完好的人脸数据。更换存储卡后，相机会先读取新卡上的人脸。
+- 无触点镜头：在 f/11 时，合焦范围现在与带触点的镜头相同。
+- 在短片之间切换后，3.8K 3:2 短片不再以另一短片的高度播放。
+- 日期戳、人脸优先和 AI AF 页面：高亮保持在您更改的行上。
+- 竖握相机时，胶片光晕和单点 AF 侦测的行不再空白。
+- 仍在使用的隐藏影像区域，现在在实时取景列表中也显示为灰色。
+
 ## v0.5.8-beta2 (Beta)
 
 **40 integrated features across 9 cohesive banks (256 zero-conflict combinations)**, plus 7-slot AF models (16 selectable variants) and opt-in `44-wifi-region`. Passed **318/318** automated static, host ASan/UBSan, and Unicorn checks plus live `zf-qemu` menu interaction verification. **Real-camera testing is still pending for all 7 new features and the v0.5.7/v0.5.8/v0.5.8-beta2 fixes.** See [Features and menus](docs/features-and-menus.md), [Mod banks](docs/modular-banks.md), and [Known limits](docs/known-limits.md).

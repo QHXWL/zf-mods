@@ -58,12 +58,12 @@ python3 scripts/merge.py /path/to/Z_f_0301.bin --version 03.01.02 --key-json /pa
 - `--version`：更新目标，`03.01.00` 或 `03.01.02`，默认是 `03.01.02`。
 - `--out`（可选）：输出用的新文件夹，默认是 `build/<版本>`。`merge.py` 拒绝写入已存在的文件夹。
 
-构建成功时，`merge.py` 会打印简短摘要并写出两个文件：
+构建成功时，`merge.py` 会打印简短摘要并写出两个文件。以下是 macOS 上的输出，在 Windows 和 Linux 上最后一行不同。
 
 <!-- zf:output -->
 ```text
-Nikon Zf C3.01 | v0.5.8-beta2 | 03.01.02 | 40 features
-SHA-256 82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27
+Nikon Zf C3.01 | v0.5.8-beta3 | 03.01.02 | 40 features
+SHA-256 600169a8bdbf4f722474d56c2aa9eabfaf72c495736746015fc46483d26b9a69
 Verified build/03.01.02/Z_f_0301.bin
 Experimental. Camera acceptance and installation are unverified.
 Check the result: shasum -a 256 -c RELEASE-HASHES.txt
@@ -102,19 +102,17 @@ python3 scripts/merge.py Z_f_0301.bin --version 03.01.00 --key-json /path/to/you
 8. **读回。** 写入后，`merge.py` 会从磁盘读回文件并再次核对哈希，然后才写出 `receipt.json`。
 
 <!-- zf:counts -->
-本版本包含 3,624 条改动记录、共 6,480,005 字节，分布在 40 个功能文件中。
+本版本包含 3,683 条改动记录、共 6,513,933 字节，分布在 40 个功能文件中。
 <!-- /zf:counts -->
 
 ## 核对结果
-
-相同的输入在任何电脑上都得到相同的输出。以尼康原始文件为输入，SHA-256 如下：
 
 <!-- zf:hashes -->
 | 文件 | SHA-256 |
 | --- | --- |
 | 尼康的 `Z_f_0301.bin` | `bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6` |
-| `build/03.01.00/Z_f_0301.bin` | `e2ea1a9068318dbc55dc99998788c2e2a7dafece6896e103f7fa6b3d76aea764` |
-| `build/03.01.02/Z_f_0301.bin` | `82a9b5d1933bcc6a98e97e555eb82f8c7ee9119841ee74dee0cf527cf0e6fe27` |
+| `build/03.01.00/Z_f_0301.bin` | `5765076f35028f4263949daac3bcc1ba321844baeddb8d2601e3912fe5e7ac26` |
+| `build/03.01.02/Z_f_0301.bin` | `600169a8bdbf4f722474d56c2aa9eabfaf72c495736746015fc46483d26b9a69` |
 <!-- /zf:hashes -->
 
 核对单个文件：
@@ -160,15 +158,15 @@ find /Volumes/YOURCARD -name '._*' -delete
 
 请把 `YOURCARD` 换成你的存储卡名称。在 Windows 和 Linux 上，直接复制即可。文件必须命名为 `Z_f_0301.bin`，放在存储卡的根目录。
 
-在相机中打开 **设定、固件版本**，从那里开始更新。
+开始更新前，请从存储卡的 `FENESTRA/` 文件夹删除与内置功能重复的旧存储卡模块（`zf-afmodels.wlm`、`zf-battery.wlm`、`zf-anamorphic.wlm`、`zf-crop.wlm`、`zf-burst.wlm`、`zf-nraw.wlm`、`zf-prores.wlm`、`zf-prores-raw.wlm`、`zf-log.wlm`、`zf-focus-spoof.wlm`、`zf-shutter-shield.wlm`、`zf-shield.wlm`、`zf-keyboard.wlm`）。详见[需要删除的旧存储卡模块](install-and-flash.zh-CN.md#需要删除的旧存储卡模块)。
 
-安装前，请从存储卡的 `FENESTRA/` 文件夹删除与内置功能重复的旧存储卡模块（`zf-afmodels.wlm`、`zf-battery.wlm`、`zf-anamorphic.wlm`、`zf-crop.wlm`、`zf-burst.wlm`、`zf-nraw.wlm`、`zf-prores.wlm`、`zf-prores-raw.wlm`、`zf-log.wlm`、`zf-focus-spoof.wlm`、`zf-shutter-shield.wlm`、`zf-shield.wlm`、`zf-keyboard.wlm`）。详见[需要删除的旧存储卡模块](install-and-flash.zh-CN.md#需要删除的旧存储卡模块)。
+在相机中打开 **设定、固件版本**，从那里开始更新。请使用充满电的电池并拔下 USB。在相机提示完成之前，请勿关闭相机，也不要打开电池仓盖或存储卡仓盖。
 
 ## 退回原厂
 
-用同样的方法，从存储卡安装尼康未修改的 `Z_f_0301.bin`（`03.01.00`）。
+请先完成[恢复尼康固件](recovery.zh-CN.md#恢复尼康固件)中的步骤。然后用同样的方法，从存储卡安装尼康未修改的 `Z_f_0301.bin`（`03.01.00`）。
 
-先尝试安装尼康原厂文件。如果相机不接受，请先安装本固件的另一个目标，再安装尼康原厂文件。
+如果相机拒绝尼康的文件，请使用 [USB 恢复](recovery.zh-CN.md#恢复尼康固件)。
 
 这种退回方式尚未在相机上测试。
 

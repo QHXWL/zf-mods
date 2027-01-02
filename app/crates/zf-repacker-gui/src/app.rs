@@ -387,12 +387,22 @@ pub struct RepackerApp {
     pub settings_open: Option<String>,
     /// When the note of an older app was written. It did not say whether settings were written.
     pub older_note: Option<String>,
+    /// The note of an unconfirmed write is there, also after its question was answered.
+    pub write_open: bool,
+    /// The bootloader changed during a write. Until someone confirms that it was repaired, the
+    /// camera must stay switched on.
+    pub boot_alarm: bool,
+    pub boot_sure: bool,
+    last_note_look: std::time::Instant,
     /// The note before the current write.
     earlier_write: Option<Note>,
     /// Confirmed notes that could not be deleted yet.
     stale_notes: Vec<PathBuf>,
-    /// Written completely, but the final comparison broke off. A new check can confirm it.
-    pub recheck: Option<EgSource>,
+    /// The last write can be checked again.
+    pub recheck: Option<Recheck>,
+    /// A check found a difference outside the firmware. Nothing here repairs that area, so this stays
+    /// until the app closes.
+    pub outside_differs: bool,
     /// The firmware file that the last job refused.
     refused_eg: Option<PathBuf>,
     /// The chosen recovery file, if a backup receipt proves that it was read from a camera.
@@ -535,26 +545,39 @@ const WRITE_NOTE: &str = "WRITE-NOT-CONFIRMED.txt";
 /// The second line of the note. A note of an older app has neither.
 const SETTINGS_NOTE: &str = "Settings and calibration (SNOR) were part of this write.\n";
 const FIRMWARE_NOTE: &str = "Only the firmware (EG) was part of this write.\n";
+/// An extra line. Older apps skip it.
+/// The USB helper adds it too, see zf_sapp_usb.py.
+const BOOT_NOTE: &str = "The bootloader has changed. Do not switch the camera off.\n";
 /// The third line, in the form of the session folder names.
 const SINCE_NOTE: &str = "First write with settings: ";
 /// Kept when the note of an older app is written again.
 const OLDER_NOTE: &str = "Note of an older app written: ";
+
+/// A complete write of the firmware alone whose final check is missing or found a difference in the firmware only.
+#[derive(Clone)]
+pub struct Recheck {
+    source: EgSource,
+    /// What the camera should hold beside the firmware, in the helper's words.
+    rest: String,
+}
 
 /// What the note of an unconfirmed write says. Both are times as `started` gives them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Note {
     settings: Option<String>,
     older: Option<String>,
+    boot: bool,
 }
 
 impl Note {
     /// Both writes are open. The earlier one with settings counts.
     fn and(self, other: Note) -> Note {
         let older = earliest(self.older, other.older);
+        let boot = self.boot || other.boot;
         match earliest(self.settings, other.settings) {
             // The older app may have written settings too.
-            Some(since) => Note { settings: earliest(Some(since), older), older: None },
-            None => Note { settings: None, older },
+            Some(since) => Note { settings: earliest(Some(since), older), older: None, boot },
+            None => Note { settings: None, older, boot },
         }
     }
 }
@@ -880,9 +903,14 @@ impl RepackerApp {
             unfinished_write: false,
             settings_open: None,
             older_note: None,
+            write_open: false,
+            boot_alarm: false,
+            boot_sure: false,
+            last_note_look: std::time::Instant::now(),
             earlier_write: None,
             stale_notes: vec![],
             recheck: None,
+            outside_differs: false,
             refused_eg: None,
             recovery_record: None,
             prefs_dirty: false,
@@ -1782,7 +1810,9 @@ impl RepackerApp {
                     }
                 }
                 ProbeWorkerMsg::DroppedClassified { tab, items } => {
-                    self.apply_dropped_classifications(ctx, tab, items);
+                    if !self.boot_alarm {
+                        self.apply_dropped_classifications(ctx, tab, items);
+                    }
                 }
                 ProbeWorkerMsg::NearbyDiscovered(d) => {
                     self.nearby_scanning = false;
@@ -1910,12 +1940,12 @@ impl RepackerApp {
                     let plan = self.sapp_preflight.take().or(writing);
                     if kind.is_full_flash() {
                         with_settings = plan.as_ref().is_some_and(|p| p.snor.is_some());
-                        // A check compares the firmware only, so it cannot confirm restored settings.
                         self.recheck = plan
                             .as_ref()
-                            .filter(|p| !success && job.all_written() && p.snor.is_none())
-                            .map(|p| p.source.clone())
-                            .filter(|s| s.path.is_file());
+                            .filter(|p| !success && p.snor.is_none() && p.source.path.is_file())
+                            .filter(|_| job.all_written() || job.only_firmware_differs())
+                            .zip(job.rest.take())
+                            .map(|(p, rest)| Recheck { source: p.source.clone(), rest });
                     }
                     if let (Some(plan), Some(reason)) = (plan, job.rejection) {
                         self.refused_eg = Some(plan.source.path.clone());
@@ -1951,17 +1981,38 @@ impl RepackerApp {
                 }
             }
         }
+        if sapp_finished && self.sapp_job.as_ref().is_some_and(SappBackgroundJob::boot_changed) {
+            self.boot_alarm = true;
+            let mut note = self.open_write().unwrap_or(Note { settings: None, older: None, boot: true });
+            note.boot = true;
+            if let Err(error) = self.note_open_write(&note) {
+                self.status_hint = Some((false, format!("{} · {error}", portable_path(&self.write_marker()))));
+            }
+        }
+        // Another check would only find a difference outside the firmware again.
+        if sapp_finished && self.sapp_job.as_ref().is_some_and(|j| j.final_difference() && !j.only_firmware_differs()) {
+            self.recheck = None;
+        }
+        self.outside_differs |= sapp_finished && self.sapp_job.as_ref().is_some_and(SappBackgroundJob::outside_differs);
+        if sapp_finished && self.sapp_job.as_ref().is_some_and(SappBackgroundJob::settings_differ) {
+            // Only the advanced recovery repairs them. The note is as old as the write.
+            let note = Note { settings: Some(written(&self.write_marker())), older: None, boot: false };
+            let note = self.open_write().map_or(note.clone(), |earlier| earlier.and(note));
+            if let Err(error) = self.note_open_write(&note) {
+                // Known even if it could not be saved.
+                self.show_note(Some(&note));
+                self.status_hint = Some((false, format!("{} · {error}", portable_path(&self.write_marker()))));
+            }
+        }
         let flash = self.sapp_job.as_ref().filter(|j| j.kind.is_full_flash());
-        let confirmed = flash.is_some_and(|j| j.last_success == Some(true) && j.round2_passed);
+        let confirmed = self.write_finished();
         let untouched = flash.is_some_and(SappBackgroundJob::nothing_written);
         // Every block of the firmware, and of the settings if they were chosen too, was read
         // again and equals a checked file.
         let equal = self.sapp_recovery_mode
             && self.checked_write().is_some_and(|w| w.units == 0);
         if sapp_finished && (confirmed || equal) {
-            if !self.rechecking() {
-                self.recheck = None;
-            }
+            self.recheck = None;
             with_settings |= equal && self.sapp_preflight.as_ref().is_some_and(|p| p.snor.is_some());
             // The firmware alone says nothing about half-written settings.
             if with_settings || self.settings_open.is_none() {
@@ -1987,6 +2038,9 @@ impl RepackerApp {
             self.ask_for_original(&path, reason);
         }
         self.poll_card_format();
+        if self.write_open && self.last_note_look.elapsed() >= std::time::Duration::from_millis(1500) {
+            self.look_for_boot_alarm();
+        }
 
         // Periodically refresh live USB SAPP serial port presence when not running a transfer
         if self.tab == ActiveTab::SappFlash
@@ -2017,6 +2071,7 @@ impl RepackerApp {
     pub fn refresh_sapp_backup_status(&mut self) {
         self.invalidate_review();
         self.sapp_recovery = None;
+        self.recheck = None;
         self.sapp_pick = None;
         self.sapp_snor = None;
         self.snor_pick = None;
@@ -2134,7 +2189,7 @@ impl RepackerApp {
     }
 
     fn accept_eg(&mut self, mut source: EgSource) {
-        self.recovery_record = source.read_from_camera().then(|| source.path.clone());
+        let record = source.read_from_camera().then(|| source.path.clone());
         self.unknown_models.clear();
         self.keep_unknown_models = false;
         let mut copy = source.snapshot();
@@ -2155,6 +2210,8 @@ impl RepackerApp {
         });
         self.sapp_pick = Some(match copy {
             Ok(copy) => {
+                // A refused file leaves the earlier choice as it was.
+                self.recovery_record = record;
                 self.recovery_modded =
                     copy.member != STOCK_EG_SHA256 || copy.rebuilt_from.is_some();
                 self.recovery_erased = erased;
@@ -2269,7 +2326,7 @@ impl RepackerApp {
     fn choose_snor(&mut self, source: SnorSource) {
         self.invalidate_review();
         self.sapp_snor = Some(source);
-        self.snor_pick = Some((true, t("SNOR file checked: size, content and saved SHA-256.").into()));
+        self.snor_pick = Some((true, t("SNOR file checked: size, content, and the saved SHA-256 if there is one.").into()));
     }
 
     pub fn open_stage_review(&mut self, path: PathBuf) {
@@ -2413,6 +2470,7 @@ impl RepackerApp {
         self.sapp_recovery_mode = recover;
         self.snor_mode = false;
         self.sapp_recovery = None;
+        self.recheck = None;
         self.sapp_pick = None;
         self.sapp_snor = None;
         self.snor_pick = None;
@@ -2429,6 +2487,9 @@ impl RepackerApp {
             return;
         }
         self.set_tab(ActiveTab::SappFlash);
+        if self.boot_alarm {
+            return;
+        }
         self.set_recovery_mode(true);
         self.snor_mode = snor;
         if self.usb_step == UsbStep::Card && self.probed() {
@@ -2436,9 +2497,10 @@ impl RepackerApp {
         }
     }
 
-    /// After an unconfirmed write. Half-written settings need the advanced recovery, which asks first.
+    /// The normal way to recovery. Half-written settings need the advanced one, which asks first.
+    /// While the bootloader alarm is set, the page shows nothing else.
     pub fn resume_recovery(&mut self) {
-        if self.settings_open.is_some() {
+        if self.settings_open.is_some() && !self.boot_alarm {
             self.snor_caution = Some(false);
         } else {
             self.unfinished_write = false;
@@ -2448,7 +2510,7 @@ impl RepackerApp {
 
     /// Compare the camera again with the file that was just written.
     pub fn start_recheck(&mut self) {
-        let Some(source) = self.recheck.clone() else {
+        let Some(recheck) = self.recheck.take() else {
             return;
         };
         self.enter_recovery(false);
@@ -2458,7 +2520,8 @@ impl RepackerApp {
             t("This is the version that was just written. Check it, nothing is written now.").into(),
         ));
         self.recovery_record = None;
-        self.sapp_recovery = Some(source);
+        self.sapp_recovery = Some(recheck.source.clone());
+        self.recheck = Some(recheck);
     }
 
     pub fn set_backup_folder(&mut self, folder: &Path) {
@@ -2513,7 +2576,10 @@ impl RepackerApp {
         // The same screen while settings are still open.
         self.settings_open = state.ends_with("-settings").then(|| "20261222-150000".into());
         self.older_note = state.ends_with("-older").then(|| "20261222-150000".into());
-        let state = state.trim_end_matches("-settings").trim_end_matches("-older");
+        self.write_open = ["-settings", "-older", "-open"].iter().any(|end| state.ends_with(end));
+        self.boot_alarm = state == "boot" || state.ends_with("-boot");
+        self.outside_differs = state.ends_with("-outside");
+        let state = ["-settings", "-older", "-open", "-boot", "-outside"].iter().fold(state, |s, end| s.trim_end_matches(end));
         let home = expand_tilde_path("~/Documents/ZfSappBackups");
         let session = home.join("zf-nor-backup-20261222-150000");
         // Later screens check that the drive is still there. The question only shows its path.
@@ -2524,7 +2590,7 @@ impl RepackerApp {
         };
         if !matches!(state, "usb" | "card" | "ready" | "format" | "format-last" | "gpt" | "gpt-format" | "gpt-last" | "copy" | "copy-last"
             | "connect" | "connected" | "working" | "backup" | "verify" | "backed-up" | "sha" | "original" | "unknown" | "lost" | "write" | "checked" | "same" | "erased"
-            | "review" | "last" | "finished" | "failed" | "boot" | "recovery" | "snor" | "snor-unclear" | "snor-last" | "works" | "snor-works" | "drive"
+            | "review" | "last" | "finished" | "failed" | "unchecked" | "differs" | "outside" | "boot" | "recovery" | "snor" | "snor-unclear" | "snor-last" | "works" | "snor-works" | "drive"
             | "caution" | "agree" | "folder" | "sd-backup" | "recovery-start" | "snor-start" | "reading" | "writing" | "close" | "close-last" | "unfinished")
         {
             return;
@@ -2649,7 +2715,7 @@ impl RepackerApp {
                 true,
                 fill(
                     "Modded firmware: exactly the release zf-mods {} (EG {}). Nikon's original C 3.01 was rebuilt from it, and its SHA-256 is correct.",
-                    &[&"v0.5.8-beta2", &"03.01.02"],
+                    &[&"v0.5.8-beta3", &"03.01.02"],
                 ),
             ));
         }
@@ -2683,7 +2749,7 @@ impl RepackerApp {
             });
             self.snor_pick = Some((
                 true,
-                t("SNOR file checked: size, content and saved SHA-256.").into(),
+                t("SNOR file checked: size, content, and the saved SHA-256 if there is one.").into(),
             ));
         }
         if state == "snor-unclear" {
@@ -2746,14 +2812,14 @@ impl RepackerApp {
             return;
         }
         let (_, rx) = mpsc::channel();
-        let kind = if matches!(state, "finished" | "failed" | "boot") {
+        let kind = if matches!(state, "finished" | "failed" | "unchecked" | "differs" | "outside" | "boot") {
             SappJobKind::ApplyFlash
         } else {
             SappJobKind::PreflightFlash
         };
         let mut job = SappBackgroundJob::new(kind, rx);
         job.running = false;
-        job.last_success = Some(!matches!(state, "failed" | "boot"));
+        job.last_success = Some(!matches!(state, "failed" | "unchecked" | "differs" | "outside" | "boot"));
         job.round1_passed = true;
         job.round2_passed = state == "finished";
         if state == "boot" {
@@ -2761,6 +2827,22 @@ impl RepackerApp {
         }
         if state == "failed" {
             job.error = "USB connection lost".into();
+        }
+        let recheck = Some(Recheck { source: EgSource::stock(source.clone()), rest: String::new() });
+        if state == "differs" {
+            let settings = self.settings_open.is_some();
+            job.error = if settings { views::sapp_flash::BAD_SETTINGS } else { views::sapp_flash::DIFFERENCE }.into();
+            self.recheck = recheck.clone().filter(|_| !settings);
+        }
+        if state == "outside" {
+            job.error = views::sapp_flash::OTHER_AREA.into();
+            if self.settings_open.is_some() {
+                job.error.insert_str(0, views::sapp_flash::BAD_SETTINGS);
+            }
+        }
+        if state == "unchecked" {
+            job.error = format!("USB connection lost\n{}", crate::sapp_runner::ALL_WRITTEN);
+            self.recheck = recheck;
         }
         job.checked = Some(CheckedWrite {
             build_check: Some((2_561, 642)),
@@ -2786,9 +2868,8 @@ impl RepackerApp {
     }
 
     pub fn write_finished(&self) -> bool {
-        self.sapp_job.as_ref().is_some_and(|j| {
-            j.kind.is_full_flash() && j.last_success == Some(true) && j.round2_passed
-        }) || self.rechecking() && self.checked_write().is_some_and(|w| w.units == 0)
+        // Also after Check again: the helper then compares the whole flash.
+        self.sapp_job.as_ref().is_some_and(|j| j.last_success == Some(true) && j.round2_passed)
     }
 
     /// A write started and its result is not confirmed.
@@ -2797,11 +2878,33 @@ impl RepackerApp {
             j.kind.is_full_flash()
                 && (j.unconfirmed() || j.last_success == Some(false))
                 && !j.nothing_written()
+                // A check after a write can find a difference too.
+                || j.final_difference()
         })
     }
 
-    pub fn boot_changed(&self) -> bool {
-        self.sapp_job.as_ref().is_some_and(SappBackgroundJob::boot_changed)
+    /// The helper of an app that was closed during a write may add the alarm to the note at any time.
+    fn look_for_boot_alarm(&mut self) {
+        self.last_note_look = std::time::Instant::now();
+        if self.boot_alarm || self.is_sapp_running() {
+            return;
+        }
+        if let Some(note) = self.open_write().filter(|note| note.boot) {
+            self.show_note(Some(&note));
+        }
+    }
+
+    /// The only way out of the bootloader alarm. The write itself is still open, so the app asks about it.
+    pub fn clear_boot_alarm(&mut self) {
+        let mut note = self.open_write().unwrap_or(Note { settings: None, older: None, boot: true });
+        note.boot = false;
+        if let Err(error) = self.note_open_write(&note) {
+            self.status_hint = Some((false, format!("{} · {error}", portable_path(&self.write_marker()))));
+            return;
+        }
+        self.boot_sure = false;
+        self.set_recovery_mode(false);
+        self.unfinished_write = true;
     }
 
     /// The smaller steps inside the current entry of the top bar.
@@ -3059,8 +3162,7 @@ impl RepackerApp {
     pub fn rechecking(&self) -> bool {
         self.sapp_recovery_mode
             && self.recovery_record.is_none()
-            && self.recheck.is_some()
-            && self.recheck == self.sapp_recovery
+            && self.recheck.as_ref().is_some_and(|r| self.sapp_recovery.as_ref() == Some(&r.source))
     }
 
     pub fn checked_write(&self) -> Option<&CheckedWrite> {
@@ -3104,7 +3206,8 @@ impl RepackerApp {
         mut args: Vec<String>,
         plan: Option<FlashPlan>,
     ) {
-        if self.is_sapp_running() || self.running_build().is_some() {
+        self.look_for_boot_alarm();
+        if self.is_sapp_running() || self.running_build().is_some() || self.boot_alarm {
             return;
         }
         let Some(bundle) = self.sapp_bundle.clone() else {
@@ -3130,6 +3233,7 @@ impl RepackerApp {
             let mut note = Note {
                 settings: settings.then(|| started(std::time::SystemTime::now())),
                 older: None,
+                boot: false,
             };
             if let Some(earlier) = self.earlier_write.clone() {
                 note = earlier.and(note);
@@ -3297,6 +3401,9 @@ impl RepackerApp {
         }
         if let Some(record) = &plan.record {
             args.extend(["--camera-record".into(), record.display().to_string()]);
+        }
+        if let Some(recheck) = self.recheck.as_ref().filter(|_| self.rechecking()) {
+            args.extend(["--expected-rest".into(), recheck.rest.clone()]);
         }
         if kind.is_full_flash() {
             args.push("--apply".into());
@@ -3479,13 +3586,14 @@ impl RepackerApp {
                 let time = |prefix| value(prefix).map_or_else(|| written(&path), str::to_owned);
                 let settings = (has(SETTINGS_NOTE) || value(SINCE_NOTE).is_some()).then(|| time(SINCE_NOTE));
                 let older = (settings.is_none() && !has(FIRMWARE_NOTE)).then(|| time(OLDER_NOTE));
-                Some(Note { settings, older })
+                Some(Note { settings, older, boot: has(BOOT_NOTE) || self.boot_alarm })
             }
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-                self.settings_open.clone().map(|since| Note { settings: Some(since), older: None })
+                (self.settings_open.is_some() || self.boot_alarm)
+                    .then(|| Note { settings: self.settings_open.clone(), older: None, boot: self.boot_alarm })
             }
             // Nobody knows what it says.
-            Err(_) => Some(Note { settings: Some(UNKNOWN_TIME.into()), older: None }),
+            Err(_) => Some(Note { settings: Some(UNKNOWN_TIME.into()), older: None, boot: self.boot_alarm }),
         }
     }
 
@@ -3497,6 +3605,9 @@ impl RepackerApp {
             (None, None) => text += FIRMWARE_NOTE,
             (None, Some(time)) => text += &format!("{OLDER_NOTE}{time}\n"),
         }
+        if note.boot {
+            text += BOOT_NOTE;
+        }
         crate::prefs::save_text(&expand_tilde_path(&self.sapp_backup_dir), WRITE_NOTE, &text)?;
         let path = self.write_marker();
         self.stale_notes.retain(|stale| *stale != path);
@@ -3507,6 +3618,8 @@ impl RepackerApp {
     fn show_note(&mut self, note: Option<&Note>) {
         self.settings_open = note.and_then(|n| n.settings.clone());
         self.older_note = note.and_then(|n| n.older.clone());
+        self.write_open = note.is_some();
+        self.boot_alarm = note.is_some_and(|n| n.boot);
     }
 
     /// A drive that is gone now would bring the note back later, so it is tried again.
@@ -3580,6 +3693,28 @@ impl RepackerApp {
             || self.sd_backup_ask
     }
 
+    /// While the bootloader alarm is set, no other question may open over it.
+    fn close_questions(&mut self) {
+        self.close_review();
+        self.drive_ask = None;
+        self.snor_caution = None;
+        self.snor_unclear = None;
+        self.sha_check = None;
+        self.unusable_eg = None;
+        self.fw_copy_review = false;
+        self.gpt_open = false;
+        self.sd_backup_ask = false;
+    }
+
+    fn language_changed(&mut self) {
+        // These lines are already written in the earlier language.
+        self.status_hint = None;
+        self.sapp_pick = None;
+        self.snor_pick = None;
+        self.mark_prefs_changed();
+        self.invalidate_review();
+    }
+
     fn toggle_theme(&mut self, ctx: &egui::Context) {
         self.dark_mode = !self.dark_mode;
         theme::apply_theme(ctx, self.dark_mode);
@@ -3640,7 +3775,7 @@ impl eframe::App for RepackerApp {
         // A dialog blocks the mouse, but screen readers and automation could still press what is behind it.
         let behind_dialog = self.dialog_open();
         let locked = transferring || behind_dialog;
-        if !self.is_sapp_running() && !self.dialog_open() {
+        if !self.is_sapp_running() && !self.dialog_open() && !self.boot_alarm {
             self.handle_dropped_files(ctx);
         }
 
@@ -3718,7 +3853,8 @@ impl eframe::App for RepackerApp {
                 ui.horizontal(|ui| {
                     // Left: Compact Studio Emblem + Brand + Release Badge
                     widgets::studio_emblem_compact(ui);
-                    let compact = ui.available_width() < 1040.;
+                    // The version of a test build is longer.
+                    let compact = ui.available_width() < if crate::TEST_LABEL.is_empty() { 1040. } else { 1300. };
                     ui.vertical(|ui| {
                         ui.spacing_mut().item_spacing.y = 1.0;
                         ui.horizontal(|ui| {
@@ -3799,11 +3935,15 @@ impl eframe::App for RepackerApp {
                                     ui.close_menu();
                                 }
                                 if widgets::menu_action(ui, t("Recovery · Restore firmware (EG)…")).clicked() {
-                                    self.enter_recovery(false);
+                                    self.resume_recovery();
                                     ui.close_menu();
                                 }
                                 if widgets::menu_action(ui, t("Advanced recovery (SNOR + EG)…")).clicked() {
-                                    self.snor_caution = Some(false);
+                                    if self.boot_alarm {
+                                        self.enter_recovery(true);
+                                    } else {
+                                        self.snor_caution = Some(false);
+                                    }
                                     ui.close_menu();
                                 }
                                 ui.separator();
@@ -3913,12 +4053,7 @@ impl eframe::App for RepackerApp {
                 ui.horizontal(|ui| {
                     ui.add_space(8.);
                     if theme::locale::selector(ui) {
-                        // These lines are already written in the earlier language.
-                        self.status_hint = None;
-                        self.sapp_pick = None;
-                        self.snor_pick = None;
-                        self.mark_prefs_changed();
-                        self.invalidate_review();
+                        self.language_changed();
                     }
                     widgets::baseplate_footer(
                         ui,
@@ -4113,7 +4248,7 @@ impl eframe::App for RepackerApp {
             });
 
         // 4. Pinned Bottom Porcelain Action Dock (shown on Step 3 Install views for full-width progress & safety controls)
-        if in_install_step {
+        if in_install_step || self.boot_alarm {
             let bottom = ctx.available_rect().bottom();
             let dock = egui::TopBottomPanel::bottom("shutter_dock")
                 .frame(
@@ -4127,6 +4262,8 @@ impl eframe::App for RepackerApp {
                         ui.disable();
                     }
                     match self.tab {
+                        // Every other page gives advice that is wrong now.
+                        _ if self.boot_alarm => views::sapp_flash::boot_dock(self, ui),
                         ActiveTab::SappFlash => views::sapp_flash::dock(self, ctx, ui),
                         ActiveTab::BuildEg => views::build_fw::dock(self, ctx, ui, resolved.is_some()),
                         ActiveTab::ModStudio | ActiveTab::AfModels => {}
@@ -4205,7 +4342,7 @@ impl eframe::App for RepackerApp {
                 });
                 if !painted && !visible {self.displayed_hint = None;}
 
-                let hovering_files = ctx.input(|i| !i.raw.hovered_files.is_empty());
+                let hovering_files = !self.boot_alarm && ctx.input(|i| !i.raw.hovered_files.is_empty());
                 motion::reveal(ui,egui::Id::new("drop_hint"),hovering_files,motion::SHEET,|ui| {
                     Frame::new()
                         .fill(theme::panel())
@@ -4226,10 +4363,11 @@ impl eframe::App for RepackerApp {
                 });
 
                 // The selector stays in the same coordinate system across both scroll areas.
-                let choose_route = self.tab == ActiveTab::BuildEg
-                    || self.tab == ActiveTab::SappFlash
-                        && !self.sapp_recovery_mode
-                        && matches!(self.usb_step, UsbStep::Card | UsbStep::Connect);
+                let choose_route = !self.boot_alarm
+                    && (self.tab == ActiveTab::BuildEg
+                        || self.tab == ActiveTab::SappFlash
+                            && !self.sapp_recovery_mode
+                            && matches!(self.usb_step, UsbStep::Card | UsbStep::Connect));
                 if choose_route {
                     let usb = self.tab == ActiveTab::SappFlash;
                     if let Some(next) = widgets::install_mode_switcher(ui,usb) {
@@ -4249,6 +4387,7 @@ impl eframe::App for RepackerApp {
                         let arrival = motion::arrival(ui,egui::Id::new(route),motion::CARD);
                         ui.multiply_opacity(0.84 + 0.16 * arrival);
                         match self.tab {
+                            _ if self.boot_alarm => views::sapp_flash::boot_page(ui),
                             ActiveTab::ModStudio => views::mod_studio::render(self, ui),
                             ActiveTab::AfModels => views::af_models::render(self, ui),
                             ActiveTab::SappFlash => views::sapp_flash::render(self, ctx, ui),
@@ -4261,6 +4400,9 @@ impl eframe::App for RepackerApp {
             ctx.request_discard("Synchronize navigation, inspector and dock");
         }
         self.flush_prefs();
+        if self.boot_alarm {
+            self.close_questions();
+        }
         if self.close_ask.is_some() {
             views::shared::close_dialog(self, ctx);
         } else if !self.agreed {
@@ -4292,7 +4434,7 @@ impl eframe::App for RepackerApp {
         // that the USB reader needs. The end of a job and every input wake the window at once.
         if self.mod_build.running() || self.eg_build.running() || self.is_sapp_running() {
             ctx.request_repaint_after(std::time::Duration::from_millis(250));
-        } else if self.tab == ActiveTab::SappFlash {
+        } else if self.tab == ActiveTab::SappFlash || self.write_open {
             ctx.request_repaint_after(std::time::Duration::from_millis(1500));
         }
     }

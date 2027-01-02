@@ -13,7 +13,7 @@
 
 **Do you just want to install zf-mods?** Download the app from [Releases](https://github.com/QHXWL/zf-mods/releases) and follow the [install guide](../docs/install-and-flash.md). You do not need this folder.
 
-This folder holds the source code of the app, named `ZfFirmwareRepacker`. It targets **`zf-mods v0.5.8-beta2`** (**40 integrated features, 9 cohesive banks, 256 zero-conflict combinations**, 7-slot AF models / 16 selectable variants, and opt-in Wi-Fi region selection).
+This folder holds the source code for `ZfFirmwareRepacker`. The app targets **`zf-mods v0.5.8-beta3` (Beta Prerelease)** with 40 features in 9 banks (256 combinations), 7 AF model slots with 16 selectable variants, and optional Wi-Fi region selection.
 
 ## How it works
 

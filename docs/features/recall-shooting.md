@@ -4,6 +4,10 @@
 
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
+**Custom Settings Menu → f Controls → f2 Custom controls (shooting) → Fn, AE-L/AF-L, Record or Delete button → Recall shooting functions / Recall shooting functions (hold)**
+
+These two photo assignments appear at the end of each button’s function list, in that order. Choose one to assign it. [Menu positions](../menu-positions.md)
+
 <p align="center"><img src="../images/disclaimer.svg" width="900" alt="High risk. Proceed at your own risk. This mod can potentially brick your camera. The author is not responsible for anything that happens. Support is not available for this repository. The code and the guides are 100% AI-generated and might contain errors. The author does not offer any support for a bricked or damaged camera, in any way, shape or form. Any issue about damage to your camera that is not proven to come from a concrete error will be removed. The author will not provide any decrypted Nikon code or any key. If you download, build, install or use it, you agree to this."></p>
 
 > [!CAUTION]
@@ -15,15 +19,18 @@
 
 The Zf firmware contains a button function called **Recall shooting functions**, but the stock Zf does not offer it. This project turns it on, fits it to the Zf and gives it menu text from Nikon's own Z8 firmware, in all 29 languages.
 
-You can assign it to the Fn button, to AE-L/AF-L and to the record button, in a normal and a hold version. When you press the button, the camera switches to a set of shooting settings that you saved on its settings page: the release mode, the shutter speed, the ISO and more.
+You can recall saved settings such as release mode, shutter speed and ISO. The two options differ in how long the settings stay active.
 
-The release mode choices are Single, CL, CH, H+, C15 and C30. C15 and C30 follow your active speed pair from [C15 and C30 bursts](burst.md), and H+ uses the speed you set in [Continuous H+ speed](hplus-fps.md). These speeds are not saved with the recall set: the camera uses the ones set in the menu at that moment.
+- **Recall shooting functions** applies the saved settings while you press the button. Release it to restore the previous settings.
+- **Recall shooting functions (hold)** applies the saved settings after one press. Press again or let the standby timer expire to restore the previous settings.
+
+The release mode choices are Single, CL, H, H+, C15 and C30. Only CL opens a speed list. C15 and C30 follow your active speed pair from [C15 and C30 bursts](burst.md), and H+ uses the speed you set in [Continuous H+ speed](hplus-fps.md). The camera reads those speeds from the current menus each time you recall the settings.
 
 ## How you use it
 
-1. Open **Custom Settings f2, Custom controls**, and pick a button.
-2. Choose **Recall shooting functions** (or the hold entry).
-3. Open its settings page and choose the values to recall.
+1. Open **f2** and select a button. The [Delete button](delete-button.md) is the last control and defaults to **Zoom on/off**.
+2. Choose **Recall shooting functions** or **Recall shooting functions (hold)**.
+3. Open its settings page and choose the values to recall. The default shutter speed on this page is **1/8000 s**.
 
 The bar above the rows on that page now reads **Recall shooting functions**, or the same with (hold). Before v0.4.0 it read **Disable**. Recall also works with manual lenses.
 
