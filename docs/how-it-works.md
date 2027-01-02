@@ -11,7 +11,7 @@
 
 > 📘 **Parent project for SAPP and USB, by AnyZcam:** [ZFlashKit app](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-- **The mods become part of the camera's main firmware.** Once installed, they need no card and nothing has to be activated. (Only the optional **Registered VIP** mode of [Face priority AF](features/face-priority.md) reads optional model weights from the SD card.)
+- **The mods become part of the camera's main firmware.** Once installed, they need no card and nothing has to be activated. (Only the **Registered face** mode of [Face priority AF](features/face-priority.md) reads models from the SD card: `ARCINT8.BIN` is required, `L5NET.BIN` is optional. **Shutter sound source → From card** also reads its sound file from the card.)
 - **You find them in Nikon's own menus:** Photo shooting, Video recording, Custom Settings and Setup. [Features and menus](features-and-menus.md) shows where each of the 40 features lives.
 - **You choose what goes in.** The app always includes `base-essentials`. Its other 8 banks toggle independently for **256 combinations**. See [Mod banks and AF models](modular-banks.md).
 - **Your own data stays.** Installing over USB changes neither the start-up code of the camera (bootloader) nor its settings and factory calibration.
@@ -51,11 +51,11 @@ Modified firmware can void it, and it can potentially brick the camera.
 | --- | --- |
 | **Saving** | The camera saves added settings alongside Nikon's own during a **normal power-off**. Sudden battery removal can discard recent changes |
 | **Reset photo shooting menu** | Resets the added Photo shooting settings belonging to installed banks (including H+ fps, C15/C30 speeds, Retain full RAW in crop, Auto DX crop, Date stamp and Save grain in RAW) |
-| **Reset video recording menu** | Resets the added Video recording settings belonging to installed banks (3:2 / 5.4K choice, added quality/bitrate, Log modes and independent High ISO Log NR, Anamorphic desqueeze and Video rotation; Auto DX crop stays in Photo) |
+| **Reset video recording menu** | Resets the added Video recording settings belonging to installed banks (3:2 / 5.4K choice, added quality/bitrate, Log modes and independent High ISO Log NR, Anamorphic desqueeze and Vertical video rotation; Auto DX crop stays in Photo) |
 | **Reset custom settings** | Resets the added Custom Settings items belonging to installed banks (including `a3` AI AF tuning, `a8` Single-point AF detection & Face priority AF, `a10` Focus point color, `d8` crop limits, and `f1`/`g1` 2-page `i` menu defaults) |
 | **Reset all settings** | The reset table has **45 entries in total** (14 Nikon entries and 31 additional entries, including the dependent RAW bit depth). It covers Setup menu switches and Hide Creative 1–20 |
 | **Save/load menu settings** | Nikon's settings file on the card does not store custom keys, though it may hold an added image area or video format. Load it only on a camera with the same banks. Hide Creative 1–20 clamps loaded settings so hidden styles do not return |
-| **My Menu** | All 4 categories (**Photo**, **Video**, **Custom Settings**, **Setup**) enroll all new features cleanly (check My Menu after changing installed banks) |
+| **My Menu** | All 4 categories (**Photo**, **Video**, **Custom Settings**, **Setup**) enroll the new features (check My Menu after changing installed banks). These cannot be added by themselves: **Battery percentage** (add **Battery info**), **Save grain in RAW** (add **Film grain options**), **Hide Creative 1–20** (add **Manage Picture Control**) and **Shutter sound source** (add **Camera sounds**). **Fenestra** cannot be added |
 | **Languages** | All 29 Nikon languages are unlocked across all 13 sales regions. Most added rows include English, Simplified Chinese and Traditional Chinese; other languages fall back to checked English. See [Languages](features/localization.md) |
 
 ## Video playback and editing
@@ -63,7 +63,7 @@ Modified firmware can void it, and it can potentially brick the camera.
 - **Playback follows the clip.** Open gate clips fill the screen in 3:2, including in preview before playback.
 - **Trim video and Save current frame** work only for 8-bit H.265 and H.264, as on Nikon's ZR and Z8. They are grey for RAW clips with an MP4 proxy, for open gate clips and for 5.4K clips.
 - **Save consecutive frames** saves open gate and 5.4K frames at the clip's own resolution.
-- **Vertical video (`46-vertical-video`)** writes `.MOV` rotation metadata in 6 modes; playback orientation depends on your player or editor honoring rotation metadata.
+- **Vertical video (`46-vertical-video`)** offers Off plus five rotation modes, written as `.MOV` rotation metadata (Off keeps Nikon's own behavior); playback orientation depends on your player or editor honoring rotation metadata.
 
 ## The two version numbers
 
@@ -74,7 +74,7 @@ Modified firmware can void it, and it can potentially brick the camera.
 
 ## Card modules
 
-Open **Setup menu → Fenestra → Modules** to manage `.wlm` files on the card. `00-platform` supplies Fenestra. `32-runtime` restores menu pages at startup and has no menu row of its own. After loading a module, open **WonderLantern** and choose its module ID to adjust settings.
+Open **Setup menu → Fenestra → Modules** to manage `.wlm` files on the card. `00-platform` supplies Fenestra. `32-runtime` works at startup, loading the added code and preparing RAW video data again after a warm start; it has no menu row of its own. After loading a module, open **WonderLantern** and choose its module ID to adjust settings.
 
 <p align="center"><img src="images/menu-setup.png" width="520" alt="Setup menu showing Fenestra and WonderLantern above Format memory card and Language"></p>
 

@@ -20,9 +20,9 @@ The shared switch is the fifth and last row, directly below **Load/save**. **OFF
 Hides Nikon's 20 Creative Picture Controls (01 Dream to 20 Carbon), so the lists get shorter.
 
 - They disappear at once from the menus, the i menu, the button and dial selection and RAW processing. No restart is needed.
-- Nikon's basic Picture Controls, black and white, HLG, your own C-1 to C-9 and the [Cloud slots](cloud-slots.md) stay.
+- Nikon's basic Picture Controls, black and white, HLG, your own C-1 to C-9 and the [Cloud slots](cloud-slots.md) stay, including those based on a Creative Picture Control.
 - Their group title is hidden, too (preventing the empty `"Creative"` heading freeze seen up to v0.5.6).
-- If a Creative Picture Control is active, the camera changes it to **Standard**. It does the same if you load saved settings that use a hidden one.
+- If a Creative Picture Control is active, the camera changes it to **Standard**. It does the same if you load saved settings that use a hidden one. Turning the switch off shows the Creative Picture Controls again, but does not switch back to the one that was active before.
 - Pictures you already took do not change.
 
 ## How you use it

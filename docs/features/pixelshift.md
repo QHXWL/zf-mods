@@ -17,7 +17,7 @@ Choose **Scan cards**, then **Merge all groups**. **Cancel merge** stops a runni
 
 ## What it does
 
-Adds an in-camera **Pixel shift merge** page right below Nikon's **Pixel shift shooting** menu, so you can merge 4-, 8-, 16- or 32-shot Pixel Shift sequences directly on the camera into a `.NEFX` file, with live progress display and sleep keep-alive while merging.
+Adds an in-camera **Pixel shift merge** page right below Nikon's **Pixel shift shooting** menu, so you can merge 4-, 8-, 16- or 32-shot Pixel Shift sequences directly on the camera into a `.NEFX` file, with live progress display and sleep keep-alive while merging. Merging 4 or 8 shots gives a 6048 × 4032 image. Merging 16 or 32 shots gives a 12096 × 8064 image. You can add **Pixel shift merge** to **My Menu**.
 
 Pixel Shift **shooting** itself stays Nikon's stock sequence. During capture, the shared custom features defer to Nikon: [custom shutter sound](shutter-sound.md) falls back to Nikon's native audio path, [H+ fps](hplus-fps.md) restores stock 14-bit depth/pacing/flicker, and [C15/C30 burst](burst.md) does not claim Pixel Shift RAW buffers. While Pixel Shift is on, the photo features of this project that could disturb it (for example Retain full RAW in crop and the H+ speed) are switched off and greyed. This is not yet tested on a camera.
 
@@ -28,11 +28,13 @@ Pixel Shift **shooting** itself stays Nikon's stock sequence. During capture, th
 - Keep all pictures of a set on the same card.
 - Shoot your Pixel Shift sequence normally using Nikon's **Photo shooting menu → Pixel shift shooting** (4, 8, 16 or 32 shots). During capture, Nikon's sequence controls take priority over custom shutter sound, H+ fps and HSFC RAW handling.
 - Open **Photo shooting menu → Pixel shift merge**, directly below **Pixel shift shooting** (not in Setup):
-  - **Scan cards**: looks for Pixel Shift sets that are not merged yet.
-  - **Merge all groups**: merges the discovered groups into long-name `.NEFX` files (`_NZF..._MERGED.NEFX`) while showing live progress.
+  - **Scan cards**: looks on both cards (top folder and the folders in DCIM) for Pixel Shift sets that are not merged yet.
+  - **Merge all groups**: merges the discovered groups into long-name `.NEFX` files (`_NZF..._MERGED.NEFX`) while showing live progress. If the name already exists, `_2` to `_99` is added.
   - **Cancel merge**: cancels an active merge cleanly, without leaving partial output files.
 
 Switching the camera off cancels a running merge. The camera normally waits until the merge has stopped using the card, so switching off can take longer. It is still safer to let a merge finish before you switch off. Your original files are not changed. Start the merge again later.
+
+If the card does not answer for 30 seconds, the camera stops waiting: it cancels the merge, and switching off can go ahead. A `PSMERGE.TMP` file can then be left on the card. A complete merged file that the camera could not rename also stays as `PSMERGE.TMP`. To keep it, copy it to a computer and rename it to `.NEFX` before you merge again, because the next merge on that card deletes it.
 
 **exFAT memory card required:** because `.NEFX` uses long filenames, merging requires an **exFAT** card. On a **FAT32** card, the pre-merge filename check fails fast with a write-error notice and leaves all source NEFs untouched. Cards of 32 GB or less that were formatted in the camera are normally FAT32. Format the card on a computer as exFAT, or use a larger card. Formatting erases the card, so copy your files first.
 
@@ -42,6 +44,11 @@ Switching the camera off cancels a running merge. The camera normally waits unti
 
 | Status | Meaning | What to do |
 | --- | --- | --- |
+| Scanning … NEF | The cards are being scanned | Wait |
+| Merging 1/2 50% | Set 1 of 2 is being merged | Wait, or choose **Cancel merge** |
+| Saved 2 .NEFX | 2 merged files were saved | Nothing to do |
+| Cancelled | The job was cancelled | Start it again later |
+| Idle 2 grp | No job is running; 2 sets are listed | Choose **Scan cards** or **Merge all groups** |
 | Ready: 2/3 grp | 2 of the 3 sets found can be merged | Choose **Merge all groups** |
 | Scan cards first | Nothing has been scanned yet | Choose **Scan cards** |
 | No memory card | No card was found | Insert a card and scan again |
@@ -73,7 +80,7 @@ The merge engine operates only on already-recorded files, and performs a create/
 
 Real Zf Pixel Shift NEFs write constant MakerNote `0x0054 = (0, 256, 0, 256)` (zero shift) on every frame and record frame position in `0x005E`/`0x0056`, so the engine synthesizes Nikon's deterministic 4/8/16/32-shot nominal lattice for that measured zero base. A constant nonzero `0x0054` base is treated as ambiguous and refused (`PSM_BAD_LATTICE`); varying `0x0054` values subtract frame 0 before the lattice/residual check.
 
-While a merge is running, the camera does not go to sleep or switch off by itself, even if the **Power off delay** for **Menus** (custom setting c3, 1 minute) runs out; if another screen covers the merge page and drops its refresh, the keep-awake slot is automatically released 1 s after the job finishes so standby resumes normally. During active card I/O, the worker holds Nikon's counted storage hold (busy bit `0x80`), so switching the camera off cancels the merge and waits until the card is idle before powering down. Not yet tested on a camera.
+While a merge is running, the camera does not go to sleep or switch off by itself, even if the **Power off delay** for **Menus** (custom setting c3, 1 minute) runs out; if another screen covers the merge page and drops its refresh, the keep-awake slot is automatically released 1 s after the job finishes so standby resumes normally. During active card I/O, the worker holds Nikon's counted storage hold (busy bit `0x80`), so switching the camera off cancels the merge and waits until the card is idle before powering down, or until the card has not answered for 30 s. Not yet tested on a camera.
 
 Capture-time isolation checks all Pixel Shift lifecycle signals, so custom shutter sound falls back to Nikon's native audio path, H+ fps restores stock depth/pacing/flicker, and C15/C30 burst never claims Pixel Shift RAW buffers.
 

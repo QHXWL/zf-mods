@@ -13,7 +13,7 @@ Look directly below **a8 Limit AF-area mode selection** and above **Face priorit
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 `v0.5.8-beta3` (Beta Prerelease). Checked in simulation only. This feature has not been tested on a camera.
+> **Status** &nbsp;🟡 `v0.5.8-beta3` (Beta Prerelease). Checked in simulation only. An earlier v0.5.8 build was tried on a camera and did nothing. Beta2 and beta3 fixed the causes that were found, but this feature has not been tested on a camera since.
 
 ## What it does
 
@@ -28,7 +28,7 @@ Adapted from [YCX81/z8-extended](https://github.com/YCX81/z8-extended).
 
 Select **On**, then use **Single-point AF** and place the focus point over the subject. The setting has its own row in **a Focus**. **a10 Focus point display** contains the separate **Focus point color** setting.
 
-Until beta2 this option did nothing in AF-S: the camera did not look for a subject there. This is fixed. With **On**, the camera now looks for the chosen subject in AF-S and AF-C and shows its box when your focus point is on it.
+Up to and including beta2, this option did nothing in AF-S: the camera did not look for a subject there. This is fixed. With **On**, the camera now looks for the chosen subject in AF-S and AF-C and shows its box when your focus point is on it.
 
 **The lens still focuses on your focus point, not on the face or the eye.** To focus on the eye, place the point on it or use Auto-area AF or Wide-area AF. Focusing on the detected subject in Single-point AF is being worked on.
 
@@ -41,7 +41,7 @@ Until beta2 this option did nothing in AF-S: the camera did not look for a subje
 
 - A subject must initially overlap the strict **1×1** focus-point grid cell (`29×17` grid) before it is picked. After that, its box is kept as long as the subject stays within the surrounding clamped **3×3** grid-cell region, preventing flicker or abrupt drops on small movements.
 - When a subject is detected in Single-point AF, both the Single-point cursor box and the detected subject box coexist on screen.
-- Touch-tracking falls back cleanly to stock Nikon tracking ownership.
+- Touch tracking and 3D-tracking both fall back to Nikon's own tracking.
 - **Pinpoint AF** and **Dynamic-area AF (S/M/L)** remain unchanged (stock behavior).
 - Designed to coexist with **Face priority AF** (which automatically yields when Single-point AF is active) and **AI AF tuning**.
 - Included in the `focus-lens` bank (requires `40-focus-box-color`).

@@ -39,6 +39,9 @@ Open **Photo Shooting Menu → Date stamp**:
 | 7 | **Stamp color** *(in-place cycler)* | **Amber** → **Red** → **Yellow** → **White** | — |
 | 8 | **Film glow** *(in-place toggle)* | **OFF** / **ON** | — |
 
+- **Pixel Shift:** **Date stamp** is grey while Pixel Shift shooting is on.
+- **Touch:** the format rows, **Stamp color** and **Film glow** respond to touch (not tested on a camera).
+- **Year:** the camera adds no stamp if its clock's year is outside 2000–2099.
 - **My Menu:** Enrollable in **My Menu** (Category 1, Photo Shooting).
 - **Reset:** **Reset photo shooting menu** and **Setup → Reset all settings** restore **OFF**, **Amber**, and **Film glow OFF**.
 

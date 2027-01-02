@@ -215,12 +215,12 @@
 
 ### v0.5.8-beta3 中的变化
 
-`focus-lens` 功能组更新了[人脸优先 AF](features/face-priority.zh-CN.md)与[智能对焦微调](features/ai-af.zh-CN.md)。如使用注册人脸功能，更新前请备份 SD 卡上的人脸库。beta3 可导入 FPG2、FPG1 和 Z5VG 人脸库，保存时使用 FPG3 格式。**自动更新默认关闭。** 四种跟踪风格与早期版本的修复见[更新日志](../CHANGELOG.md)。
+`focus-lens` 功能组更新了[人脸优先AF](features/face-priority.zh-CN.md)与[智能对焦微调](features/ai-af.zh-CN.md)。如使用注册人脸功能，更新前请备份 SD 卡上的人脸库。beta3 可导入 FPG2、FPG1 和 Z5VG 人脸库，保存时使用 FPG3 格式。**自动更新默认关闭。** 四种跟踪风格与早期版本的修复见[更新日志](../CHANGELOG.md)。
 
-- **v0.5.8 新增的 7 项功能**包括[在 RAW 中保存胶片颗粒](features/clean-nef-grain.zh-CN.md)（`45`）、[竖拍视频旋转](features/vertical-video.zh-CN.md)（`46`）、[单点 AF 对象侦测](features/spaf-subject-detection.zh-CN.md)（`47`）、[日期打印](features/date-stamp.zh-CN.md)（`48`，仅限 JPEG）、[双页 `i` 菜单](features/imenu-page2.zh-CN.md)（`49`，`f1`/`g1` 第 1/2 与第 2/2 页）、[人脸优先 AF](features/face-priority.zh-CN.md)（`50`，注册人脸模式需单独提供 SD 模型权重），以及[智能对焦微调](features/ai-af.zh-CN.md)（`51`）。
-- **自定义设定菜单布局更新：** `AI AF 调优` 位于 **`a3`** 正下方，`单点 AF 对象侦测` 与 `人脸优先 AF` 位于 **`a8`** 正下方，**`a10 对焦点显示`** 下**仅**保留 **`对焦点颜色`**。**我的菜单**全部 4 个分类均可正常添加所有新增功能。
+- **v0.5.8 新增的 7 项功能**包括[在RAW中保存胶片颗粒](features/clean-nef-grain.zh-CN.md)（`45`）、[竖拍视频旋转](features/vertical-video.zh-CN.md)（`46`）、[单点AF侦测](features/spaf-subject-detection.zh-CN.md)（`47`）、[日期印记](features/date-stamp.zh-CN.md)（`48`，仅限 JPEG）、[双页 `i` 菜单](features/imenu-page2.zh-CN.md)（`49`，`f1`/`g1` 第 1/2 与第 2/2 页）、[人脸优先AF](features/face-priority.zh-CN.md)（`50`，注册人脸模式需单独提供 SD 模型权重），以及[智能对焦微调](features/ai-af.zh-CN.md)（`51`）。
+- **自定义设定菜单布局更新：** `智能对焦微调` 位于 **`a3`** 正下方，`单点AF侦测` 与 `人脸优先AF` 位于 **`a8`** 正下方，**`a10 对焦点显示`** 下**仅**保留 **`对焦点颜色`**。大多数新增项目也可添加到**我的菜单**，例外项目见[菜单位置](menu-positions.zh-CN.md)。
 - **重设所有设定**的重设表共 45 项（尼康原有 14 项，新增 31 项，含联动的 RAW 位深）。照片、视频和自定义设定菜单还可独立重设。v0.5.7 与 v0.5.8 的其他修复见[更新日志](../CHANGELOG.md)。
-- **如从 v0.5.1–v0.5.6 升级：** **Log 的高 ISO 降噪**现为独立设置（初始为**关闭**）；**d6 快门类型**现在遵循界面显示值；**Z8 镜头机身 ID** 与**照片即时取景 60 Hz** 已从 `a12` 移至设定菜单“电池信息”正上方（保留旧设置）；请检查一次 **f2/g2** 的 Fn 与删除按钮；**HX/4:3/2.39:1/65:24 RAW** 始终保存为全尺寸 FX 兼容 NEF（约 31 MB）；加速 **H+ 无损 RAW** 采用 14 位容器（体积约大 27%）；**S-Log3/Log3G10** 色彩表已更新。
+- **如从 v0.5.1–v0.5.6 升级：** **Log 的高ISO降噪**现为独立设置（初始为**关闭**）；**d6 快门类型**现在遵循界面显示值；**Z8 镜头机身 ID** 与**照片即时取景 60 Hz** 已从 `a12` 移至设定菜单“电池信息”正上方（保留旧设置）；请检查一次 **f2/g2** 的 Fn 与删除按钮；**HX/4:3/2.39:1/65:24 RAW** 始终保存为全尺寸 FX 兼容 NEF（约 31 MB）；加速 **H+ 无损 RAW** 采用 14 位容器（体积约大 27%）；**S-Log3/Log3G10** 色彩表已更新。
 - 如需退回此前模组，打开**恢复**，选择安装 `v0.5.8-beta3` 当天标有**写入前**的备份。
 - **恢复尼康固件或旧版本之前，** 请先完成[恢复尼康固件](recovery.zh-CN.md#恢复尼康固件)中的步骤。
 - **仅限从 v0.3.0 升级：** 请检查一次**裁切时保留完整 RAW**（自 v0.3.1 起保存值含义相反）。

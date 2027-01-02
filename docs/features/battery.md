@@ -35,13 +35,13 @@ This is built into the firmware. It replaces the old standalone `zf-battery.wlm`
 
 ## Design notes
 
-The digits sit beside Nikon's own battery icon, in a size that matches it. On the rear screen and over HDMI in photo mode, the camera picks the largest size that fits between the other icons. In video, the digits sit above the icon. The viewfinder always uses the same size. At `100` they leave a little extra space at the right edge, so they stay clear of the icons on that side of the rear screen. The footer of the **Battery info** page is tidied up too, so the background behind the Done button does not overlap the page. The reading is accepted only when two back-to-back loads of the battery value agree and fall in the 0–100 range (a double-read, not a timed stability filter over multiple samples).
+The digits sit beside Nikon's own battery icon, in a size that matches it. On the rear screen and over HDMI in photo mode, the camera picks the largest size that fits between the other icons. In video, the digits sit above the icon on the rear screen and over HDMI; in the viewfinder they stay beside it. The digit size starts at 36, 28 or 22 px, depending on the icon height. In the viewfinder, 28 px digits shrink to 22 or 18 px when icons nearby are close. At `100` they leave a little extra space at the right edge, so they stay clear of the icons on that side of the rear screen. The footer of the **Battery info** page is tidied up too, so the background behind the Done button does not overlap the page. The reading is accepted only when two back-to-back loads of the battery value agree and fall in the 0–100 range (a double-read, not a timed stability filter over multiple samples).
 
 Your choice is saved with your other settings when you turn the camera off normally. **Reset all settings** puts it back to **On**. Saving or loading menu settings (NCSET) does not include it.
 
 ## Tested so far
 
-- In the emulator (QEMU), the **Battery info** switch works and is **On** by default.
+- In the emulator (QEMU), an older build opened the **Battery info** page and changed the switch. For the current build, computer tests checked only how the switch is connected. It is **On** by default.
 - Host tests checked the extra space at `100`, the tidied footer, and the shooting display logic.
 
 ## Still unknown

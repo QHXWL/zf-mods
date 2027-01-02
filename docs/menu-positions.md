@@ -45,9 +45,9 @@ Find each setting on the camera by following its menu path. This page is for **`
 | ProRes RAW frame sizes | Video recording menu → Frame size/frame rate | [FX] 4032x2268, [DX] 3984x2240, [FX 3:2] 4032x2688, [DX 3:2] 3984x2656 | [FX] 4032x2268; 30p | [ProRes RAW](features/prores-raw.md), [Open gate](features/opengate-dx.md) |
 | ProRes 422 frame sizes | Video recording menu → Frame size/frame rate | 3840×2160, 1920×1080, [FX 3:2] 3840x2560, [FX] 5376x3024, [FX 3:2] 4800x3200 | 3840×2160; 30p | [ProRes 422](features/prores.md), [5.4K and 4.8K](features/video-5k4.md) |
 | Added H.265 frame sizes | Video recording menu → Frame size/frame rate | [FX 3:2] 3840x2560, [FX] 5376x3024, [FX 3:2] 4800x3200 | 3840×2160; 30p | [Open gate](features/opengate-dx.md), [5.4K and 4.8K](features/video-5k4.md) |
-| **Video quality** (N-RAW) | Video recording menu → Video quality | High★, Fine★, Normal, Basic | — | [N-RAW](features/nraw.md) |
+| **Video quality** (N-RAW) | Video recording menu → Video quality | High★, Fine★, Normal, Basic | High★ | [N-RAW](features/nraw.md) |
 | **Video quality** (ProRes RAW) | Video recording menu → Video quality | ProRes RAW HQ, ProRes RAW Standard | ProRes RAW Standard | [ProRes RAW](features/prores-raw.md) |
-| **Video quality** (ProRes 422) | Video recording menu → Video quality | ProRes 422 HQ, ProRes 422, ProRes 422 LT, ProRes 422 Proxy | — | [ProRes 422](features/prores.md) |
+| **Video quality** (ProRes 422) | Video recording menu → Video quality | ProRes 422 HQ, ProRes 422, ProRes 422 LT, ProRes 422 Proxy | ProRes 422 HQ | [ProRes 422](features/prores.md) |
 | **Video bitrate (H.265)** | Video recording menu → Video bitrate (H.265) (in place of Video quality) | 100%, 80%, 60%, 40%, 20% | 100% | [H.265 bitrate](features/h265-quality.md) |
 | **Tone mode** | Video recording menu → Video file type → highlight the file type, press ▶ (Tone mode) | Adds S-Log3 and Log3G10 after N-Log (N-RAW, ProRes RAW, ProRes 422, H.265 10-bit) | Log profile: N-Log | [Log](features/log.md) |
 | **High ISO NR** | Video recording menu → High ISO NR (with Log in H.265 10-bit or ProRes 422) | High, Normal, Low, Off; kept separately for Log | Off | [Log](features/log.md) |
@@ -107,7 +107,7 @@ The six switches from **Focal length display** to **Close shutter on lens change
 
 ## My Menu
 
-**Battery percentage** cannot be added by itself; add **Battery info**.
+These cannot be added by themselves: **Battery percentage** (add **Battery info**), **Save grain in RAW** (add **Film grain options**), **Hide Creative 1-20** (add **Manage Picture Control**) and **Shutter sound source** (add **Camera sounds**). **Fenestra** cannot be added.
 
 | Setting | Menu path | Choices | Default | Feature page |
 | --- | --- | --- | --- | --- |
@@ -136,8 +136,8 @@ There are no new rows in Nikon's Playback menu.
 
 | Setting | Menu path | Choices | Default | Feature page |
 | --- | --- | --- | --- | --- |
-| QWERTY keyboard | Any text entry, except file names and IP addresses | — | Automatic | [QWERTY](features/qwerty-keyboard.md) |
-| Added items reset | Setup menu → Reset all settings; the Photo, Video and Custom Settings resets cover their own rows | — | Automatic | [Features and menus](features-and-menus.md) |
+| QWERTY keyboard | Any text entry, except file names, IP addresses and the ATOMOS AirGlu BT camera name | — | Automatic | [QWERTY](features/qwerty-keyboard.md) |
+| Added items reset | Setup menu → Reset all settings; the Photo, Video and Custom Settings resets cover their own rows. Exceptions: **Hide Creative 1-20** resets only with Reset all settings, and **Auto DX crop** only with the Photo reset or Reset all settings | — | Automatic | [Features and menus](features-and-menus.md) |
 | Base code shared by the other parts | No menu entry | — | Automatic | [How it works](how-it-works.md) |
 
 ## Card modules

@@ -31,6 +31,7 @@ These are targets. One test on the owner's Zf reached 16.8 fps at 1/1000 s, and 
 1. Open **Photo shooting menu → H+ fps** and choose a speed.
 2. Set the release mode to **H+** and use a shutter speed of 1/500 s or faster.
 
+- The **H+ fps** row is grey whenever **RAW recording** is grey, and during Pixel Shift. You can add it to **My Menu**.
 - While a faster speed is active, **Photo flicker reduction** is off and grey. Your own setting comes back when you leave H+.
 - Single, CL, CH, self-timer, HDR overlay, video, Pixel Shift, interval timer, focus shift and time-lapse keep 14-bit and Nikon's speed.
 - With a faster speed, the single RAW pictures of a **multiple exposure** are saved as 14-bit files, too. Checked in simulation. How the combined picture looks has not been tested.
@@ -89,7 +90,7 @@ These are **requested scheduler periods**, not guaranteed physical frame rates. 
 
 The effective 12-bit depth is computed on the stack, and the three pacing cells in memory are updated with interrupts masked and an ordered store when H+ is active. For an idle, already-active H+ transition, **Standard → custom** reconciles pacing synchronously, while **custom → Standard** skips overwriting the pacing row early and lets Nikon's queued `040A` policy update the pacing row and 14-bit depth together (avoiding a race where a shot could see a stock pacing row with 12-bit depth still active). The dependent `040A`/`042F` policies are queued to Nikon's stock asynchronous arbiter refresh. The three-cell update is atomic against same-core interrupt/preemption readers; no global cross-core lock exists in the stock readers.
 
-All five picker labels are registered as custom TIDs (including 15 fps), so the menu is consistently localized in English/Simplified Chinese/Traditional Chinese and falls back to English for other languages instead of mixing one 29-language stock TID with custom labels. The Photo summary binds the selected label TID through Nikon's stock cell reset/init/bind helpers rather than writing cell metadata directly.
+All five picker labels are registered as custom TIDs (including 15 fps), so the menu is consistently localized in English/Simplified Chinese/Traditional Chinese and falls back to English for other languages instead of mixing one 29-language stock TID with custom labels. The Photo summary writes the selected label TID directly into the existing text cell, and calls `bind_value` only to keep the icon cell.
 
 During [Pixel Shift shooting](pixelshift.md), interval timer, **Focus shift shooting**, and time-lapse video sequences, the custom H+ guard excludes the feature so Nikon's stock 14-bit depth, pacing, and anti-flicker decisions apply throughout (including Focus Shift bit-depth planning). Persisted in Nikon's native settings store (reset by Reset photo shooting menu and Reset all settings; not in NCSET).
 

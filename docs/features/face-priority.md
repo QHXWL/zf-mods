@@ -13,7 +13,7 @@ The order is **a8 Limit AF-area mode selection → Single-point AF detection →
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-**`v0.5.8-beta3` · Beta Prerelease** · Phase 2 adapts the P0 face re-identification (Re-ID) system from [YCX81/z8-extended](https://github.com/YCX81/z8-extended), building on [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch). This guide describes the candidate source and menu trace. Camera behavior remains unverified.
+**`v0.5.8-beta3` · Beta Prerelease** · Phase 2 adapts the P0 face re-identification (Re-ID) system from [YCX81/z8-extended](https://github.com/YCX81/z8-extended), building on [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch). This guide describes the candidate source and menu trace. Camera behavior remains unverified. The first v0.5.8 build froze when you opened this page; beta2 fixed that, but the current build has not been retested on a camera.
 
 ## Choose which face gets priority
 
@@ -24,16 +24,18 @@ The 11 rows in `PT[0x621]` are numbered from 0 here. Pick one mode in rows 0–4
 | Row | Menu item | Choices, default or action |
 | --- | --- | --- |
 | 0 | **OFF** | **Default**. Keep Nikon's subject selection. |
-| 1 | **Leftmost face** | Prefer the face farthest left. Summary `Left`. |
-| 2 | **Rightmost face** | Prefer the face farthest right. Summary `Right`. |
-| 3 | **Largest face** | Prefer the largest box by area. Summary `Max`. |
-| 4 | **Registered face** | Compare faces with the gallery and give the selected slot first priority. Summary `VIP`. |
+| 1 | **Leftmost face** | Prefer the face farthest left. |
+| 2 | **Rightmost face** | Prefer the face farthest right. |
+| 3 | **Largest face** | Prefer the largest box by area. |
+| 4 | **Registered face** | Compare faces with the gallery and give the selected slot first priority. |
 | 5 | **Priority slot** | **Face 1** (default) through **Face 8**. An asterisk marks a populated slot, e.g. `Face 1 *`. |
 | 6 | **Face registration** | Arm one burst for the selected slot. Starts at `Idle` and shows the result here. |
 | 7 | **Clear current face** | Clear all poses in the selected slot. Shows its face number or `Idle` when empty. |
 | 8 | **Clear all faces** | Clear all eight slots. Shows `Active` if any slot is populated, otherwise `OFF`. |
 | 9 | **Match sensitivity** | **Standard** (default) → **Loose** → **Strict**. |
 | 10 | **Auto learn** | **OFF** (default) / **ON**. Allow guarded updates to the extra pose. |
+
+In **a Focus**, the Face priority AF row shows only Nikon's OFF or ON icon, not the chosen mode.
 
 The three position and size modes need no SD files or Re-ID worker. To limit switching between similar faces, a challenger must move beyond a 5% frame-width margin or exceed the previous box area by more than 20%, respectively.
 

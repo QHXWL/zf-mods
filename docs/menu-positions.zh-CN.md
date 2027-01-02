@@ -27,7 +27,7 @@
 | **日期印记** | 照片拍摄菜单 → 日期印记（C15/C30连拍速度下方） | 关闭、年 月 日、年 月 日 时:分、月 日 年、日 月 年、日 时:分 | 关闭 | [日期印记](features/date-stamp.zh-CN.md) |
 | **印记颜色** | 照片拍摄菜单 → 日期印记 → 印记颜色（第 7 行） | 琥珀色、红色、黄色、白色 | 琥珀色 | [日期印记](features/date-stamp.zh-CN.md) |
 | **胶片发光** | 照片拍摄菜单 → 日期印记 → 胶片发光（第 8 行） | 启用 / 关闭 | 关闭 | [日期印记](features/date-stamp.zh-CN.md) |
-| **在RAW中保存胶片颗粒** | 照片拍摄菜单 → 胶片颗粒选项 → 在RAW中保存胶片颗粒（第四行） | **开启** / **关闭** | 开启 | [RAW 颗粒](features/clean-nef-grain.zh-CN.md) |
+| **在RAW中保存胶片颗粒** | 照片拍摄菜单 → 胶片颗粒设定 → 在RAW中保存胶片颗粒（第四行） | **开启** / **关闭** | 开启 | [RAW 颗粒](features/clean-nef-grain.zh-CN.md) |
 | **像素位移合成** | 照片拍摄菜单 → 像素位移合成（像素变化拍摄下方） | 扫描存储卡、合成全部组、取消合成、状态行 | — | [像素位移](features/pixelshift.zh-CN.md) |
 | **间隔时间** | 照片拍摄菜单 → 间隔拍摄 → 间隔时间 | 在尼康原有数值上新增 0.1–0.4 和 0.6–0.9 秒 | 不变 | [间隔拍摄](features/interval.zh-CN.md) |
 | **隐藏创意优化校准** | 照片拍摄菜单 → 管理优化校准 → 隐藏创意优化校准（第五行；与视频共用） | 开启 / 关闭 | 关闭 | [隐藏创意校准](features/hide-creative20.zh-CN.md) |
@@ -45,9 +45,9 @@
 | ProRes RAW 画面尺寸 | 视频拍摄菜单 → 画面尺寸/帧频 | [FX] 4032x2268, [DX] 3984x2240, [FX 3:2] 4032x2688, [DX 3:2] 3984x2656 | [FX] 4032x2268; 30p | [ProRes RAW](features/prores-raw.zh-CN.md), [片门全开](features/opengate-dx.zh-CN.md) |
 | ProRes 422 画面尺寸 | 视频拍摄菜单 → 画面尺寸/帧频 | 3840×2160、1920×1080、[FX 3:2] 3840x2560、[FX] 5376x3024、[FX 3:2] 4800x3200 | 3840×2160; 30p | [ProRes 422](features/prores.zh-CN.md), [5.4K 与 4.8K](features/video-5k4.zh-CN.md) |
 | 新增 H.265 画面尺寸 | 视频拍摄菜单 → 画面尺寸/帧频 | [FX 3:2] 3840x2560, [FX] 5376x3024, [FX 3:2] 4800x3200 | 3840×2160; 30p | [片门全开](features/opengate-dx.zh-CN.md), [5.4K 与 4.8K](features/video-5k4.zh-CN.md) |
-| **视频品质**（N-RAW） | 视频拍摄菜单 → 视频品质 | 高★、精细★、标准、基本 | — | [N-RAW](features/nraw.zh-CN.md) |
+| **视频品质**（N-RAW） | 视频拍摄菜单 → 视频品质 | 高★、精细★、标准、基本 | 高★ | [N-RAW](features/nraw.zh-CN.md) |
 | **视频品质**（ProRes RAW） | 视频拍摄菜单 → 视频品质 | ProRes RAW HQ、ProRes RAW Standard | ProRes RAW Standard | [ProRes RAW](features/prores-raw.zh-CN.md) |
-| **视频品质**（ProRes 422） | 视频拍摄菜单 → 视频品质 | ProRes 422 HQ、ProRes 422、ProRes 422 LT、ProRes 422 Proxy | — | [ProRes 422](features/prores.zh-CN.md) |
+| **视频品质**（ProRes 422） | 视频拍摄菜单 → 视频品质 | ProRes 422 HQ、ProRes 422、ProRes 422 LT、ProRes 422 Proxy | ProRes 422 HQ | [ProRes 422](features/prores.zh-CN.md) |
 | **视频比特率 (H.265)** | 视频拍摄菜单 → 视频比特率 (H.265)（替换视频品质一行） | 100%, 80%, 60%, 40%, 20% | 100% | [H.265 码率](features/h265-quality.zh-CN.md) |
 | **色调模式** | 视频拍摄菜单 → 视频文件类型 → 高亮文件类型，按 ▶（色调模式） | 在 N-Log 下方新增 S-Log3 与 Log3G10（N-RAW、ProRes RAW、ProRes 422、H.265 10位） | Log 配置：N-Log | [Log](features/log.zh-CN.md) |
 | **高ISO降噪** | 视频拍摄菜单 → 高ISO降噪（H.265 10位或 ProRes 422 使用 Log 时） | 高、标准、低、关闭；Log 单独保存 | 关闭 | [Log](features/log.zh-CN.md) |
@@ -73,10 +73,10 @@
 | **d8 限制可选择的图像区域** | 自定义设定菜单 → d 拍摄/显示 → d8 限制可选择的图像区域 | FX, HX, DX, 4:3, 1:1, 16:9, 2.39:1, 65:24 | 全部勾选；FX 无法取消 | [图像区域](features/crop.zh-CN.md) |
 | `f1` **自定义 `i` 菜单**第 2/2 页 | 自定义设定菜单 → f 控制 → f1 自定义 i 菜单 → 按上或下翻页 | 另 12 个槽位 | 出厂预设 | [双页 i 菜单](features/imenu-page2.zh-CN.md) |
 | **删除按钮** | 自定义设定菜单 → f 控制 → f2 自定义控制（拍摄） → 删除按钮 | Fn 按钮的功能列表；无 | 缩放开启/关闭 | [删除按钮](features/delete-button.zh-CN.md) |
-| **重新调用拍摄功能**、**重新调用拍摄功能(保持)** | 自定义设定菜单 → f 控制 → f2 自定义控制（拍摄） → Fn、AE-L/AF-L、视频录制按钮或删除按钮 | 在其设置页面选择要调用的值 | 未分配；调用快门速度 1/8000 秒 | [调用拍摄功能](features/recall-shooting.zh-CN.md) |
+| **重新调用拍摄功能**、**重新调用拍摄功能(保持)** | 自定义设定菜单 → f 控制 → f2 自定义控制（拍摄） → Fn、AE-L/AF-L、视频录制按钮或删除按钮 | 在其设置页面选择要调用的值 | 未分配；调用快门速度 1/8000 秒 | [重新调用拍摄功能](features/recall-shooting.zh-CN.md) |
 | `g1` **自定义 `i` 菜单**第 2/2 页 | 自定义设定菜单 → g 视频 → g1 自定义 i 菜单 → 按上或下翻页 | 另 12 个槽位 | 出厂预设 | [双页 i 菜单](features/imenu-page2.zh-CN.md) |
 | **删除按钮** | 自定义设定菜单 → g 视频 → g2 自定义控制 → 删除按钮 | 视频 Fn 功能列表；无 | 缩放开启/关闭 | [删除按钮](features/delete-button.zh-CN.md) |
-| **视图辅助** | 自定义设定菜单 → g 视频 → 视图辅助 | 尼康原有开关；现在也适用于 S-Log3 与 Log3G10 | 不变 | [Log](features/log.zh-CN.md) |
+| **色彩显示辅助** | 自定义设定菜单 → g 视频 → 色彩显示辅助 | 尼康原有开关；现在也适用于 S-Log3 与 Log3G10 | 不变 | [Log](features/log.zh-CN.md) |
 
 ## 设定菜单
 
@@ -107,11 +107,11 @@
 
 ## 我的菜单
 
-**电池电量(%)**不能单独添加，请添加**电池信息**。
+以下项目不能单独添加：**电池电量(%)**（请添加**电池信息**）、**在RAW中保存胶片颗粒**（请添加**胶片颗粒设定**）、**隐藏创意优化校准**（请添加**管理优化校准**）、**快门音来源**（请添加**照相机声音**）。**Fenestra** 不能添加。
 
 | 设置项 | 菜单路径 | 选项 | 默认值 | 功能页面 |
 | --- | --- | --- | --- | --- |
-| 照片项目，如**日期印记**、**自动DX裁切**、**裁切时保留完整 RAW**、**胶片颗粒选项** | 我的菜单 → 添加项目 → 照片拍摄菜单 | — | 未添加 | [日期印记](features/date-stamp.zh-CN.md), [图像区域](features/crop.zh-CN.md), [RAW 颗粒](features/clean-nef-grain.zh-CN.md) |
+| 照片项目，如**日期印记**、**自动DX裁切**、**裁切时保留完整 RAW**、**胶片颗粒设定** | 我的菜单 → 添加项目 → 照片拍摄菜单 | — | 未添加 | [日期印记](features/date-stamp.zh-CN.md), [图像区域](features/crop.zh-CN.md), [RAW 颗粒](features/clean-nef-grain.zh-CN.md) |
 | 视频项目，如**变形镜头画面展宽**、**竖拍视频旋转**、**自动DX裁切** | 我的菜单 → 添加项目 → 视频拍摄菜单 | — | 未添加 | [变形镜头](features/anamorphic.zh-CN.md), [竖拍视频](features/vertical-video.zh-CN.md), [自动DX裁切](features/auto-dx-crop.zh-CN.md) |
 | **智能对焦微调**、**单点AF侦测**、**人脸优先AF**、**对焦点颜色** | 我的菜单 → 添加项目 → 自定义设定菜单 | — | 未添加 | [智能对焦微调](features/ai-af.zh-CN.md), [单点AF侦测](features/spaf-subject-detection.zh-CN.md), [人脸优先](features/face-priority.zh-CN.md), [对焦点颜色](features/focus-box-color.zh-CN.md) |
 | 设定菜单的六个开关；**电池信息** | 我的菜单 → 添加项目 → 设定菜单 | — | 未添加 | [焦距](features/focal-length.zh-CN.md), [非CPU辅助](features/noncpu-mf-assist.zh-CN.md), [60 Hz 与 Z8 ID](features/focus-spoof.zh-CN.md), [快门保护](features/shutter-shield.zh-CN.md), [电量](features/battery.zh-CN.md) |
@@ -136,8 +136,8 @@
 
 | 设置项 | 菜单路径 | 选项 | 默认值 | 功能页面 |
 | --- | --- | --- | --- | --- |
-| QWERTY 键盘 | 任意文字输入（文件名与 IP 地址除外） | — | 自动 | [QWERTY](features/qwerty-keyboard.zh-CN.md) |
-| 新增项目的重设 | 设定菜单 → 重设所有设定；照片、视频、自定义设定的重设各管自己的项目 | — | 自动 | [功能与菜单](features-and-menus.zh-CN.md) |
+| QWERTY 键盘 | 任意文字输入（文件名、IP 地址与 ATOMOS AirGlu BT 相机名除外） | — | 自动 | [QWERTY](features/qwerty-keyboard.zh-CN.md) |
+| 新增项目的重设 | 设定菜单 → 重设所有设定；照片、视频、自定义设定的重设各管自己的项目。例外：**隐藏创意优化校准**只随“重设所有设定”重设；**自动DX裁切**只随照片重设或“重设所有设定”重设 | — | 自动 | [功能与菜单](features-and-menus.zh-CN.md) |
 | 其他功能共用的基础代码 | 无菜单项 | — | 自动 | [工作原理](how-it-works.zh-CN.md) |
 
 ## 存储卡模块

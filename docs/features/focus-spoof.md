@@ -19,12 +19,14 @@
 
 Two separate switches. Both are **off** by default.
 
-- **Photo live view 60 Hz:** the Zf normally slows photo live view down when it is idle. With this switch on, live view stays at about 60 Hz when the camera is idle or on the monitor.
+- **Photo live view 60 Hz:** the Zf normally slows photo live view down when it is idle. With this switch on, live view stays at about 60 Hz when the camera is idle or on the monitor. Slow shutter speeds or other sensor timing limits can still lower the rate below 60 Hz.
 - **Z8 lens body ID:** the camera tells Z-mount lenses that it is a Z8.
 
 ## How you use it
 
 You can add either switch to **My Menu**. They moved from **Custom Settings → a12 Focus peaking** to the **Setup menu** in v0.5.7. Your choices carry over from v0.5.5 and v0.5.6.
+
+Only **Reset all settings** sets both switches back to **Off**. **Reset custom settings** does not.
 
 After you change **Z8 lens body ID**, take the lens off and put it back on, or restart the camera. With an FTZ, changing only the F-mount lens is not enough. Take the FTZ off and put it back on, or restart the camera.
 

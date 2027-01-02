@@ -22,7 +22,7 @@ Closes the shutter in front of the sensor. Two separate switches, both **off** b
 - **Power-off shutter shield:** closes the shutter when you switch the camera off.
 - **Close shutter on lens change:** closes it when you take a lens off while the camera is on.
 
-The shutter opens again when you switch the camera on, also without a lens or with a manual lens, and when you attach a lens.
+The shutter opens again when you switch the camera on, also without a lens or with a manual lens, and when you attach a lens. While the shutter is held closed, the camera shows Nikon's “shutter closed” banner and, according to the code, greys out **Clean image sensor**, **Pixel mapping** and **Image Dust Off ref photo**.
 
 ## How you use it
 
@@ -45,16 +45,16 @@ With a lens without electronic contacts, you may also need to press the shutter 
 - It works only when you use the power switch. Standby, the automatic power-off, an empty battery and overheating do not close the shutter. Neither does inserting a battery or card while the camera is off.
 - Switching off and quickly on again cancels the closing.
 - If the camera is already asleep when you switch it off, the shutter may stay open. Press the shutter button halfway to wake the camera, then switch it off. This is read from the code and not proven.
-- The lens switch needs a lens with electronic contacts. It waits until an adapter such as FTZ or ETZ is steady, pauses for one second, and stops after three times within ten seconds.
+- The lens switch needs a lens with electronic contacts. After you take the lens off, it waits 0.25 s (0.4 s with an FTZ adapter). It leaves at least one second between two closings, and stops after three times within ten seconds. To open again, the camera needs a steady lens connection for 0.35 s within three seconds.
 - If the camera is still busy (for example saving) when you take the lens off, it waits only about half a second and then leaves the shutter open.
 - If a closing at a lens change fails, the camera does not try again until you switch it off and on.
 - If you change the lens during a battery or temperature lock, the shutter can close and then stays closed until the lock ends. This is Nikon's safety rule for opening the shutter. Read from the code, not tested on a camera.
 - If you switch **Close shutter on lens change** off while the shutter is closed, it stays closed, also after you attach a lens. Press the shutter button fully once to open it. A lens without contacts needs this one press too.
-- The lens switch does not close the shutter during a recording, an interval or time-lapse series, a self-timer countdown or a long exposure.
+- The lens switch does not close the shutter during a recording, an interval or time-lapse series, a self-timer countdown or a long exposure, or during sensor cleaning or dark-frame capture.
 - New in v0.5.7 / v0.5.8 (checked in simulation, not yet on a camera):
   - **Single-toggle Lens-change shield cold-boot reopen:** with only **Close shutter on lens change** enabled, switching the camera on also opens the shutter even when no lens is attached.
   - **`S2` manual recovery bit-4 fix:** automatic reopen excludes `[45AC] & 0x1031`, while a manual full-shutter press checks only fatal bit 4 (`0x0010`), allowing recovery in more post-error closed states than up to v0.5.6.
-  - **Phase-3 wake-bounce suppression:** the late Phase-3 power-off close gate rejects wake-bounce / stray lens events during shutdown so power-off does not restart the camera a second time.
+  - **No second start at power-off:** Phase 3 checks whether the shutter can close, and closes it. Just before power cuts off, Phase 4 clears new lens events that could restart the camera.
   - **100 ms settling delay:** after a failed close turns the coil off, the shield waits 100 ms before reading the PI sensor so a curtain still falling is not misread as open.
 - A shutter blade is thin. **Do not touch it**, and do not blow air at it.
 - This replaces the old card modules. Delete `zf-shutter-shield.wlm` and `zf-shield.wlm` from the `FENESTRA` folder.

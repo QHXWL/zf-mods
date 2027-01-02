@@ -34,6 +34,7 @@ This applies only to the added intervals, 0.1 to 0.4 and 0.6 to 0.9 seconds. At 
 - **Interval priority on:** late shots are taken without refocusing.
 - **Shots take longer than the interval:** the sequence runs longer than the total time shown.
 - **The camera cannot take a picture,** for example because the buffer is full: waiting shots can be dropped.
+- **The camera changes state while a shot is overdue** (for example display or standby): that shot may be taken at once (from the code, not seen on a camera).
 
 ### With time-lapse video
 
@@ -44,7 +45,7 @@ This is checked in simulation, not yet on a camera.
 
 ## Design notes
 
-The interval editor, the summary display, and the interval scheduler now accept multiples of 100 ms from 100 ms to 900 ms (500 ms is Nikon's own), while preserving Nikon's normal hour, minute, and second intervals. The summary uses Nikon's own sub-second branch (edited in place): below 1 second it prints `%02d:%02d'%02d.%d"`, otherwise Nikon's whole-second format, from the same values the save path writes to the seconds and milliseconds settings. A zero interval is refused. For added sub-1 s intervals with **Focus before each shot** enabled, a new late beat sends code `4` (half-press AF) once before code `5` (full press) because code `5` alone never triggers AF; with **Interval priority** enabled, the release skips waiting for focus.
+The interval editor, the summary display, and the interval scheduler now accept multiples of 100 ms from 100 ms to 900 ms (500 ms is Nikon's own), while preserving Nikon's normal hour, minute, and second intervals. The summary uses Nikon's own sub-second branch (edited in place): below 1 second it prints `%02d:%02d'00.%d"`, with a fixed `00` for the seconds and only the tenths digit filled in, otherwise Nikon's whole-second format. It uses the same values the save path writes to the seconds and milliseconds settings. A zero interval is refused. For added sub-1 s intervals with **Focus before each shot** enabled, a new late beat sends code `4` (half-press AF) once before code `5` (full press) because code `5` alone never triggers AF; with **Interval priority** enabled, the release skips waiting for focus.
 
 ## Tested so far
 
@@ -57,6 +58,7 @@ The interval editor, the summary display, and the interval scheduler now accept 
 
 - The actual shot cadence below 1 second, and the behaviour when the buffer is under pressure.
 - How short intervals interact with long exposures or card writes.
+- What happens if you go back to Nikon's firmware while an interval with tenths is saved.
 
 ---
 

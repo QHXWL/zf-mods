@@ -13,7 +13,7 @@ Back in the Video recording menu, **Frame size/frame rate** defaults to 3840×21
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟢 ProRes 422 HQ clips (4K and 3:2 open gate, one with the S-Log3 colour tag) and ProRes 422 LT clips (4K, 3:2 open gate, 5.4K and 4800×3200) have been recorded on the owner's Zf. 5.4K and 4800×3200 LT clips play back in the camera. One Proxy clip (4800×3200, 30p) was recorded. The 422 grade is not yet tried on a camera. Menus, grade scaling and stop handling were checked in simulation. The emulator cannot record ProRes. If saving stalls and never reports completion, further recording can remain blocked.
+> **Status** &nbsp;🟢 ProRes 422 HQ clips (4K and 3:2 open gate, one with the S-Log3 colour tag) and ProRes 422 LT clips (4K, 3:2 open gate, 5.4K and 4800×3200) have been recorded on the owner's Zf. 5.4K and 4800×3200 LT clips play back in the camera. One Proxy clip (4800×3200, 30p) was recorded. The 422 grade is not yet tried on a camera. Menus and stop handling were checked in simulation. The emulator cannot record ProRes. If saving stalls and never reports completion, further recording can remain blocked.
 
 > [!IMPORTANT]
 > **A fast card is needed.** See [Card speed](../known-limits.md#card-speed).
@@ -42,7 +42,7 @@ The Zf has no ProRes of its own. This adds **ProRes 422 10-bit (MOV)** as a vide
 ## How you use it
 
 1. Choose **Video recording menu → Video file type → ProRes 422 10-bit (MOV)**.
-2. Open **Video quality** and choose a grade from the table. The main menu shows `HQ`, `422`, `LT` or `PRXY`. Proxy is the grade of the main recording. It creates no extra editing copy.
+2. Open **Video quality** and choose a grade from the table. The main menu shows `HQ`, `422`, `LT` or `PRXY`. Proxy is the grade of the main recording. It creates no extra editing copy. The default is `HQ`. You can add **Video quality** to **My Menu**. It cannot be changed during recording. **Reset video recording menu** and **Reset all settings** restore `HQ`.
 3. Choose the frame size in **Frame size/frame rate**.
 
 The 5.4K and open gate rows are FX only. Electronic VR and the image area are greyed on them, and with a DX lens and Auto DX crop on the rows themselves are grey. See [3:2 Open Gate and DX framing](opengate-dx.md) and [5.4K video and 4800×3200 open gate](video-5k4.md). For 12-bit ProRes, see [ProRes RAW](prores-raw.md).
@@ -65,7 +65,7 @@ Files are written as standard QuickTime clips with the usual FourCC headers — 
 
 On the host-machine test suites, because the emulator cannot record ProRes:
 
-- Grade scaling from HQ down to Proxy.
+- The lower-rate ProRes RAW Standard table.
 - The MOV file templates for all four grades.
 - Open Gate buffer sizing, at 116 slots.
 - Sealed-drain stop and fault-injection cases: 12 cases where saving finished late, and 6 control cases where the saving process never reported finishing, so ownership must be retained.

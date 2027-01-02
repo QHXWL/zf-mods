@@ -28,7 +28,7 @@ Z-mount and F-mount lenses with contacts keep Nikon's behavior.
 3. Leave **Focus assist for non-CPU lens** switched on. You can add the switch to **My Menu**.
 4. Set **Custom Settings → a10 Focus point display → Manual focus mode** to **On**, so that the focus point is shown while you focus by hand.
 
-**The in-focus range follows the aperture you set in the camera.** If the camera has a larger f-number than the lens really uses, the dot also appears slightly out of focus. This also applies to a lens without contacts on the FTZ. If you set no aperture, the range stays at 20 µm (0.02 mm) in the image center.
+**The in-focus range follows the aperture set in the camera.** For photos in P, S, A and M, with **Choose aperture to record** on and a maximum aperture entered, this is the aperture you dial. Otherwise it is the maximum aperture you entered, or a range of 20 µm (0.02 mm) in the image center if you entered none. If the camera has a larger f-number than the lens really uses, the dot also appears slightly out of focus. This also applies to a lens without contacts on the FTZ.
 
 At f/11 the in-focus range now equals the range of a lens with contacts. Before, it was slightly different.
 
@@ -53,7 +53,7 @@ Enables Nikon's native PDAF-backed manual-focus electronic rangefinder (triangle
   2. The currently selected **Non-CPU lens data** slot (`1..20`) has a non-zero focal length configured.
 - When the selected Non-CPU lens slot has no focal length configured (`0 mm`), or when the toggle is **OFF**, stock Nikon behavior applies unchanged (preventing spurious focus confirmation with no lens attached).
 - With the FTZ and a lens without contacts, the in-focus range is as wide as Nikon's for an F-mount lens with contacts at the same aperture.
-- **Aperture-aware PDAF tolerance & lens-reset cleanup (v0.5.7 / v0.5.8):** the in-focus dot tolerance tracks the recorded aperture (`DS 0x0400211C`) instead of staying fixed at zero, and attaching an unchipped lens clears both the stale teleconverter factor (`[lens+0x34]`) and the stale "do not confirm focus" inhibit flag (`[lens+0xcc]`) left over from a previous chipped lens so a prior 1.4×/2× TC cannot widen the tolerance or suppress focus confirmation.
+- **Aperture-aware PDAF tolerance & lens-reset cleanup (v0.5.7 / v0.5.8):** the in-focus dot tolerance follows the aperture instead of staying fixed at zero: the dialled one (`DS 0x0400211C`) in photo P/S/A/M with **Choose aperture to record** on and a maximum aperture entered, otherwise the entered maximum aperture, or 20 µm if none is entered. Also, attaching an unchipped lens clears both the stale teleconverter factor (`[lens+0x34]`) and the stale "do not confirm focus" inhibit flag (`[lens+0xcc]`) left over from a previous chipped lens so a prior 1.4×/2× TC cannot widen the tolerance or suppress focus confirmation.
 
 ### Where to find it
 

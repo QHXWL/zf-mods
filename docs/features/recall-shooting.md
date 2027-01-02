@@ -24,7 +24,7 @@ You can recall saved settings such as release mode, shutter speed and ISO. The t
 - **Recall shooting functions** applies the saved settings while you press the button. Release it to restore the previous settings.
 - **Recall shooting functions (hold)** applies the saved settings after one press. Press again or let the standby timer expire to restore the previous settings.
 
-The release mode choices are Single, CL, H, H+, C15 and C30. Only CL opens a speed list. C15 and C30 follow your active speed pair from [C15 and C30 bursts](burst.md), and H+ uses the speed you set in [Continuous H+ speed](hplus-fps.md). The camera reads those speeds from the current menus each time you recall the settings.
+The release mode choices are Single, CL, H, H+, C15 and C30. Only CL opens a speed list. C15 and C30 follow your active speed pair from [C15 and C30 bursts](burst.md), and H+ uses the speed you set in [Continuous H+ speed](hplus-fps.md). The camera reads those speeds from the current menus each time you recall the settings. The AF subject list on the settings page has seven choices, with **Birds** and **Airplanes** added. The page also has **Save current settings**. The recall settings are included in **Save/load menu settings**.
 
 ## How you use it
 

@@ -22,7 +22,7 @@ Adds a **Save grain in RAW** toggle to the camera's **Film grain options** menu 
 - **ON** (default): Matches stock Nikon Zf behavior. Film grain settings are saved inside both NEF metadata and JPEG/HEIF output.
 - **OFF**: Strips film grain metadata strictly from NEF files (XMP `crd:Grain*` tags, `MakerNote 0x006B`, and `ShotInfo 0x0091` slot-4 grain bytes) while keeping full in-camera film grain rendered on your JPEGs and HEIFs and preserving JPEG/HEIF `ShotInfo 0x0091` metadata.
 
-This lets editors like Nikon NX Studio or third-party RAW converters open a clean, grain-free NEF without having to turn off film grain manually on every frame.
+The aim is that editors like Nikon NX Studio or third-party RAW converters open a clean, grain-free NEF without having to turn off film grain manually on every frame. Opening a clean NEF in NX Studio, other converters or in-camera RAW processing is untested.
 
 ## How you use it
 
@@ -35,7 +35,7 @@ Open **Photo Shooting Menu → Film grain options → Save grain in RAW** and to
 
 - When set to **OFF**, the XMP gate skips emitting `GrainAmount`, `GrainSize`, and `GrainFrequency` only for NEF output without clearing the shared internal grain state used by JPEG and HEIF encoding.
 - Both `MakerNote 0x006B` and `ShotInfo 0x0091` slot-4 zero gates check the writer mode so they run strictly for NEF files (leaving JPEG and HEIF files untouched).
-- The NEF metadata gates sit in the shared NEF encoding pipeline, designed to cover both normal stills and C15/C30 high-speed frame capture NEFs.
+- These NEF metadata gates cover normal stills only. C15/C30 burst NEFs use their own writer, which reads the same setting and removes the grain data itself.
 - Included in the `controls-picctrl` modular bank.
 
 ## Not yet tested on a camera
@@ -61,7 +61,7 @@ Open **Photo Shooting Menu → Film grain options → Save grain in RAW** and to
 
 ### Tested so far
 
-- **Static & Unicorn (`f45_verify`):** Verified Store B descriptor and zero ROM default, `PT[0x079]` 4-row schema and callback chain, inline toggle event handling, and 22-case Unicorn ARM64 coverage of XMP, `ShotInfo 0x0091`, and `MakerNote 0x006B` gating across NEF, JPEG, and HEIF writer states.
+- **Static & Unicorn (`f45_verify`):** Verified Store B descriptor and zero ROM default, `PT[0x079]` 4-row schema and callback chain, inline toggle event handling, and 32-case Unicorn ARM64 coverage of XMP, `ShotInfo 0x0091`, and `MakerNote 0x006B` gating across NEF, JPEG, and HEIF writer states.
 - **Not yet run:** Real-camera RAW/JPEG/HEIF capture verification (normal and C15/C30).
 
 </details>

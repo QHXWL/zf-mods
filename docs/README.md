@@ -70,7 +70,7 @@
 
 > 📘 **SAPP 与 USB 部分的父项目（AnyZcam）：** [ZFlashKit 应用](https://github.com/AnyZcam/ZFlashKit#readme) · [ZFlashCore](https://github.com/AnyZcam/ZFlashCore#readme) · [ZFlashCli](https://github.com/AnyZcam/ZFlashCli#readme) · [anyz.cam](https://anyz.cam)
 
-**`zf-mods v0.5.8-beta3`（Beta 预发布版）**含 40 项内置功能、9 个功能组（256 种组合）、7 个 AF 模型槽位（16 个变体）及可选 Wi-Fi 区域设定。人脸优先 AF 与智能对焦微调的变化见[更新日志](../CHANGELOG.md)。
+**`zf-mods v0.5.8-beta3`（Beta 预发布版）**含 40 项内置功能、9 个功能组（256 种组合）、7 个 AF 模型槽位（16 个变体）及可选 Wi-Fi 区域设定。人脸优先AF 与智能对焦微调的变化见[更新日志](../CHANGELOG.md)。
 
 | 指南 | 内容 |
 | --- | --- |
@@ -95,9 +95,9 @@
 | | |
 | --- | --- |
 | 🎬 视频 | [N-RAW 12 位](features/nraw.zh-CN.md) · [5.4K 与 4.8K 片门全开](features/video-5k4.zh-CN.md) · [3:2 片门全开](features/opengate-dx.zh-CN.md) · [ProRes 422](features/prores.zh-CN.md) · [ProRes RAW](features/prores-raw.zh-CN.md) · [S-Log3 与 Log3G10](features/log.zh-CN.md) · [H.265 码率](features/h265-quality.zh-CN.md) · [变形镜头画面展宽](features/anamorphic.zh-CN.md) · **[竖拍视频旋转（新增）](features/vertical-video.zh-CN.md)** |
-| 📷 照片 | [新图像区域](features/crop.zh-CN.md) · [自动 DX 裁切](features/auto-dx-crop.zh-CN.md) · [C15/C30 RAW](features/burst.zh-CN.md) · [更快的 H+](features/hplus-fps.zh-CN.md) · [像素位移合成](features/pixelshift.zh-CN.md) · [短间隔拍摄](features/interval.zh-CN.md) · [调用拍摄功能](features/recall-shooting.zh-CN.md) · **[日期打印（新增）](features/date-stamp.zh-CN.md)** |
-| 🎯 对焦 | [更好的主体侦测](features/subject-models.zh-CN.md) · [手动镜头辅助](features/noncpu-mf-assist.zh-CN.md) · [对焦点颜色](features/focus-box-color.zh-CN.md) · [60 Hz 取景与 Z8 镜头 ID](features/focus-spoof.zh-CN.md) · **[单点 AF 对象侦测（新增）](features/spaf-subject-detection.zh-CN.md)** · **[人脸优先 AF（新增）](features/face-priority.zh-CN.md)** · **[AI AF 调优（新增）](features/ai-af.zh-CN.md)** |
-| 🎛 操控 | [快门保护](features/shutter-shield.zh-CN.md) · [QWERTY 键盘](features/qwerty-keyboard.zh-CN.md) · [删除按钮](features/delete-button.zh-CN.md) · [云端优化校准](features/cloud-slots.zh-CN.md) · [隐藏创意优化校准 1–20](features/hide-creative20.zh-CN.md) · [AUTO 模式更多控制](features/auto-unlock.zh-CN.md) · **[RAW 中保存胶片颗粒（新增）](features/clean-nef-grain.zh-CN.md)** · **[双页 `i` 菜单（新增）](features/imenu-page2.zh-CN.md)** |
+| 📷 照片 | [新图像区域](features/crop.zh-CN.md) · [自动DX裁切](features/auto-dx-crop.zh-CN.md) · [C15/C30 RAW](features/burst.zh-CN.md) · [更快的 H+](features/hplus-fps.zh-CN.md) · [像素位移合成](features/pixelshift.zh-CN.md) · [短间隔拍摄](features/interval.zh-CN.md) · [重新调用拍摄功能](features/recall-shooting.zh-CN.md) · **[日期印记（新增）](features/date-stamp.zh-CN.md)** |
+| 🎯 对焦 | [更好的主体侦测](features/subject-models.zh-CN.md) · [手动镜头辅助](features/noncpu-mf-assist.zh-CN.md) · [对焦点颜色](features/focus-box-color.zh-CN.md) · [60 Hz 取景与 Z8 镜头 ID](features/focus-spoof.zh-CN.md) · **[单点AF侦测（新增）](features/spaf-subject-detection.zh-CN.md)** · **[人脸优先AF（新增）](features/face-priority.zh-CN.md)** · **[智能对焦微调（新增）](features/ai-af.zh-CN.md)** |
+| 🎛 操控 | [快门保护](features/shutter-shield.zh-CN.md) · [QWERTY 键盘](features/qwerty-keyboard.zh-CN.md) · [删除按钮](features/delete-button.zh-CN.md) · [云端优化校准](features/cloud-slots.zh-CN.md) · [隐藏创意优化校准](features/hide-creative20.zh-CN.md) · [AUTO 模式更多控制](features/auto-unlock.zh-CN.md) · **[在RAW中保存胶片颗粒（新增）](features/clean-nef-grain.zh-CN.md)** · **[双页 `i` 菜单（新增）](features/imenu-page2.zh-CN.md)** |
 | 🔋 显示、声音与 Wi-Fi | [电量百分比](features/battery.zh-CN.md) · [焦距显示](features/focal-length.zh-CN.md) · [快门声](features/shutter-sound.zh-CN.md) · [29 种语言（13 个销售地区）](features/localization.zh-CN.md) · [Wi-Fi 区域（可选）](features/wifi-region.zh-CN.md) |
 | 📦 存储卡模块 | 在[设定菜单 → Fenestra → Modules](how-it-works.zh-CN.md#存储卡模块) 管理模块。在设定菜单 → WonderLantern 下选择 [zf-topscreen → Top display](features/topscreen.zh-CN.md)（Top screen 页）或 [zf-overheat → Mode](features/overheat.zh-CN.md)（Overheat 80C 页）调整设置 |
 

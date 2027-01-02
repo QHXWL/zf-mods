@@ -46,9 +46,9 @@ If you test on your own camera, at your own risk, reports on these points are us
 ## New v0.5.8 features
 
 - 🟡 **Save grain in RAW (`45-clean-nef-grain`):** unhooked NEF `0x006B` path fixed in `v0.5.8-beta2`; static, Unicorn and `zf-qemu` verified; real-camera testing pending. See [Save grain in RAW](features/clean-nef-grain.md).
-- 🟡 **Vertical video (`46-vertical-video`):** writes `.MOV` rotation metadata in 6 modes; real-camera recording and playback orientation across editors/players are pending. See [Vertical video](features/vertical-video.md).
+- 🟡 **Vertical video (`46-vertical-video`):** offers Off plus five rotation modes, written as `.MOV` rotation metadata (Off keeps Nikon's own rotation behavior); real-camera recording and playback orientation across editors/players are pending. See [Vertical video](features/vertical-video.md).
 - 🟡 **Single-point AF detection (`47-spaf-subject-detection`):** enum check (`AF_CFG+0x14 == 0 && +0xC0 == 0`), immediate `0x40E8A8A8` Arbitrator refresh, and dual-box `0x0A0337418C` sync fixed in `v0.5.8-beta2`; real-camera AF tracking and subject switching pending. Beta3 fixes detection in AF-S; the lens still focuses on your focus point. See [Single-point AF detection](features/spaf-subject-detection.md).
-- ⚠️ **Date stamp (`48-date-stamp`):** **JPEG-only** by design (7-segment film date stamp is not burned into RAW/NEF files); modal menu crash, row-7 touch guard, and BT.601 palettes fixed in `v0.5.8-beta2` (live `zf-qemu` verified); real-camera appearance and placement pending. See [Date stamp](features/date-stamp.md).
+- ⚠️ **Date stamp (`48-date-stamp`):** **JPEG-only** by design (7-segment film date stamp is not burned into RAW/NEF files); modal menu crash, Film glow (eighth row) touch guard, and BT.601 palettes fixed in `v0.5.8-beta2` (live `zf-qemu` verified); real-camera appearance and placement pending. See [Date stamp](features/date-stamp.md).
 - 🟡 **2-page `i` menu (`49-imenu-page2`):** 24-slot Photo/Video `i` menu verified in emulation; real-camera touch/dial ergonomics and persistence pending. See [2-page `i` menu](features/imenu-page2.md).
 - ⚠️ [Face priority AF](features/face-priority.md) (`50-face-priority`) needs the separate SD model weights for Registered face. Both general and registered modes await camera tests. Open questions include subject crossings, live-view channel order, recognition latency at 60 Hz, and reading and saving the FPG3 gallery on a card. **Auto learn defaults to OFF.**
 - ⚠️ [AI AF tuning](features/ai-af.md) (`51-ai-af`) needs real-camera checks of AF-C response, PDAF depth selection, sensor alignment across crops, bird detection thresholds and interaction with Single-point AF detection and Face priority AF.
@@ -106,6 +106,7 @@ The card must keep up with the data rate of the format. If it cannot, the camera
 - ⚠️ **R3D NE is not included.** N-RAW records standard `.NEV` files.
 - ⚠️ **N-RAW 6K 3:2 at High★ quality is capped at 2.5 bits per pixel** instead of 3.0 to fit Nikon's frame buffer.
 - 🟡 **ProRes/N-RAW recovery after a recording fault** is checked in simulation only; pulling the card mid-recording is untested on a camera.
+- 🟠 **RAW video and its MP4 proxy:** the remaining time does not count the proxy, so the card can fill a little earlier than shown. An error while writing the proxy can also end the RAW clip or mark it as failed. Read from the code only.
 - ⚠️ **Anamorphic desqueeze:** tap focus works on the rear screen; focus box, EVF offset and corner brackets match desqueeze while **HDMI is excluded**. In-camera playback is not desqueezed. H.264 and N-RAW clips carry no aspect tag; set the ratio in your editor.
 
 ### Clips made before v0.5.7
@@ -130,6 +131,7 @@ Updating the firmware does not retroactively repair clips recorded with earlier 
 - ⚠️ **High ISO NR in Log** applies to H.265 10-bit and ProRes 422 only, using its own independent setting (starts at **Off**) (🟡).
 - ⚠️ **N-RAW and ProRes RAW clips carry no S-Log3 color tag.** The Picture Control name (`S-LOG3` or `RWGLOG3G10`) indicates which Log was used; select the input transform manually in your editor.
 - 🟡 **Color accuracy has not been measured on a color chart.** The updated S-Log3 and Log3G10 color tables are calculated, not measured on hardware. Extreme highlights and Log3G10 View assist brightness remain unverified on a real camera.
+- 🟠 **View assist for S-Log3 and Log3G10** covers the camera's own screens. An HDMI monitor can show other colors. Read from the code, not seen on a camera.
 
 ## Stills
 
@@ -146,6 +148,7 @@ Updating the firmware does not retroactively repair clips recorded with earlier 
 - ⚠️ **HLG RAW-only DX image with Retain full RAW On, trimmed via Retouch menu:** at `3840×2560` and `3360×2240`, the on-screen frame is larger than the saved area; choose a smaller size or crop on a computer.
 - ⚠️ **Blending older pre-v0.5.7 cropped 2.39:1/65:24 JPEGs/files on a nearly full card** may under-reserve up to ~195 KB; keep free space on the card.
 - ⚠️ **Pixel Shift merge requires FX image area, Lossless compression and an exFAT card.** An early version merged two sets on the owner's Zf; the updated per-group mark, I/O error reporting, 1 s idle standby release and power-off cancel are simulated only (🟡).
+- ⚠️ **Wait until a Pixel Shift merge has finished before you switch the camera off.** Switching off cancels the merge.
 - 🟡 **Sub-second intervals (`0.1–0.4`, `0.6–0.9` s)** are checked in simulation only; sustained real-world shot rate under load is untested.
 
 ## Display, sound, settings and modules

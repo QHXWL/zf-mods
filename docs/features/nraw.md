@@ -4,7 +4,7 @@
 
 **MENU → Video recording menu → Video file type → N-RAW 12-bit (NEV)**. Look at the top of the list, just above **ProRes RAW 12-bit (MOV)**.
 
-Back in the Video recording menu, **Frame size/frame rate** defaults to `[FX] 4032x2268; 30p`. **Video quality** is directly below it. [Menu positions](../menu-positions.md)
+Back in the Video recording menu, **Frame size/frame rate** defaults to `[FX] 4032x2268; 30p`. **Video quality** is directly below it and defaults to **High★**. [Menu positions](../menu-positions.md)
 
 [Home](../../README.md) &nbsp;·&nbsp; [Install](../install-and-flash.md) &nbsp;·&nbsp; [Recovery](../recovery.md) &nbsp;·&nbsp; [Features](../features-and-menus.md) &nbsp;·&nbsp; [Known limits](../known-limits.md) &nbsp;·&nbsp; [All guides](../README.md)
 
@@ -61,11 +61,13 @@ Open Gate and Fine/Basic rates scale from the coded area, the bits per pixel and
 2. Use **Frame size/frame rate** to choose the framing from the table above.
 3. Use **Video quality** to choose High★, Fine★, Normal or Basic. The menu shows them in that order.
 
+You can add **Video quality** to **My Menu**. It cannot be changed while recording. **Reset video recording menu** and **Reset all settings** set it back to High★. **Trim video** and **Save current frame** are grey for RAW clips.
+
 **Electronic VR and Choose image area are always grey in N-RAW**, in 16:9 and in 3:2. This is Nikon's rule for RAW video. Choose an `[FX]` or `[DX]` frame size instead.
 
 **microSD card.** N-RAW and ProRes RAW can now be recorded to the microSD card (not tested on a camera). The card must be **exFAT**. Cards of 32 GB or less are usually FAT32 and are refused, as on the SD slot. The microSD slot supports only UHS-I, up to 104 MB/s on the bus. Many RAW sizes need more than that. If the card is too slow, the recording stops; choose a smaller size or a lower frame rate.
 
-**Two files for each clip.** Next to each `.NEV` file the camera writes a small MP4 proxy (1920×1080, H.264). Keep both files together. In 3:2 the proxy holds the 3:2 picture in a 16:9 frame, with a tag that gives the right shape. A program that ignores this tag shows the proxy too wide.
+**Two files for each clip.** Next to each `.NEV` file the camera writes a small MP4 proxy (1920×1080, H.264). Keep both files together. In 3:2 the proxy holds the 3:2 picture in a 16:9 frame, with a tag that gives the right shape. A program that ignores this tag shows the proxy too wide. The remaining time does not count the proxy, so the card fills a little earlier than shown. An error while writing the proxy can also end the RAW clip (from the code, not seen on a camera).
 
 <p align="center"><img src="../images/menu-nraw-sizes.png" alt="Frame size/frame rate page for N-RAW 12-bit (NEV), showing [FX] 4032x2268 and [DX] 3984x2240 entries"></p>
 

@@ -23,7 +23,7 @@ Picture Controls from Nikon Imaging Cloud sit in slots 1 to 9. With this mod you
 - Photo, video and retouch share the cloud slots. If you delete or overwrite a slot that the other mode uses (photo, the B&W position, or video's own choice), the camera says that it is in use. If video is set to **Same as photo settings**, only the photo choice counts.
 - If you delete a slot that is in use, the camera also resets that choice in your saved shooting settings.
 - If you replace a cloud Picture Control used by the B&W position with a colour one, the B&W position changes to **Monochrome**.
-- A deleted cloud recipe comes back only after the set on Nikon Imaging Cloud changes.
+- A deleted cloud recipe may come back when Nikon Imaging Cloud sends its recipes to the camera again. Whether the set there must change first is untested.
 - Nikon's 20 Creative Picture Controls stay as they are.
 
 ## How you use it
@@ -51,7 +51,7 @@ The four destination and management lists in each mode expand from nine to 18 sl
 
 - Preserves Retouch `C-1` on Cloud create/edit/rename/delete (avoids Nikon's stock fallback that pointed unmapped IDs to Retouch `C-1`).
 - Fixes Video Create and Video Delete on non-banked group `0x71` and refreshes Photo, Retouch, and Video RAM caches plus live dropdowns immediately after save/rename/delete.
-- On Cloud slot deletion, resets matching active selections in current state **and** saved banks 1 and 2 (matching Nikon's stock Cloud deletion rules for Photo, Movie + Same as photo, and B&W selectors), and applies cross-mode in-use protection before both **Delete** and **Overwrite**.
+- On Cloud slot deletion, resets matching active selections in current state **and** saved banks 1 and 2 (matching Nikon's stock Cloud deletion rules for Photo, Movie + Same as photo, and B&W selectors). It also sets an active Retouch choice of that slot to 0; the saved banks reset only Photo, Video and B&W. It applies cross-mode in-use protection before both **Delete** and **Overwrite**.
 - **B&W lever validation (v0.5.7 / v0.5.8):** validates Cloud slots on both the B&W lever check (`0x410A6B68`) and post-mode-change B&W re-application (`0x410A699C`), reverting the B&W position to **Monochrome** if a colour recipe replaces a Cloud slot in use there.
 - **Empty `"Custom Picture Control"` heading freeze fix (v0.5.7 / v0.5.8):** **Set Picture Control** counts only your own Custom controls (`0x4060B300`) when deciding whether to show the `"Custom Picture Control"` heading, preventing a freeze when a Cloud control is stored without any Custom `C-1..C-9` control.
 

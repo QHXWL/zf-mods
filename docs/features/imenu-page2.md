@@ -22,7 +22,7 @@ Doubles both the **Photo `i` menu** and the **Video `i` menu** from 12 to **24 q
 
 - Dynamic title prefix **`1/2 `** and **`2/2 `** shows which page you are viewing on Live View, the Info screen, and the `f1` / `g1` customization screens.
 - Ships with **24 non-empty curated factory defaults** per mode (Nikon's 12 stock Page 1 tiles plus 12 unique, valid Page 2 tiles for Photo and 12 for Video).
-- **f1** and **g1** save separate assignments across restarts.
+- **f1** and **g1** save separate assignments across restarts. Page 2 assignments are saved only when the camera is switched off normally, and are not included in the menu settings file on the card (`NCSET013.BIN`).
 
 ## How you use it
 

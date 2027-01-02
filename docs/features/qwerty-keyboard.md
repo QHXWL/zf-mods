@@ -2,7 +2,7 @@
 
 # QWERTY keyboard
 
-**Automatic during text entry.** There is no menu row or layout switch. Open a text field such as an image comment to see QWERTY on both letter pages. Symbols, file names and IP addresses keep Nikon’s layouts.
+**Automatic during text entry.** There is no menu row or layout switch. Open a text field such as an image comment to see QWERTY on both letter pages. Storage folder names use QWERTY too. Symbols, file names and IP addresses keep Nikon’s layouts.
 
 [Menu positions for v0.5.8-beta3 (Beta Prerelease)](../menu-positions.md)
 
@@ -28,7 +28,7 @@ Z X C V B N M  space
 
 ## How you use it
 
-QWERTY applies to the four standard text-entry modes (1–4). The short alphanumeric keyboard (mode 0) and the IPv6 and IPv4 keyboards (modes 5 and 6) keep Nikon’s layouts.
+QWERTY applies to the four standard text-entry modes (1–4), including the storage folder name. The short alphanumeric keyboard (mode 0, used for file names) and the IPv6 and IPv4 keyboards (modes 5 and 6) keep Nikon’s layouts.
 
 ## Design notes
 

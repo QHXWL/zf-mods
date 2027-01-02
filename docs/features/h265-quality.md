@@ -13,7 +13,7 @@ The **Video quality** row between **Frame size/frame rate** and **Anamorphic des
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-> **Status** &nbsp;🟡 H.265 clips have been recorded on the owner's Zf, including 5.4K and 4800×3200. The bitrate steps and the remaining-time hooks are checked in simulation and are not yet measured on a camera.
+> **Status** &nbsp;🟡 H.265 clips have been recorded on the owner's Zf, including 5.4K and 4800×3200. The bitrate steps are checked in simulation and are not yet measured on a camera. The remaining-time estimate has not been tested.
 
 ## What it does
 
@@ -35,11 +35,11 @@ The target rates in Mbps, at 100% and at 20%:
 | 3840×2160 and 3840×2560 at 30p, 25p and 24p | 225 / 45 | 180 / 36 |
 | 5376×3024 and 4800×3200 | 400 / 80 | 350 / 70 |
 
-The setting does not change H.264 clips.
+The setting does not change H.264 clips. With H.264 selected, the row is hidden in the Video recording menu and grey in **My Menu**, though you can still add it there.
 
 ## How you use it
 
-With **H.265 8-bit (MOV)** or **H.265 10-bit (MOV)** selected as the file type, the quality row in the Video recording menu changes its name to **Video bitrate (H.265)** and shows the active percentage beside it. Choose the percentage there.
+With **H.265 8-bit (MOV)** or **H.265 10-bit (MOV)** selected as the file type, the quality row in the Video recording menu changes its name to **Video bitrate (H.265)** and shows the active percentage beside it. Choose the percentage there. It cannot be changed while recording. **Reset video recording menu** and **Reset all settings** set it back to 100%.
 
 <p align="center"><img src="../images/menu-h265-bitrate.png" alt="Video recording menu showing Video bitrate (H.265) set to 100%"></p>
 

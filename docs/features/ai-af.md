@@ -13,7 +13,7 @@ The order is **a3 Focus tracking with lock-on → AI AF tuning → a4**. AI AF t
 > [!CAUTION]
 > **Important: [Read before you start](../../README.md#read-before-you-start)**
 
-**`v0.5.8-beta3` · Beta Prerelease** · Phase 2 adapts subject selection and phase-detection autofocus (PDAF) refinements from [YCX81/z8-extended](https://github.com/YCX81/z8-extended). This guide describes the candidate source and menu trace. Camera behavior remains unverified.
+**`v0.5.8-beta3` · Beta Prerelease** · Phase 2 adapts subject selection and phase-detection autofocus (PDAF) refinements from [YCX81/z8-extended](https://github.com/YCX81/z8-extended). This guide describes the candidate source and menu trace. The first v0.5.8 build froze when you opened this page; beta2 fixed that, but the current build has not been retested on a camera. Camera behavior remains unverified.
 
 ## Set up AI AF
 
@@ -56,7 +56,7 @@ The confirmation matrix gives **base frame counts** for an ordinary switch, a li
 
 - **Depth adjustment.** With depth shrink enabled, `depth_style` adds two confirmation frames, up to 18, for an eligible same-family challenger at least two depth bins farther away. This requires three consecutive valid depth readings and a current target away from the frame edge.
 - **Motion adjustment.** `motion_style` can subtract one frame when the current requirement exceeds two. The challenger must have at least four consecutive detections, cover at least as much area and be closer to the selection center by more than 240 Q12 units. Background distractions, depth jumps and occluders are excluded. With both adjustments active, **Balanced** also needs valid depths within one bin of each other.
-- **Priority rules.** A bounded user AF area or registered-face priority suppresses these extra adjustments. Explicit reframing, scene-priority changes, foreground reacquisition and crossing or head-retention safeguards have their own rules. AI AF yields to active **Single-point AF detection** in Single-point AF and reads the `FP50` lock and manual-switch state from [Face priority AF](face-priority.md).
+- **Priority rules.** A bounded user AF area, or a face held by any [Face priority AF](face-priority.md) mode, suppresses these extra adjustments. Explicit reframing, scene-priority changes, foreground reacquisition and crossing or head-retention safeguards have their own rules. AI AF yields to active **Single-point AF detection** in Single-point AF and reads the `FP50` lock and manual-switch state from [Face priority AF](face-priority.md).
 
 ## Scene, hold and depth controls
 

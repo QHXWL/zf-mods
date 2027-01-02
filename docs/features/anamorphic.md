@@ -15,18 +15,18 @@
 
 ## What it does
 
-Anamorphic lenses squeeze a wide image onto the sensor. Without desqueeze, live view shows everyone tall and thin. The firmware reduces the height of the movie preview on the rear LCD to restore the correct proportions. **EVF behaviour still needs confirmation on a camera.**
+Anamorphic lenses squeeze a wide image onto the sensor. Without desqueeze, live view shows everyone tall and thin. The firmware reduces the height of the movie preview on the rear LCD and in both viewfinder views to restore the correct proportions. **The viewfinder picture still needs a test on a camera.**
 
 The choices are **Off**, **1.25x**, **1.30x**, **1.33x** (exact 133/100), **1.50x**, **1.60x**, **1.80x**, and **2.00x**. It works with both 16:9 and 3:2 [Open Gate](opengate-dx.md).
 
-On the rear screen, the focus point, subject boxes and tap focus follow the adjusted picture in simulation. HDMI output and in-camera playback keep their original proportions.
+On the rear screen and in both viewfinder views, the boxes and marks follow the adjusted picture in simulation, and so does tap focus on the rear screen. HDMI output and in-camera playback keep their original proportions.
 
 When a ratio is active, the file also gets a tag with the right picture shape. The recorded pixels themselves are never resized.
 
 | File type | Shape tag in the file |
 | --- | --- |
 | H.265, ProRes 422, ProRes RAW | Yes |
-| H.264, N-RAW and its MP4 proxy | No. Set the ratio in your editor |
+| H.264, N-RAW, and the MP4 proxy of N-RAW or ProRes RAW | No. Set the ratio in your editor |
 
 ## How you use it
 
@@ -47,7 +47,7 @@ The ratio controls live view and aspect tags in supported files. You cannot chan
 <details>
 <summary><b>Show the technical details</b></summary>
 
-**Panel scaling and overlays.** The firmware centres the LCD preview between black bars. At 1.33×, a 16:9 LCD preview scales from 576 to 434 px high and a 3:2 Open Gate preview from 682 to 512 px. Rear-screen touch focus, the focus and subject boxes, the outer corner brackets (AF-area corner marks), and the zoom navigator scale vertically by `shown / native` rows. Earlier simulations covered the EVF top offset, but the viewfinder image and overlay alignment still need a camera check. HDMI output (output `2`) keeps Nikon's original frame and overlay positions.
+**Panel scaling and overlays.** The firmware centres the preview between black bars, on the rear LCD and in both viewfinder views. At 1.33×, a 16:9 LCD preview scales from 576 to 434 px high and a 3:2 Open Gate preview from 682 to 512 px. Rear-screen touch focus, the focus and subject boxes, the outer corner brackets (AF-area corner marks), and the zoom navigator scale vertically by `shown / native` rows. Simulations cover the boxes and marks in both viewfinder views too, but the viewfinder image and overlay alignment still need a camera check. HDMI output keeps Nikon's original frame and overlay positions.
 
 **File aspect metadata.** Whenever a ratio is active in movie mode, the firmware writes ProRes `pasp` (`hSpacing` / `vSpacing`) for ProRes 422 and ProRes RAW, and a matching H.265 VUI SAR (`EXTENDED_SAR`, in coprime form). The MOV `tkhd` width is left at the coded width, because Nikon playback sizes its decode buffers from it. Clips recorded with this build are meant to play back in the camera without artifacts; clips recorded with older builds can still show large graphic artifacts in playback.
 

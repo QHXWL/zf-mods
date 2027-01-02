@@ -61,7 +61,7 @@ Hook B1 可恢复受遮挡部位的对焦区域（`b1_rescue_occluded_prec_roi`�
 | [`18-hplus-fps`](docs/features/hplus-fps.zh-CN.md) | 照片 → H+连拍速度，紧接 RAW录制 |
 | [`17-burst`](docs/features/burst.zh-CN.md) | 照片 → C15/C30连拍速度，位于 H+连拍速度下方。在图像品质选 RAW。自定义 `d3` 设预拍，`f2` 分配[重新调用拍摄功能](docs/features/recall-shooting.zh-CN.md)。 |
 | [`48-date-stamp`](docs/features/date-stamp.zh-CN.md) | 照片 → 日期印记，紧接 C15/C30连拍速度（仅 JPEG） |
-| [`45-clean-nef-grain`](docs/features/clean-nef-grain.zh-CN.md) | 照片 → 胶片颗粒选项 → 在RAW中保存胶片颗粒（第 4 行） |
+| [`45-clean-nef-grain`](docs/features/clean-nef-grain.zh-CN.md) | 照片 → 胶片颗粒设定 → 在RAW中保存胶片颗粒（第 4 行） |
 | [`27-sub1s-interval`](docs/features/interval.zh-CN.md) | 照片 → 间隔拍摄 → 间隔时间 → 秒（0.1–0.9 秒） |
 | [`19-pixel-shift`](docs/features/pixelshift.zh-CN.md) | 照片 → 像素位移合成，紧接像素位移拍摄 |
 | [`35-picctrl`](docs/features/cloud-slots.zh-CN.md) | 照片或视频 → 管理优化校准 → 保存/编辑 → 另存为、重新命名、删除或载入/保存 → 复制到存储卡。云端槽位位于 C-9 之后。 |
@@ -75,10 +75,10 @@ Hook B1 可恢复受遮挡部位的对焦区域（`b1_rescue_occluded_prec_roi`�
 | [`14-video-quality`](docs/features/h265-quality.zh-CN.md) | 视频 → 视频品质或视频比特率 (H.265)，紧接画面尺寸/帧频 |
 | [`21-desqueeze`](docs/features/anamorphic.zh-CN.md) | 视频 → 变形镜头画面展宽，位于品质/比特率行下方 |
 | [`46-vertical-video`](docs/features/vertical-video.zh-CN.md) | 视频 → 竖拍视频旋转，位于变形镜头画面展宽与图像区域之间 |
-| [`15-log`](docs/features/log.zh-CN.md) | 视频 → 视频文件类型 → 按右键 → 色调模式 → N-Log 后的 S-Log3 / Log3G10。自定义 `g11` 视图辅助。 |
+| [`15-log`](docs/features/log.zh-CN.md) | 视频 → 视频文件类型 → 按右键 → 色调模式 → N-Log 后的 S-Log3 / Log3G10。自定义 `g11` 色彩显示辅助。 |
 | [`23-log-nr`](docs/features/log.zh-CN.md) | 视频 → 高ISO降噪（H.265 10 位及 ProRes 422 的 Log 模式） |
 | [`51-ai-af`](docs/features/ai-af.zh-CN.md) | 自定义 → a 对焦 → 智能对焦微调，紧接 `a3` 锁定跟踪对焦 |
-| [`47-spaf-subject-detection`](docs/features/spaf-subject-detection.zh-CN.md) | 自定义 → a 对焦 → 单点AF侦测，紧接 `a8` 限制 AF 区域模式选择 |
+| [`47-spaf-subject-detection`](docs/features/spaf-subject-detection.zh-CN.md) | 自定义 → a 对焦 → 单点AF侦测，紧接 `a8` 限制AF区域模式选择 |
 | [`50-face-priority`](docs/features/face-priority.zh-CN.md) | 自定义 → a 对焦 → 人脸优先AF，在 `a8` 与 `a9` 之间，紧接单点AF侦测 |
 | [`40-focus-box-color`](docs/features/focus-box-color.zh-CN.md) | 自定义 → a 对焦 → `a10` 对焦点显示 → 对焦点颜色（第 6 行） |
 | [`49-imenu-page2`](docs/features/imenu-page2.zh-CN.md) | 自定义 → `f1`（照片）/ `g1`（视频）→ 自定义 `i` 菜单。在顶行按上或底行按下切换至第 2/2 页。 |
@@ -180,8 +180,8 @@ Hook B1 可恢复受遮挡部位的对焦区域（`b1_rescue_occluded_prec_roi`�
 | [WonderLantern/zf-qemu](https://github.com/WonderLantern/zf-qemu) | 模拟 |
 | [RdWing/z63patch](https://github.com/RdWing/z63patch)、[XinmiaoZhao/NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch) | 视频与 Log 研究 |
 | [NNIIYYYX/e7.5-preview](https://github.com/NNIIYYYX/e7.5-preview)、[YCX81/expeed7-models](https://github.com/YCX81/expeed7-models) | 主体侦测数据 |
-| [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch) | 人脸优先 AF 参考 |
-| [YCX81/z8-extended](https://github.com/YCX81/z8-extended) | 单点 AF 侦测、人脸优先 AF 与智能对焦微调参考 |
+| [BCLWC/Z502-Patch](https://github.com/BCLWC/Z502-Patch) | 人脸优先AF 参考 |
+| [YCX81/z8-extended](https://github.com/YCX81/z8-extended) | 单点 AF 侦测、人脸优先AF 与智能对焦微调参考 |
 
 <details>
 <summary><b>项目文件夹</b></summary>

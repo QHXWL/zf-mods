@@ -85,7 +85,7 @@ There is no menu item in the camera. To change the number, build and install aga
 - New in v0.5.7: it also works if the stored number is 0, 11-13 or 26-33. Nikon does not use these numbers, and up to v0.5.6 the option had no effect with them.
 - It works with any selection of mods and does not depend on them. **All banks** does not turn it on.
 - It has nothing to do with the camera's [language](localization.md). The two are separate numbers.
-- When the camera makes its own network for a phone, it always uses Nikon's region 7, so only 2.4 GHz.
+- The camera's own network for a phone stays on 2.4 GHz and uses Nikon's original settings.
 - The transmit power is the same for all choices.
 
 ## Tested so far

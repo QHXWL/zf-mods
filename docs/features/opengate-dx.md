@@ -36,7 +36,7 @@ H.265 and ProRes 422 have FX 3:2 rows only. For RAW, FX and DX are listed as sep
 
 **With a DX lens and [Auto DX crop](auto-dx-crop.md) on**, the 3:2 and 5.4K rows of H.265 and ProRes 422 are grey. If you chose one of them before, the camera records Nikon's own DX 4K instead. The badge and the i menu show the size that is recorded. The menu row still shows your choice, which comes back with an FX lens. A RAW FX row chosen before records DX 3:2 (3984×2656). This is not yet tested on a camera.
 
-**One choice for all file types.** H.265, ProRes 422, ProRes RAW and N-RAW share one 3:2 or 5.4K choice. If you choose such a size in one file type, another file type goes back to 16:9 without 5.4K.
+**One choice for all file types.** H.265, ProRes 422, ProRes RAW and N-RAW share one 3:2 or 5.4K choice. If you choose such a size in one file type, another file type goes back to 16:9 without 5.4K. The exception is `[FX 3:2] 4032x2688` in N-RAW and ProRes RAW: this size is selected on its own and does not clear another file type's choice.
 
 ## How you use it
 
@@ -59,7 +59,7 @@ Open gate combines with [anamorphic desqueeze](anamorphic.md). For H.265, see th
 
 Open gate uses the sensor's full-height readout. For FX the active full-height frame is 6048×4032, read from the 6064×4040 sensor area. DX 3:2 is a crop taken from that full-height readout down to 3984×2656, so DX Open Gate and FX Open Gate come from the same taller readout.
 
-Playback decides how to show a clip from the clip's own recorded dimensions, not from the shooting setting you happen to have selected later. Open gate clips play full screen in 3:2. The preview picture before you press play and the paused page use Nikon's full-screen 3:2 still layout, and open gate thumbnails in the index grid show their whole 3:2 picture, like photos. In-camera editing: Trim video and Save current frame are greyed for open gate clips, 4800×3200 included (Nikon's own message); Save consecutive frames saves frames at the clip's own size. As on Nikon's ZR and Z8, Trim and Save current frame are also greyed for RAW, ProRes and 10-bit H.265 clips. Proxy playback is scaled to fit the LCD and EVF. Your choice is saved with Nikon's normal settings and written when the camera is switched off in the usual way.
+Playback decides how to show a clip from the clip's own recorded dimensions, not from the shooting setting you happen to have selected later. Open gate clips play full screen in 3:2. The preview picture before you press play and the paused page use Nikon's full-screen 3:2 still layout, and open gate thumbnails in the index grid show their whole 3:2 picture, like photos. In-camera editing: Trim video and Save current frame are greyed for open gate clips, 4800×3200 included (Nikon's own message); Save consecutive frames saves frames at the clip's own size. As on Nikon's ZR and Z8, Trim and Save current frame are also greyed for RAW, ProRes and 10-bit H.265 clips. Proxy playback is scaled to fit the LCD and EVF. Your choice is saved with Nikon's normal settings and written when the camera is switched off in the usual way. **Reset video recording menu** and **Reset all settings** clear your Open Gate choice.
 
 ## Tested so far
 

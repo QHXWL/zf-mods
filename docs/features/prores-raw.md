@@ -40,7 +40,9 @@ Nominal Open Gate budgets (30p / 25p / 24p) are about 2,647 / 2,209 / 2,127 Mbps
 
 1. Choose **Video recording menu → Video file type → ProRes RAW 12-bit (MOV)**.
 2. Use **Frame size/frame rate** to choose an FX or DX size, in 16:9 or 3:2 Open Gate. The `[FX 3:2]` and `[DX 3:2]` entries are listed directly in the frame list.
-3. Use **Video quality** to choose ProRes RAW HQ (`HQ`) or ProRes RAW Standard (`STD`). Standard asks for a lower data rate; HQ puts more load on the card.
+3. Use **Video quality** to choose ProRes RAW HQ (`HQ`) or ProRes RAW Standard (`STD`). Standard asks for a lower data rate; HQ puts more load on the card. You can add **Video quality** to **My Menu**. It cannot be changed during recording. **Reset video recording menu** and **Reset all settings** put it back to ProRes RAW Standard.
+
+If the camera also writes an MP4 proxy, the remaining time shown does not count its video, so the card fills a little earlier. An error while writing the proxy can also end the RAW clip (from the code, not seen on a camera).
 
 **Electronic VR and Choose image area are always grey in ProRes RAW**, as in [N-RAW](nraw.md#how-you-use-it).
 
@@ -50,7 +52,7 @@ See [3:2 Open Gate and DX framing](opengate-dx.md) for how the Open Gate rows wo
 
 ## Design notes
 
-ProRes RAW uses its own sensor and front-end tables, kept separate from N-RAW, so switching between the two RAW formats does not disturb the other one's settings. Nikon's own encoder gain compensation is kept. Stopping a recording uses the same shared sealed-drain stop and flush path as [ProRes 422](prores.md): the camera waits for saving to finish cleanly before reusing the space, rather than forcing a release that could corrupt the file.
+ProRes RAW uses its own sensor and front-end tables, kept separate from N-RAW, so switching between the two RAW formats does not disturb the other one's settings. Nikon's encoder gain compensation is changed only for clips that are neither SDR nor Log: they now get the SDR gain factor of 1.62. N-Log, S-Log3 and Log3G10 keep Nikon's Log value. The black pedestal and the curve written into each frame header are also changed. Stopping a recording uses the same shared sealed-drain stop and flush path as [ProRes 422](prores.md): the camera waits for saving to finish cleanly before reusing the space, rather than forcing a release that could corrupt the file.
 
 ## Tested so far
 

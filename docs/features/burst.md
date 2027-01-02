@@ -55,6 +55,7 @@ All six pairs and either slot use the same pre-release count calculation; C25 pr
 
   <p align="center"><sub>Emulator screenshots of v0.5.5: with Hi-Res Zoom ON, Image quality is grey in C30.</sub></p>
 
+- With [Pixel Shift](pixelshift.md) on, your speed pair and RAW in C15/C30 are off: Nikon's 15 and 30 fps apply, and the **C15/C30 speeds** row is grey, also in **My Menu**.
 - **Reset photo shooting menu** and **Reset all settings** set the speeds back to `15/30 fps`.
 - The remaining-shot estimator uses the dual-card calculation right after switching to C15 or C30. If you change **RAW recording** while in C15 or C30, the number of shots left can still update late. Only the number is affected.
 - Upgrading from an early two-byte preset build: distinguishable old forms `0x100` (15/25) and `0x101` (20/25) migrate to the matching pair, and other out-of-range values reset to `15/30`. Old value `0x1` (old C15=20/C30=30) cannot be distinguished from current ordinal 1 and reads as `15/25`; re-select your pair after upgrading.

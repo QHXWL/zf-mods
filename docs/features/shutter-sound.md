@@ -17,7 +17,7 @@
 
 ## What it does
 
-You can replace Nikon's electronic shutter sound with your own `.WAV` file on the memory card. During [Pixel Shift shooting](pixelshift.md), the camera keeps using Nikon's own sound path.
+You can replace Nikon's electronic shutter sound with your own `.WAV` file on the memory card. During [Pixel Shift shooting](pixelshift.md), the camera keeps using Nikon's own sound path. The **Shutter sound source** row is then greyed and cannot be opened.
 
 ## How you use it
 
